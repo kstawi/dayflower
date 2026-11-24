@@ -248,6 +248,21 @@ public class GoogleEventWriteTests
     }
 
     [Fact]
+    public async Task This_and_following_keeps_the_new_series_when_ending_the_old_one_may_have_worked()
+    {
+        // A server error leaves it unknown whether the series was shortened; removing the new one could lose occurrences.
+        _http.On("events/series?", HttpStatusCode.InternalServerError, """{"error":{"code":500,"message":"Backend error"}}""")
+             .On("events/series", HttpStatusCode.OK, SeriesJson)
+             .On("/events?sendUpdates", HttpStatusCode.OK, Echo("continuation", "Renamed"))
+             .On("events/continuation?", HttpStatusCode.NoContent, string.Empty);
+
+        await Assert.ThrowsAsync<GoogleApiException>(() => Connect().UpdateEventAsync(
+            ThirdOccurrence(), new EventEdit { Summary = "Renamed" }, EditScope.ThisAndFollowing, notifyGuests: true, CancellationToken.None));
+
+        Assert.DoesNotContain(ApiRequests, r => r.Method == "DELETE");
+    }
+
+    [Fact]
     public async Task This_and_following_from_a_moved_occurrence_continues_from_its_slot()
     {
         _http.On("events/series?", HttpStatusCode.OK, Echo("series"))

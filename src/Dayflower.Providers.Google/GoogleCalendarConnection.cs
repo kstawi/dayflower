@@ -3,6 +3,7 @@
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
 using System.Globalization;
+using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -191,26 +192,38 @@ internal sealed class GoogleCalendarConnection(
         // The new series comes first, so a failure in between can at worst double the occurrences, never lose them.
         using var created = await api.SendAsync(HttpMethod.Post, EventsUrl(calendarId) + Query(notifyGuests), continuation, cancellationToken);
         string createdId = GoogleEventMapper.Str(created!.RootElement, "id") ?? throw new FormatException("Event without an ID.");
+        JsonDocument? truncated;
         try
         {
-            using var truncated = await api.SendAsync(HttpMethod.Patch, EventUrl(calendarId, series.Key.EventId) + Query(notifyGuests),
-                                                      new JsonObject { ["recurrence"] = Lines(SeriesSplit.EndBefore(series.Recurrence, occurrenceStart)) },
-                                                      cancellationToken);
-            return [ToChange(truncated!.RootElement, calendarId), ToChange(created.RootElement, calendarId)];
+            truncated = await api.SendAsync(HttpMethod.Patch, EventUrl(calendarId, series.Key.EventId) + Query(notifyGuests),
+                                            new JsonObject { ["recurrence"] = Lines(SeriesSplit.EndBefore(series.Recurrence, occurrenceStart)) },
+                                            cancellationToken);
         }
-        catch
+        catch (Exception ex) when (ex is AccountSignInRequiredException
+                                   or GoogleApiException { Status: >= HttpStatusCode.BadRequest and < HttpStatusCode.InternalServerError })
         {
-            // The old series wasn't shortened, so take the new one away again, even if the edit was cancelled.
+            // Google refused, so the old series is as it was: take the new one away again.
             try
             {
                 await api.SendAsync(HttpMethod.Delete, EventUrl(calendarId, createdId) + Query(notifyGuests, conference: false), null, CancellationToken.None);
             }
             catch (Exception undo)
             {
-                logger.LogWarning(undo, "Couldn't remove the new series {EventId} after shortening the old one failed", createdId);
+                logger.LogWarning(undo, "Couldn't remove the new series {EventId} after Google refused to shorten the old one", createdId);
             }
 
             throw;
+        }
+        catch
+        {
+            // A server or network error may have shortened the old series anyway, so the new one stays: doubled, not lost.
+            logger.LogWarning("Kept the new series {EventId}; series {SeriesId} may not have been shortened", createdId, series.Key.EventId);
+            throw;
+        }
+
+        using (truncated)
+        {
+            return [ToChange(truncated!.RootElement, calendarId), ToChange(created.RootElement, calendarId)];
         }
     }
 
