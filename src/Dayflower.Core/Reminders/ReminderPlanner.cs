@@ -55,6 +55,10 @@ public static class ReminderPlanner
             var start = StartUtc(primary.Start, zone);
             var end = primary.End.IsAllDay ? StartUtc(primary.End, zone) : primary.End.DateTime!.Value;
             string occurrenceKey = OccurrenceKey(occurrence);
+            // A moved occurrence reminds again at its new time; unmoved ones keep their old keys.
+            string key = primary.OriginalStart is { } original && original.OccurrenceKey != primary.Start.OccurrenceKey
+                ? $"{occurrenceKey}|{primary.Start.OccurrenceKey}"
+                : occurrenceKey;
 
             // Every copy's reminders count (a meeting on two accounts may have different ones), once each.
             var minutes = occurrence.Copies
@@ -65,7 +69,7 @@ public static class ReminderPlanner
 
             foreach (int m in minutes)
             {
-                result.Add(new PlannedReminder($"{occurrenceKey}@{m}", occurrenceKey, occurrence, start.AddMinutes(-m), m, ReminderKind.Reminder)
+                result.Add(new PlannedReminder($"{key}@{m}", occurrenceKey, occurrence, start.AddMinutes(-m), m, ReminderKind.Reminder)
                 {
                     EventEnd = end,
                 });
@@ -73,7 +77,7 @@ public static class ReminderPlanner
 
             if (startingNowAlert && !primary.Start.IsAllDay && isMeeting(occurrence) && !minutes.Contains(0))
             {
-                result.Add(new PlannedReminder($"{occurrenceKey}@start", occurrenceKey, occurrence, start, 0, ReminderKind.StartingNow)
+                result.Add(new PlannedReminder($"{key}@start", occurrenceKey, occurrence, start, 0, ReminderKind.StartingNow)
                 {
                     EventEnd = end,
                 });

@@ -125,6 +125,23 @@ public class ReminderPlannerTests
     }
 
     [Fact]
+    public void A_moved_occurrence_reminds_again_at_its_new_time()
+    {
+        var series = Timed("daily", "2026-11-02T09:00:00+01:00", "2026-11-02T09:15:00+01:00", Warsaw, "RRULE:FREQ=DAILY;COUNT=3");
+        var moved = Override(series, "daily_20261103T080000Z", "2026-11-03T09:00:00+01:00", "2026-11-03T14:00:00+01:00", "2026-11-03T14:15:00+01:00");
+        IReadOnlyList<PlannedReminder> PlanFor(params CalendarEvent[] events) =>
+            Plan(OccurrenceResolver.Resolve(events, Utc(2026, 11, 3), Utc(2026, 11, 4)).Select(o => One(o)));
+
+        // The 8:50 reminder was shown, then the meeting was moved to 14:00.
+        var shown = PlanFor(series).Select(r => r.Key).ToHashSet();
+        var due = ReminderPlanner.Due(PlanFor(series, moved), shown, At("2026-11-03T13:55:00+01:00"));
+
+        Assert.Equal(At("2026-11-03T13:50:00+01:00"), Assert.Single(due).FireAt);
+        // An occurrence that wasn't moved keeps the key it had, so updating the app doesn't show its reminders again.
+        Assert.EndsWith("|daily|2026-11-03T08:00:00Z@10", Assert.Single(shown));
+    }
+
+    [Fact]
     public void Due_skips_what_was_shown_and_events_that_have_ended()
     {
         var plan = Plan([Single(Meeting("a")), Single(Meeting("b"))]);
