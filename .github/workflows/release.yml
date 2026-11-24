@@ -24,9 +24,12 @@ jobs:
     env:
       GoogleOAuthClientId: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
       GoogleOAuthClientSecret: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
-      GH_TOKEN: ${{ github.token }}
     steps:
+      # The token that can publish releases is given only to the two steps that need it, and isn't left in
+      # .git/config, so build and test code (including NuGet packages) can't read it.
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -53,10 +56,14 @@ jobs:
       - name: Test
         run: dotnet test --solution Dayflower.slnx -c Release
 
+      - name: Restore tools
+        run: dotnet tool restore
+
       - name: Get the previous release, for update deltas
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          dotnet tool restore
           foreach ($channel in 'win-x64', 'win-arm64') {
             dotnet vpk download github --repoUrl https://github.com/${{ github.repository }} --token $env:GH_TOKEN --channel $channel --outputDir releases
             if ($LASTEXITCODE -ne 0) { "No earlier $channel release; this one will have no delta." }
@@ -73,6 +80,8 @@ jobs:
 
       - name: Publish the GitHub Release
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $common = @('--repoUrl', 'https://github.com/${{ github.repository }}', '--token', $env:GH_TOKEN, '--outputDir', 'releases',
                       '--tag', '${{ github.ref_name }}', '--releaseName', "Dayflower $env:VERSION")
