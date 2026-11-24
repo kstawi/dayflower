@@ -101,6 +101,9 @@ public sealed class SyncCoordinator : IDisposable
                 _pending = false;
                 try
                 {
+                    // .NET keeps Windows' time zone from start-up; drop it so a change shows in the views and
+                    // reminders that reload when this sync completes.
+                    TimeZoneInfo.ClearCachedData();
                     var report = await Task.Run(() => _engine.SyncAllAsync(_shutdown.Token));
                     LastReport = report;
                     LastCompleted = DateTimeOffset.UtcNow;

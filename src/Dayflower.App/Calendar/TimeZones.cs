@@ -9,8 +9,8 @@ namespace Dayflower.Calendar;
 /// <summary>Time zones as Google names them (IANA, e.g. "Europe/Warsaw"), and wall-clock conversions.</summary>
 public static class TimeZones
 {
-    /// <summary>The IANA name of Windows' own time zone.</summary>
-    public static string LocalId { get; } = IanaId(TimeZoneInfo.Local) ?? "UTC";
+    /// <summary>The IANA name of Windows' own time zone, read each time because the user can change it.</summary>
+    public static string LocalId => IanaId(TimeZoneInfo.Local) ?? "UTC";
 
     public static string? IanaId(TimeZoneInfo zone) =>
         zone.HasIanaId ? zone.Id : TimeZoneInfo.TryConvertWindowsIdToIanaId(zone.Id, out var iana) ? iana : null;
