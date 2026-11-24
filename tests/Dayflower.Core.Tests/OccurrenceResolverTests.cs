@@ -29,6 +29,18 @@ public class OccurrenceResolverTests
     }
 
     [Fact]
+    public void A_series_whose_rule_cant_be_read_is_skipped_and_reported()
+    {
+        var broken = Timed("broken", "2026-11-02T10:00:00+01:00", "2026-11-02T10:30:00+01:00", Warsaw, "RRULE:FREQ=SOMETIMES");
+        var skipped = new List<string>();
+
+        var result = OccurrenceResolver.Resolve([Daily, broken], Utc(2026, 11, 2), Utc(2026, 11, 7), (e, _) => skipped.Add(e.Key.EventId));
+
+        Assert.Equal(5, result.Count);
+        Assert.Equal(["broken"], skipped);
+    }
+
+    [Fact]
     public void Cancelled_occurrence_disappears()
     {
         var cancelled = Override(Daily, "daily_20261103", "2026-11-03T09:00:00+01:00",

@@ -35,7 +35,9 @@ public sealed class CalendarDataService(AppServices services, Func<bool>? showDe
 
         var context = await LoadContextAsync(cancellationToken);
         var events = Parse(await services.Store.GetEventsAsync(from, to, cancellationToken), context);
-        var items = BuildItems(OccurrenceResolver.Resolve(events, from, to), context);
+        var occurrences = OccurrenceResolver.Resolve(events, from, to, (e, ex) =>
+            _logger.LogWarning(ex, "Skipping event {Event}: its repeat rule can't be read", e.Key.EventId));
+        var items = BuildItems(occurrences, context);
         return items.Where(i => i.Span.Overlaps(first, afterLast)).ToList();
     }
 

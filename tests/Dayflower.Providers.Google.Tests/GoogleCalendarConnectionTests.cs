@@ -78,6 +78,21 @@ public class GoogleCalendarConnectionTests
     }
 
     [Fact]
+    public async Task An_event_that_cant_be_read_is_skipped_and_the_sync_goes_on()
+    {
+        _http.On("/events?", HttpStatusCode.OK, """
+            {"items":[{"id":"broken","status":"confirmed"},
+                      {"id":"fine","status":"confirmed","start":{"date":"2026-11-01"},"end":{"date":"2026-11-02"}}],
+             "nextSyncToken":"sync-1"}
+            """);
+
+        var changes = await Connect().GetEventChangesAsync("me@example.com", "old-token", CancellationToken.None);
+
+        Assert.Equal(["fine"], changes.Changes.Select(c => c.EventId));
+        Assert.Equal("sync-1", changes.NextSyncToken);
+    }
+
+    [Fact]
     public async Task Cancelled_one_off_event_is_a_removal_but_a_cancelled_occurrence_is_kept()
     {
         _http.On("/events?", HttpStatusCode.OK, Fixture("events.json"));

@@ -26,7 +26,8 @@ public static class InvitationWatch
         && e.Self!.Response == AttendeeResponse.NeedsAction
         && e.Kind == EventKind.Default
         && !e.IsOccurrenceOverride
-        && (e.IsSeries ? RecurrenceExpander.Expand(e, now, now.AddYears(1)).Count > 0 : e.End.LatestUtc > now);
+        // The resolver leaves out a series whose rule can't be read, so it isn't announced.
+        && (e.IsSeries ? OccurrenceResolver.Resolve([e], now, now.AddYears(1)).Count > 0 : e.End.LatestUtc > now);
 
     /// <summary>
     /// The new invitations to announce, once per meeting (copies on several accounts share an iCalendar UID).

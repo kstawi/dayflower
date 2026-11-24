@@ -69,7 +69,15 @@ internal sealed class GoogleCalendarConnection(
             var root = page.RootElement;
             foreach (var item in Items(root))
             {
-                changes.Add(ToChange(item, calendarId));
+                try
+                {
+                    changes.Add(ToChange(item, calendarId));
+                }
+                catch (Exception ex) when (ex is FormatException or InvalidOperationException)
+                {
+                    // One unreadable event mustn't stop the calendar syncing; it stays as it was until Google sends it again.
+                    logger.LogWarning(ex, "Skipping event {EventId} that couldn't be read", GoogleEventMapper.Str(item, "id"));
+                }
             }
 
             pageToken = GoogleEventMapper.Str(root, "nextPageToken");

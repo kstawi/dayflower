@@ -213,6 +213,17 @@ public class InvitationWatchTests
     }
 
     [Fact]
+    public void A_repeating_invitation_whose_rule_cant_be_read_is_not_announced()
+    {
+        var broken = Invite("broken", "2026-10-01T10:00:00+02:00", recurrence: "RRULE:FREQ=SOMETIMES");
+        var fine = Invite("fine", "2026-11-10T10:00:00+01:00");
+
+        var announced = InvitationWatch.FindNew([broken, fine], Now, new HashSet<string>(), new HashSet<string> { "google:1" }, ["google:1"]);
+
+        Assert.Equal(["fine"], announced.Select(e => e.Key.EventId));
+    }
+
+    [Fact]
     public void A_newly_added_account_is_remembered_without_announcing()
     {
         var known = new HashSet<string>();

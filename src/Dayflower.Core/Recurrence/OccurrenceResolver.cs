@@ -24,7 +24,9 @@ public static class OccurrenceResolver
     /// The cached events for the range, including every changed or cancelled occurrence whose original start is
     /// in the range (even if it was moved out of it).
     /// </param>
-    public static IReadOnlyList<EventOccurrence> Resolve(IEnumerable<CalendarEvent> events, DateTimeOffset from, DateTimeOffset to)
+    /// <param name="skipped">Told about each series left out because its repeat rule can't be read.</param>
+    public static IReadOnlyList<EventOccurrence> Resolve(
+        IEnumerable<CalendarEvent> events, DateTimeOffset from, DateTimeOffset to, Action<CalendarEvent, Exception>? skipped = null)
     {
         var all = events.ToList();
 
@@ -39,8 +41,20 @@ public static class OccurrenceResolver
 
         foreach (var series in all.Where(e => e.IsSeries && e.Status != EventStatus.Cancelled))
         {
+            IReadOnlyList<SeriesOccurrence> occurrences;
+            try
+            {
+                occurrences = RecurrenceExpander.Expand(series, from, to);
+            }
+            catch (Exception ex)
+            {
+                // A rule the iCalendar library can't read mustn't hide every other event.
+                skipped?.Invoke(series, ex);
+                continue;
+            }
+
             overrides.TryGetValue((series.Key.AccountId, series.Key.CalendarId, series.Key.EventId), out var changed);
-            foreach (var occurrence in RecurrenceExpander.Expand(series, from, to))
+            foreach (var occurrence in occurrences)
             {
                 if (changed is not null && changed.ContainsKey(occurrence.Start.OccurrenceKey))
                 {
