@@ -40,7 +40,7 @@ public sealed class GoogleCalendarProvider(
     {
         var tokens = new GoogleTokenSource(OAuth, secret, time);
         var api = new GoogleCalendarApi(http, tokens, loggers.CreateLogger<GoogleCalendarApi>());
-        return new GoogleCalendarConnection(accountId, api, OAuth, tokens);
+        return new GoogleCalendarConnection(accountId, api, OAuth, tokens, loggers.CreateLogger<GoogleCalendarConnection>());
     }
 
     public CalendarEvent ParseEvent(string accountId, string calendarId, string payload)

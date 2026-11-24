@@ -51,7 +51,7 @@ public class GoogleEventWriteTests
         var oauth = new GoogleOAuthClient(new GoogleOAuthSettings("client-id", "client-secret"), client, TimeProvider.System);
         var tokens = new GoogleTokenSource(oauth, "refresh-1", TimeProvider.System);
         var api = new GoogleCalendarApi(client, tokens, NullLogger.Instance, (_, _) => Task.CompletedTask);
-        return new GoogleCalendarConnection("google:1", api, oauth, tokens);
+        return new GoogleCalendarConnection("google:1", api, oauth, tokens, NullLogger.Instance);
     }
 
     private IEnumerable<(string Url, string? Authorization, string? Body, string Method)> ApiRequests =>
@@ -214,6 +214,37 @@ public class GoogleEventWriteTests
         }
 
         Assert.Equal(["series", "continuation"], changes.Select(c => c.EventId));
+        // The continuation exists before the series is shortened, so a failure in between can't lose occurrences.
+        Assert.Equal(["GET", "POST", "PATCH"], ApiRequests.Select(r => r.Method));
+    }
+
+    [Fact]
+    public async Task This_and_following_leaves_the_series_alone_when_the_new_one_fails()
+    {
+        _http.On("events/series?", HttpStatusCode.OK, Echo("series"))
+             .On("events/series", HttpStatusCode.OK, SeriesJson)
+             .On("/events?sendUpdates", HttpStatusCode.BadRequest, """{"error":{"code":400,"message":"Invalid"}}""");
+
+        await Assert.ThrowsAsync<GoogleApiException>(() => Connect().UpdateEventAsync(
+            ThirdOccurrence(), new EventEdit { Summary = "Renamed" }, EditScope.ThisAndFollowing, notifyGuests: true, CancellationToken.None));
+
+        Assert.DoesNotContain(ApiRequests, r => r.Method == "PATCH");
+    }
+
+    [Fact]
+    public async Task This_and_following_removes_the_new_series_when_ending_the_old_one_fails()
+    {
+        _http.On("events/series?", HttpStatusCode.Forbidden, """{"error":{"code":403,"message":"Forbidden"}}""")
+             .On("events/series", HttpStatusCode.OK, SeriesJson)
+             .On("/events?sendUpdates", HttpStatusCode.OK, Echo("continuation", "Renamed"))
+             .On("events/continuation?", HttpStatusCode.NoContent, string.Empty);
+
+        var error = await Assert.ThrowsAsync<GoogleApiException>(() => Connect().UpdateEventAsync(
+            ThirdOccurrence(), new EventEdit { Summary = "Renamed" }, EditScope.ThisAndFollowing, notifyGuests: true, CancellationToken.None));
+
+        Assert.Equal(HttpStatusCode.Forbidden, error.Status);
+        var undo = Assert.Single(ApiRequests, r => r.Method == "DELETE");
+        Assert.EndsWith("events/continuation?sendUpdates=all", undo.Url);
     }
 
     [Fact]

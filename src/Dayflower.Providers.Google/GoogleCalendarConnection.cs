@@ -12,12 +12,13 @@ using Dayflower.Core.Providers;
 using Dayflower.Providers.Google.Api;
 using Dayflower.Providers.Google.Mapping;
 using Dayflower.Providers.Google.OAuth;
+using Microsoft.Extensions.Logging;
 
 namespace Dayflower.Providers.Google;
 
 /// <summary>Google Calendar API access for one signed-in account.</summary>
 internal sealed class GoogleCalendarConnection(
-    string accountId, GoogleCalendarApi api, GoogleOAuthClient oauth, GoogleTokenSource tokens) : ICalendarConnection
+    string accountId, GoogleCalendarApi api, GoogleOAuthClient oauth, GoogleTokenSource tokens, ILogger logger) : ICalendarConnection
 {
     public async Task<CalendarListChanges> GetCalendarChangesAsync(string? syncToken, CancellationToken cancellationToken)
     {
@@ -179,11 +180,30 @@ internal sealed class GoogleCalendarConnection(
         var continuation = GoogleEventWriter.ContinuationOf(seriesJson.RootElement, newStart, newEnd, recurrence,
                                                             edit with { Recurrence = null, Start = null, End = null });
 
-        using var truncated = await api.SendAsync(HttpMethod.Patch, EventUrl(calendarId, series.Key.EventId) + Query(notifyGuests),
-                                                  new JsonObject { ["recurrence"] = Lines(SeriesSplit.EndBefore(series.Recurrence, occurrenceStart)) },
-                                                  cancellationToken);
+        // The new series comes first, so a failure in between can at worst double the occurrences, never lose them.
         using var created = await api.SendAsync(HttpMethod.Post, EventsUrl(calendarId) + Query(notifyGuests), continuation, cancellationToken);
-        return [ToChange(truncated!.RootElement, calendarId), ToChange(created!.RootElement, calendarId)];
+        string createdId = GoogleEventMapper.Str(created!.RootElement, "id") ?? throw new FormatException("Event without an ID.");
+        try
+        {
+            using var truncated = await api.SendAsync(HttpMethod.Patch, EventUrl(calendarId, series.Key.EventId) + Query(notifyGuests),
+                                                      new JsonObject { ["recurrence"] = Lines(SeriesSplit.EndBefore(series.Recurrence, occurrenceStart)) },
+                                                      cancellationToken);
+            return [ToChange(truncated!.RootElement, calendarId), ToChange(created.RootElement, calendarId)];
+        }
+        catch
+        {
+            // The old series wasn't shortened, so take the new one away again, even if the edit was cancelled.
+            try
+            {
+                await api.SendAsync(HttpMethod.Delete, EventUrl(calendarId, createdId) + Query(notifyGuests, conference: false), null, CancellationToken.None);
+            }
+            catch (Exception undo)
+            {
+                logger.LogWarning(undo, "Couldn't remove the new series {EventId} after shortening the old one failed", createdId);
+            }
+
+            throw;
+        }
     }
 
     public async Task<IReadOnlyList<EventChange>> DeleteEventAsync(

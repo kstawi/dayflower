@@ -21,7 +21,7 @@ public class GoogleCalendarConnectionTests
         var oauth = new GoogleOAuthClient(new GoogleOAuthSettings("client-id", "client-secret"), client, TimeProvider.System);
         var tokens = new GoogleTokenSource(oauth, "refresh-1", TimeProvider.System);
         var api = new GoogleCalendarApi(client, tokens, NullLogger.Instance, (_, _) => Task.CompletedTask);
-        return new GoogleCalendarConnection("google:1", api, oauth, tokens);
+        return new GoogleCalendarConnection("google:1", api, oauth, tokens, NullLogger.Instance);
     }
 
     private static string Fixture(string name) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name));
@@ -148,7 +148,7 @@ public class GoogleCalendarConnectionTests
         var oauth = new GoogleOAuthClient(new GoogleOAuthSettings("client-id", "client-secret"), client, TimeProvider.System);
         var tokens = new GoogleTokenSource(oauth, "refresh-1", TimeProvider.System);
         var connection = new GoogleCalendarConnection(
-            "google:1", new GoogleCalendarApi(client, tokens, NullLogger.Instance), oauth, tokens);
+            "google:1", new GoogleCalendarApi(client, tokens, NullLogger.Instance), oauth, tokens, NullLogger.Instance);
 
         await Assert.ThrowsAsync<AccountSignInRequiredException>(() => connection.GetCalendarChangesAsync(null, CancellationToken.None));
     }
