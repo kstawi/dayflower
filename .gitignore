@@ -487,3 +487,6 @@ google-oauth.local.props
 
 # The homepage as built by site/build.ps1
 _site/
+
+# Cargo's build output (the Rust port)
+/target/

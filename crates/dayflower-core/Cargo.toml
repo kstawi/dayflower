@@ -1,0 +1,9 @@
+# Provider-neutral model and logic, with no UI, files or network: what Dayflower.Core is in the C# app.
+[package]
+name = "dayflower-core"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
