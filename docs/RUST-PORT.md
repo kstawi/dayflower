@@ -4,7 +4,8 @@ Dayflower is being rewritten in Rust. This file is the agreement the port is che
 same, how that's measured, and the order the work goes in. It changes only on purpose, with a dated line in
 [Contract changes](#8-contract-changes).
 
-Status: planned on 2026-12-03. No Rust code yet: the work starts once 0.7.0 has shipped from the C# app.
+Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day, and step 0 (toolchain, workspace and CI)
+is done; step 1, the Slint trial, is next.
 
 ## 1. Decisions
 
