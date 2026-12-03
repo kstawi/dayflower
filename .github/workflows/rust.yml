@@ -1,0 +1,50 @@
+name: Rust
+
+# Builds and tests the Rust port (docs/RUST-PORT.md). The toolchain, its components and the ARM64 target come from
+# rust-toolchain.toml; the runners already have rustup, so no third-party actions are needed.
+
+on:
+  push:
+    branches: [main, rust-port]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install the toolchain
+        run: rustup toolchain install
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Build for ARM64
+        run: cargo build --workspace --locked --target aarch64-pc-windows-msvc
+
+  # The core logic must stay free of Windows-only code, for Mac and Linux later.
+  linux-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install the toolchain
+        run: rustup toolchain install
+
+      - name: Test the core crate
+        run: cargo test -p dayflower-core --locked

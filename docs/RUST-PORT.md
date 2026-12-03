@@ -123,9 +123,9 @@ today's C# lines, comments included.
 
 | Step | What | C# today | Done when |
 |---|---|---|---|
-| 0 | Toolchain, Cargo workspace, CI job (build, test, clippy on Windows; Core also on Linux), an ARM64 build of Slint and SQLite, `record-corpus` in the C# dev tool | – | CI green on an empty workspace; the ARM64 build links; the corpus recorded |
+| 0 | Toolchain, Cargo workspace, CI job (build, test, clippy and format on Windows; Core also on Linux), an ARM64 build of Slint (its default renderers, FemtoVG and software) and the bundled SQLite | – | CI green on an empty workspace; the ARM64 build links |
 | 1 | Slint trial, with made-up events: week view with drag to move and resize, the details popup with Join, a Narrator and keyboard-only pass | – | The project owner chooses Slint or Tauri from the result |
-| 2 | Core: model, periods and titles, display maths, Join links, recurrence, editing rules, reminders, invitations, search, sync engine | `Dayflower.Core`, ~2.2k | Every Core test case and golden file passes in Rust; `PORTING.md` maps each C# item and test to its Rust one |
+| 2 | `record-corpus` in the C# dev tool, then Core: model, periods and titles, display maths, Join links, recurrence, editing rules, reminders, invitations, search, sync engine. One module at a time: its golden files are recorded and committed before the Rust that they check | `Dayflower.Core`, ~2.2k | Every Core test case and golden file passes in Rust; `PORTING.md` maps each C# item and test to its Rust one |
 | 3 | Cache and saved sign-ins | `Dayflower.Storage`, ~0.4k | Storage tests pass; a C#-written cache reads the same |
 | 4 | Google sign-in, API, mapping and writes | `Dayflower.Providers.Google`, ~1.3k | Google tests and HTTP golden files pass |
 | 5 | Rust dev tool: `stats`, `sync`, `audit`, `compare`, `meetings`, `edit-test` | `tools/Dayflower.DevTool`, ~0.5k | The live checks pass on a test account; the real-calendar diff has run, every difference is triaged and the counts are reported |
@@ -164,4 +164,8 @@ Bugs and improvements found during the port, fixed after parity. None yet.
 
 ## 8. Contract changes
 
-Dated changes to this contract and why. None yet.
+Dated changes to this contract and why.
+
+- 2026-12-03: `record-corpus` moved from step 0 to the start of step 2, built one module at a time, because the
+  golden files' shape is only settled once a Rust test reads them. The rule that a module's golden files come first
+  is unchanged.

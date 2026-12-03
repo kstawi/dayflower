@@ -1,0 +1,12 @@
+# The Rust port of Dayflower (docs/RUST-PORT.md). It replaces the C# solution once it does everything that does.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.7.0"
+authors = ["kstawi"]
+edition = "2024"
+license = "GPL-3.0-only"
+repository = "https://github.com/kstawi/dayflower"
+publish = false

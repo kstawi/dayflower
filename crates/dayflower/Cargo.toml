@@ -1,0 +1,13 @@
+# The Dayflower app: windows, background work and the platform pieces.
+[package]
+name = "dayflower"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+rusqlite = { version = "0.43", features = ["bundled"] }
+slint = "1.19"
