@@ -408,6 +408,11 @@ Steps 1 and 6 depend on Google and SignPath, so they start first; the rest is co
    verified for the `kstawi` GitHub account; HTTPS enforced), with the old address redirecting there. The domain is
    a verified Domain property in Search Console, and Branding and the scope reason point at it. The Verification
    Center then showed the homepage and brand checks passed; next, a reply in Google's email thread so the review continues.
+
+   **Verified by 2026-11-24:** the Verification Center shows the brand and data access verified, after the privacy
+   policy gained who Google data is shared with and how it's protected (2026-11-19). A fresh sign-in no longer shows
+   "Google hasn't verified this app" (checked 2026-12-03), so the README, homepage and release notes no longer
+   explain it.
 2. **Unpackaged build, checked first.** Dayflower built as a self-contained app (the .NET runtime and Windows App SDK
    included, nothing to install first), then a check of everything that behaves differently without a package:
    - notifications show Dayflower's name and icon, and their buttons (Join, Snooze, Accept / Maybe / Decline) reach

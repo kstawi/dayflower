@@ -250,7 +250,7 @@ public sealed partial class SettingsView : UserControl
         var links = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         links.Children.Add(Link("Report a problem", "https://github.com/kstawi/dayflower/issues/new/choose"));
         links.Children.Add(Link("Source code", "https://github.com/kstawi/dayflower"));
-        links.Children.Add(Link("Privacy", "https://github.com/kstawi/dayflower/blob/main/PRIVACY.md"));
+        links.Children.Add(Link("Privacy", "https://getdayflower.com/privacy.html"));
         links.Children.Add(Link("Licence", "https://github.com/kstawi/dayflower/blob/main/LICENSE"));
         var logs = new HyperlinkButton { Content = "Open logs folder" };
         logs.Click += async (_, _) => await Windows.System.Launcher.LaunchFolderPathAsync(AppPaths.LogsFolder);

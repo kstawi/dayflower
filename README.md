@@ -21,9 +21,8 @@ You need Windows 11.
    The installer isn't code-signed yet, so Windows may say **"Windows protected your PC"**: choose **More info**,
    then **Run anyway**. Where Smart App Control is on, Windows doesn't let unsigned apps run at all, so Dayflower
    can't be installed there until it's signed.
-3. Choose **Add account** and sign in to Google in your browser. Until Google has reviewed Dayflower, Google says
-   **"Google hasn't verified this app"**: choose **Advanced**, then **Go to Dayflower**. A work or school account may
-   need its admin to allow Dayflower first.
+3. Choose **Add account** and sign in to Google in your browser. A work or school account may need its admin to allow
+   Dayflower first.
 
 Dayflower starts with Windows and keeps running in the background so that reminders arrive; both can be turned off
 in its Settings. It updates itself: a new version downloads in the background and is installed the next time

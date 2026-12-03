@@ -22,4 +22,4 @@ The first release you can install.
   at once from Settings.
 
 The installer isn't code-signed yet, so Windows may show "Windows protected your PC": choose **More info**, then
-**Run anyway**. Signing in with Google shows an "unverified app" warning until Google has reviewed Dayflower.
+**Run anyway**.
