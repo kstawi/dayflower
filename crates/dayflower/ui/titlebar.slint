@@ -1,0 +1,165 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+import { LineEdit } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Icon, IconButton } from "controls.slint";
+
+// Minimise, maximise and close, as tall as the title bar (as in the C# app).
+component CaptionButton inherits Rectangle {
+    in property <string> glyph;
+    in property <string> label;
+    in property <bool> close;
+    callback clicked();
+
+    width: 46px;
+    background: touch.pressed ? (close ? #c42b1ce6 : Theme.subtle-pressed) : touch.has-hover ? (close ? #c42b1c : Theme.subtle-hover) : transparent;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { root.clicked(); }
+
+    Icon {
+        glyph: root.glyph;
+        font-size: 10px;
+        color: root.close && touch.has-hover ? #ffffff : Theme.text;
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+// Invisible strips along a frameless window's edges and corners that hand a press to Windows' own resize.
+// `direction` is "n", "e", "s", "w", "ne", "nw", "se" or "sw".
+export component ResizeEdges {
+    callback start-resize(direction: string);
+
+    // Windows' own resize border is 8 px (SM_CXSIZEFRAME plus SM_CXPADDEDBORDER at 100%), but outside the window; a
+    // frameless winit window has none, so these strips sit inside it.
+    property <length> edge: 8px;
+    property <length> corner: 16px;
+
+    for zone in [
+        { direction: "n", x: corner, y: 0px, w: self.width - 2 * corner, h: edge, cursor: MouseCursor.ns-resize },
+        { direction: "s", x: corner, y: self.height - edge, w: self.width - 2 * corner, h: edge, cursor: MouseCursor.ns-resize },
+        { direction: "w", x: 0px, y: corner, w: edge, h: self.height - 2 * corner, cursor: MouseCursor.ew-resize },
+        { direction: "e", x: self.width - edge, y: corner, w: edge, h: self.height - 2 * corner, cursor: MouseCursor.ew-resize },
+        { direction: "nw", x: 0px, y: 0px, w: corner, h: corner, cursor: MouseCursor.nwse-resize },
+        { direction: "se", x: self.width - corner, y: self.height - corner, w: corner, h: corner, cursor: MouseCursor.nwse-resize },
+        { direction: "ne", x: self.width - corner, y: 0px, w: corner, h: corner, cursor: MouseCursor.nesw-resize },
+        { direction: "sw", x: 0px, y: self.height - corner, w: corner, h: corner, cursor: MouseCursor.nesw-resize },
+    ]: TouchArea {
+        x: zone.x;
+        y: zone.y;
+        width: zone.w;
+        height: zone.h;
+        mouse-cursor: zone.cursor;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                root.start-resize(zone.direction);
+            }
+        }
+    }
+}
+
+// The title bar the app draws itself: the side pane button, the search box centred on the window, and the caption
+// buttons. Pressing anywhere else drags the window; a double-click maximises it.
+export component TitleBar inherits Rectangle {
+    in property <bool> maximized;
+    in-out property <string> search-text;
+    callback toggle-side-pane();
+    callback start-drag();
+    callback toggle-maximized();
+    callback minimize();
+    callback close();
+
+    height: 48px;
+
+    public function focus-search() {
+        search.focus();
+    }
+
+    TouchArea {
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                root.start-drag();
+            }
+        }
+        double-clicked => { root.toggle-maximized(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 4px;
+
+        VerticalLayout {
+            alignment: center;
+
+            IconButton {
+                width: 40px;
+                height: 40px;
+                glyph: "\u{E700}";
+                glyph-size: 16px;
+                label: "Show or hide the side pane";
+                tooltip: "";
+                clicked => { root.toggle-side-pane(); }
+            }
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+        }
+
+        HorizontalLayout {
+            alignment: end;
+
+            CaptionButton {
+                glyph: "\u{E921}";
+                label: "Minimise";
+                clicked => { root.minimize(); }
+            }
+
+            CaptionButton {
+                glyph: root.maximized ? "\u{E923}" : "\u{E922}";
+                label: root.maximized ? "Restore" : "Maximise";
+                clicked => { root.toggle-maximized(); }
+            }
+
+            CaptionButton {
+                glyph: "\u{E8BB}";
+                label: "Close";
+                close: true;
+                clicked => { root.close(); }
+            }
+        }
+    }
+
+    // Centred on the whole window, not on the space between the buttons.
+    search-box := Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: 8px;
+        width: Math.min(440px, parent.width - 2 * 200px);
+        height: 32px;
+        accessible-role: AccessibleRole.search;
+        accessible-label: "Search events";
+
+        // shortcut: typing filters nothing in the trial; search arrives with the event store (step 3).
+        search := LineEdit {
+            width: 100%;
+            height: 100%;
+            placeholder-text: "Search events (Ctrl+F)";
+            accessible-label: "Search events";
+            text <=> root.search-text;
+        }
+    }
+
+    Icon {
+        x: search-box.x + search-box.width - 30px;
+        y: search-box.y;
+        width: 24px;
+        height: search-box.height;
+        glyph: "\u{E721}";
+        font-size: 12px;
+        color: Theme.text-secondary;
+    }
+}

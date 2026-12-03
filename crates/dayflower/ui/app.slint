@@ -1,0 +1,299 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+import { Palette } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { AccentButton, StandardButton, IconButton, ViewTab } from "controls.slint";
+import { WeekView, EventItem, AllDayItem, DayHeader, Anchor } from "week.slint";
+import { TitleBar, ResizeEdges } from "titlebar.slint";
+import { SidePane, MiniDay, CalendarEntry } from "sidepane.slint";
+import { EventDetailsView, EventDetails, DetailLine } from "details.slint";
+
+export { Theme }
+export { EventItem, AllDayItem, DayHeader, MiniDay, CalendarEntry, EventDetails, DetailLine }
+
+export component AppWindow inherits Window {
+    title: "Dayflower";
+    no-frame: true;
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    // The C# app's smallest window (MainWindow.MinimumWidth and MinimumHeight); narrower content is clipped, not
+    // squeezed, so half of a 1920 px screen at 125% still fits.
+    min-width: 760px;
+    min-height: 520px;
+    background: Theme.window;
+    default-font-family: "Segoe UI Variable Text";
+    default-font-size: 14px;
+
+    // "light" or "dark" to override Windows' choice; empty follows Windows.
+    in property <string> color-scheme-override;
+    in property <string> period-title;
+    in property <[DayHeader]> days;
+    in property <[EventItem]> events;
+    in property <[AllDayItem]> all-day;
+    in property <int> today: -1;
+    in property <int> now-minutes;
+    in property <string> month-title;
+    in property <[string]> weekdays;
+    in property <[MiniDay]> month-days;
+    in-out property <int> selected-day: -1;
+    in property <string> account;
+    in property <[CalendarEntry]> calendars;
+    in property <string> sync-status;
+    // Filled by Rust from event-opened, before the popup shows.
+    in property <EventDetails> details;
+    in-out property <bool> pane-open: true;
+    out property <bool> details-open: details-popup.is-open;
+
+    callback event-moved(id: int, day: int, start: int, end: int);
+    callback event-opened(id: int);
+    callback event-deleted(id: int);
+    callback join(id: int);
+    callback calendar-toggled(index: int, visible: bool);
+    // Moving and resizing the frameless window need the system's own drag, which Rust starts.
+    callback start-drag();
+    callback start-resize(direction: string);
+
+    property <length> pane-width: 312px;
+    property <Anchor> anchor;
+    // How much of the pane shows, 0 to 1: the calendar's rounded corner and left edge fade with it.
+    property <float> pane-shown: pane.width / root.pane-width;
+
+    changed color-scheme-override => {
+        if (self.color-scheme-override == "dark") {
+            Palette.color-scheme = ColorScheme.dark;
+        } else if (self.color-scheme-override == "light") {
+            Palette.color-scheme = ColorScheme.light;
+        }
+    }
+
+    // Window-wide shortcuts; key presses nothing else takes end up here. Tab skips it.
+    keys := FocusScope {
+        focus-on-tab-navigation: false;
+        init => { self.focus(); }
+        key-pressed(event) => {
+            if (event.modifiers.control && (event.text == "f" || event.text == "F")) {
+                title-bar.focus-search();
+                return accept;
+            }
+            reject
+        }
+
+        VerticalLayout {
+            title-bar := TitleBar {
+                maximized: root.maximized;
+                toggle-side-pane => { root.pane-open = !root.pane-open; }
+                start-drag => { root.start-drag(); }
+                toggle-maximized => { root.maximized = !root.maximized; }
+                minimize => { root.minimized = true; }
+                // shortcut: the trial quits; the real app hides to the background so reminders keep arriving (step 6).
+                close => { root.close(); }
+            }
+
+            HorizontalLayout {
+                vertical-stretch: 1;
+
+                // Opening and closing slide the pane: its column grows or shrinks with Windows' quick ease-out,
+                // and the content keeps its width, right-aligned, so it slides in from the left edge.
+                pane := Rectangle {
+                    width: root.pane-open ? root.pane-width : 0;
+                    clip: true;
+                    animate width {
+                        duration: !Theme.animations ? 0ms : root.pane-open ? 250ms : 200ms;
+                        // The ease-out cubic curve of the C# animation, 1 - (1 - t)³.
+                        easing: cubic-bezier(0.33, 1, 0.68, 1);
+                    }
+
+                    if pane.width > 0: SidePane {
+                        x: pane.width - root.pane-width;
+                        width: root.pane-width;
+                        month-title: root.month-title;
+                        weekdays: root.weekdays;
+                        month-days: root.month-days;
+                        selected-day <=> root.selected-day;
+                        account: root.account;
+                        calendars: root.calendars;
+                        sync-status: root.sync-status;
+                        calendar-toggled(index, visible) => { root.calendar-toggled(index, visible); }
+                    }
+                }
+
+                // The calendar sits on a layer above the window background, like the content of Windows Settings.
+                // Only its top and left edges have a stroke, so the layer runs 1 px past the right and bottom.
+                content := Rectangle {
+                    horizontal-stretch: 1;
+                    clip: true;
+                    accessible-role: main;
+                    accessible-label: "Calendar";
+
+                    Rectangle {
+                        x: root.pane-shown > 0 ? 0 : -1px;
+                        y: 0;
+                        width: parent.width - self.x + 1px;
+                        height: parent.height + 1px;
+                        background: Theme.layer;
+                        border-top-left-radius: 8px * root.pane-shown;
+                        border-width: 1px;
+                        border-color: Theme.layer-stroke;
+                    }
+
+                    VerticalLayout {
+                        // The toolbar's row is 48 px, as tall as WinUI's view switcher with its margins; the
+                        // buttons sit centred in it.
+                        HorizontalLayout {
+                            height: 72px;
+                            // In a narrow window the toolbar is clipped on its own, as in the C# app, instead of
+                            // making the calendar below it wider than the window.
+                            min-width: 0;
+                            cross-axis-alignment: center;
+                            padding: 12px;
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 8px;
+
+                            // shortcut: the editor and navigation are out of the trial's scope; these do nothing.
+                            AccentButton {
+                                text: "New event";
+                                glyph: "\u{E710}";
+                                tooltip: "New event (Ctrl+N)";
+                            }
+
+                            StandardButton {
+                                text: "Today";
+                                tooltip: "Today (T)";
+                            }
+
+                            HorizontalLayout {
+                                IconButton {
+                                    glyph: "\u{E76B}";
+                                    label: "Previous";
+                                    tooltip: "Previous (Page Up)";
+                                }
+
+                                IconButton {
+                                    glyph: "\u{E76C}";
+                                    label: "Next";
+                                    tooltip: "Next (Page Down)";
+                                }
+                            }
+
+                            // As in the C# toolbar, the title takes the space that's left and shortens with "…".
+                            HorizontalLayout {
+                                padding-left: 8px;
+                                horizontal-stretch: 1;
+
+                                Text {
+                                    text: root.period-title;
+                                    font-family: "Segoe UI Variable Display";
+                                    font-size: 20px;
+                                    font-weight: 600;
+                                    vertical-alignment: center;
+                                    overflow: elide;
+                                    color: Theme.text;
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 4px;
+                                accessible-role: tab-list;
+                                accessible-label: "View";
+
+                                ViewTab {
+                                    text: "Day";
+                                }
+
+                                ViewTab {
+                                    text: "Week";
+                                    selected: true;
+                                }
+
+                                ViewTab {
+                                    text: "Month";
+                                }
+
+                                ViewTab {
+                                    text: "Agenda";
+                                }
+                            }
+                        }
+
+                        // The C# grid keeps 8 px from the layer's sides.
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            vertical-stretch: 1;
+
+                        WeekView {
+                            days: root.days;
+                            events: root.events;
+                            all-day: root.all-day;
+                            today: root.today;
+                            now-minutes: root.now-minutes;
+                            event-moved(id, day, start, end) => { root.event-moved(id, day, start, end); }
+                            event-opened(id, anchor) => {
+                                root.anchor = anchor;
+                                root.event-opened(id);
+                                details-popup.show();
+                            }
+                            join(id) => { root.join(id); }
+                        }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if !root.maximized: ResizeEdges {
+        start-resize(direction) => { root.start-resize(direction); }
+    }
+
+    // The event's details, as WinUI's flyout places them: centred above the event when there's room, else below,
+    // else beside it, kept inside the window. A click outside or Esc closes it.
+    details-popup := PopupWindow {
+        property <length> gap: 4px;
+        property <length> margin: 8px;
+        // Kept clear of the title bar, so the popup never covers the window's own buttons.
+        property <length> top: title-bar.height + self.margin;
+        property <length> above: root.anchor.y - self.height - self.gap;
+        property <length> below: root.anchor.y + root.anchor.height + self.gap;
+        property <length> beside: root.anchor.x + root.anchor.width + self.gap;
+        property <bool> fits-above: self.above >= self.top;
+        property <bool> fits-below: self.below + self.height <= root.height - self.margin;
+        property <bool> fits-right: self.beside + self.width <= root.width - self.margin;
+
+        close-policy: close-on-click-outside;
+        x: fits-above || fits-below ? Math.clamp(root.anchor.x + (root.anchor.width - self.width) / 2, self.margin, root.width - self.width - self.margin) : fits-right ? self.beside : Math.max(self.margin, root.anchor.x - self.width - self.gap);
+        y: fits-above ? self.above : fits-below ? self.below : Math.clamp(root.anchor.y + (root.anchor.height - self.height) / 2, self.top, root.height - self.height - self.margin);
+
+        Rectangle {
+            background: Theme.flyout;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: Theme.flyout-stroke;
+            drop-shadow-blur: 24px;
+            drop-shadow-offset-y: 8px;
+            drop-shadow-color: #00000050;
+
+            VerticalLayout {
+                padding: 16px;
+
+                view := EventDetailsView {
+                    details: root.details;
+                    init => { self.focus-first(); }
+                    edit => { details-popup.close(); }
+                    delete => {
+                        details-popup.close();
+                        root.event-deleted(root.details.id);
+                    }
+                    // Join never opens a made-up meeting address.
+                    join => {
+                        details-popup.close();
+                        root.join(root.details.id);
+                    }
+                }
+            }
+        }
+    }
+}
