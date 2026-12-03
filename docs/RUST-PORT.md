@@ -5,7 +5,7 @@ same, how that's measured, and the order the work goes in. It changes only on pu
 [Contract changes](#8-contract-changes).
 
 Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day, and step 0 (toolchain, workspace and CI)
-is done; step 1, the Slint trial, is next.
+is done. Step 1, the Slint trial, ended the same day with Slint chosen; step 2 is next.
 
 ## 1. Decisions
 
@@ -15,7 +15,7 @@ Decided by the project owner on 2026-12-03.
 |---|---|
 | End state | A Rust app that replaces the C# one. The C# code is deleted at cut-over. No C# code ever calls Rust, so there are no bindings to build or keep. |
 | Why | One language, a smaller and faster app, and Mac and Linux later. |
-| Screens | [Slint](https://slint.dev). It's tried on one screen first (step 1); if it fails there, [Tauri](https://tauri.app) is the fallback. |
+| Screens | [Slint](https://slint.dev), chosen by the project owner on 2026-12-03 after the step 1 trial of the main window; [Tauri](https://tauri.app) was the fallback. Slint's software renderer is the default: in the trial, its FemtoVG (OpenGL) renderer froze the PC during window resizes, and the software one didn't (confirmed by hand on 2026-12-03). |
 | Look | Close to Windows 11, not identical: Slint draws its own controls (Fluent style), and Mica may not be available. This replaces the "Look" row of [PLAN.md](PLAN.md) for the Rust app. |
 | Platforms | Windows 11 first, x64 and ARM64 as today. Mac and Linux later, so Windows-only code stays in one place behind a small interface. |
 | Existing installs | Update to the Rust version through the same Velopack updater, keeping sign-ins, cached events, settings and reminder state. |
@@ -125,7 +125,7 @@ today's C# lines, comments included.
 | Step | What | C# today | Done when |
 |---|---|---|---|
 | 0 | Toolchain, Cargo workspace, CI job (build, test, clippy and format on Windows; Core also on Linux), an ARM64 build of Slint (its default renderers, FemtoVG and software) and the bundled SQLite | – | CI green on an empty workspace; the ARM64 build links |
-| 1 | Slint trial, with made-up events: week view with drag to move and resize, the details popup with Join, a Narrator and keyboard-only pass | – | The project owner chooses Slint or Tauri from the result |
+| 1 | Slint trial, with made-up events (scope set by the project owner on 2026-12-03): the whole main window, meaning the title bar, the side pane (mini month, time zones, calendars, sync status, Settings), the week view with drag to move and resize, and the details popup with Join. It also gets a keyboard-only pass, and a Narrator pass: a script reads the UI Automation tree, then the project owner listens. Must-haves: the Windows 11 look, and smooth drag and resize. The trial's code is kept if Slint wins | – | The project owner chooses Slint or Tauri from the result |
 | 2 | `record-corpus` in the C# dev tool, then Core: model, periods and titles, display maths, Join links, recurrence, editing rules, reminders, invitations, search, sync engine. One module at a time: its golden files are recorded and committed before the Rust that they check | `Dayflower.Core`, ~2.2k | Every Core test case and golden file passes in Rust; `PORTING.md` maps each C# item and test to its Rust one |
 | 3 | Cache and saved sign-ins | `Dayflower.Storage`, ~0.4k | Storage tests pass; a C#-written cache reads the same |
 | 4 | Google sign-in, API, mapping and writes | `Dayflower.Providers.Google`, ~1.3k | Google tests and HTTP golden files pass |
@@ -161,7 +161,13 @@ For the project owner, before the step that needs the answer.
 
 ## 7. Follow-ups
 
-Bugs and improvements found during the port, fixed after parity. None yet.
+Bugs and improvements found during the port, fixed after parity.
+
+- **winit workaround to drop (found in step 1, 2026-12-03).** winit 0.30 ignores the rect Windows suggests when a
+  window moves between screens with different scaling, which left the window stuck between a 100% and a 125% screen on
+  Win+arrow. `crates/dayflower/src/platform.rs` hooks the window's messages to apply Windows' rect instead. Remove it
+  once Slint ships a winit that uses the suggested rect, then recheck Win+arrow, Win+Shift+arrow, dragging and a
+  maximised move between two such screens.
 
 ## 8. Contract changes
 

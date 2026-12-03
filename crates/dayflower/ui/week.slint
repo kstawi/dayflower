@@ -1,0 +1,480 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { KeyboardFocus } from "controls.slint";
+
+// One timed event as the week view draws it. Times are minutes since midnight; lane/lanes place clashing events
+// side by side.
+export struct EventItem {
+    id: int,
+    title: string,
+    // The first line: the title, or "Title, 09:30" for a short event.
+    label: string,
+    // "11:00 – 12:00", empty for a short event.
+    time-text: string,
+    // "Tuesday, 17 November · 16:15 – 17:00", for the tooltip.
+    when: string,
+    // What a screen reader says: the title and when.
+    spoken: string,
+    day: int,
+    start: int,
+    end: int,
+    lane: int,
+    lanes: int,
+    color: color,
+    join: bool,
+}
+
+export struct AllDayItem {
+    id: int,
+    title: string,
+    // "21 Nov – 22 Nov · All day", for the tooltip.
+    when: string,
+    spoken: string,
+    first-day: int,
+    last-day: int,
+    color: color,
+}
+
+// Where an opened event sits in the window, so its details can open beside it.
+export struct Anchor {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+}
+
+export struct DayHeader {
+    name: string,
+    number: string,
+    today: bool,
+    // What a screen reader says: "Monday, 16 November".
+    spoken: string,
+}
+
+global Clock {
+    // "09:05" for 545 minutes.
+    pure public function hhmm(minutes: int) -> string {
+        let hours = Math.floor(minutes / 60);
+        let rest = Math.mod(minutes, 60);
+        return (hours < 10 ? "0" : "") + hours + ":" + (rest < 10 ? "0" : "") + rest;
+    }
+}
+
+// The same rules as the C# grid: a press that moves 6 px starts a drag, times snap to 15 minutes, the original
+// fades to 40% while a ghost shows where it will land, and the bottom 6 px resize. The ghost lives here, so a
+// drag never waits on Rust; Rust hears only the result.
+component EventBlock {
+    in property <EventItem> event;
+    in property <length> column-width;
+    in property <length> hour-height;
+    callback moved(day: int, start: int, end: int);
+    callback open();
+    callback join();
+
+    property <bool> dragging;
+    property <bool> resizing;
+    property <bool> dragged;
+    property <int> new-day;
+    property <int> new-start;
+    property <int> new-end;
+    property <length> lane-width: (column-width - 8px) / event.lanes;
+    property <length> drag-threshold: 6px;
+
+    x: event.day * column-width + 2px + event.lane * lane-width;
+    y: event.start * hour-height / 60 + 1px;
+    width: lane-width - 2px;
+    height: Math.max(event.end - event.start, 20) * hour-height / 60 - 2px;
+    z: dragging || resizing ? 10 : 0;
+
+    accessible-role: button;
+    accessible-label: event.spoken;
+    accessible-action-default => { root.open(); }
+
+    body := Rectangle {
+        opacity: root.dragging || root.resizing ? 0.4 : 1;
+        border-radius: 4px;
+        clip: true;
+        background: root.event.color.with-alpha(0.33);
+
+        Rectangle {
+            x: 0;
+            width: 3px;
+            background: root.event.color;
+        }
+
+        VerticalLayout {
+            padding-left: 9px;
+            padding-right: !root.event.join ? 4px : root.event.time-text == "" ? 34px : 52px;
+            padding-top: root.event.time-text == "" ? 1px : 3px;
+            alignment: start;
+
+            Text {
+                text: root.event.label;
+                font-size: 12px;
+                font-weight: 600;
+                color: Theme.text;
+                wrap: root.event.time-text == "" ? no-wrap : word-wrap;
+                overflow: elide;
+            }
+
+            if root.event.time-text != "": Text {
+                text: root.event.time-text;
+                font-size: 11px;
+                color: Theme.text-secondary;
+                overflow: elide;
+            }
+        }
+    }
+
+    TouchArea {
+        mouse-cursor: root.dragging ? MouseCursor.move : MouseCursor.default;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                root.dragged = false;
+            }
+            if (e.kind == PointerEventKind.up && root.dragging) {
+                root.dragging = false;
+                root.moved(root.new-day, root.new-start, root.new-end);
+            }
+        }
+        moved => {
+            if (!root.dragging && (Math.abs(self.mouse-x - self.pressed-x) > root.drag-threshold || Math.abs(self.mouse-y - self.pressed-y) > root.drag-threshold)) {
+                root.dragging = true;
+                root.dragged = true;
+            }
+            if (root.dragging) {
+                let length = root.event.end - root.event.start;
+                root.new-day = Math.clamp(root.event.day + Math.round((self.mouse-x - self.pressed-x) / root.column-width), 0, 6);
+                root.new-start = Math.clamp(root.event.start + Math.round((self.mouse-y - self.pressed-y) / root.hour-height * 4) * 15, 0, 24 * 60 - length);
+                root.new-end = root.new-start + length;
+            }
+        }
+        clicked => {
+            if (!root.dragged) {
+                root.open();
+            }
+        }
+    }
+
+    // The bottom edge changes the length.
+    TouchArea {
+        y: parent.height - 6px;
+        height: 6px;
+        mouse-cursor: MouseCursor.ns-resize;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                root.dragged = false;
+            }
+            if (e.kind == PointerEventKind.up && root.resizing) {
+                root.resizing = false;
+                root.moved(root.event.day, root.event.start, root.new-end);
+            }
+        }
+        moved => {
+            root.resizing = true;
+            root.dragged = true;
+            root.new-day = root.event.day;
+            root.new-start = root.event.start;
+            root.new-end = Math.clamp(root.event.end + Math.round((self.mouse-y - self.pressed-y) / root.hour-height * 4) * 15, root.event.start + 15, 24 * 60);
+        }
+    }
+
+    KeyboardFocus {
+        activated => { root.open(); }
+    }
+
+    // shortcut: unlike WinUI's, Slint 1.19's tooltip doesn't hide on a press, so it can show over a slow drag;
+    // removing it while pressed made drags drop now and then, so it stays until Slint can hide it.
+    Tooltip {
+        text: @markdown("\{root.event.title + "\n" + root.event.when}");
+    }
+
+    // A short event gets a compact camera button, as in the C# grid.
+    if root.event.join: Rectangle {
+        property <bool> compact: root.event.time-text == "";
+        x: parent.width - self.width - 4px;
+        y: compact ? 1px : 4px;
+        width: compact ? 26px : 42px;
+        height: compact ? 18px : 24px;
+        border-radius: 4px;
+        background: join-touch.pressed ? Theme.accent.with-alpha(0.8) : join-touch.has-hover ? Theme.accent.with-alpha(0.9) : Theme.accent;
+        accessible-role: button;
+        accessible-label: "Join " + root.event.title;
+        accessible-action-default => { root.join(); }
+
+        if compact: Text {
+            text: "\u{E714}";
+            font-family: Theme.icon-font;
+            font-size: 12px;
+            color: Theme.on-accent;
+        }
+
+        if !compact: Text {
+            text: "Join";
+            font-size: 12px;
+            color: Theme.on-accent;
+        }
+
+        join-touch := TouchArea {
+            clicked => { root.join(); }
+        }
+    }
+
+    // Where the event lands, drawn relative to this block so it can cross into other days.
+    if root.dragging || root.resizing: Rectangle {
+        x: (root.new-day - root.event.day) * root.column-width - root.event.lane * root.lane-width;
+        y: (root.new-start - root.event.start) * root.hour-height / 60;
+        width: root.column-width - 10px;
+        height: Math.max(14px, (root.new-end - root.new-start) * root.hour-height / 60 - 2px);
+        border-radius: 4px;
+        clip: true;
+        background: root.event.color.with-alpha(0.55);
+
+        Rectangle {
+            x: 0;
+            width: 3px;
+            background: root.event.color;
+        }
+
+        VerticalLayout {
+            padding-left: 9px;
+            padding-top: 2px;
+            alignment: start;
+
+            Text {
+                text: root.event.title;
+                font-size: 12px;
+                font-weight: 600;
+                color: Theme.text;
+                overflow: elide;
+            }
+
+            Text {
+                text: Clock.hhmm(root.new-start) + " – " + Clock.hhmm(root.new-end);
+                font-size: 11px;
+                color: Theme.text;
+            }
+        }
+    }
+}
+
+// The week grid: day headers, the all-day row and 24 scrolling hours with the events, the now line and the
+// shading outside working hours.
+export component WeekView inherits Rectangle {
+    in property <[DayHeader]> days;
+    in property <[EventItem]> events;
+    in property <[AllDayItem]> all-day;
+    // Column of today in this week, or -1.
+    in property <int> today: -1;
+    in property <int> now-minutes;
+    in property <int> work-start-hour: 8;
+    in property <int> work-end-hour: 18;
+    callback event-moved(id: int, day: int, start: int, end: int);
+    callback event-opened(id: int, anchor: Anchor);
+    callback join(id: int);
+
+    property <length> gutter: 56px;
+    property <length> column-width: (scroll.visible-width - gutter) / 7;
+
+    VerticalLayout {
+        // Each day's header is a button, as in the C# grid (padding 12 by 4, then 4 px below the row).
+        Rectangle {
+            height: 62px;
+
+            for day[i] in root.days: Rectangle {
+                x: root.gutter + i * root.column-width + (root.column-width - self.width) / 2;
+                y: 0;
+                width: 56px;
+                height: 58px;
+                border-radius: 4px;
+                background: day-touch.pressed ? Theme.subtle-pressed : day-touch.has-hover ? Theme.subtle-hover : transparent;
+                accessible-role: button;
+                accessible-label: day.spoken;
+                accessible-action-default => { }
+
+                VerticalLayout {
+                    padding-top: 4px;
+                    spacing: 2px;
+
+                    // WinUI's 16 px line for 12 px text; Slint's own line is taller.
+                    Text {
+                        height: 16px;
+                        text: day.name;
+                        font-size: 12px;
+                        horizontal-alignment: center;
+                        color: day.today ? Theme.accent-text : Theme.text-secondary;
+                        accessible-role: none;
+                    }
+
+                    HorizontalLayout {
+                        alignment: center;
+
+                        Rectangle {
+                            width: 32px;
+                            height: 32px;
+                            border-radius: 16px;
+                            background: day.today ? Theme.accent : transparent;
+
+                            Text {
+                                text: day.number;
+                                font-size: 18px;
+                                color: day.today ? Theme.on-accent : Theme.text;
+                                accessible-role: none;
+                            }
+                        }
+                    }
+                }
+
+                // shortcut: the day view is out of the trial's scope, so a day header does nothing.
+                day-touch := TouchArea { }
+
+                KeyboardFocus { }
+            }
+        }
+
+        Rectangle {
+            height: 28px;
+
+            for item in root.all-day: Rectangle {
+                x: root.gutter + item.first-day * root.column-width + 2px;
+                y: 1px;
+                width: (item.last-day - item.first-day + 1) * root.column-width - 6px;
+                height: 22px;
+                border-radius: 4px;
+                clip: true;
+                background: item.color.with-alpha(0.33);
+                accessible-role: button;
+                accessible-label: item.spoken;
+                accessible-action-default => { touch.open(); }
+
+                Rectangle {
+                    x: 0;
+                    width: 3px;
+                    background: item.color;
+                }
+
+                Text {
+                    x: 9px;
+                    text: item.title;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: Theme.text;
+                    overflow: elide;
+                }
+
+                touch := TouchArea {
+                    function open() {
+                        root.event-opened(item.id, { x: parent.absolute-position.x, y: parent.absolute-position.y, width: parent.width, height: parent.height });
+                    }
+                    clicked => { self.open(); }
+                }
+
+                KeyboardFocus {
+                    activated => { touch.open(); }
+                }
+
+                Tooltip {
+                    text: @markdown("\{item.title + "\n" + item.when}");
+                }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: Theme.divider;
+        }
+
+        scroll := ScrollView {
+            content-width: self.visible-width;
+            content-height: 24 * Theme.hour-height;
+            init => {
+                self.content-y = -root.work-start-hour * Theme.hour-height;
+            }
+
+            Rectangle {
+                x: root.gutter;
+                y: 0;
+                width: 7 * root.column-width;
+                height: root.work-start-hour * Theme.hour-height;
+                background: Theme.off-hours;
+            }
+
+            Rectangle {
+                x: root.gutter;
+                y: root.work-end-hour * Theme.hour-height;
+                width: 7 * root.column-width;
+                height: (24 - root.work-end-hour) * Theme.hour-height;
+                background: Theme.off-hours;
+            }
+
+            for hour in 24: Rectangle {
+                x: root.gutter;
+                y: hour * Theme.hour-height;
+                width: 7 * root.column-width;
+                height: 1px;
+                background: Theme.divider;
+            }
+
+            for hour in 23: Text {
+                x: 0;
+                y: (hour + 1) * Theme.hour-height - 8px;
+                width: root.gutter - 8px;
+                height: 16px;
+                text: Clock.hhmm((hour + 1) * 60);
+                font-size: 11px;
+                horizontal-alignment: right;
+                color: Theme.text-secondary;
+            }
+
+            for column in 7: Rectangle {
+                x: root.gutter + column * root.column-width;
+                y: 0;
+                width: 1px;
+                height: 24 * Theme.hour-height;
+                background: Theme.divider;
+            }
+
+            Rectangle {
+                x: root.gutter;
+                y: 0;
+                width: 7 * root.column-width;
+                height: 24 * Theme.hour-height;
+
+                for event in root.events: EventBlock {
+                    event: event;
+                    column-width: root.column-width;
+                    hour-height: Theme.hour-height;
+                    moved(day, start, end) => { root.event-moved(event.id, day, start, end); }
+                    open => { root.event-opened(event.id, { x: self.absolute-position.x, y: self.absolute-position.y, width: self.width, height: self.height }); }
+                    join => { root.join(event.id); }
+                }
+            }
+
+            if root.today >= 0: Rectangle {
+                x: root.gutter + root.today * root.column-width - 5px;
+                y: root.now-minutes * Theme.hour-height / 60 - 5px;
+                width: root.column-width + 5px;
+                height: 10px;
+
+                Rectangle {
+                    x: 5px;
+                    y: 4px;
+                    height: 2px;
+                    background: Theme.accent;
+                }
+
+                Rectangle {
+                    x: 0;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 5px;
+                    background: Theme.accent;
+                }
+            }
+        }
+    }
+}
