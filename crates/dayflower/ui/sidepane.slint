@@ -1,0 +1,351 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Check, IconButton, SubtleButton } from "controls.slint";
+
+// One day of the mini month's six-week grid.
+export struct MiniDay {
+    number: string,
+    // False for the days of the months before and after, which show dimmed.
+    in-month: bool,
+    today: bool,
+    // What a screen reader says: "Tuesday 17 November 2026".
+    spoken: string,
+}
+
+// One calendar of an account, with the check box that shows or hides its events.
+export struct CalendarEntry {
+    name: string,
+    color: color,
+    visible: bool,
+}
+
+// The month at the top of the side pane, drawn like WinUI's CalendarView: one Tab stop, the arrow keys move the
+// selected day, and a screen reader hears the selected day.
+component MiniMonth {
+    in property <string> title;
+    in property <[string]> weekdays;
+    in property <[MiniDay]> days;
+    in-out property <int> selected: -1;
+    callback previous();
+    callback next();
+
+    property <length> cell: 42px;
+    // The focus ring shows after Tab or the arrow keys, not after a click.
+    property <bool> keyboard;
+
+    VerticalLayout {
+        HorizontalLayout {
+            height: 49px;
+            padding-left: 16px;
+            padding-right: 4px;
+
+            Text {
+                text: root.title;
+                font-size: 14px;
+                font-weight: 600;
+                vertical-alignment: center;
+                color: Theme.text;
+                horizontal-stretch: 1;
+            }
+
+            VerticalLayout {
+                alignment: center;
+
+                HorizontalLayout {
+                    IconButton {
+                        width: 40px;
+                        height: 40px;
+                        glyph: "\u{EDDB}";
+                        glyph-size: 8px;
+                        label: "Previous month";
+                        clicked => { root.previous(); }
+                    }
+
+                    IconButton {
+                        width: 40px;
+                        height: 40px;
+                        glyph: "\u{EDDC}";
+                        glyph-size: 8px;
+                        label: "Next month";
+                        clicked => { root.next(); }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: Theme.divider;
+        }
+
+        Rectangle {
+            height: 22px;
+
+            for name[i] in root.weekdays: Text {
+                x: 2px + i * root.cell;
+                width: root.cell;
+                text: name;
+                font-size: 12px;
+                font-weight: 600;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                color: Theme.text;
+            }
+        }
+
+        grid := FocusScope {
+            height: 6 * root.cell;
+            accessible-role: list;
+            accessible-label: root.title;
+            accessible-delegate-focus: root.selected;
+
+            focus-gained(reason) => {
+                root.keyboard = reason == FocusReason.tab-navigation;
+            }
+            key-pressed(event) => {
+                let step = event.text == Key.LeftArrow ? -1 : event.text == Key.RightArrow ? 1 : event.text == Key.UpArrow ? -7 : event.text == Key.DownArrow ? 7 : 0;
+                if (step == 0) {
+                    return reject;
+                }
+                root.keyboard = true;
+                root.selected = Math.clamp((root.selected < 0 ? 0 : root.selected) + step, 0, root.days.length - 1);
+                accept
+            }
+
+            for day[i] in root.days: Rectangle {
+                property <bool> chosen: i == root.selected;
+                x: 2px + Math.mod(i, 7) * root.cell;
+                y: Math.floor(i / 7) * root.cell;
+                width: root.cell;
+                height: root.cell;
+                accessible-role: list-item;
+                accessible-label: day.spoken + (day.today ? ", today" : "");
+                accessible-item-selectable: true;
+                accessible-item-selected: chosen;
+                accessible-item-index: i;
+                accessible-item-count: root.days.length;
+                accessible-action-default => { root.selected = i; }
+
+                // Today is an accent disc; selected, it gets an inner ring in the colour on the accent, as in WinUI.
+                Rectangle {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 20px;
+                    background: day.today ? (chosen ? Theme.on-accent : Theme.accent) : touch.has-hover ? Theme.subtle-hover : transparent;
+                    border-width: chosen ? 1px : 0;
+                    border-color: Theme.accent;
+
+                    if day.today && chosen: Rectangle {
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 18px;
+                        background: Theme.accent;
+                    }
+                }
+
+                Text {
+                    text: day.number;
+                    color: day.today ? Theme.on-accent : day.in-month ? Theme.text : Theme.text-secondary;
+                }
+
+                touch := TouchArea {
+                    clicked => {
+                        root.selected = i;
+                        grid.focus();
+                    }
+                }
+            }
+
+            // The keyboard focus ring goes around the selected day.
+            if grid.has-focus && root.keyboard && root.selected >= 0: Rectangle {
+                x: 2px + Math.mod(root.selected, 7) * root.cell - 1px;
+                y: Math.floor(root.selected / 7) * root.cell - 1px;
+                width: root.cell + 2px;
+                height: root.cell + 2px;
+                border-radius: (root.cell + 2px) / 2;
+                border-width: 2px;
+                border-color: Theme.focus-outer;
+            }
+        }
+    }
+}
+
+// A section title of the pane ("Time zones", "Calendars") with its add button.
+component PaneHeader {
+    in property <string> text;
+    in property <string> add-label;
+    callback add();
+
+    HorizontalLayout {
+        Text {
+            text: root.text;
+            font-weight: 600;
+            vertical-alignment: center;
+            color: Theme.text;
+            horizontal-stretch: 1;
+        }
+
+        IconButton {
+            glyph: "\u{E710}";
+            label: root.add-label;
+            clicked => { root.add(); }
+        }
+    }
+}
+
+component PaneHint inherits Text {
+    font-size: 12px;
+    color: Theme.text-secondary;
+    wrap: word-wrap;
+}
+
+// The side pane: the mini month, the time zones, the accounts' calendars, and the sync status and Settings at the
+// foot. Everything above the foot scrolls when there are many calendars.
+export component SidePane inherits Rectangle {
+    in property <string> month-title;
+    in property <[string]> weekdays;
+    in property <[MiniDay]> month-days;
+    in-out property <int> selected-day;
+    in property <string> account;
+    in property <[CalendarEntry]> calendars;
+    in property <string> sync-status;
+    callback calendar-toggled(index: int, visible: bool);
+    callback previous-month();
+    callback next-month();
+
+    accessible-role: navigation;
+    accessible-label: "Side pane";
+
+    VerticalLayout {
+        ScrollView {
+            vertical-stretch: 1;
+            content-width: self.visible-width;
+
+            VerticalLayout {
+                padding-left: 8px;
+                padding-right: 8px;
+                padding-bottom: 16px;
+                spacing: 24px;
+                alignment: start;
+
+                MiniMonth {
+                    title: root.month-title;
+                    weekdays: root.weekdays;
+                    days: root.month-days;
+                    selected <=> root.selected-day;
+                    previous => { root.previous-month(); }
+                    next => { root.next-month(); }
+                }
+
+                VerticalLayout {
+                    padding-left: 4px;
+                    spacing: 8px;
+
+                    // shortcut: the trial shows no time zones and its add button does nothing; the zone search and
+                    // the rows arrive with the real settings (step 6).
+                    PaneHeader {
+                        text: "Time zones";
+                        add-label: "Add time zone";
+                    }
+
+                    PaneHint {
+                        text: "Add the time zones of the people you work with.";
+                    }
+
+                    Rectangle { }
+                }
+
+                // The header, the account's address and its calendars are all indented 4 px, as in the C# pane.
+                VerticalLayout {
+                    padding-left: 4px;
+                    spacing: 8px;
+
+                    // shortcut: adding an account needs Google sign-in (step 4); the trial's button does nothing.
+                    PaneHeader {
+                        text: "Calendars";
+                        add-label: "Add account";
+                    }
+
+                    VerticalLayout {
+                        spacing: 2px;
+                        padding-bottom: 12px;
+
+                        HorizontalLayout {
+                            spacing: 4px;
+
+                            Text {
+                                text: root.account;
+                                font-size: 12px;
+                                vertical-alignment: center;
+                                color: Theme.text-secondary;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                            }
+
+                            IconButton {
+                                glyph: "\u{E712}";
+                                glyph-size: 12px;
+                                label: root.account;
+                                tooltip: "Account options";
+                                clicked => { menu.show({ x: 0, y: self.height }); }
+
+                                // shortcut: the menu's entries do nothing in the trial; signing in arrives in step 4.
+                                menu := ContextMenuArea {
+                                    Menu {
+                                        MenuItem {
+                                            title: "Sign in again";
+                                        }
+
+                                        MenuItem {
+                                            title: "Remove account";
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        VerticalLayout {
+                            for calendar[i] in root.calendars: Check {
+                                text: calendar.name;
+                                swatch: calendar.color;
+                                checked: calendar.visible;
+                                toggled(visible) => { root.calendar-toggled(i, visible); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        VerticalLayout {
+            padding-left: 4px;
+            padding-right: 8px;
+            padding-top: 8px;
+            padding-bottom: 12px;
+            spacing: 4px;
+
+            HorizontalLayout {
+                padding-left: 8px;
+
+                PaneHint {
+                    height: 16px;
+                    text: root.sync-status;
+                    accessible-role: text;
+                    accessible-label: self.text;
+                    accessible-live-region: polite;
+                }
+            }
+
+            // shortcut: the Settings page is out of the trial's scope; the button does nothing.
+            SubtleButton {
+                glyph: "\u{E713}";
+                text: "Settings";
+                tooltip: "Settings (Ctrl+,)";
+            }
+        }
+    }
+}

@@ -1,0 +1,393 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+import { Theme } from "theme.slint";
+
+// A Fluent icon glyph from Segoe Fluent Icons, square, and hidden from screen readers. It wraps its Text: a component
+// that inherits Text still shows up to UI Automation as a nameless element.
+export component Icon {
+    in property <string> glyph;
+    in property <length> font-size: 16px;
+    in property <brush> color;
+
+    preferred-width: self.font-size;
+    preferred-height: self.font-size;
+
+    Text {
+        width: 100%;
+        height: 100%;
+        text: root.glyph;
+        font-family: Theme.icon-font;
+        font-size: root.font-size;
+        color: root.color;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+        accessible-role: none;
+    }
+}
+
+// Lets Tab reach a hand-drawn control: Enter or Space activates it, and the focus ring shows only when focus came
+// from the keyboard, as in WinUI. It sits inside the control, so a screen reader announces the control itself.
+export component KeyboardFocus inherits FocusScope {
+    in property <length> radius: 4px;
+    callback activated();
+
+    property <bool> from-keyboard;
+
+    // A press leaves focus alone, so it never swallows the first press of a drag.
+    focus-on-click: false;
+    focus-gained(reason) => {
+        // Focus coming back from a closed popup keeps the ring it had, as after Enter and then Esc.
+        if (reason != FocusReason.popup-activation) {
+            self.from-keyboard = reason == FocusReason.tab-navigation;
+        }
+    }
+    key-pressed(event) => {
+        if (event.text == Key.Return || event.text == " ") {
+            root.activated();
+            return accept;
+        }
+        reject
+    }
+
+    if root.has-focus && root.from-keyboard: Rectangle {
+        x: -3px;
+        y: -3px;
+        width: root.width + 6px;
+        height: root.height + 6px;
+        border-radius: root.radius + 3px;
+        border-width: 2px;
+        border-color: Theme.focus-outer;
+
+        Rectangle {
+            x: 2px;
+            y: 2px;
+            width: parent.width - 4px;
+            height: parent.height - 4px;
+            border-radius: root.radius + 1px;
+            border-width: 1px;
+            border-color: Theme.focus-inner;
+        }
+    }
+}
+
+// The accent button ("New event"), drawn with Windows' own accent shade.
+export component AccentButton inherits Rectangle {
+    in property <string> text;
+    in property <string> glyph;
+    in property <string> tooltip;
+    // The accessible name, when it differs from the text ("Join Google Meet: Design review").
+    in property <string> label: text;
+    callback clicked();
+
+    height: 32px;
+    border-radius: 4px;
+    background: touch.pressed ? Theme.accent.with-alpha(0.8) : touch.has-hover ? Theme.accent.with-alpha(0.9) : Theme.accent;
+    forward-focus: focus;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { root.clicked(); }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+        alignment: center;
+
+        if root.glyph != "": Icon {
+            glyph: root.glyph;
+            font-size: 14px;
+            color: Theme.on-accent;
+        }
+
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            color: Theme.on-accent;
+        }
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    focus := KeyboardFocus {
+        activated => { root.clicked(); }
+    }
+
+    if root.tooltip != "": Tooltip {
+        text: @markdown("\{root.tooltip}");
+    }
+}
+
+// A standard button ("Today").
+export component StandardButton inherits Rectangle {
+    in property <string> text;
+    in property <string> tooltip;
+    // The accessible name, when it differs from the text ("Going: Yes").
+    in property <string> label: text;
+    callback clicked();
+
+    height: 32px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: Theme.control-stroke;
+    background: touch.pressed ? Theme.subtle-pressed : touch.has-hover ? Theme.subtle-hover : Theme.control;
+    forward-focus: focus;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { root.clicked(); }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        alignment: center;
+
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            color: Theme.text;
+        }
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    focus := KeyboardFocus {
+        activated => { root.clicked(); }
+    }
+
+    if root.tooltip != "": Tooltip {
+        text: @markdown("\{root.tooltip}");
+    }
+}
+
+// A transparent icon-only button (WinUI's SubtleIconButtonStyle in the C# app: padding 8, at least 36 x 32).
+export component IconButton inherits Rectangle {
+    in property <string> glyph;
+    in property <length> glyph-size: 14px;
+    in property <string> label;
+    in property <string> tooltip: label;
+    callback clicked();
+
+    width: Math.max(36px, glyph-size + 16px);
+    height: Math.max(32px, glyph-size + 16px);
+    border-radius: 4px;
+    background: touch.pressed ? Theme.subtle-pressed : touch.has-hover ? Theme.subtle-hover : transparent;
+    forward-focus: focus;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { root.clicked(); }
+
+    Icon {
+        glyph: root.glyph;
+        font-size: root.glyph-size;
+        color: Theme.text;
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    focus := KeyboardFocus {
+        activated => { root.clicked(); }
+    }
+
+    if root.tooltip != "": Tooltip {
+        text: @markdown("\{root.tooltip}");
+    }
+}
+
+// A transparent button with an icon and text ("Settings" at the foot of the side pane).
+export component SubtleButton inherits Rectangle {
+    in property <string> glyph;
+    in property <string> text;
+    in property <string> tooltip;
+    callback clicked();
+
+    height: 32px;
+    border-radius: 4px;
+    background: touch.pressed ? Theme.subtle-pressed : touch.has-hover ? Theme.subtle-hover : transparent;
+    forward-focus: focus;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { root.clicked(); }
+
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        spacing: 12px;
+        alignment: start;
+
+        Icon {
+            glyph: root.glyph;
+            color: Theme.text;
+        }
+
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            color: Theme.text;
+        }
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    focus := KeyboardFocus {
+        activated => { root.clicked(); }
+    }
+
+    if root.tooltip != "": Tooltip {
+        text: @markdown("\{root.tooltip}");
+    }
+}
+
+// A text link without padding, in the accent text colour (WinUI's HyperlinkButton as the C# app uses it).
+export component LinkButton inherits Rectangle {
+    in property <string> text;
+    callback clicked();
+
+    border-radius: 4px;
+    background: touch.has-hover ? Theme.subtle-hover : transparent;
+    forward-focus: focus;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { root.clicked(); }
+
+    HorizontalLayout {
+        alignment: start;
+
+        Text {
+            text: root.text;
+            color: touch.pressed ? Theme.accent-text.with-alpha(0.5) : touch.has-hover ? Theme.accent-text.with-alpha(0.8) : Theme.accent-text;
+        }
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    focus := KeyboardFocus {
+        activated => { root.clicked(); }
+    }
+}
+
+// A check box drawn with Windows' own accent shade; the std CheckBox derives its accent from a fixed default
+// colour, so it misses Windows' exact shade. `swatch` adds the calendar's colour square before the text.
+export component Check inherits Rectangle {
+    in property <string> text;
+    in property <color> swatch: transparent;
+    in-out property <bool> checked;
+    callback toggled(checked: bool);
+
+    min-height: 32px;
+    forward-focus: focus;
+    accessible-role: checkbox;
+    accessible-checkable: true;
+    accessible-checked: checked;
+    accessible-label: text;
+    accessible-action-default => { root.toggle(); }
+
+    function toggle() {
+        root.checked = !root.checked;
+        root.toggled(root.checked);
+    }
+
+    HorizontalLayout {
+        spacing: 8px;
+
+        VerticalLayout {
+            alignment: center;
+
+            Rectangle {
+                width: 20px;
+                height: 20px;
+                border-radius: 4px;
+                background: root.checked ? (touch.pressed ? Theme.accent.with-alpha(0.8) : touch.has-hover ? Theme.accent.with-alpha(0.9) : Theme.accent) : touch.has-hover ? Theme.subtle-hover : Theme.control-alt;
+                border-width: root.checked ? 0 : 1px;
+                border-color: Theme.strong-stroke;
+
+                if root.checked: Icon {
+                    glyph: "\u{E73E}";
+                    font-size: 12px;
+                    color: Theme.on-accent;
+                }
+            }
+        }
+
+        if root.swatch != transparent: VerticalLayout {
+            alignment: center;
+
+            Rectangle {
+                width: 12px;
+                height: 12px;
+                border-radius: 3px;
+                background: root.swatch;
+            }
+        }
+
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            color: Theme.text;
+            overflow: elide;
+        }
+    }
+
+    touch := TouchArea {
+        clicked => { root.toggle(); }
+    }
+
+    focus := KeyboardFocus {
+        activated => { root.toggle(); }
+    }
+}
+
+// One entry of the Day / Week / Month / Agenda switcher, underlined in the accent colour when selected.
+export component ViewTab inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    callback clicked();
+
+    height: 40px;
+    border-radius: 4px;
+    background: touch.has-hover && !selected ? Theme.subtle-hover : transparent;
+    forward-focus: focus;
+    accessible-role: tab;
+    accessible-label: text;
+    accessible-item-selected: selected;
+    accessible-action-default => { root.clicked(); }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            color: Theme.text;
+        }
+    }
+
+    if root.selected: Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: parent.height - 4px;
+        width: 16px;
+        height: 3px;
+        border-radius: 1.5px;
+        background: Theme.accent;
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    focus := KeyboardFocus {
+        activated => { root.clicked(); }
+    }
+}

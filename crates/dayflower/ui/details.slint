@@ -1,0 +1,149 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+import { Theme } from "theme.slint";
+import { AccentButton, Icon, IconButton, LinkButton } from "controls.slint";
+
+// One line of the details: a Segoe Fluent Icons glyph and its text, which may run over several lines.
+export struct DetailLine {
+    glyph: string,
+    text: string,
+}
+
+// What the details popup shows for an event: when, where, the meeting, the calendar, your answer and the guests.
+export struct EventDetails {
+    id: int,
+    title: string,
+    color: color,
+    // "Join Google Meet"; empty when the event has no meeting.
+    join-label: string,
+    lines: [DetailLine],
+}
+
+// The details of an event, as the C# app's flyout lays them out: 360 px wide, the title with Edit and Delete, Join,
+// then one line per fact with its icon in a 16 px column.
+export component EventDetailsView {
+    in property <EventDetails> details;
+    callback edit();
+    callback delete();
+    callback join();
+    callback open-in-browser();
+
+    width: 360px;
+    accessible-role: groupbox;
+    accessible-label: details.title;
+
+    public function focus-first() {
+        edit.focus();
+    }
+
+    VerticalLayout {
+        spacing: 14px;
+
+        VerticalLayout {
+            spacing: 10px;
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                VerticalLayout {
+                    alignment: start;
+                    padding-top: 7px;
+                    padding-left: 2px;
+
+                    Rectangle {
+                        width: 14px;
+                        height: 14px;
+                        border-radius: 4px;
+                        background: root.details.color;
+                    }
+                }
+
+                Text {
+                    text: root.details.title;
+                    font-family: "Segoe UI Variable Display";
+                    font-size: 20px;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                    horizontal-stretch: 1;
+                    color: Theme.text;
+                }
+
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 2px;
+
+                    VerticalLayout {
+                        alignment: start;
+
+                        // shortcut: the editor is out of the trial's scope; Edit only closes the popup.
+                        edit := IconButton {
+                            glyph: "\u{E70F}";
+                            glyph-size: 16px;
+                            label: "Edit event";
+                            clicked => { root.edit(); }
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: start;
+
+                        IconButton {
+                            glyph: "\u{E74D}";
+                            glyph-size: 16px;
+                            label: "Delete event";
+                            clicked => { root.delete(); }
+                        }
+                    }
+                }
+            }
+
+            if root.details.join-label != "": HorizontalLayout {
+                padding-left: 28px;
+                alignment: start;
+
+                AccentButton {
+                    text: root.details.join-label;
+                    glyph: "\u{E714}";
+                    label: root.details.join-label + ": " + root.details.title;
+                    clicked => { root.join(); }
+                }
+            }
+        }
+
+        for line in root.details.lines: HorizontalLayout {
+            spacing: 12px;
+
+            VerticalLayout {
+                alignment: start;
+                padding-top: 2px;
+
+                Icon {
+                    width: 16px;
+                    height: 18px;
+                    glyph: line.glyph;
+                    color: Theme.text-secondary;
+                }
+            }
+
+            Text {
+                text: line.text;
+                wrap: word-wrap;
+                horizontal-stretch: 1;
+                color: Theme.text;
+            }
+        }
+
+        HorizontalLayout {
+            padding-left: 28px;
+            alignment: start;
+
+            // shortcut: the trial opens no web pages, so the link does nothing.
+            LinkButton {
+                text: "Open in Google Calendar";
+                clicked => { root.open-in-browser(); }
+            }
+        }
+    }
+}

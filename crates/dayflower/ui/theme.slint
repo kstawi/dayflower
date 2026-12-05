@@ -1,0 +1,57 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+import { Palette } from "std-widgets.slint";
+
+// Windows 11 (WinUI) colours and sizes, matching the C# app. Light and dark follow Palette.color-scheme.
+export global Theme {
+    // WinUI's accent fill: Windows' AccentDark1 in light mode, AccentLight2 in dark mode. Set from Rust.
+    in property <color> accent-for-light: #b53716;
+    in property <color> accent-for-dark: #ed9766;
+
+    // Accent text (today's day name, links): AccentDark2 in light mode, AccentLight3 in dark mode. Set from Rust.
+    in property <color> accent-text-for-light: #8e230e;
+    in property <color> accent-text-for-dark: #f7b884;
+    // Windows' "Animation effects" setting; off makes the side pane jump instead of slide.
+    in property <bool> animations: true;
+
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+    out property <color> accent: dark ? accent-for-dark : accent-for-light;
+    out property <color> accent-text: dark ? accent-text-for-dark : accent-text-for-light;
+    out property <color> on-accent: dark ? #000000 : #ffffff;
+
+    // SolidBackgroundFillColorBase, and LayerFillColorDefault over it.
+    out property <color> window: dark ? #202020 : #f3f3f3;
+    out property <color> layer: dark ? #282828 : #f9f9f9;
+    out property <color> layer-stroke: dark ? #0000001a : #0000000f;
+
+    // TextFillColorPrimary / Secondary, DividerStrokeColorDefault.
+    out property <color> text: dark ? #ffffff : #000000e4;
+    out property <color> text-secondary: dark ? #ffffffc5 : #0000009e;
+    out property <color> divider: dark ? #ffffff15 : #0000000f;
+
+    // Subtle fills for hovered and pressed transparent buttons, and a standard button's fill and stroke.
+    out property <color> subtle-hover: dark ? #ffffff0f : #00000009;
+    out property <color> subtle-pressed: dark ? #ffffff0a : #00000006;
+    out property <color> control: dark ? #ffffff0f : #ffffffb3;
+    out property <color> control-stroke: dark ? #ffffff17 : #0000001f;
+
+    // An unchecked check box: ControlStrongStrokeColorDefault around ControlAltFillColorSecondary.
+    out property <color> strong-stroke: dark ? #ffffff8b : #00000072;
+    out property <color> control-alt: dark ? #00000019 : #00000006;
+
+    // Flyouts, as Windows draws acrylic when transparency is off, with SurfaceStrokeColorFlyout around them.
+    out property <color> flyout: dark ? #2c2c2c : #f9f9f9;
+    out property <color> flyout-stroke: dark ? #00000033 : #0000000f;
+
+    // The keyboard focus ring: FocusStrokeColorOuter (2 px) around FocusStrokeColorInner (1 px).
+    out property <color> focus-outer: dark ? #ffffff : #000000e4;
+    out property <color> focus-inner: dark ? #000000b3 : #ffffff;
+
+    // Hours outside the working day are shaded in the day and week views: darker in light mode, lighter in dark.
+    out property <color> off-hours: dark ? #ffffff0f : #00000009;
+
+    out property <length> hour-height: 48px;
+    out property <string> icon-font: "Segoe Fluent Icons";
+}
