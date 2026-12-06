@@ -25,6 +25,12 @@ using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;
 
 string command = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal)) ?? "stats";
+if (command == "record-corpus")
+{
+    // Runs Core on made-up events only, so it needs no cache. Run it from the repo root.
+    return Corpus.Record(Option("--out") ?? Path.Combine("tests", "corpus"));
+}
+
 string? dataFolder = Option("--data") ?? FindAppDataFolder();
 if (dataFolder is null || !File.Exists(Path.Combine(dataFolder, "dayflower.db")))
 {
@@ -58,7 +64,7 @@ switch (command)
     case "edit-test":
         return await EditTestAsync();
     default:
-        Console.Error.WriteLine($"Unknown command {command}. Use stats, sync, audit, recent, compare, meetings or edit-test.");
+        Console.Error.WriteLine($"Unknown command {command}. Use stats, sync, audit, recent, compare, meetings, edit-test or record-corpus.");
         return 1;
 }
 

@@ -1,0 +1,542 @@
+{
+  "cases": [
+    {
+      "name": "test: moved occurrence replaces the scheduled one",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "daily_20261104",
+          "start": "2026-11-04T11:00:00+01:00",
+          "end": "2026-11-04T11:30:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-04T09:00:00+01:00"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily_20261104",
+          "start": "2026-11-04T11:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T11:30:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "test: a series whose rule can't be read is skipped and reported",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "broken",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T10:30:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=SOMETIMES"
+          ]
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": [
+        "broken"
+      ]
+    },
+    {
+      "name": "test: cancelled occurrence disappears",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "daily_20261103",
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "status": "Cancelled",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-03T09:00:00+01:00"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "test: occurrence moved out of the range shows in neither place",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "daily_20261102",
+          "start": "2026-11-20T09:00:00+01:00",
+          "end": "2026-11-20T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-02T09:00:00+01:00"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-03T00:00:00Z",
+      "occurrences": [],
+      "skipped": []
+    },
+    {
+      "name": "test: one-off events are filtered to the range and cancelled ones dropped",
+      "events": [
+        {
+          "id": "inside",
+          "start": "2026-11-06T09:00:00+01:00",
+          "end": "2026-11-06T10:00:00+01:00",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "outside",
+          "start": "2026-11-16T09:00:00+01:00",
+          "end": "2026-11-16T10:00:00+01:00",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "cancelled",
+          "start": "2026-11-06T12:00:00+01:00",
+          "end": "2026-11-06T13:00:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "status": "Cancelled"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-09T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "inside",
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "test: results are in start order",
+      "events": [
+        {
+          "id": "late",
+          "start": "2026-11-02T18:00:00+01:00",
+          "end": "2026-11-02T19:00:00+01:00",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "early",
+          "start": "2026-11-02T07:00:00+01:00",
+          "end": "2026-11-02T08:00:00+01:00",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-03T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "early",
+          "start": "2026-11-02T07:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T08:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "late",
+          "start": "2026-11-02T18:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T19:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "an all-day occurrence moved to another day",
+      "events": [
+        {
+          "id": "trip",
+          "start": "2026-11-02",
+          "end": "2026-11-03",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=3"
+          ]
+        },
+        {
+          "id": "trip_20261103",
+          "start": "2026-11-05",
+          "end": "2026-11-06",
+          "recurring_event_id": "trip",
+          "original_start": "2026-11-03"
+        }
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "trip",
+          "start": "2026-11-02",
+          "end": "2026-11-03",
+          "original_start": "2026-11-02"
+        },
+        {
+          "id": "trip",
+          "start": "2026-11-04",
+          "end": "2026-11-05",
+          "original_start": "2026-11-04"
+        },
+        {
+          "id": "trip_20261103",
+          "start": "2026-11-05",
+          "end": "2026-11-06",
+          "original_start": "2026-11-03"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "two changes to one occurrence: the first listed wins",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "daily_20261104_a",
+          "start": "2026-11-04T11:00:00+01:00",
+          "end": "2026-11-04T11:30:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-04T09:00:00+01:00"
+        },
+        {
+          "id": "daily_20261104_b",
+          "start": "2026-11-04T15:00:00+01:00",
+          "end": "2026-11-04T15:30:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-04T09:00:00+01:00"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily_20261104_a",
+          "start": "2026-11-04T11:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T11:30:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily_20261104_b",
+          "start": "2026-11-04T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T15:30:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "a cancelled series shows nothing, not even its changed occurrences' originals",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ],
+          "status": "Cancelled"
+        },
+        {
+          "id": "daily_20261104",
+          "start": "2026-11-04T11:00:00+01:00",
+          "end": "2026-11-04T11:30:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-04T09:00:00+01:00"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily_20261104",
+          "start": "2026-11-04T11:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T11:30:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "a change listed before its series still applies",
+      "events": [
+        {
+          "id": "daily_20261105",
+          "start": "2026-11-05T12:00:00+01:00",
+          "end": "2026-11-05T12:30:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-05T09:00:00+01:00"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily_20261105",
+          "start": "2026-11-05T12:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T12:30:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "a change whose original start is written with another offset still matches",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "daily_20261106",
+          "start": "2026-11-06T13:00:00+01:00",
+          "end": "2026-11-06T13:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-06T08:00:00Z"
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily_20261106",
+          "start": "2026-11-06T13:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T13:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-06T08:00:00+00:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": []
+    }
+  ]
+}
