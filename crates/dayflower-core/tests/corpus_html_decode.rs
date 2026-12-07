@@ -3,8 +3,8 @@
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
 //! The golden file tests/corpus/html-decode.json, recorded from .NET's `WebUtility.HtmlDecode` by
-//! `dayflower-dev record-corpus`: every case must decode to the same text. It holds every named entity .NET knows, so
-//! with the Rust table's length fixed at the same count, the two tables hold the same names.
+//! `dayflower-dev record-corpus`: every case must decode to the same text. It holds every named entity .NET knows;
+//! the unit test in `src/text.rs` checks the Rust table holds the same names and no others.
 
 use dayflower_core::text::html_decode;
 use serde_json::Value;
@@ -26,14 +26,6 @@ fn every_recorded_case_decodes_as_in_dotnet() {
         serde_json::from_str(&std::fs::read_to_string(CORPUS).expect("the golden file is there"))
             .expect("the golden file is JSON");
     let cases = corpus["cases"].as_array().expect("a list of cases");
-    let entities = cases
-        .iter()
-        .filter(|c| text(c, "name").starts_with("entity: "))
-        .count();
-    assert_eq!(
-        entities, 253,
-        "the Rust table holds 253 names; .NET's now has {entities}"
-    );
     assert!(
         cases.len() >= 405,
         "only {} cases: was the golden file recorded in full?",

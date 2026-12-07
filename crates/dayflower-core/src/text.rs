@@ -128,8 +128,8 @@ pub fn html_decode(text: &str) -> String {
 }
 
 fn named_entity(name: &str) -> Option<char> {
-    // .NET looks names up packed into a ulong, a byte per character: longer names and characters past U+00FF are
-    // never found, and NULs before a name drop out.
+    // .NET looks names up packed into a ulong, a byte per character: names past eight characters and characters past
+    // U+00FF are never found, and NULs before a name drop out: up to 8 minus the name's length (5 before "amp").
     if name.chars().count() > 8 || name.chars().any(|c| c > '\u{ff}') {
         return None;
     }
@@ -180,8 +180,10 @@ fn is_number_white(c: char) -> bool {
     matches!(c, ' ' | '\t'..='\r')
 }
 
-/// The names `WebUtility.HtmlDecode` knows, in its own order (HTML 4's 252 and `apos`).
-const HTML_ENTITIES: [(&str, char); 253] = [
+/// The names `WebUtility.HtmlDecode` knows, in its own order (HTML 4's 252 and `apos`); `tests` below checks them
+/// against `tests/corpus/html-decode.json`. U+2329 and U+232A are written as escapes because normalising the file to
+/// NFC would turn them into U+3008 and U+3009.
+const HTML_ENTITIES: &[(&str, char)] = &[
     ("quot", '"'),
     ("amp", '&'),
     ("apos", '\''),
@@ -428,11 +430,39 @@ const HTML_ENTITIES: [(&str, char); 253] = [
     ("rceil", '⌉'),
     ("lfloor", '⌊'),
     ("rfloor", '⌋'),
-    ("lang", '〈'),
-    ("rang", '〉'),
+    ("lang", '\u{2329}'),
+    ("rang", '\u{232a}'),
     ("loz", '◊'),
     ("spades", '♠'),
     ("clubs", '♣'),
     ("hearts", '♥'),
     ("diams", '♦'),
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::HTML_ENTITIES;
+
+    /// `HTML_ENTITIES` holds exactly the names .NET knows, in its order: `tests/corpus/html-decode.json` lists them as
+    /// its "entity: " cases, and `tests/corpus_html_decode.rs` checks what each decodes to.
+    #[test]
+    fn html_entities_are_the_names_dotnet_knows() {
+        let corpus: serde_json::Value = serde_json::from_str(
+            &std::fs::read_to_string(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../../tests/corpus/html-decode.json"
+            ))
+            .expect("the golden file is there"),
+        )
+        .expect("the golden file is JSON");
+        let recorded: Vec<&str> = corpus["cases"]
+            .as_array()
+            .expect("a list of cases")
+            .iter()
+            .filter_map(|case| case["name"].as_str()?.strip_prefix("entity: "))
+            .collect();
+        let ours: Vec<&str> = HTML_ENTITIES.iter().map(|&(name, _)| name).collect();
+
+        assert_eq!(ours, recorded);
+    }
+}
