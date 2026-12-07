@@ -326,6 +326,13 @@ internal static partial class Corpus
             "not a link", "mailto:standup@example.com", "ftp://zoom.us/j/1", "https://zoom.us:65536/j/1", "https://zoom.us/j/1 2",
         ];
         cases.AddRange(urls.Select(url => Recognized($"recognize: {url}", url)));
+        cases.Add(Recognized("recognize: Jitsi room with non-ASCII letters", "https://meet.jit.si/Zespół_Ążęć…"));
+
+        // The services' rules and the wrappers, which the find cases have in text, as bare addresses too.
+        string[] fromText = ["test: Other_meeting_services", "service:", "unwrap:", "non-ascii host: safe links"];
+        cases.AddRange(MeetingFindCases()
+            .Where(c => fromText.Any(start => c.Name.StartsWith(start, StringComparison.Ordinal)))
+            .Select(c => Recognized(c.Name, c.Description ?? c.Location!)));
         return cases;
     }
 
