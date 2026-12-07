@@ -2,7 +2,7 @@
 // Copyright (C) 2026 kstawi
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
-//! `LocalSpanTests` from the C# tests, one to one, and one Rust-only test of `local_days::start_utc`.
+//! `LocalSpanTests` from the C# tests, one to one, and two Rust-only tests of `local_days::start_utc`.
 
 mod common;
 
