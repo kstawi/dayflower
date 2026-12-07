@@ -196,6 +196,11 @@ Bugs and improvements found during the port, fixed after parity.
   throws `ArgumentOutOfRangeException` for a view outside that range, reachable with Next. The app's handler logs it;
   what the app does next wasn't checked. The Rust formatter returns an error; what the Rust app shows is open question
   4 in section 6.
+- **C# bugs and oddities in the display maths, kept for parity (found in step 2, 2026-12-07).** In event
+  descriptions the last of `href` and `data-href` wins, a link's address is decoded twice, `<link>` becomes a bullet,
+  and a link inside a link keeps the outer address; copies of one event without a UID on one calendar merge; a
+  world-clock difference under a minute reads "+0h". `crates/dayflower-core/PORTING.md`, "Quirks kept", lists each with
+  its golden case.
 - **Headings that may read wrong, kept for parity (found in step 2, 2026-12-07).** `PeriodTitleFormatter` puts the day
   before the month only when the regional short date pattern's first `d` comes before its first `M`, so a Swedish
   `yyyy-MM-dd` format gives "Friday, November 6, 2026", and a custom format starting with the weekday (`ddd`) counts
@@ -241,3 +246,13 @@ Dated changes to this contract and why.
   apart from the C# app from then on), Morocco's clock change around Ramadan in early 2026, and many zones' history
   before 2007. Golden cases record the offsets C# used; a case may differ only where jiff's offset differs, and each
   such case is written out in its Rust test (the first: "zone data: daily in Vancouver across 1 November 2026").
+  The decision covers every module and every zone, the PC's own included (question 5). Zones found so far where
+  Windows' data on the recording PC is behind IANA's or lacks the zone: Vancouver and Edmonton (November 2026 on),
+  Casablanca (2026), Almaty (March 2024 on), Scoresbysund (2025), Volgograd (2020), Chihuahua (October 2022 on), Gaza
+  and Nuuk (2035 on), and Antarctica/Troll and America/Ciudad_Juarez, which .NET doesn't know at all.
+- 2026-12-07, decided by the project owner: zone names are found as jiff finds them, IANA names in any letter case;
+  Windows' own names such as "Central European Standard Time" aren't. .NET finds a name in another case only after
+  its proper spelling was looked up in the same run, and does know Windows' names; Google and the app's own picker
+  only write correctly spelled IANA names.
+- 2026-12-07, decided by the project owner (the year-9999 answer above): the Rust app's dates end where jiff's do,
+  in every module. A result C# gives past that point is an error in Rust, written out as decided.

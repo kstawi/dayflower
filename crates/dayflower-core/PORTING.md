@@ -4,8 +4,8 @@ Step 2 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md). This file is the ledger 
 which C# items and tests have a Rust counterpart, which golden files check them, and every difference that was decided
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
-Status: the model, repeating events, and calendar periods and headings are ported. The other modules follow, each
-after its golden files.
+Status: the model, repeating events, calendar periods and headings, and the display maths are ported; editing and
+meeting links are in review. Reminders, search and the sync engine follow, each after its golden files.
 
 ## Items
 
@@ -15,13 +15,23 @@ after its golden files.
 | `Model/CalendarEvent` and its records and enums | `model::CalendarEvent` and the types beside it | `CalendarEvent::new` sets the C# defaults. `Updated` is a `Timestamp`. |
 | `Model/Accounts` | `model::AccountRecord`, `CalendarRecord`, `AccountState`, `CalendarAccess` | `CalendarAccess` is ordered, as the C# enum's values are. `LastSyncedUtc` is a `Timestamp`. |
 | `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` | `text::equals_ignoring_case` | The model uses it to compare an organiser's email with a calendar ID. |
-| `Recurrence/RecurrenceExpander.Expand` | `recurrence::expand` | Returns an error instead of throwing. See "Repeating events" below. |
+| `string.ToUpperInvariant`, `ToLowerInvariant` | `text::to_upper_invariant`, `to_lower_invariant` | Rust's simple case mappings, with .NET's exceptions: "ı" keeps its case, Greek letters with iota subscript take one capital, and 150 letters only newer Unicode gives a case are left alone (the Unicode data .NET had when recording). |
+| `WebUtility.HtmlDecode` (used by `Display/HtmlText` and meeting links) | `text::html_decode` | The 253 names .NET knows, copied from `html-decode.json` and checked against it by `text::tests::html_entities_are_the_names_dotnet_knows`; .NET's NUL and number-parsing quirks kept. |
+| `Recurrence/RecurrenceExpander.Expand` | `recurrence::expand` | Returns an error instead of throwing, also where the search range runs past .NET's dates. Works in whole seconds, as C# writes the series for Ical.Net. See "Repeating events" below. |
 | `Recurrence/RecurrenceExpander.Overlaps` | `recurrence::overlaps` | |
 | `Recurrence/OccurrenceResolver.Resolve` and `EventOccurrence` | `recurrence::resolve` and `EventOccurrence` | `skipped` gets the `RecurrenceError`; occurrences borrow their event. |
 | `Calendar/CalendarViewKind` | `calendar::CalendarViewKind` | |
 | `Calendar/CalendarPeriod` | `calendar::CalendarPeriod` and `start_of_week` | Fields are read through methods. Panics past 31 December 9999, where C# throws. |
 | `Calendar/PeriodTitleFormatter` | `calendar::PeriodTitleFormatter` | Takes `DateNames` and the regional short date pattern instead of two `CultureInfo`s. Returns an error where C# throws. See "Calendars and headings" below. |
 | The parts of .NET's `ThaiBuddhistCalendar`, `PersianCalendar` and `UmAlQuraCalendar` the heading uses | `calendar::CalendarSystem::date` | Built from tables recorded out of .NET. |
+| `Display/DuplicateMerger`, `MergedOccurrence` | `display::duplicate_merger` | Copies are sorted with their keys worked out once each, as C#'s `OrderBy` does. |
+| `Display/HtmlText` | `display::html_text::to_plain_text` | .NET's regex patterns as they are. |
+| `Display/LaneLayout`, `DaySpan`, `LanePlacement` | `display::lane_layout` | Indexes are `usize`. |
+| `Display/LocalSpan` | `display::LocalSpan` | `of` returns `DayOutOfRange` where C# throws (an all-day event on 31 December 9999 with no day after it); `Overlaps(DateOnly, DateOnly)` is `overlaps_days`; before the year 1 it clamps as .NET does. |
+| `Display/LocalDays` | `display::local_days::start_utc` | Never panics: a midnight still skipped an hour later starts when the clocks start again (Apia, 30 December 2011, in IANA's data), and days before the year 1 give .NET's first moment. |
+| `Display/TimeGridLayout`, `TimeSlot`, `SlotPlacement` | `display::time_grid_layout` | `DEFAULT_MINIMUM_MINUTES` stands for C#'s default parameter; sorting and the maximum follow .NET's rules for NaN and -0. |
+| `Display/WorldClock`, `WorldClockReading` | `display::world_clock` | |
+| `Display/City`, `Cities.All` | `display::cities` | `Cities.Find` moves to the Search module (it uses Search's folding and the user's sort order). |
 
 ### Repeating events
 
@@ -34,6 +44,10 @@ steps become instants in one of three ways, by its shape (the golden files show 
   pass;
 - hourly and shorter with no BY part: real time, laid out in UTC;
 - hourly and shorter with a BY part: every instant with that clock reading (BY parts are read in the series' zone).
+
+As C#, the series' start and end and the search range are cut to whole seconds, and a search range that runs before
+the year 1 (also after Ical.Net takes the event's length off its start once more) or, for all-day series, past
+31 December 9999 is an error, which `resolve` reports and skips.
 
 ### Calendars and headings
 
@@ -54,20 +68,32 @@ reads the names from `date-names.json`, so the two always agree.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 79 | `tests/corpus_recurrence.rs` | 79 / 0 (7 decided, below) |
+| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 98 | `tests/corpus_recurrence.rs` | 98 / 0 (8 decided, below) |
 | `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 11 | `tests/corpus_resolve.rs` | 11 / 0 |
 | `tests/corpus/casing.json` | `string.Equals(..., OrdinalIgnoreCase)` | 21 | `tests/corpus_casing.rs` | 21 / 0 |
+| `tests/corpus/casing-invariant.json` | `ToUpperInvariant`, `ToLowerInvariant` | 2,877 code points that change | `tests/corpus_casing_invariant.rs` | 1,112,064 code points / 0 |
+| `tests/corpus/html-decode.json` | `WebUtility.HtmlDecode` | 405 | `tests/corpus_html_decode.rs` | 405 / 0 |
 | `tests/corpus/periods.json` | `CalendarPeriod` | 84 | `tests/corpus_periods.rs` | 84 / 0 |
 | `tests/corpus/titles.json`, with the names in `date-names.json` (8 languages) | `PeriodTitleFormatter` | 180 | `tests/corpus_titles.rs` | 180 / 0 |
 | `tests/corpus/calendars.json` | .NET's Thai Buddhist, Persian and Umm al-Qura calendars | 3 | `tests/corpus_calendars.rs` | 229,464 days / 0: every month start in each calendar's range, the day before it, and the days just outside the range |
+| `tests/corpus/display-html.json` | `HtmlText.ToPlainText` | 96 | `tests/corpus_display_html.rs` | 96 / 0 |
+| `tests/corpus/display-lanes.json`, `display-time-grid.json`, `display-merge.json` | `LaneLayout`, `TimeGridLayout`, `DuplicateMerger` | 30, 42, 30 | `tests/corpus_display_layout.rs` | 30 / 0, 42 / 0, 30 / 0 |
+| `tests/corpus/display-spans.json` | `LocalSpan.Of` and both `Overlaps` | 42 | `tests/corpus_display_time.rs` | 42 / 0 |
+| `tests/corpus/display-local-days.json` | `LocalDays.StartUtc` | 389 | `tests/corpus_display_time.rs` | 389 / 0 (3 decided) |
+| `tests/corpus/display-world-clock.json`, `display-clock-text.json` | `WorldClock.Read`, `FormatDifference`, `FormatDay` | 29, 48 | `tests/corpus_display_time.rs` | 29 / 0 (1 decided), 48 / 0 |
+| `tests/corpus/display-zone-sweep.json` | `WorldClock.Read` and the offset changes of every city zone, 2020 to 2030 | 2,682 readings, 88 zones | `tests/corpus_display_time.rs` | 2,682 / 0 (22 decided); changes: 3 zones decided |
+| `tests/corpus/display-cities.json` | `Cities.All` | 131 | `tests/corpus_display_time.rs` | 131 / 0 |
+| `tests/corpus/display-city-search.json` | `Cities.Find` | 37 | none yet: the Search module reads it | – |
 
 Each file starts with the C# tests' own cases (names starting `test:`) and adds the risks listed in the plan's
-section 4 for that module.
+section 4 for that module. A case that turns on a time zone lists the offsets C# used, at instants and at wall-clock
+times it placed; it may differ only where jiff's IANA data gives another offset (decided 2026-12-07), and from 2020 on
+only in the zones each test names as known to be behind in Windows' data.
 
 ## C# tests
 
 167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count, where each row of a `[Theory]` counts as one.
-Ported so far: 41, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
+Ported so far: 71, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
 table.
 
 | C# (`tests/Dayflower.Core.Tests`) | Rust (`crates/dayflower-core/tests`) |
@@ -77,15 +103,21 @@ table.
 | `EditingTests`: the 6 permission tests, from `Own_events_can_be_edited_with_write_access` to `Organiser_cant_respond_to_their_own_event` | `event_permissions.rs` |
 | `CalendarPeriodTests`: all 15 cases (9 tests, two of them `[Theory]`s of 4 rows) | `calendar_period.rs` (9 tests) |
 | `PeriodTitleFormatterTests`: all 6 | `period_title_formatter.rs`, with the English names written out |
+| `DisplayTests`: all 26 cases (`CalendarGridTests` 2, `LocalSpanTests` 5, `TimeGridLayoutTests` 4, `LaneLayoutTests` 1, `DuplicateMergerTests` 5, `HtmlTextTests` a `[Theory]` of 9 rows) | `display_calendar_grid.rs`, `display_local_span.rs`, `display_time_grid_layout.rs`, `display_lane_layout.rs`, `display_duplicate_merger.rs`, `display_html_text.rs` |
+| `WorldClockTests` (in `SearchAndClockTests.cs`): 4 of 5; `Every_city_has_a_time_zone_windows_knows` becomes `every_citys_time_zone_is_known_to_jiff` | `display_world_clock.rs`. `Cities_are_found_by_the_start_of_their_name_or_country` moves to the Search module. |
 
-Rust only: `time_range_edges.rs` (2 tests), for the end of jiff's range below, and
-`corpus_calendars.rs::persian_dates_match_dotnet_spot_checks`, four Persian dates .NET printed. The recorder also
-checks that each Persian year starts where the leap years before it put it.
+Rust only:
+- `time_range_edges.rs` (3 tests): the ends of jiff's range, and fractions of a second in repeating events, which the
+  golden files (written to the second) can't show;
+- `corpus_calendars.rs::persian_dates_match_dotnet_spot_checks`, four Persian dates .NET printed (the recorder also
+  checks that each Persian year starts where the leap years before it put it);
+- `display_local_span.rs`: a day skipped entirely (Apia) and days before the year 1;
+- `text::tests::html_entities_are_the_names_dotnet_knows`, a unit test in `src/text.rs`.
 
 ## Decided differences
 
-Each one is dated in the plan's section 8, and each recurrence case is written out by hand in `DECIDED` in
-`tests/corpus_recurrence.rs`, which also fails if the C# output it was decided against changes.
+Each one is dated in the plan's section 8, and each case is written out by hand in a `DECIDED` list in its golden test,
+which also fails if the C# output it was decided against changes.
 
 - 2026-12-05: an occurrence that starts in the repeated hour of an autumn clock change ends its length after its start
   (C# ended it before its start). Three cases.
@@ -93,7 +125,11 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
   case.
 - 2026-12-07: a series repeating hourly or more often steps through every real hour, both passes of the repeated
   autumn hour included (C# lost the occurrences after it). Two cases.
-- 2026-12-07: dates end where jiff's do, at 22:00 UTC on 30 December 9999, a day before .NET's. One case.
+- 2026-12-07: dates end where jiff's do, at 22:00 UTC on 30 December 9999, a day before .NET's. Recurrence: one case;
+  local days: two.
+- 2026-12-07: zone rules come from IANA's data, not Windows'. Recurrence: a daily series in Vancouver across
+  1 November 2026. Display: 22 world-clock readings and 3 zones' change lists (Vancouver, Edmonton, Casablanca), one
+  local day (Casablanca, 15 January 2026), and the world clock in Warsaw in October 1990.
 
 ## Quirks kept
 
@@ -114,6 +150,12 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
 - Whether a week or agenda spans two months or years is judged on the Gregorian dates, then written in the language's
   calendar, so a Saudi Arabic week can read "جمادى الأولى – جمادى الأولى 1448".
 - Years are written with at least four digits, as .NET's "yyyy": "0001", "10542".
+- Event descriptions: when a link has both `href` and `data-href`, the last one written wins; a link's address is
+  decoded twice, and a tag escaped inside it is removed after decoding; `<link>` reads as a list item; a link inside a
+  link keeps the outer address.
+- A span that ends in the second pass of a repeated autumn hour, before its start on the clock, has no length.
+- Copies without a UID merge when they are the same event on one calendar at one start.
+- The world clock shows a difference of under a minute as "+0h".
 
 ## Follow-ups
 
@@ -121,6 +163,10 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
   clock change, not a real one (plan, section 7).
 - Shortcut: EXRULE starts are kept up to the end of the range with no cap, so a SECONDLY EXRULE over a long range is
   slow.
+- `CalendarPeriod::new` panics past 31 December 9999, where C# throws: how navigation stops there is for the screens
+  step.
+- `world_clock::format_difference` writes hours as whole numbers where C# goes through floating point; they differ
+  only past about 250,000 hours, which two zones' offsets never reach.
 - `tests/corpus_recurrence.rs` takes about 9 seconds in a debug build, almost all of it the "every minute since years
   before the range" case, and `tests/corpus_calendars.rs` about 8 to 14, most of it walking Persian years one by
   one.
@@ -131,16 +177,20 @@ Run on 2026-12-07, Windows x64:
 
 - The Windows job's commands from `.github/workflows/rust.yml`: `cargo fmt --all --check`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In
-  `dayflower-core`, 44 tests pass (35 ported, covering 41 C# cases; 6 golden-file tests; 3 Rust only, one of them
-  Persian dates .NET printed, checked apart from the leap-year table); the golden-file tests report the counts in the
-  table above.
+  `dayflower-core`, 82 tests pass, the ported C# tests, the golden-file tests and the Rust-only ones; the golden-file
+  tests report the counts in the table above.
 - Each golden-file test was seen failing on deliberate breaks. Recurrence: nine, of `recurrence.rs` and of the
   hand-written `DECIDED` lists, each caught by the cases it should be. Resolve: without the final sort, 4 of 11
   differ. Casing: without the rule that a non-ASCII letter never matches an ASCII one, 2 of 21 differ. Periods: a
   month step of 30 days, and a grid end off by one, both caught. Titles: the plain month name after a day number,
   judging the same month in the language's calendar, and never failing outside Umm al-Qura's range, each caught.
   Calendars: one changed byte of the Persian table, one changed Umm al-Qura year, and a Thai offset of 542, each
-  caught.
+  caught. Casing: 177 code points differed before .NET's exceptions were added. HTML decoding: six breaks, among them
+  an extra entity name. Display: 33 breaks across its modules, and dropping any part of the merge key without a UID.
+  Recurrence's whole-second and range rules: the golden cases differed before each change.
+- Display and the HTML decoder each passed two independent reviews, which fuzzed them against the real C# code
+  (HTML decoding over 2.8 million inputs; layout, merging and description text over 140,000; local days over 1.6
+  million days).
 - `cargo deny check advisories`: ok.
 
 Not run yet: the Linux job, which runs `cargo test -p dayflower-core` when this work reaches a pull request or the
