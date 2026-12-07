@@ -68,7 +68,7 @@ pub fn plan<'a, 'd>(
             continue;
         }
 
-        // None past jiff's last moment, an error only once a reminder carries it.
+        // None past jiff's last moment: an error once the occurrence has a reminder to plan.
         let start = starts_at(&primary.start, zone);
         let end = starts_at(&primary.end, zone);
         let occurrence_key = occurrence_key(occurrence);

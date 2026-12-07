@@ -225,8 +225,17 @@ fn past_jiff(case: &Value, want: &Value) -> bool {
     }
     let mut found = Vec::new();
     times(want, &mut found);
+    // Only instants: a wall-clock time in a zone never reads as one.
     for entry in list(&case["offsets"]) {
-        found.extend(entry.as_str().unwrap().split(' ').nth(1).map(str::to_owned));
+        found.extend(
+            entry
+                .as_str()
+                .unwrap()
+                .split(' ')
+                .nth(1)
+                .filter(|when| when.ends_with('Z'))
+                .map(str::to_owned),
+        );
     }
     found
         .iter()
