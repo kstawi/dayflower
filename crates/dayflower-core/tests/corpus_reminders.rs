@@ -94,8 +94,18 @@ const DECIDED_PLAN_COUNT: usize = 5;
 const DECIDED_DUE: &[Decided] = &[];
 const DECIDED_DUE_COUNT: usize = 0;
 
-const DECIDED_INVITATIONS: &[Decided] = &[];
-const DECIDED_INVITATIONS_COUNT: usize = 0;
+const DECIDED_INVITATIONS: &[Decided] = &[
+    // C# finds the series open through its occurrence at 23:00 UTC on 30 December 9999, after jiff's last moment, so
+    // Rust can't see it: not open, nothing announced (docs/RUST-PORT.md, section 8, 2026-12-07; the same limit as
+    // recurrence's "limit: a rule running past the last representable date").
+    Decided {
+        case: "year: the only occurrence ahead is past jiff's last moment",
+        why: Why::PastJiff,
+        csharp: r#"{"keys":["google:1|me@example.com|yearly"],"open":["true"],"steps":[{"announced":[0],"error":null,"known":["google:1|me@example.com|yearly"],"seeded":["google:1"]}]}"#,
+        rust: r#"{"keys":["google:1|me@example.com|yearly"],"open":["false"],"steps":[{"announced":[],"error":null,"known":[],"seeded":["google:1"]}]}"#,
+    },
+];
+const DECIDED_INVITATIONS_COUNT: usize = 1;
 
 /// Zones whose offsets jiff and Windows' data may give differently from 2020 on (docs/RUST-PORT.md, section 8).
 const BEHIND_IN_WINDOWS: [&str; 9] = [
@@ -206,8 +216,9 @@ fn zone_data_differs(case: &Value) -> bool {
     differs
 }
 
-/// Whether C#'s output, or an instant C# placed in a zone (such as an all-day start, from the case's offsets), is after
-/// jiff's last moment (22:00 UTC on 30 December 9999), so jiff can't read it.
+/// Whether what C# relied on is after jiff's last moment (22:00 UTC on 30 December 9999), so jiff can't read it: for an
+/// invitation check, the first occurrence ahead C# found for a series (the case's `ahead`); otherwise a time in C#'s
+/// output, or an instant C# placed in a zone (such as an all-day start, from the case's offsets).
 fn past_jiff(case: &Value, want: &Value) -> bool {
     fn times(value: &Value, found: &mut Vec<String>) {
         match value {
@@ -218,6 +229,10 @@ fn past_jiff(case: &Value, want: &Value) -> bool {
         }
     }
     let mut found = Vec::new();
+    if case["ahead"].is_array() {
+        times(&case["ahead"], &mut found);
+        return found.iter().any(|t| unreadable_in_9999(t));
+    }
     times(want, &mut found);
     // Only instants: a wall-clock time in a zone never reads as one.
     for entry in list(&case["offsets"]) {
@@ -231,9 +246,12 @@ fn past_jiff(case: &Value, want: &Value) -> bool {
                 .map(str::to_owned),
         );
     }
-    found
-        .iter()
-        .any(|t| t.starts_with("9999-12-3") && t.len() > 10 && t.parse::<Timestamp>().is_err())
+    found.iter().any(|t| unreadable_in_9999(t))
+}
+
+/// A moment on 30 or 31 December 9999 that jiff can't read, being after its last moment.
+fn unreadable_in_9999(time: &str) -> bool {
+    time.starts_with("9999-12-3") && time.len() > 10 && time.parse::<Timestamp>().is_err()
 }
 
 /// Compares every case's C# output with Rust's, letting only `decided` cases differ, and checks that the file has
@@ -271,7 +289,7 @@ fn compare(
                 ),
                 Why::PastJiff => assert!(
                     past_jiff(case, &want),
-                    "{name}: decided as past jiff's last moment, but C# gives no time after it"
+                    "{name}: decided as past jiff's last moment, but nothing C# relied on is after it"
                 ),
             }
             want = serde_json::from_str(decision.rust).unwrap();
@@ -575,7 +593,7 @@ fn every_due_matches_csharp() {
 fn every_invitation_check_matches_csharp() {
     compare(
         "reminders-invitations",
-        45,
+        46,
         DECIDED_INVITATIONS,
         DECIDED_INVITATIONS_COUNT,
         |case| {
