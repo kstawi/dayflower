@@ -45,8 +45,9 @@ internal static partial class Corpus
         string? Error = null, IReadOnlyList<string>? Offsets = null);
 
     /// <summary>
-    /// SeriesSplit for one occurrence: EndBefore, then OccurrencesBefore of the series (when <c>Start</c> is given)
-    /// or the <c>Given</c> count, then ContinueAfter with that count. <c>Error</c> names the call that threw.
+    /// SeriesSplit for one occurrence, in the order the app calls it: OccurrencesBefore of the series (when
+    /// <c>Start</c> is given) or the <c>Given</c> count, then ContinueAfter with that count, then EndBefore.
+    /// <c>Error</c> names the call that threw; the calls after it aren't made.
     /// </summary>
     private sealed record EditingSplitCase(
         string Name, IReadOnlyList<string> Recurrence, string OccurrenceStart, string? TimeZone, string? Start = null,
@@ -559,6 +560,8 @@ internal static partial class Corpus
         AddIn(null, "range: an all-day series on .NET's first day, counted", "0001-01-01", "0001-01-02", "0001-01-05", "RRULE:FREQ=DAILY");
         AddIn(null, "range: an all-day series on .NET's second day, counted", "0001-01-02", "0001-01-03", "0001-01-05", "RRULE:FREQ=DAILY");
         AddIn(null, "range: an all-day series on .NET's third day, counted", "0001-01-03", "0001-01-04", "0001-01-05", "RRULE:FREQ=DAILY");
+        AddIn(null, "range: an all-day occurrence on .NET's first day, before its series", "0001-01-05", "0001-01-06", "0001-01-01",
+              "RRULE:FREQ=DAILY", "RDATE;VALUE=DATE:00010101");
         return cases;
     }
 
@@ -569,15 +572,6 @@ internal static partial class Corpus
         {
             Offsets = EditingOffsets(input.TimeZone, input.Start is null ? null : Time(input.Start, input.TimeZone).DateTime, occurrence.DateTime),
         };
-        try
-        {
-            result = result with { EndBefore = SeriesSplit.EndBefore(input.Recurrence, occurrence) };
-        }
-        catch (Exception ex)
-        {
-            return result with { Error = $"EndBefore: {ex.GetType().Name}" };
-        }
-
         int count;
         if (input.Start is { } start)
         {
@@ -607,11 +601,20 @@ internal static partial class Corpus
 
         try
         {
-            return result with { ContinueAfter = SeriesSplit.ContinueAfter(input.Recurrence, count) };
+            result = result with { ContinueAfter = SeriesSplit.ContinueAfter(input.Recurrence, count) };
         }
         catch (Exception ex)
         {
             return result with { Error = $"ContinueAfter: {ex.GetType().Name}" };
+        }
+
+        try
+        {
+            return result with { EndBefore = SeriesSplit.EndBefore(input.Recurrence, occurrence) };
+        }
+        catch (Exception ex)
+        {
+            return result with { Error = $"EndBefore: {ex.GetType().Name}" };
         }
     }
 

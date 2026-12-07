@@ -629,9 +629,6 @@
       "time_zone": "Europe/Warsaw",
       "start": "2026-11-02T09:00:00+01:00",
       "end": "2026-11-02T09:15:00+01:00",
-      "end_before": [
-        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
-      ],
       "error": "OccurrencesBefore: ArgumentOutOfRangeException",
       "offsets": [
         "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
@@ -646,9 +643,6 @@
       "occurrence_start": "2026-11-06T09:00:00+01:00",
       "time_zone": "Europe/Warsaw",
       "given": 3,
-      "end_before": [
-        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
-      ],
       "error": "ContinueAfter: FormatException",
       "offsets": [
         "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
@@ -662,9 +656,6 @@
       "occurrence_start": "2026-11-06T09:00:00+01:00",
       "time_zone": "Europe/Warsaw",
       "given": 3,
-      "end_before": [
-        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
-      ],
       "error": "ContinueAfter: OverflowException",
       "offsets": [
         "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
@@ -752,6 +743,9 @@
       ],
       "occurrence_start": "0001-01-01",
       "given": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
       "error": "EndBefore: ArgumentOutOfRangeException"
     },
     {
@@ -761,6 +755,9 @@
       ],
       "occurrence_start": "0001-01-01T00:00:00Z",
       "given": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
       "error": "EndBefore: ArgumentOutOfRangeException"
     },
     {
@@ -770,6 +767,9 @@
       ],
       "occurrence_start": "0001-01-01T00:00:00.5Z",
       "given": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
       "error": "EndBefore: ArgumentOutOfRangeException"
     },
     {
@@ -794,9 +794,6 @@
       "occurrence_start": "0001-01-05T10:00:00Z",
       "start": "0001-01-01T10:00:00Z",
       "end": "0001-01-01T11:00:00Z",
-      "end_before": [
-        "RRULE:FREQ=DAILY;UNTIL=00010105T095959Z"
-      ],
       "error": "OccurrencesBefore: ArgumentOutOfRangeException"
     },
     {
@@ -823,9 +820,6 @@
       "occurrence_start": "0001-01-05",
       "start": "0001-01-01",
       "end": "0001-01-02",
-      "end_before": [
-        "RRULE:FREQ=DAILY;UNTIL=00010104"
-      ],
       "error": "OccurrencesBefore: ArgumentOutOfRangeException"
     },
     {
@@ -836,9 +830,6 @@
       "occurrence_start": "0001-01-05",
       "start": "0001-01-02",
       "end": "0001-01-03",
-      "end_before": [
-        "RRULE:FREQ=DAILY;UNTIL=00010104"
-      ],
       "error": "OccurrencesBefore: ArgumentOutOfRangeException"
     },
     {
@@ -849,9 +840,17 @@
       "occurrence_start": "0001-01-05",
       "start": "0001-01-03",
       "end": "0001-01-04",
-      "end_before": [
-        "RRULE:FREQ=DAILY;UNTIL=00010104"
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day occurrence on .NET's first day, before its series",
+      "recurrence": [
+        "RRULE:FREQ=DAILY",
+        "RDATE;VALUE=DATE:00010101"
       ],
+      "occurrence_start": "0001-01-01",
+      "start": "0001-01-05",
+      "end": "0001-01-06",
       "error": "OccurrencesBefore: ArgumentOutOfRangeException"
     }
   ]
