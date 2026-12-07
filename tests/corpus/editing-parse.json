@@ -165,7 +165,8 @@
       "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
-        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00"
+        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
       ]
     },
     {
@@ -1039,7 +1040,8 @@
       },
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261218T225959Z",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
       ]
     },
     {
@@ -1056,7 +1058,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261218T225959Z",
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
-        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00"
+        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
       ]
     },
     {
@@ -1073,7 +1076,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261219T225959Z",
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
-        "Europe/Warsaw 2026-12-18T23:30:00Z +01:00"
+        "Europe/Warsaw 2026-12-18T23:30:00Z +01:00",
+        "Europe/Warsaw 2026-12-19T23:59:59 +01:00"
       ]
     },
     {
@@ -1090,7 +1094,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261219T225959Z",
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
-        "Europe/Warsaw 2026-12-18T23:30:00Z +01:00"
+        "Europe/Warsaw 2026-12-18T23:30:00Z +01:00",
+        "Europe/Warsaw 2026-12-19T23:59:59 +01:00"
       ]
     },
     {
@@ -1107,7 +1112,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261218T225959Z",
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
-        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00"
+        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
       ]
     },
     {
@@ -1124,7 +1130,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=20260702T215959Z",
       "offsets": [
         "Europe/Warsaw 2026-06-05T08:00:00Z +02:00",
-        "Europe/Warsaw 2026-07-01T22:30:00Z +02:00"
+        "Europe/Warsaw 2026-07-01T22:30:00Z +02:00",
+        "Europe/Warsaw 2026-07-02T23:59:59 +02:00"
       ]
     },
     {
@@ -1241,7 +1248,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=99991231T225959Z",
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
-        "Europe/Warsaw 9999-12-31T23:59:59Z +01:00"
+        "Europe/Warsaw 9999-12-31T23:59:59Z +01:00",
+        "Europe/Warsaw 9999-12-31T23:59:59 +01:00"
       ]
     },
     {
@@ -1258,7 +1266,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=99991230T225959Z",
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
-        "Europe/Warsaw 9999-12-30T21:59:59Z +01:00"
+        "Europe/Warsaw 9999-12-30T21:59:59Z +01:00",
+        "Europe/Warsaw 9999-12-30T23:59:59 +01:00"
       ]
     },
     {
@@ -1287,7 +1296,8 @@
       "rewritten": "RRULE:FREQ=DAILY;UNTIL=00010102T045959Z",
       "offsets": [
         "America/New_York 2026-11-06T14:00:00Z -05:00",
-        "America/New_York 0001-01-01T00:00:00Z -05:00"
+        "America/New_York 0001-01-01T00:00:00Z -05:00",
+        "America/New_York 0001-01-01T23:59:59 -05:00"
       ]
     },
     {

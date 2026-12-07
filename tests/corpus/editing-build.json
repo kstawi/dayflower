@@ -109,6 +109,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00",
         "Europe/Warsaw 2026-12-18T22:59:59Z +01:00"
       ]
     },
@@ -152,6 +153,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T23:59:59 +02:00",
         "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
@@ -484,6 +486,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-07-03T08:00:00Z +02:00",
+        "Europe/Warsaw 2026-07-17T23:59:59 +02:00",
         "Europe/Warsaw 2026-07-17T21:59:59Z +02:00"
       ]
     },
@@ -508,6 +511,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-03-28T23:59:59 +02:00",
         "Europe/Warsaw 2027-03-28T21:59:59Z +02:00"
       ]
     },
@@ -532,6 +536,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-10-02T08:00:00Z +02:00",
+        "Europe/Warsaw 2026-10-25T23:59:59 +01:00",
         "Europe/Warsaw 2026-10-25T22:59:59Z +01:00"
       ]
     },
@@ -556,6 +561,7 @@
       },
       "offsets": [
         "America/New_York 2026-11-06T14:00:00Z -05:00",
+        "America/New_York 2026-12-18T23:59:59 -05:00",
         "America/New_York 2026-12-19T04:59:59Z -05:00"
       ]
     },
@@ -580,6 +586,7 @@
       },
       "offsets": [
         "Asia/Kolkata 2026-11-06T03:30:00Z +05:30",
+        "Asia/Kolkata 2026-12-18T23:59:59 +05:30",
         "Asia/Kolkata 2026-12-18T18:29:59Z +05:30"
       ]
     },
@@ -602,6 +609,7 @@
       },
       "offsets": [
         "America/Santiago 2027-03-05T13:00:00Z -03:00",
+        "America/Santiago 2027-04-03T23:59:59 -04:00",
         "America/Santiago 2027-04-04T03:59:59Z -04:00"
       ]
     },
@@ -626,6 +634,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00",
         "Europe/Warsaw 2026-12-18T22:59:59Z +01:00"
       ]
     },
@@ -725,6 +734,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 9999-12-31T23:59:59 +01:00",
         "Europe/Warsaw 9999-12-31T22:59:59Z +01:00"
       ]
     },
@@ -747,6 +757,7 @@
       },
       "offsets": [
         "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 9999-12-30T23:59:59 +01:00",
         "Europe/Warsaw 9999-12-30T22:59:59Z +01:00"
       ]
     },
@@ -769,6 +780,7 @@
       },
       "offsets": [
         "America/New_York 2026-11-06T14:00:00Z -05:00",
+        "America/New_York 9999-12-31T23:59:59 -05:00",
         "America/New_York 9999-12-31T23:59:59Z -05:00"
       ]
     },
@@ -869,6 +881,7 @@
       },
       "offsets": [
         "Europe/Warsaw 1975-06-06T08:00:00Z +02:00",
+        "Europe/Warsaw 1975-06-27T23:59:59 +02:00",
         "Europe/Warsaw 1975-06-27T21:59:59Z +02:00"
       ]
     },
@@ -891,6 +904,7 @@
       },
       "offsets": [
         "Pacific/Apia 2011-12-01T20:00:00Z -10:00",
+        "Pacific/Apia 2011-12-30T23:59:59 -10:00",
         "Pacific/Apia 2011-12-31T09:59:59Z -10:00"
       ]
     },
@@ -913,6 +927,7 @@
       },
       "offsets": [
         "Asia/Almaty 2024-02-01T04:00:00Z +06:00",
+        "Asia/Almaty 2024-02-29T23:59:59 +06:00",
         "Asia/Almaty 2024-02-29T17:59:59Z +06:00"
       ]
     },
@@ -935,6 +950,7 @@
       },
       "offsets": [
         "Asia/Almaty 2024-02-01T04:00:00Z +06:00",
+        "Asia/Almaty 2024-03-01T23:59:59 +06:00",
         "Asia/Almaty 2024-03-01T17:59:59Z +06:00"
       ]
     }

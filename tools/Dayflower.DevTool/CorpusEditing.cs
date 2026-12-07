@@ -13,11 +13,12 @@ using Dayflower.Core.Model;
 /// EventTarget).
 /// </summary>
 /// <remarks>
-/// A case that turns on a time zone lists in <c>Offsets</c> each instant the C# code placed in that zone, with the UTC
-/// offset .NET's zone data (Windows') gave it there, as "zone instant offset". The Rust port takes zone rules from
-/// IANA's data instead (decided by the project owner on 2026-12-07), so its test lets a case differ only where jiff
-/// gives one of those instants another offset. Descriptions use the display languages of date-names.json, whose
-/// names the Rust test reads.
+/// A case that turns on a time zone lists in <c>Offsets</c> what the C# code converted in that zone and the UTC offset
+/// .NET's zone data (Windows') gave it: "zone instant offset" for an instant it read in the zone (the instant ends in
+/// Z), "zone local-time offset" for a wall-clock time it placed in the zone. The Rust port takes zone rules from IANA's
+/// data instead (decided by the project owner on 2026-12-07), so its test lets a case differ only where jiff gives one
+/// of those another offset. Descriptions use the display languages of date-names.json, whose names the Rust test
+/// reads.
 /// </remarks>
 internal static partial class Corpus
 {
@@ -91,15 +92,31 @@ internal static partial class Corpus
         {
             var time = Time(start, zone);
             var input = new EditingParseCase(name, line, start, zone, Offsets: EditingOffsets(zone, time.DateTime, EditingUntilInstant(line)));
+            RecurrenceRule? rule;
             try
             {
-                var rule = RecurrenceRule.Parse(line, time);
-                cases.Add(rule is null ? input : input with { Rule = EditingRuleOf(rule), Rewritten = EditingRewrite(rule, time) });
+                rule = RecurrenceRule.Parse(line, time);
             }
             catch (Exception ex)
             {
                 cases.Add(input with { Error = ex.GetType().Name });
+                return;
             }
+
+            if (rule is null)
+            {
+                cases.Add(input);
+                return;
+            }
+
+            string rewritten = EditingRewrite(rule, time);
+            cases.Add(input with
+            {
+                Rule = EditingRuleOf(rule),
+                Rewritten = rewritten,
+                Offsets = EditingOffsetsUsed(zone, z => EditingInstants(z, time.DateTime, EditingUntilInstant(line))
+                    .Concat(EditingUntilWritten(z, rewritten, rule.Until))),
+            });
         }
 
         // The C# tests' own cases (RecurrenceRuleTests).
@@ -250,7 +267,9 @@ internal static partial class Corpus
                 {
                     Line = rrule,
                     ReadBack = back is null ? null : EditingRuleOf(back),
-                    Offsets = EditingOffsetsUsed(zone, z => EditingInstants(z, time.DateTime).Concat(EditingUntilWritten(z, rrule, rule.Until))),
+                    Offsets = EditingOffsetsUsed(zone, z => EditingInstants(z, time.DateTime)
+                        .Concat(EditingUntilWritten(z, rrule, rule.Until))
+                        .Concat(EditingInstants(z, EditingUntilInstant(rrule)))),
                 });
             }
             catch (Exception ex)
@@ -327,14 +346,15 @@ internal static partial class Corpus
     }
 
     /// <summary>
-    /// The UNTIL instant written for a timed start, with the offset .NET used for 23:59:59 that day (taken from the
-    /// local time, as ConvertTimeToUtc does, so a result kept at .NET's last second still shows the zone's offset).
+    /// 23:59:59 on the UNTIL day, when ToRRule wrote it as a time in UTC, with the offset .NET placed it at (as
+    /// ConvertTimeToUtc does, so a result kept at .NET's last second still shows the zone's offset).
     /// </summary>
-    private static IEnumerable<(DateTimeOffset Instant, TimeSpan Offset)> EditingUntilWritten(TimeZoneInfo zone, string rrule, DateOnly? until)
+    private static IEnumerable<(string When, TimeSpan Offset)> EditingUntilWritten(TimeZoneInfo zone, string rrule, DateOnly? until)
     {
-        if (until is { } day && EditingUntilInstant(rrule) is { } utc)
+        if (until is { } day && EditingUntilInstant(rrule) is not null)
         {
-            yield return (utc, zone.GetUtcOffset(day.ToDateTime(new TimeOnly(23, 59, 59))));
+            var endOfDay = day.ToDateTime(new TimeOnly(23, 59, 59));
+            yield return (EditingLocalText(endOfDay), zone.GetUtcOffset(endOfDay));
         }
     }
 
@@ -731,22 +751,30 @@ internal static partial class Corpus
             : null;
 
     /// <summary>A timed result's instant, with the offset .NET wrote it in.</summary>
-    private static IEnumerable<(DateTimeOffset Instant, TimeSpan Offset)> EditingOffsetOf(EventTime time)
+    /// <summary>A timed result's wall-clock time, with the offset .NET placed it at.</summary>
+    private static IEnumerable<(string When, TimeSpan Offset)> EditingOffsetOf(EventTime time)
     {
         if (time.DateTime is { } moment)
         {
-            yield return (moment, moment.Offset);
+            yield return (EditingLocalText(moment.DateTime), moment.Offset);
         }
     }
 
-    private static IEnumerable<(DateTimeOffset Instant, TimeSpan Offset)> EditingInstants(TimeZoneInfo zone, params DateTimeOffset?[] instants) =>
-        instants.OfType<DateTimeOffset>().Select(i => (i, zone.GetUtcOffset(i)));
+    /// <summary>Instants read in the zone, with the offset .NET gave each.</summary>
+    private static IEnumerable<(string When, TimeSpan Offset)> EditingInstants(TimeZoneInfo zone, params DateTimeOffset?[] instants) =>
+        instants.OfType<DateTimeOffset>()
+            .Select(i => (i.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture), zone.GetUtcOffset(i)));
+
+    private static string EditingLocalText(DateTime local) => local.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture);
 
     private static List<string>? EditingOffsets(string? zoneId, params DateTimeOffset?[] instants) =>
         EditingOffsetsUsed(zoneId, zone => EditingInstants(zone, instants));
 
-    /// <summary>"Europe/Warsaw 2026-11-06T09:00:00Z +01:00" for each instant; null without a zone .NET knows.</summary>
-    private static List<string>? EditingOffsetsUsed(string? zoneId, Func<TimeZoneInfo, IEnumerable<(DateTimeOffset Instant, TimeSpan Offset)>> used)
+    /// <summary>
+    /// "Europe/Warsaw 2026-11-06T09:00:00Z +01:00" for an instant, "Europe/Warsaw 2026-11-06T10:00:00 +01:00" for a
+    /// wall-clock time; null without a zone .NET knows.
+    /// </summary>
+    private static List<string>? EditingOffsetsUsed(string? zoneId, Func<TimeZoneInfo, IEnumerable<(string When, TimeSpan Offset)>> used)
     {
         TimeZoneInfo zone;
         try
@@ -759,7 +787,7 @@ internal static partial class Corpus
         }
 
         var list = used(zone)
-            .Select(u => string.Join(' ', zoneId, u.Instant.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture),
+            .Select(u => string.Join(' ', zoneId, u.When,
                                      (u.Offset < TimeSpan.Zero ? "-" : "+") + u.Offset.Duration().ToString("hh\\:mm", CultureInfo.InvariantCulture)))
             .Distinct()
             .ToList();

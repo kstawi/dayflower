@@ -15,7 +15,7 @@
         "Europe/Warsaw 2026-10-19T07:00:00Z +02:00",
         "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-16T10:30:00Z +01:00",
-        "Europe/Warsaw 2026-10-19T09:30:00Z +02:00"
+        "Europe/Warsaw 2026-10-19T11:30:00 +02:00"
       ]
     },
     {
@@ -33,7 +33,7 @@
         "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-17T08:00:00Z +01:00",
-        "Europe/Warsaw 2026-11-03T08:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-03T09:00:00 +01:00"
       ]
     },
     {
@@ -61,7 +61,7 @@
         "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-15T08:00:00Z +01:00",
-        "Europe/Warsaw 2026-11-01T08:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-01T09:00:00 +01:00"
       ]
     },
     {
@@ -79,7 +79,7 @@
         "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-23T08:00:00Z +01:00",
-        "Europe/Warsaw 2026-11-09T08:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-09T09:00:00 +01:00"
       ]
     },
     {
@@ -97,7 +97,7 @@
         "Europe/Warsaw 2027-01-31T08:00:00Z +01:00",
         "Europe/Warsaw 2027-03-31T07:00:00Z +02:00",
         "Europe/Warsaw 2027-04-01T07:00:00Z +02:00",
-        "Europe/Warsaw 2027-02-01T08:00:00Z +01:00"
+        "Europe/Warsaw 2027-02-01T09:00:00 +01:00"
       ]
     },
     {
@@ -135,7 +135,7 @@
         "Europe/Warsaw 2026-03-29T07:00:00Z +02:00",
         "Europe/Warsaw 2026-04-12T07:00:00Z +02:00",
         "Europe/Warsaw 2026-04-12T00:30:00Z +02:00",
-        "Europe/Warsaw 2026-03-29T01:30:00Z +02:00"
+        "Europe/Warsaw 2026-03-29T03:30:00 +02:00"
       ]
     },
     {
@@ -153,7 +153,7 @@
         "Europe/Warsaw 2026-10-25T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-08T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-08T01:30:00Z +01:00",
-        "Europe/Warsaw 2026-10-25T01:30:00Z +01:00"
+        "Europe/Warsaw 2026-10-25T02:30:00 +01:00"
       ]
     },
     {
@@ -171,7 +171,7 @@
         "Australia/Lord_Howe 2026-10-03T22:00:00Z +11:00",
         "Australia/Lord_Howe 2026-10-10T22:00:00Z +11:00",
         "Australia/Lord_Howe 2026-10-10T15:15:00Z +11:00",
-        "Australia/Lord_Howe 2026-10-03T16:15:00Z +11:00"
+        "Australia/Lord_Howe 2026-10-04T03:15:00 +11:00"
       ]
     },
     {
@@ -189,7 +189,7 @@
         "Europe/Warsaw 2026-10-24T21:00:00Z +02:00",
         "Europe/Warsaw 2026-11-07T22:00:00Z +01:00",
         "Europe/Warsaw 2026-11-07T21:00:00Z +01:00",
-        "Europe/Warsaw 2026-10-24T20:00:00Z +02:00"
+        "Europe/Warsaw 2026-10-24T22:00:00 +02:00"
       ]
     },
     {
@@ -207,7 +207,7 @@
         "America/New_York 2026-11-02T08:00:00Z -05:00",
         "America/New_York 2026-11-16T08:00:00Z -05:00",
         "America/New_York 2026-11-16T14:00:00Z -05:00",
-        "America/New_York 2026-11-02T14:00:00Z -05:00"
+        "America/New_York 2026-11-02T09:00:00 -05:00"
       ]
     },
     {
@@ -257,7 +257,7 @@
         "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
         "Europe/Warsaw 2026-11-16T10:30:00Z +01:00",
-        "Europe/Warsaw 2026-11-02T10:30:00Z +01:00"
+        "Europe/Warsaw 2026-11-02T11:30:00 +01:00"
       ]
     },
     {
@@ -287,7 +287,7 @@
       "end": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]",
       "offsets": [
         "Europe/Warsaw 2026-11-17T08:00:00Z +01:00",
-        "Europe/Warsaw 2026-11-03T08:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-03T09:00:00 +01:00"
       ]
     },
     {
@@ -305,7 +305,7 @@
         "Europe/Warsaw 2026-11-02T22:30:00Z +01:00",
         "Europe/Warsaw 2026-11-16T22:30:00Z +01:00",
         "Europe/Warsaw 2026-11-16T23:30:00Z +01:00",
-        "Europe/Warsaw 2026-11-02T23:30:00Z +01:00"
+        "Europe/Warsaw 2026-11-03T00:30:00 +01:00"
       ]
     },
     {
@@ -343,7 +343,8 @@
       "offsets": [
         "Europe/Warsaw 1975-06-02T08:00:00Z +02:00",
         "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
-        "Europe/Warsaw 2026-11-16T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-16T09:00:00Z +01:00",
+        "Europe/Warsaw 1975-06-02T10:00:00 +02:00"
       ]
     }
   ]
