@@ -190,6 +190,12 @@ Bugs and improvements found during the port, fixed after parity.
   throws `ArgumentOutOfRangeException` for a view outside that range, reachable with Next. The app's handler logs it;
   what the app does next wasn't checked. The Rust formatter returns an error; what the Rust app shows is open question
   4 in section 6.
+- **Headings that may read wrong, kept for parity (found in step 2, 2026-12-07).** `PeriodTitleFormatter` puts the day
+  before the month only when the regional short date pattern's first `d` comes before its first `M`, so a Swedish
+  `yyyy-MM-dd` format gives "Friday, November 6, 2026", and a custom format starting with the weekday (`ddd`) counts
+  as day first. It judges whether a week spans two months on the Gregorian dates, so in Saudi Arabic a week can read
+  "جمادى الأولى – جمادى الأولى 1448". The Rust port does the same (`crates/dayflower-core/PORTING.md`, "Quirks
+  kept").
 - **Shortcut in the Rust recurrence (step 2, 2026-12-07).** A rule repeating hourly or more often that also has a BY
   part (such as BYHOUR) steps through clock readings, so with an INTERVAL above 1 its steps after a clock change are a
   clock interval apart, not a real one. Ical.Net's own output for that case wasn't recorded. Fix it if a real

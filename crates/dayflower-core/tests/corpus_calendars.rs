@@ -154,3 +154,26 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
         differences[..differences.len().min(20)].join("\n")
     );
 }
+
+/// Persian dates .NET's `PersianCalendar` gave for these days (printed on 2026-12-07), checked apart from the leap-year
+/// table that the test above builds its expectations from.
+#[test]
+fn persian_dates_match_dotnet_spot_checks() {
+    let rows = [
+        ("9999-12-31", 9378, 10, 13),
+        ("2026-11-06", 1405, 8, 15),
+        ("1000-01-01", 378, 10, 11),
+        ("5000-06-15", 4379, 3, 25),
+    ];
+    for (gregorian, year, month, day_of_month) in rows {
+        assert_eq!(
+            CalendarSystem::Persian.date(day(gregorian)),
+            Ok(CalendarDate {
+                year,
+                month,
+                day: day_of_month
+            }),
+            "{gregorian}"
+        );
+    }
+}

@@ -42,8 +42,8 @@ and month from another (the regional format). Rust takes the same data as plain 
 calendar they belong to) and the short date pattern. Where they come from in the Rust app is open question 3 in the
 plan's section 6. The heading writes dates in the language's own calendar, as C# does (decided 2026-12-07): .NET
 cultures default to the Thai Buddhist, Umm al-Qura or Persian calendar for Thai, Saudi Arabic, and Persian with a few
-others. `calendar/systems.rs` holds the Persian leap years and the Umm al-Qura month lengths as .NET has them; no
-arithmetic rule gives .NET's Persian leap years across its whole range.
+others. `calendar/systems.rs` holds the Persian leap years and the Umm al-Qura month lengths as .NET has them; the common
+33-year arithmetic rule differs from .NET's Persian leap years in 2,738 of the 9,378 years.
 
 ## Golden files
 
@@ -78,7 +78,9 @@ table.
 | `CalendarPeriodTests`: all 15 cases (9 tests, two of them `[Theory]`s of 4 rows) | `calendar_period.rs` (9 tests) |
 | `PeriodTitleFormatterTests`: all 6 | `period_title_formatter.rs`, with the English names written out |
 
-Rust only: `time_range_edges.rs` (2 tests), for the end of jiff's range below.
+Rust only: `time_range_edges.rs` (2 tests), for the end of jiff's range below, and
+`corpus_calendars.rs::persian_dates_match_dotnet_spot_checks`, four Persian dates .NET printed. The recorder also
+checks that each Persian year starts where the leap years before it put it.
 
 ## Decided differences
 
@@ -120,7 +122,8 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
 - Shortcut: EXRULE starts are kept up to the end of the range with no cap, so a SECONDLY EXRULE over a long range is
   slow.
 - `tests/corpus_recurrence.rs` takes about 9 seconds in a debug build, almost all of it the "every minute since years
-  before the range" case, and `tests/corpus_calendars.rs` about 8, most of it walking Persian years one by one.
+  before the range" case, and `tests/corpus_calendars.rs` about 8 to 14, most of it walking Persian years one by
+  one.
 
 ## Verification
 
@@ -128,8 +131,9 @@ Run on 2026-12-07, Windows x64:
 
 - The Windows job's commands from `.github/workflows/rust.yml`: `cargo fmt --all --check`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In
-  `dayflower-core`, 43 tests pass (35 ported, covering 41 C# cases; 6 golden-file tests; 2 Rust only); the golden-file
-  tests report the counts in the table above.
+  `dayflower-core`, 44 tests pass (35 ported, covering 41 C# cases; 6 golden-file tests; 3 Rust only, one of them
+  Persian dates .NET printed, checked apart from the leap-year table); the golden-file tests report the counts in the
+  table above.
 - Each golden-file test was seen failing on deliberate breaks. Recurrence: nine, of `recurrence.rs` and of the
   hand-written `DECIDED` lists, each caught by the cases it should be. Resolve: without the final sort, 4 of 11
   differ. Casing: without the rule that a non-ASCII letter never matches an ASCII one, 2 of 21 differ. Periods: a
