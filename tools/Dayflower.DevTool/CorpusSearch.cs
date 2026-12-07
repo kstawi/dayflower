@@ -425,6 +425,16 @@ internal static partial class Corpus
         AddAt("range: an event in the year 1", "0001-01-02T00:00:00+00:00", "review",
             Utc("first", "0001-01-01T10:00:00+00:00", "0001-01-01T11:00:00+00:00"));
 
+        // DateTimeOffset checks the time on now's own clock as well as in UTC, so an offset reaches the ends sooner.
+        AddAt("range: now 5 hours ahead of UTC, 60 days ahead runs past 9999 on its clock", "9999-11-02T01:00:00+05:00", "review",
+            Utc("weekly", "9999-10-04T10:00:00+00:00", "9999-10-04T11:00:00+00:00", "RRULE:FREQ=WEEKLY"));
+        AddAt("range: the same moment in UTC, 60 days ahead stays in 9999", "9999-11-01T20:00:00+00:00", "review",
+            Utc("weekly", "9999-10-04T10:00:00+00:00", "9999-10-04T11:00:00+00:00", "RRULE:FREQ=WEEKLY"));
+        AddAt("range: now 5 hours behind UTC, 60 days back runs before the year 1 on its clock", "0001-03-01T22:00:00-05:00", "review",
+            Utc("ended", "0001-01-05T10:00:00+00:00", "0001-01-05T11:00:00+00:00", "RRULE:FREQ=WEEKLY;COUNT=2"));
+        AddAt("range: the same moment in UTC, 60 days back stays in the year 1", "0001-03-02T03:00:00+00:00", "review",
+            Utc("ended", "0001-01-05T10:00:00+00:00", "0001-01-05T11:00:00+00:00", "RRULE:FREQ=WEEKLY;COUNT=2"));
+
         return cases;
     }
 

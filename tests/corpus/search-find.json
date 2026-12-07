@@ -3559,6 +3559,82 @@
       "results": [
         "google:1/primary/first | 0001-01-01T10:00:00+00:00 | 0001-01-01T11:00:00+00:00 | -"
       ]
+    },
+    {
+      "name": "range: now 5 hours ahead of UTC, 60 days ahead runs past 9999 on its clock",
+      "now": "9999-11-02T01:00:00+05:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "9999-10-04T10:00:00+00:00",
+          "end": "9999-10-04T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: the same moment in UTC, 60 days ahead stays in 9999",
+      "now": "9999-11-01T20:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "9999-10-04T10:00:00+00:00",
+          "end": "9999-10-04T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly | 9999-11-08T10:00:00+00:00 | 9999-11-08T11:00:00+00:00 | 9999-11-08T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: now 5 hours behind UTC, 60 days back runs before the year 1 on its clock",
+      "now": "0001-03-01T22:00:00-05:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "ended",
+          "start": "0001-01-05T10:00:00+00:00",
+          "end": "0001-01-05T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: the same moment in UTC, 60 days back stays in the year 1",
+      "now": "0001-03-02T03:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "ended",
+          "start": "0001-01-05T10:00:00+00:00",
+          "end": "0001-01-05T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/ended | 0001-01-12T10:00:00+00:00 | 0001-01-12T11:00:00+00:00 | 0001-01-12T10:00:00+00:00"
+      ]
     }
   ]
 }
