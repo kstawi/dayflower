@@ -32,9 +32,6 @@ const CHARACTERS: &str = concat!(
 /// The address `for_account` is asked for in every recorded link.
 const SOMEONE: &str = "someone@example.com";
 
-/// Links in a location or description wait for the HTML decoder.
-const TEXT_NOT_PORTED: bool = true;
-
 fn read(path: &str) -> Vec<Value> {
     let corpus: Value =
         serde_json::from_str(&std::fs::read_to_string(path).expect("the golden file is there"))
@@ -44,12 +41,6 @@ fn read(path: &str) -> Vec<Value> {
 
 fn text<'a>(value: &'a Value, field: &str) -> Option<&'a str> {
     value.get(field).and_then(Value::as_str)
-}
-
-fn has_text(case: &Value) -> bool {
-    ["location", "description"]
-        .iter()
-        .any(|field| text(case, field).is_some_and(|t| !t.trim().is_empty()))
 }
 
 fn event(case: &Value) -> CalendarEvent {
@@ -165,14 +156,21 @@ fn address_outcome(uri: &str) -> Option<String> {
     })
 }
 
-fn report(file: &str, compared: usize, skipped: usize, differences: &[String]) {
-    let skipped = if skipped == 0 {
-        String::new()
-    } else {
-        format!(" ({skipped} not ported yet)")
-    };
+/// The link in a description as "provider|address|path", as the character rows write it.
+fn text_outcome(description: &str) -> Option<String> {
+    meetings::find(&meeting_event(None, Some(description), None, None)).map(|link| {
+        format!(
+            "{:?}|{}|{}",
+            link.provider,
+            link.uri.as_str(),
+            link.uri.absolute_path()
+        )
+    })
+}
+
+fn report(file: &str, compared: usize, differences: &[String]) {
     eprintln!(
-        "{file}: {compared} cases compared, {} different{skipped}",
+        "{file}: {compared} cases compared, {} different",
         differences.len()
     );
     assert!(differences.is_empty(), "{}", differences.join("\n"));
@@ -187,21 +185,15 @@ fn links_found_in_events_match_csharp() {
         cases.len()
     );
 
-    let (mut compared, mut skipped, mut differences) = (0, 0, Vec::new());
+    let mut differences = Vec::new();
     for case in &cases {
         let name = text(case, "name").expect("a name");
-        if TEXT_NOT_PORTED && has_text(case) {
-            skipped += 1;
-            continue;
-        }
-
-        compared += 1;
         let rust = recorded(meetings::find(&event(case)).as_ref());
         if rust != case["link"] {
             differences.push(format!("{name}\n  C#:   {}\n  Rust: {rust}", case["link"]));
         }
     }
-    report("meetings-find", compared, skipped, &differences);
+    report("meetings-find", cases.len(), &differences);
 }
 
 #[test]
@@ -245,7 +237,7 @@ fn recognized_links_and_their_accounts_match_csharp() {
             }
         }
     }
-    report("meetings-recognize", cases.len(), 0, &differences);
+    report("meetings-recognize", cases.len(), &differences);
 }
 
 #[test]
@@ -265,10 +257,10 @@ fn addresses_read_as_dotnet_reads_them() {
             differences.push(format!("{uri:?}\n  C#:   {}\n  Rust: {rust}", case["link"]));
         }
     }
-    report("meetings-uri", cases.len(), 0, &differences);
+    report("meetings-uri", cases.len(), &differences);
 }
 
-/// The ASCII and percent-escape rows, the escaped-UTF-8 sweeps and the provider names.
+/// The provider names, the ASCII and percent-escape rows, the escaped-UTF-8 sweeps and the HTML entities.
 #[test]
 fn characters_in_addresses_read_as_dotnet_reads_them() {
     let rows = read(CHARACTERS);
@@ -313,6 +305,22 @@ fn characters_in_addresses_read_as_dotnet_reads_them() {
                 address_outcome(&uri),
             );
         }
+        let description = format!("Join https://meet.jit.si/a{c}b now");
+        check(
+            format!("{c:?} in a link in a description: {description:?}"),
+            text(row, "description"),
+            text_outcome(&description),
+        );
+    }
+
+    // HTML entities, and things like them, in a link in a description.
+    for row in rows.iter().filter(|row| row.get("text").is_some()) {
+        let entity = text(row, "text").expect("an entity");
+        check(
+            format!("{entity:?} in a link in a description"),
+            text(row, "description"),
+            text_outcome(&format!("Join https://meet.jit.si/a{entity}b now")),
+        );
     }
 
     // Percent escapes: only those that don't come back as written are listed.
@@ -411,7 +419,7 @@ fn characters_in_addresses_read_as_dotnet_reads_them() {
         }
     }
 
-    report("meetings-chars", compared, 0, &differences);
+    report("meetings-chars", compared, &differences);
 }
 
 /// Every code point in `https://a?b.example/` gives the host "a?b.example" in normalisation form C (the sweep's rule),
@@ -435,7 +443,35 @@ fn hosts_read_as_dotnet_reads_them() {
             ));
         }
     }
-    report("meetings-chars hosts", code_points.len(), 0, &differences);
+    report("meetings-chars hosts", code_points.len(), &differences);
+}
+
+/// Every code point in "Join https://meet.jit.si/a?b now" gives that link with its path escaped as UTF-8 (the sweep's
+/// rule), or what the "description" sweep lists: white space ends the link.
+#[test]
+fn text_around_links_read_as_dotnet_reads_it() {
+    let rows = read(CHARACTERS);
+    let runs = sweep_runs(&rows);
+    let mut differences = Vec::new();
+    let code_points = sampled_code_points(&runs);
+    for &c in &code_points {
+        let mut utf8 = [0; 4];
+        let escaped: String = c
+            .encode_utf8(&mut utf8)
+            .bytes()
+            .map(|byte| format!("%{byte:02X}"))
+            .collect();
+        let rule = format!("Jitsi|https://meet.jit.si/a{c}b|/a{escaped}b");
+        let csharp = recorded_outcome(&runs, "description", c).unwrap_or(&rule);
+        let rust = text_outcome(&format!("Join https://meet.jit.si/a{c}b now"));
+        if rust.as_deref().unwrap_or("none") != csharp {
+            let code = u32::from(c);
+            differences.push(format!(
+                "U+{code:04X}\n  C#:   {csharp:?}\n  Rust: {rust:?}"
+            ));
+        }
+    }
+    report("meetings-chars text", code_points.len(), &differences);
 }
 
 /// The sweeps' recorded runs: sweep, first and last code point, and outcome.

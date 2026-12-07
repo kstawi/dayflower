@@ -18,7 +18,7 @@ use regex::Regex;
 pub use uri::{InvalidUri, WebUri};
 
 use crate::model::CalendarEvent;
-use crate::text::to_lower_invariant;
+use crate::text::{html_decode, to_lower_invariant};
 
 /// The video meeting services Dayflower knows by name.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -155,12 +155,24 @@ pub fn recognize(url: &str) -> Option<MeetingLink> {
     classify(&uri).map(|provider| MeetingLink { provider, uri })
 }
 
-/// The first meeting link in a location or description, plain text or HTML.
-///
-/// Not ported yet: links in text need the HTML decoder (`crate::text::html_decode`), which the Display port brings.
-/// Until then no link is found in text.
-fn first_in(_text: Option<&str>) -> Option<MeetingLink> {
-    None
+/// The first meeting link in a location or description, plain text or HTML: each web address in it, in order, once
+/// HTML entities are decoded, with punctuation after it dropped.
+fn first_in(text: Option<&str>) -> Option<MeetingLink> {
+    // C#'s pattern is `https?://[^\s<>"']+` with IgnoreCase, which matches only the ASCII letters of "https" (Rust's
+    // (?i) would also take "ſ" for "s"), so each is spelled out. Rust's \s is .NET's: the same 25 code points.
+    static WEB_URL: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r#"[hH][tT][tT][pP][sS]?://[^\s<>"']+"#).expect("a valid pattern")
+    });
+
+    let text = text.filter(|text| !text.trim().is_empty())?;
+    let decoded = html_decode(text);
+    WEB_URL.find_iter(&decoded).find_map(|address| {
+        recognize(
+            address
+                .as_str()
+                .trim_end_matches(['.', ',', ';', ':', '!', '?', ')', ']', '}', '*', '>']),
+        )
+    })
 }
 
 /// An http or https address, with white space around it ignored (.NET's `string.Trim`, which trims the same
