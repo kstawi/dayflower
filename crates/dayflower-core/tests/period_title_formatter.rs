@@ -36,6 +36,9 @@ fn english() -> DateNames {
         abbreviated_month_names: list("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec")
             .try_into()
             .unwrap(),
+        abbreviated_month_genitive_names: list("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec")
+            .try_into()
+            .unwrap(),
     }
 }
 

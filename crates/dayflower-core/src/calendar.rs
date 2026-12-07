@@ -157,6 +157,9 @@ pub struct DateNames {
     /// `month_names` in languages without one.
     pub month_genitive_names: [String; 12],
     pub abbreviated_month_names: [String; 12],
+    /// The abbreviated form after a day number, such as Russian "5 мая" where the plain one is "май". Repeat rule
+    /// descriptions use it; headings don't.
+    pub abbreviated_month_genitive_names: [String; 12],
 }
 
 /// Formats the heading above a calendar view: "Friday, 6 November 2026", "November 2026" or "Oct – Nov 2026".

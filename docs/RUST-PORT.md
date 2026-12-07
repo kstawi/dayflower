@@ -167,6 +167,12 @@ For the project owner, before the step that needs the answer.
 4. What the heading shows where the old app's heading throws: Saudi Arabic display language outside 30 April 1900 to
    16 November 2077, and Persian before 22 March 622 (section 7). The Rust formatter returns an error there.
    (Before step 7.)
+5. Which rules apply to the PC's own time zone. Section 8 (2026-12-07) has the app follow IANA's zone data; where
+   Windows' data is behind (British Columbia and Alberta from November 2026, on the PC where it was checked), the
+   app's times would then be an hour off the taskbar clock for people there. (Before step 6.)
+6. City search in the world clock: the C# app sorts matches with the user's culture (`StringComparer.CurrentCulture`)
+   and folds accents with .NET's FormD. Which order the Rust app uses, and where it gets it. (Before the Search
+   module in step 2.)
 
 ## 7. Follow-ups
 
@@ -229,3 +235,9 @@ Dated changes to this contract and why.
   Arabic, and Persian dates for Persian, Pashto and a few others (the calendars .NET cultures default to). The Rust
   port builds the three from tables recorded out of .NET (`tests/corpus/calendars.json`), so it matches it on every
   date .NET can write in them.
+- 2026-12-07, decided by the project owner: time-zone rules come from IANA's database as jiff bundles it, not from
+  Windows' as the C# app has them, everywhere (repeating events, display, editing). They differ where Windows is
+  behind or simpler: British Columbia and Alberta keep summer time from November 2026 (Vancouver and Edmonton an hour
+  apart from the C# app from then on), Morocco's clock change around Ramadan in early 2026, and many zones' history
+  before 2007. Golden cases record the offsets C# used; a case may differ only where jiff's offset differs, and each
+  such case is written out in its Rust test (the first: "zone data: daily in Vancouver across 1 November 2026").

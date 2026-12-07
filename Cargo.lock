@@ -945,6 +945,7 @@ dependencies = [
 name = "dayflower-core"
 version = "0.7.0"
 dependencies = [
+ "icu_normalizer",
  "jiff",
  "regex",
  "rrule",

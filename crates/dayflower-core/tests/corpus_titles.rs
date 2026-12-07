@@ -72,6 +72,7 @@ fn every_recorded_heading_reads_as_in_csharp() {
                 month_names: list(c, "month_names"),
                 month_genitive_names: list(c, "month_genitive_names"),
                 abbreviated_month_names: list(c, "abbreviated_month_names"),
+                abbreviated_month_genitive_names: list(c, "abbreviated_month_genitive_names"),
             };
             (text(c, "culture"), names)
         })

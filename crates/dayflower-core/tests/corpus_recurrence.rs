@@ -126,6 +126,21 @@ const DECIDED: &[Decided] = &[
             ("9999-12-30T10:00:00+00:00", "9999-12-30T11:00:00+00:00"),
         ],
     },
+    // 2026-12-07: zone rules come from IANA's data, not Windows': British Columbia no longer falls back from
+    // 1 November 2026 (Windows' data on the recording PC still has it).
+    Decided {
+        case: "zone data: daily in Vancouver across 1 November 2026",
+        csharp_count: 6,
+        zone: "America/Vancouver",
+        rust: &[
+            ("2026-10-29T09:00:00-07:00", "2026-10-29T09:30:00-07:00"),
+            ("2026-10-30T09:00:00-07:00", "2026-10-30T09:30:00-07:00"),
+            ("2026-10-31T09:00:00-07:00", "2026-10-31T09:30:00-07:00"),
+            ("2026-11-01T09:00:00-07:00", "2026-11-01T09:30:00-07:00"),
+            ("2026-11-02T09:00:00-07:00", "2026-11-02T09:30:00-07:00"),
+            ("2026-11-03T09:00:00-07:00", "2026-11-03T09:30:00-07:00"),
+        ],
+    },
 ];
 
 /// What a case expanded to: its occurrences as `EventTime`'s text, or `None` for a rule that can't be read. Long
@@ -205,7 +220,7 @@ fn every_recorded_case_expands_as_in_csharp() {
             .expect("the golden file is JSON");
     let cases = corpus["cases"].as_array().expect("a list of cases");
     assert!(
-        cases.len() >= 79,
+        cases.len() >= 80,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
