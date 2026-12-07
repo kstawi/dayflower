@@ -4,8 +4,9 @@ Step 2 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md). This file is the ledger 
 which C# items and tests have a Rust counterpart, which golden files check them, and every difference that was decided
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
-Status: the model, repeating events, calendar periods and headings, the display maths and meeting links are ported;
-editing is in review. Reminders, search and the sync engine follow, each after its golden files.
+Status: the model, repeating events, calendar periods and headings, the display maths, meeting links and editing are
+ported. Reminders and search are being ported; the sync engine, with the provider, storage and security interfaces,
+comes last. Reminders, search and the sync engine follow, each after its golden files.
 
 ## Items
 
@@ -31,6 +32,10 @@ editing is in review. Reminders, search and the sync engine follow, each after i
 | `Display/LocalDays` | `display::local_days::start_utc` | Never panics: a midnight still skipped an hour later starts when the clocks start again (Apia, 30 December 2011, in IANA's data), and days before the year 1 give .NET's first moment. |
 | `Display/TimeGridLayout`, `TimeSlot`, `SlotPlacement` | `display::time_grid_layout` | `DEFAULT_MINIMUM_MINUTES` stands for C#'s default parameter; sorting and the maximum follow .NET's rules for NaN and -0. |
 | `Display/WorldClock`, `WorldClockReading` | `display::world_clock` | |
+| `Editing/EventEdit`, `GuestEdit`, `EditScope`, `EventTarget`, `Rsvp` | `editing::` the same names | `EventTarget` owns its event; `EventEdit::is_empty` compares with `Default`. |
+| `Editing/RecurrenceRule`, `RepeatFrequency` | `editing::RecurrenceRule`, `RepeatFrequency`, `WeekOfMonth` | `interval` and `count` are `u32` and the week an enum (what the editor and `Parse` produce). `parse` returns `DuplicatePart`, `describe` `DateOutsideCalendar` and `to_rrule` `UnwritableUntil` (23:59:59 on the UNTIL day skipped, or past .NET's last date without a zone), each where C# throws. `describe` takes `DateNames`. Times past .NET's dates are clamped to them, as C# does. |
+| `Editing/SeriesShift.Move` | `editing::series_shift::move_series` | Returns `OutOfRange` where C# throws, and past jiff's last instant (decided); panics only on a start and end of different kinds, a caller's mistake. |
+| `Editing/SeriesSplit` | `editing::series_split::{end_before, continue_after, occurrences_before}` | `end_before` returns `OutOfRange`, `continue_after` `UnreadableCount` and `occurrences_before` `CountError`, each where C# throws. |
 | `Meetings/MeetingProvider` | `meetings::MeetingProvider` | |
 | `Meetings/MeetingLink` | `meetings::MeetingLink` | Its `Uri` is a `WebUri`: `as_str()` is .NET's `OriginalString`, the text the app opens (CsWinRT hands Windows `OriginalString`), and the other accessors are .NET's normalised parts; `Uri.ToString()` isn't ported. `JoinLabel` returns a `String`. `ForAccount` returns `Result<WebUri, InvalidUri>` where `UriBuilder` throws. |
 | `Meetings/MeetingLinkDetector.Find`, `.Recognize` | `meetings::find`, `meetings::recognize` | An address that overruns .NET's IPv6 parser is no link (decided 2026-12-07), and `find` reads on past it. |
@@ -72,7 +77,7 @@ reads the names from `date-names.json`, so the two always agree.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 98 | `tests/corpus_recurrence.rs` | 98 / 0 (8 decided, below) |
+| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 102 | `tests/corpus_recurrence.rs` | 102 / 0 (8 decided, below) |
 | `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 11 | `tests/corpus_resolve.rs` | 11 / 0 |
 | `tests/corpus/casing.json` | `string.Equals(..., OrdinalIgnoreCase)` | 21 | `tests/corpus_casing.rs` | 21 / 0 |
 | `tests/corpus/casing-invariant.json` | `ToUpperInvariant`, `ToLowerInvariant` | 2,877 code points that change | `tests/corpus_casing_invariant.rs` | 1,112,064 code points / 0 |
@@ -88,6 +93,12 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/display-zone-sweep.json` | `WorldClock.Read` and the offset changes of every city zone, 2020 to 2030 | 2,682 readings, 88 zones | `tests/corpus_display_time.rs` | 2,682 / 0 (22 decided); changes: 3 zones decided |
 | `tests/corpus/display-cities.json` | `Cities.All` | 131 | `tests/corpus_display_time.rs` | 131 / 0 |
 | `tests/corpus/display-city-search.json` | `Cities.Find` | 37 | none yet: the Search module reads it | – |
+| `tests/corpus/editing-parse.json` | `RecurrenceRule.Parse`, with `ToRRule` | 111 | `tests/corpus_editing.rs` | 111 / 0 (1 decided) |
+| `tests/corpus/editing-build.json` | `RecurrenceRule.ToRRule`, with `Parse` | 49 | `tests/corpus_editing.rs` | 49 / 0 (5 decided) |
+| `tests/corpus/editing-describe.json`, with the names in `date-names.json` | `RecurrenceRule.Describe` | 209 | `tests/corpus_editing.rs` | 209 / 0 |
+| `tests/corpus/editing-split.json` | `SeriesSplit` | 53 | `tests/corpus_editing.rs` | 53 / 0 |
+| `tests/corpus/editing-shift.json` | `SeriesShift.Move` | 34 | `tests/corpus_editing.rs` | 34 / 0 (5 decided) |
+| `tests/corpus/editing-edits.json`, `editing-targets.json` | `EventEdit`, `EventTarget` | 18, 4 | `tests/corpus_editing.rs` | 18 / 0, 4 / 0 |
 | `tests/corpus/meetings-find.json` | `MeetingLinkDetector.Find` | 190 | `tests/corpus_meetings.rs` | 182 / 0 (8 decided) |
 | `tests/corpus/meetings-recognize.json` | `Recognize`, and `ForAccount` for 8 e-mails on 2 Meet links | 118 | `tests/corpus_meetings.rs` | 117 / 0 (1 decided) |
 | `tests/corpus/meetings-uri.json` | .NET's `Uri`, through `Find`'s conference data, each also under a solution name with "Meet" in it | 413 | `tests/corpus_meetings.rs` | 826 / 0 |
@@ -101,7 +112,7 @@ only in the zones each test names as known to be behind in Windows' data.
 ## C# tests
 
 167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count, where each row of a `[Theory]` counts as one.
-Ported so far: 107, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
+Ported so far: 133, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
 table.
 
 | C# (`tests/Dayflower.Core.Tests`) | Rust (`crates/dayflower-core/tests`) |
@@ -109,6 +120,7 @@ table.
 | `RecurrenceExpanderTests`: all 8 | `recurrence_expander.rs` |
 | `OccurrenceResolverTests`: all 6 | `occurrence_resolver.rs` |
 | `EditingTests`: the 6 permission tests, from `Own_events_can_be_edited_with_write_access` to `Organiser_cant_respond_to_their_own_event` | `event_permissions.rs` |
+| `EditingTests`: the other 26 cases (`RecurrenceRuleTests` 18, `SeriesSplitTests` 5, `SeriesShiftTests` 3) | `editing_recurrence_rule.rs`, `editing_series_split.rs`, `editing_series_shift.rs` (13 tests) |
 | `CalendarPeriodTests`: all 15 cases (9 tests, two of them `[Theory]`s of 4 rows) | `calendar_period.rs` (9 tests) |
 | `PeriodTitleFormatterTests`: all 6 | `period_title_formatter.rs`, with the English names written out |
 | `DisplayTests`: all 26 cases (`CalendarGridTests` 2, `LocalSpanTests` 5, `TimeGridLayoutTests` 4, `LaneLayoutTests` 1, `DuplicateMergerTests` 5, `HtmlTextTests` a `[Theory]` of 9 rows) | `display_calendar_grid.rs`, `display_local_span.rs`, `display_time_grid_layout.rs`, `display_lane_layout.rs`, `display_duplicate_merger.rs`, `display_html_text.rs` |
@@ -141,6 +153,10 @@ which also fails if the C# output it was decided against changes.
 - 2026-12-07: an address that overruns .NET's IPv6 parser (eight groups and an empty ninth before a prefix or zone,
   such as `https://[1:2:3:4:5:6:7:8:/64]/x`) is no link, and `find` reads on past it as past any address it can't
   read; C# throws `IndexOutOfRangeException`. Nine cases, in `tests/corpus_meetings.rs`.
+- 2026-12-07, editing: zone data (Warsaw in summer 1975, twice; Apia's skipped 30 December 2011; Almaty until
+  29 February and 1 March 2024; Volgograd in 2020, twice; Antarctica/Troll, which .NET doesn't know; New York in the
+  year 1, local mean time) and jiff's range (two moves past its last instant, which C# writes on 31 December 9999).
+  Eleven cases, in `tests/corpus_editing.rs`.
 - 2026-12-07: zone rules come from IANA's data, not Windows'. Recurrence: a daily series in Vancouver across
   1 November 2026. Display: 22 world-clock readings and 3 zones' change lists (Vancouver, Edmonton, Casablanca), one
   local day (Casablanca, 15 January 2026), and the world clock in Warsaw in October 1990.
@@ -170,6 +186,13 @@ which also fails if the C# output it was decided against changes.
 - A span that ends in the second pass of a repeated autumn hour, before its start on the clock, has no length.
 - Copies without a UID merge when they are the same event on one calendar at one start.
 - The world clock shows a difference of under a minute as "+0h".
+- Editing (each with its golden case): a split with an EXDATE before it counts one occurrence too many, and one with an
+  RDATE one too few; the count before a split stops at 5,000; a line with COUNT before FREQ keeps its COUNT and gains
+  an UNTIL, which the expander then can't read; `x-count=` is rewritten too; DAILY with BYMONTHDAY, and WEEKLY or
+  MONTHLY with BYMONTH, are read as plain rules and written back without their BY part; a zoneless UNTIL is read as UTC
+  (the expander reads it as wall-clock time); a split after a COUNT series has ended, or COUNT=0, gives COUNT=1; a
+  skipped time moves on by one hour (also across Lord Howe's half hour), a repeated one is its later pass; whether
+  "until" shows the year is judged on Gregorian years.
 - Meeting links: a solution name containing "Meet" counts as Google Meet, and `for_account` then adds `authuser` to a
   non-Google address; `for_account` errs on a Meet link with a password and no user name; the opened Meet link carries
   `:443`; only the first video entry point is tried; the display text shows a path's non-ASCII letters escaped; a UNC
@@ -181,6 +204,11 @@ which also fails if the C# output it was decided against changes.
   clock change, not a real one (plan, section 7).
 - Shortcut: EXRULE starts are kept up to the end of the range with no cap, so a SECONDLY EXRULE over a long range is
   slow.
+- Where C# throws and Rust returns an error, what the Rust app shows is for the screens step (plan, section 6, question
+  4): `to_rrule` for a skipped 23:59:59 (Nuuk, Pyongyang) or past .NET's last date; `end_before`,
+  `occurrences_before` and `move_series` at the ends of .NET's dates; `LocalSpan::of` on 31 December 9999;
+  `PeriodTitleFormatter::format` outside a calendar's range; `expand` for a search past .NET's dates, which `resolve`
+  reports and skips as C# does.
 - `CalendarPeriod::new` panics past 31 December 9999, where C# throws: how navigation stops there is for the screens
   step.
 - `world_clock::format_difference` writes hours as whole numbers where C# goes through floating point; they differ

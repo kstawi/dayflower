@@ -157,8 +157,8 @@ pub fn occurrences_before(
     occurrence_start: &EventTime,
 ) -> Result<usize, CountError> {
     // C# throws where the day before the series' earliest instant, or the occurrence's earliest instant, is before its
-    // first date. `expand` would catch the first for a series, but returns nothing at once for an event without
-    // recurrence lines.
+    // first date: checked here, since `expand` returns nothing at once for an event without recurrence lines. Nearer
+    // the year 1, `expand` returns the errors C#'s expander throws.
     let earliest = dotnet_earliest_utc(&series.start)?;
     if !earliest
         .checked_sub(SignedDuration::from_hours(24))

@@ -164,9 +164,10 @@ For the project owner, before the step that needs the answer.
    format. The C# app gets them from .NET, which takes them from ICU; Windows' own lists and data bundled with the app
    can differ from those in visible text, such as abbreviated month names. Core takes them as plain values
    (`dayflower_core::calendar::DateNames`). (Before step 6.)
-4. What the heading shows where the old app's heading throws: Saudi Arabic display language outside 30 April 1900 to
-   16 November 2077, and Persian before 22 March 622 (section 7). The Rust formatter returns an error there.
-   (Before step 7.)
+4. What the app shows where the old app throws and the Rust port returns an error instead: the heading outside a
+   calendar's range (Saudi Arabic outside 30 April 1900 to 16 November 2077, Persian before 22 March 622), a repeat
+   rule whose UNTIL day has no 23:59:59 in its zone (Nuuk, Pyongyang), and edits, splits and spans at the ends of
+   .NET's dates (`crates/dayflower-core/PORTING.md`, "Follow-ups"). (Before step 7.)
 5. Which rules apply to the PC's own time zone. Section 8 (2026-12-07) has the app follow IANA's zone data; where
    Windows' data is behind (British Columbia and Alberta from November 2026, on the PC where it was checked), the
    app's times would then be an hour off the taskbar clock for people there. (Before step 6.)
@@ -201,6 +202,13 @@ Bugs and improvements found during the port, fixed after parity.
   and a link inside a link keeps the outer address; copies of one event without a UID on one calendar merge; a
   world-clock difference under a minute reads "+0h". `crates/dayflower-core/PORTING.md`, "Quirks kept", lists each with
   its golden case.
+- **C# bugs in editing, kept for parity (found in step 2, 2026-12-07).** Splitting a series with an EXDATE before the
+  split gives the new series one occurrence too many (one too few with an RDATE); with more than 5,000 occurrences
+  before the split the count stops at 5,000; a rule written with COUNT before FREQ keeps its COUNT and gains an UNTIL,
+  which the expander can't read; `x-count=` is rewritten as COUNT; BY parts the editor can't show (BYMONTHDAY on a daily
+  rule, BYMONTH on a weekly or monthly one) are dropped when the start date changes, and the editor then sends that
+  rule (`EventEditor.cs:1421`); a zoneless UNTIL is read as UTC where the expander reads wall-clock time; a split after
+  a COUNT series ends, or COUNT=0, gives COUNT=1. Several change what the shipped app writes to Google.
 - **C# bugs in meeting links, kept for parity except the crash (found in step 2, 2026-12-07).** A conference
   solution named like "Acme Meeting" counts as Google Meet, and opening it for an account adds Google's `authuser` to
   a non-Google address; a Meet link with a password and no user name can't be opened for an account (`UriBuilder`
