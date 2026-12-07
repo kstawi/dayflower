@@ -171,9 +171,8 @@ For the project owner, before the step that needs the answer.
 5. Which rules apply to the PC's own time zone. Section 8 (2026-12-07) has the app follow IANA's zone data; where
    Windows' data is behind (British Columbia and Alberta from November 2026, on the PC where it was checked), the
    app's times would then be an hour off the taskbar clock for people there. (Before step 6.)
-6. City search in the world clock: the C# app sorts matches with the user's culture (`StringComparer.CurrentCulture`)
-   and folds accents with .NET's FormD. Which order the Rust app uses, and where it gets it. (Before the Search
-   module in step 2.)
+6. City search order: decided on 2026-12-07 (section 8). Still open: whether the Rust app later plugs in a
+   per-language order, and where it gets the language from (question 3). (Before step 7.)
 
 ## 7. Follow-ups
 
@@ -277,5 +276,9 @@ Dated changes to this contract and why.
 - 2026-12-07 (the port's own choice, no change in what the app does): a meeting link exposes the text the app opens
   (.NET's `OriginalString`), not `Uri.ToString()`, so the ported `Meet_opens_as_the_given_account` expects the opened
   address with `:443`, which C#'s test hid by comparing `ToString()`.
+- 2026-12-07, decided by the project owner: city search in the world clock takes its name order from the app
+  (`cities::find` is given the comparison), so Core can match the C# app's culture-sorted results exactly in tests. The
+  app starts with one fixed order (folded name, then name), which is .NET's invariant order and matches 802 of .NET's
+  890 cultures; a per-language order can be plugged in later without changing Core.
 - 2026-12-07, decided by the project owner (the year-9999 answer above): the Rust app's dates end where jiff's do,
   in every module. A result C# gives past that point is an error in Rust, written out as decided.
