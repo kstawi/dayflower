@@ -7,6 +7,34 @@ internal static partial class Corpus
 {
     private sealed record CasingCase(string A, string B, bool EqualIgnoringCase);
 
+    /// <summary>A code point that ToUpperInvariant or ToLowerInvariant changes, and what each makes of it.</summary>
+    private sealed record InvariantCasingCase(int CodePoint, string Upper, string Lower);
+
+    /// <summary>
+    /// Every code point that .NET's ToUpperInvariant or ToLowerInvariant changes (the rest stay as they are), for
+    /// Core's own copy of the two (editing reads rule parts upper-cased, meeting links lower-case hosts).
+    /// </summary>
+    private static void RecordInvariantCasing(string folder)
+    {
+        var cases = new List<InvariantCasingCase>();
+        for (int codePoint = 0; codePoint <= 0x10FFFF; codePoint++)
+        {
+            if (codePoint is >= 0xD800 and <= 0xDFFF)
+            {
+                continue;
+            }
+
+            string text = char.ConvertFromUtf32(codePoint);
+            string upper = text.ToUpperInvariant(), lower = text.ToLowerInvariant();
+            if (upper != text || lower != text)
+            {
+                cases.Add(new InvariantCasingCase(codePoint, upper, lower));
+            }
+        }
+
+        Write(folder, "casing-invariant", cases);
+    }
+
     private static void RecordModel(string folder)
     {
         (string, string)[] pairs =
