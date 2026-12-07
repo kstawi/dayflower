@@ -200,8 +200,21 @@ internal static partial class Corpus
         if (calendar is PersianCalendar)
         {
             var leap = new StringBuilder();
+            var expectedStart = calendar.ToDateTime(firstYear, 1, 1, 0, 0, 0, 0);
             for (int year = firstYear; year <= lastYear; year++)
             {
+                // Check what the table claims: each year starts the day after the previous one's last month ends.
+                var start = calendar.ToDateTime(year, 1, 1, 0, 0, 0, 0);
+                if (start != expectedStart)
+                {
+                    throw new InvalidOperationException($"Persian year {year} starts on {start:yyyy-MM-dd}, not {expectedStart:yyyy-MM-dd}.");
+                }
+
+                if (year < lastYear)
+                {
+                    expectedStart = start.AddDays(calendar.IsLeapYear(year) ? 366 : 365);
+                }
+
                 // The range ends part way through a month of the last year, which .NET reports as a short month.
                 for (int month = 1; month <= 12 && (year < lastYear || month < calendar.GetMonth(max)); month++)
                 {
