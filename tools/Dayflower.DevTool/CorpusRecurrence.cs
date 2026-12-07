@@ -156,6 +156,24 @@ internal static partial class Corpus
         Add("rule: an exception rule (EXRULE)",
             "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-16T00:00:00Z",
             "RRULE:FREQ=DAILY;COUNT=10", "EXRULE:FREQ=WEEKLY;BYDAY=SA,SU");
+        Add("rule: a line that isn't a rule or a date, beside a rule",
+            "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-16T00:00:00Z",
+            "RRULE:FREQ=WEEKLY;COUNT=3", "X-SOMETHING:value");
+        Add("rule: both COUNT and UNTIL",
+            "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z",
+            "RRULE:FREQ=DAILY;COUNT=3;UNTIL=20261110T000000Z");
+        Add("exdate: a value that can't be read",
+            "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z",
+            "RRULE:FREQ=WEEKLY;COUNT=3", "EXDATE:not-a-date");
+        Add("exdate: an unknown time zone",
+            "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z",
+            "RRULE:FREQ=WEEKLY;COUNT=3", "EXDATE;TZID=Mars/Olympus_Mons:20261109T090000");
+        Add("rdate: added dates and no rule",
+            "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z",
+            "RDATE;TZID=Europe/Warsaw:20261105T090000,20261112T090000");
+        Add("sub-daily: hourly at chosen hours in Warsaw across the spring change",
+            "2026-03-28T01:00:00+01:00", "2026-03-28T01:30:00+01:00", Warsaw, "2026-03-27T00:00:00Z", "2026-03-31T00:00:00Z",
+            "RRULE:FREQ=HOURLY;BYHOUR=1,2,3;COUNT=8");
         Add("exdate: a UTC time on the first pass of the repeated autumn hour",
             "2026-10-23T02:30:00+02:00", "2026-10-23T03:00:00+02:00", Warsaw, "2026-10-22T00:00:00Z", "2026-10-29T00:00:00Z",
             "RRULE:FREQ=DAILY;COUNT=5", "EXDATE:20261025T003000Z");
