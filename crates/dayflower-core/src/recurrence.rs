@@ -15,7 +15,7 @@ use std::fmt;
 
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::{AmbiguousOffset, TimeZone};
-use jiff::{SignedDuration, Timestamp, ToSpan};
+use jiff::{RoundMode, SignedDuration, Timestamp, TimestampRound, ToSpan, Unit};
 use rrule::RRuleSet;
 
 use crate::model::{CalendarEvent, EventStatus, EventTime};
@@ -97,28 +97,35 @@ pub fn expand(
             },
             EventTime::At { moment: end, .. },
         ) => {
-            let length = end.timestamp().duration_since(start.timestamp());
-            let search_from = from.checked_sub(length).unwrap_or(Timestamp::MIN);
+            // Ical.Net is given the start and end as text in whole seconds, and the search range cut to whole seconds
+            // too, the start after taking off the uncut length (RecurrenceExpander.cs).
+            let (first, last) = (
+                whole_seconds(start.timestamp()),
+                whole_seconds(end.timestamp()),
+            );
+            let length = last.duration_since(first);
+            let search_from = whole_seconds(
+                from.checked_sub(end.timestamp().duration_since(start.timestamp()))
+                    .unwrap_or(Timestamp::MIN),
+            );
+            let search_to = whole_seconds(to);
             // An unknown or missing zone repeats in UTC, keeping its name, as Ical.Net does.
             let known = zone.as_deref().and_then(|name| TimeZone::get(name).ok());
             let layout_zone = known.clone().unwrap_or(TimeZone::UTC);
             let layout = Layout {
-                first: start.timestamp(),
-                start: start
-                    .timestamp()
-                    .to_zoned_datetime(layout_zone.clone())
-                    .datetime(),
+                first,
+                start: first.to_zoned_datetime(layout_zone.clone()).datetime(),
                 zone: layout_zone,
                 all_day: false,
             };
-            let starts =
-                occurrence_starts(&series.recurrence, &layout, (search_from, to)).map_err(error)?;
+            let starts = occurrence_starts(&series.recurrence, &layout, (search_from, search_to))
+                .map_err(error)?;
             Ok(expand_moments(
                 starts,
                 length,
                 known.as_ref(),
                 zone.as_deref(),
-                search_from,
+                (search_from, search_to),
                 from,
                 to,
             ))
@@ -174,7 +181,7 @@ fn expand_moments(
     length: SignedDuration,
     zone: Option<&TimeZone>,
     zone_name: Option<&str>,
-    search_from: Timestamp,
+    (search_from, search_to): (Timestamp, Timestamp),
     from: Timestamp,
     to: Timestamp,
 ) -> Vec<SeriesOccurrence> {
@@ -195,7 +202,7 @@ fn expand_moments(
         let Ok(end) = start.checked_add(length) else {
             break;
         };
-        if start >= to || seen > MAX_OCCURRENCES {
+        if start >= search_to || seen > MAX_OCCURRENCES {
             break;
         }
         // Start plus length, not Ical.Net's end, which in the repeated autumn hour came before the start or cut the
@@ -470,6 +477,17 @@ fn read_wall_clock(value: &str) -> Option<DateTime> {
     } else {
         DateTime::strptime("%Y%m%dT%H%M%S", value).ok()
     }
+}
+
+/// `moment` without its fraction of a second, as .NET's text and Ical.Net's `CalDateTime` hold it.
+fn whole_seconds(moment: Timestamp) -> Timestamp {
+    moment
+        .round(
+            TimestampRound::new()
+                .smallest(Unit::Second)
+                .mode(RoundMode::Floor),
+        )
+        .unwrap_or(moment)
 }
 
 fn utc_date(moment: Timestamp) -> Date {
