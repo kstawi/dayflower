@@ -2,6 +2,8 @@
 // Copyright (C) 2026 kstawi
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
+use std::fmt;
+
 use jiff::SignedDuration;
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::TimeZone;
@@ -17,38 +19,54 @@ pub struct LocalSpan {
     pub is_all_day: bool,
 }
 
+/// An all-day event that would end after 31 December 9999, the last day there is; C# throws
+/// `ArgumentOutOfRangeException` there.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DayOutOfRange {
+    /// The event's first day, which has no day after it.
+    pub day: Date,
+}
+
+impl fmt::Display for DayOutOfRange {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "an all-day event on {} has no day after it", self.day)
+    }
+}
+
+impl std::error::Error for DayOutOfRange {}
+
 impl LocalSpan {
     /// The span of an event from `start` to `end`, seen in `zone`. A timed end before the start (on the wall clock)
-    /// becomes the start; an all-day end on or before the first day becomes the day after it.
-    ///
-    /// # Panics
-    ///
-    /// For an all-day event on 31 December 9999 whose end doesn't come after it, where C# throws.
-    pub fn of(start: &EventTime, end: &EventTime, zone: &TimeZone) -> Self {
+    /// becomes the start; an all-day end that is missing or not after the first day becomes the day after it, which
+    /// for 31 December 9999 is an error, as C# throws.
+    pub fn of(start: &EventTime, end: &EventTime, zone: &TimeZone) -> Result<Self, DayOutOfRange> {
         match start {
             EventTime::Day(first_day) => {
                 let first = midnight(*first_day);
-                let after = midnight(end.date().unwrap_or_else(|| day_after(*first_day)));
-                Self {
+                let after = match end.date() {
+                    Some(last) => midnight(last),
+                    None => midnight(day_after(*first_day)?),
+                };
+                Ok(Self {
                     start: first,
                     end: if after > first {
                         after
                     } else {
-                        midnight(day_after(*first_day))
+                        midnight(day_after(*first_day)?)
                     },
                     is_all_day: true,
-                }
+                })
             }
             EventTime::At { moment, .. } => {
                 let start = super::convert_time(moment.timestamp(), zone).0;
                 let end = end
                     .moment()
                     .map_or(start, |m| super::convert_time(m.timestamp(), zone).0);
-                Self {
+                Ok(Self {
                     start,
                     end: end.max(start),
                     is_all_day: false,
-                }
+                })
             }
         }
     }
@@ -87,7 +105,6 @@ fn midnight(day: Date) -> DateTime {
     day.to_datetime(Time::midnight())
 }
 
-fn day_after(day: Date) -> Date {
-    day.tomorrow()
-        .expect("an all-day event ends by 31 December 9999, as in C#")
+fn day_after(day: Date) -> Result<Date, DayOutOfRange> {
+    day.tomorrow().map_err(|_| DayOutOfRange { day })
 }

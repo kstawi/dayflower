@@ -52,15 +52,15 @@ const DECIDED_SPANS_COUNT: usize = 0;
 const DECIDED_LOCAL_DAYS: &[Decided] = &[
     // Windows' data has Morocco on +00 from 1 January to 22 March 2026; IANA's only from 15 February (Ramadan).
     zone_data("zone: Africa/Casablanca 2026-01-15", "2026-01-14T23:00:00Z"),
-    // C# gives midnight of 31 December 9999, after jiff's last moment (22:00 UTC on 30 December).
+    // C# gives midnight of 31 December 9999, after jiff's last moment (22:00:00.999999999 UTC on 30 December).
     Decided {
         case: "range: the last day in UTC",
-        rust: "9999-12-30T22:00:00Z",
+        rust: "9999-12-30T22:00:00.999999999Z",
         why: Why::Range,
     },
     Decided {
         case: "range: the last day, 12 hours behind UTC",
-        rust: "9999-12-30T22:00:00Z",
+        rust: "9999-12-30T22:00:00.999999999Z",
         why: Why::Range,
     },
 ];
@@ -275,8 +275,9 @@ fn offset_text(difference: SignedDuration) -> String {
     )
 }
 
+/// As the golden files write an instant: fractions of a second only where there are some.
 fn utc_text(moment: Timestamp) -> String {
-    moment.strftime("%Y-%m-%dT%H:%M:%SZ").to_string()
+    moment.strftime("%Y-%m-%dT%H:%M:%S%.fZ").to_string()
 }
 
 /// As the golden files write a wall-clock time: fractions of a second only where there are some.
@@ -422,20 +423,23 @@ fn every_recorded_span_is_the_same_as_in_csharp() {
             time(text(case, "start"), None),
             time(text(case, "end"), None),
         );
-        if let Some(error) = case["error"].as_str() {
-            // C# throws here; Rust panics, as CalendarPeriod does past 31 December 9999.
-            if std::panic::catch_unwind(|| LocalSpan::of(&start, &end, &viewer)).is_ok() {
-                differences.push(format!("{name}: C# throws {error}, Rust doesn't panic"));
+        let rust = match (LocalSpan::of(&start, &end, &viewer), case["error"].as_str()) {
+            (Ok(span), None) => span,
+            // C# throws for an all-day event with no day after its first; Rust returns that day as an error.
+            (Err(e), Some("ArgumentOutOfRangeException")) if Some(e.day) == start.date() => {
+                continue;
             }
-            continue;
-        }
+            (rust, csharp) => {
+                differences.push(format!("{name}\n  C#:   {csharp:?}\n  Rust: {rust:?}"));
+                continue;
+            }
+        };
 
         let csharp = LocalSpan {
             start: wall(text(case, "span_start")),
             end: wall(text(case, "span_end")),
             is_all_day: case["is_all_day"].as_bool().unwrap(),
         };
-        let rust = LocalSpan::of(&start, &end, &viewer);
         let zone_differs = zone_data_differs(case);
         differences.extend(check(
             name,

@@ -36,7 +36,7 @@ pub fn start_utc(day: Date, zone: &TimeZone) -> Timestamp {
     match moment {
         Some(moment) => moment.max(dotnet_first_utc()),
         None if local.year() > 0 => Timestamp::MAX,
-        None => Timestamp::MIN,
+        None => dotnet_first_utc(),
     }
 }
 

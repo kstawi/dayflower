@@ -21,6 +21,7 @@ fn timed(start: &str, end: &str) -> LocalSpan {
         &EventTime::at(at(end), None),
         &warsaw(),
     )
+    .expect("a timed event has a span")
 }
 
 #[test]
@@ -38,7 +39,8 @@ fn all_day_event_covers_its_days() {
         &EventTime::all_day(date(2026, 11, 9)),
         &EventTime::all_day(date(2026, 11, 11)),
         &warsaw(),
-    );
+    )
+    .expect("the event ends by 31 December 9999");
 
     assert!(span.is_all_day_like());
     assert_eq!(span.first_day(), date(2026, 11, 9));
@@ -84,4 +86,15 @@ fn a_day_skipped_entirely_starts_when_the_clocks_start_again() {
         local_days::start_utc(date(2011, 12, 30), &apia),
         at("2011-12-31T00:00:00+14:00").timestamp()
     );
+}
+
+/// Rust only: C# has no days before the year 1, and clamps to its first moment there; Rust does the same for every
+/// earlier day, including the first ones, whose midnight east of UTC is before jiff's first instant.
+#[test]
+fn days_before_the_year_1_start_at_dotnets_first_moment() {
+    let far_east = TimeZone::get("Etc/GMT-14").unwrap();
+    let first = at("0001-01-01T00:00:00Z").timestamp();
+
+    assert_eq!(local_days::start_utc(date(-5000, 6, 1), &far_east), first);
+    assert_eq!(local_days::start_utc(date(-9999, 1, 1), &far_east), first);
 }

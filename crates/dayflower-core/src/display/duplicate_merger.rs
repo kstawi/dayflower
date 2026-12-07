@@ -8,7 +8,7 @@
 
 use std::collections::HashMap;
 
-use crate::model::{AttendeeResponse, CalendarEvent, EventKey};
+use crate::model::{AttendeeResponse, CalendarEvent};
 use crate::recurrence::EventOccurrence;
 
 /// One meeting as shown: every copy of it on the user's accounts and calendars, the one whose details are used first.
@@ -37,7 +37,7 @@ pub fn merge<'a>(
     account_order: impl Fn(&str) -> i32,
 ) -> Vec<MergedOccurrence<'a>> {
     let mut groups: Vec<Vec<EventOccurrence<'a>>> = Vec::new();
-    let mut group_of: HashMap<Key, usize> = HashMap::new();
+    let mut group_of: HashMap<Key<'a>, usize> = HashMap::new();
     for occurrence in occurrences {
         let group = *group_of.entry(key_of(&occurrence)).or_insert_with(|| {
             groups.push(Vec::new());
@@ -49,33 +49,36 @@ pub fn merge<'a>(
     groups
         .into_iter()
         .map(|mut copies| {
-            copies.sort_by_key(|o| (rank(o.event), account_order(&o.event.key.account_id)));
+            // Once per copy, as C#'s OrderBy computes its keys.
+            copies.sort_by_cached_key(|o| (rank(o.event), account_order(&o.event.key.account_id)));
             MergedOccurrence { copies }
         })
         .collect()
 }
 
 #[derive(PartialEq, Eq, Hash)]
-enum Key {
+enum Key<'a> {
     /// The iCalendar UID and the occurrence it was scheduled as.
-    Uid(String, String),
-    /// Without a UID: the event, with its occurrence's start added to its ID as C# does.
-    Event(EventKey),
+    Uid(&'a str, String),
+    /// Without a UID: the event's account and calendar, and its ID with its occurrence's start added, as C# does.
+    Event(&'a str, &'a str, String),
 }
 
-fn key_of(o: &EventOccurrence<'_>) -> Key {
-    match o.event.ical_uid.as_deref() {
+fn key_of<'a>(o: &EventOccurrence<'a>) -> Key<'a> {
+    let event: &'a CalendarEvent = o.event;
+    match event.ical_uid.as_deref() {
         Some(uid) if !uid.is_empty() => Key::Uid(
-            uid.to_owned(),
+            uid,
             o.original_start
                 .as_ref()
                 .unwrap_or(&o.start)
                 .occurrence_key(),
         ),
-        _ => Key::Event(EventKey {
-            event_id: format!("{}@{}", o.event.key.event_id, o.start.occurrence_key()),
-            ..o.event.key.clone()
-        }),
+        _ => Key::Event(
+            &event.key.account_id,
+            &event.key.calendar_id,
+            format!("{}@{}", event.key.event_id, o.start.occurrence_key()),
+        ),
     }
 }
 

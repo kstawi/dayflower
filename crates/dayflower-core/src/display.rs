@@ -14,7 +14,7 @@ mod local_span;
 pub mod time_grid_layout;
 pub mod world_clock;
 
-pub use local_span::LocalSpan;
+pub use local_span::{DayOutOfRange, LocalSpan};
 
 use jiff::Timestamp;
 use jiff::civil::{self, DateTime};
