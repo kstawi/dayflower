@@ -1,0 +1,4797 @@
+{
+  "cases": [
+    {
+      "name": "test: event using defaults gets its calendar's reminders",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "test: event with its own reminders uses only the popup ones",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 30",
+            "Email 60",
+            "Popup 5"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 30,
+          "fire_at": "2026-11-06T09:30:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@30"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 5,
+          "fire_at": "2026-11-06T09:55:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@5"
+        }
+      ]
+    },
+    {
+      "name": "test: event with reminders turned off gets none",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": []
+    },
+    {
+      "name": "test: declined events don't remind",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": []
+    },
+    {
+      "name": "test: all-day reminder counts from local midnight",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "trip",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-09T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-08T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-10T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-09T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-08T08:00:00+00:00",
+          "event_end": "2026-11-09T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|trip|2026-11-09",
+          "key": "google:1|primary|trip|2026-11-09@900"
+        }
+      ]
+    },
+    {
+      "name": "test: all-day event using defaults gets none",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "holiday",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-11",
+          "end": "2026-11-12",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-11",
+          "end": "2026-11-12"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-11T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-10T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-12T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-11T23:00:00Z +01:00:00"
+      ],
+      "reminders": []
+    },
+    {
+      "name": "test: meeting on two accounts reminds once per distinct time",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:w",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "google:p",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [
+        "google:w",
+        "google:p"
+      ],
+      "events": [
+        {
+          "account": "google:w",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 1"
+          ]
+        },
+        {
+          "account": "google:p",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0 1"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:w|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:w|primary|m|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1,
+          "fire_at": "2026-11-06T09:59:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:w|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:w|primary|m|2026-11-06T09:00:00Z@1"
+        }
+      ]
+    },
+    {
+      "name": "test: meetings get a starting-now alert",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@start"
+        }
+      ]
+    },
+    {
+      "name": "test: no starting-now alert when a reminder is already at the start",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 0"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@0"
+        }
+      ]
+    },
+    {
+      "name": "test: no starting-now alert for what isn't a meeting",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "test: each occurrence of a series has its own reminders",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "daily",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=3"
+          ],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "original_start": "2026-11-02T09:00:00+01:00"
+        },
+        {
+          "event": 0,
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "original_start": "2026-11-03T09:00:00+01:00"
+        },
+        {
+          "event": 0,
+          "start": "2026-11-04T09:00:00+01:00",
+          "end": "2026-11-04T09:15:00+01:00",
+          "original_start": "2026-11-04T09:00:00+01:00"
+        }
+      ],
+      "merged": [
+        "0",
+        "1",
+        "2"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-02T08:50:00+01:00",
+          "event_end": "2026-11-02T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|daily|2026-11-02T08:00:00Z",
+          "key": "google:1|primary|daily|2026-11-02T08:00:00Z@10"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-03T08:50:00+01:00",
+          "event_end": "2026-11-03T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|daily|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|daily|2026-11-03T08:00:00Z@10"
+        },
+        {
+          "occurrence": 2,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-04T08:50:00+01:00",
+          "event_end": "2026-11-04T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|daily|2026-11-04T08:00:00Z",
+          "key": "google:1|primary|daily|2026-11-04T08:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "test: a moved occurrence, planned before the move",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "daily",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=3"
+          ],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "original_start": "2026-11-03T09:00:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-03T08:50:00+01:00",
+          "event_end": "2026-11-03T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|daily|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|daily|2026-11-03T08:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "test: a moved occurrence, planned after the move",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "daily",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=3"
+          ],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "daily_20261103T080000Z",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-03T14:00:00+01:00",
+          "end": "2026-11-03T14:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "daily",
+          "original_start": "2026-11-03T09:00:00+01:00",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 1,
+          "start": "2026-11-03T14:00:00+01:00",
+          "end": "2026-11-03T14:15:00+01:00",
+          "original_start": "2026-11-03T09:00:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-03T13:50:00+01:00",
+          "event_end": "2026-11-03T14:15:00+01:00",
+          "occurrence_key": "google:1|primary|daily|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|daily|2026-11-03T08:00:00Z|2026-11-03T13:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "key: separators, spaces and other letters in the IDs",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "a|b@c d ąę \uD83D\uDE00"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1|x@y",
+          "calendar": "Zespół Ż@group.calendar.example.com",
+          "id": "a|b@c d ąę \uD83D\uDE00",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|x@y|Zespół Ż@group.calendar.example.com|a|b@c d ąę \uD83D\uDE00|2026-11-06T09:00:00Z",
+          "key": "google:1|x@y|Zespół Ż@group.calendar.example.com|a|b@c d ąę \uD83D\uDE00|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|x@y|Zespół Ż@group.calendar.example.com|a|b@c d ąę \uD83D\uDE00|2026-11-06T09:00:00Z",
+          "key": "google:1|x@y|Zespół Ż@group.calendar.example.com|a|b@c d ąę \uD83D\uDE00|2026-11-06T09:00:00Z@start"
+        }
+      ]
+    },
+    {
+      "name": "key: a year below 1000",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "old",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0999-03-01T10:00:00+01:00",
+          "end": "0999-03-01T10:30:00+01:00",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0999-03-01T10:00:00+01:00",
+          "end": "0999-03-01T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "0999-03-01T09:50:00+01:00",
+          "event_end": "0999-03-01T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|old|0999-03-01T09:00:00Z",
+          "key": "google:1|primary|old|0999-03-01T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "key: a fraction of a second stays in the time and leaves the key",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "f"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "f",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00.1234567+01:00",
+          "end": "2026-11-06T10:30:00.5+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00.1234567+01:00",
+          "end": "2026-11-06T10:30:00.5+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00.1234567+01:00",
+          "event_end": "2026-11-06T10:30:00.5+01:00",
+          "occurrence_key": "google:1|primary|f|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|f|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00.1234567+01:00",
+          "event_end": "2026-11-06T10:30:00.5+01:00",
+          "occurrence_key": "google:1|primary|f|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|f|2026-11-06T09:00:00Z@start"
+        }
+      ]
+    },
+    {
+      "name": "key: a changed occurrence at its original instant, written in another offset, keeps the plain key",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s_1",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "s",
+          "original_start": "2026-11-03T08:00:00Z",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "original_start": "2026-11-03T08:00:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-03T08:50:00+01:00",
+          "event_end": "2026-11-03T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|s|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|s|2026-11-03T08:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "key: a changed occurrence moved to another day",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s_1",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-04T15:00:00+01:00",
+          "end": "2026-11-04T15:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "s",
+          "original_start": "2026-11-03T08:00:00Z",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-04T15:00:00+01:00",
+          "end": "2026-11-04T15:15:00+01:00",
+          "original_start": "2026-11-03T08:00:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-04T14:50:00+01:00",
+          "event_end": "2026-11-04T15:15:00+01:00",
+          "occurrence_key": "google:1|primary|s|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|s|2026-11-03T08:00:00Z|2026-11-04T14:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "key: a timed occurrence moved to a whole day",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s_1",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-05",
+          "end": "2026-11-06",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "s",
+          "original_start": "2026-11-03T08:00:00Z",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 600"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-05",
+          "end": "2026-11-06",
+          "original_start": "2026-11-03T08:00:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-05T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-04T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-05T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 600,
+          "fire_at": "2026-11-04T13:00:00+00:00",
+          "event_end": "2026-11-05T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|s|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|s|2026-11-03T08:00:00Z|2026-11-05@600"
+        }
+      ]
+    },
+    {
+      "name": "key: a whole-day occurrence moved to a time",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s_1",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "s",
+          "original_start": "2026-11-03",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "original_start": "2026-11-03"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-03T08:50:00+01:00",
+          "event_end": "2026-11-03T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|s|2026-11-03",
+          "key": "google:1|primary|s|2026-11-03|2026-11-03T08:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "key: a whole-day occurrence moved to another day",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s_1",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-04",
+          "end": "2026-11-05",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "s",
+          "original_start": "2026-11-03",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-04",
+          "end": "2026-11-05",
+          "original_start": "2026-11-03"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-04T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-03T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-05T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-04T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-03T08:00:00+00:00",
+          "event_end": "2026-11-04T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|s|2026-11-03",
+          "key": "google:1|primary|s|2026-11-03|2026-11-04@900"
+        }
+      ]
+    },
+    {
+      "name": "key: a changed occurrence without its original start",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s_1",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "s",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-03T08:50:00+01:00",
+          "event_end": "2026-11-03T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|s|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|s|2026-11-03T08:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "key: an event with an original start but no series",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s_1",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-04T09:00:00+01:00",
+          "end": "2026-11-04T09:15:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "original_start": "2026-11-03T08:00:00Z",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-04T09:00:00+01:00",
+          "end": "2026-11-04T09:15:00+01:00",
+          "original_start": "2026-11-03T08:00:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-04T08:50:00+01:00",
+          "event_end": "2026-11-04T09:15:00+01:00",
+          "occurrence_key": "google:1|primary|s_1|2026-11-03T08:00:00Z",
+          "key": "google:1|primary|s_1|2026-11-03T08:00:00Z|2026-11-04T08:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "key: four weeks and a million minutes",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "long",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 40320",
+            "Popup 1000000"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1000000,
+          "fire_at": "2024-12-11T23:20:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|long|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|long|2026-11-06T09:00:00Z@1000000"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 40320,
+          "fire_at": "2026-10-09T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|long|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|long|2026-11-06T09:00:00Z@40320"
+        }
+      ]
+    },
+    {
+      "name": "key: the same under the fa-IR culture",
+      "zone": "Europe/Warsaw",
+      "culture": "fa-IR",
+      "starting_now": true,
+      "meetings": [
+        "c"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "c",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 1000000"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "d",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-09T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-08T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-10T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-09T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1000000,
+          "fire_at": "2024-12-11T23:20:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@1000000"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@start"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-08T08:00:00+00:00",
+          "event_end": "2026-11-09T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|d|2026-11-09",
+          "key": "google:1|primary|d|2026-11-09@900"
+        }
+      ]
+    },
+    {
+      "name": "key: the same under the ar-SA culture",
+      "zone": "Europe/Warsaw",
+      "culture": "ar-SA",
+      "starting_now": true,
+      "meetings": [
+        "c"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "c",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 1000000"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "d",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-09T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-08T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-10T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-09T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1000000,
+          "fire_at": "2024-12-11T23:20:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@1000000"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@start"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-08T08:00:00+00:00",
+          "event_end": "2026-11-09T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|d|2026-11-09",
+          "key": "google:1|primary|d|2026-11-09@900"
+        }
+      ]
+    },
+    {
+      "name": "key: the same under the th-TH culture",
+      "zone": "Europe/Warsaw",
+      "culture": "th-TH",
+      "starting_now": true,
+      "meetings": [
+        "c"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "c",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 1000000"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "d",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-09T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-08T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-10T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-09T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1000000,
+          "fire_at": "2024-12-11T23:20:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@1000000"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@start"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-08T08:00:00+00:00",
+          "event_end": "2026-11-09T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|d|2026-11-09",
+          "key": "google:1|primary|d|2026-11-09@900"
+        }
+      ]
+    },
+    {
+      "name": "key: the same under the hi-IN culture",
+      "zone": "Europe/Warsaw",
+      "culture": "hi-IN",
+      "starting_now": true,
+      "meetings": [
+        "c"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "c",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 1000000"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "d",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-09T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-08T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-10T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-09T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1000000,
+          "fire_at": "2024-12-11T23:20:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@1000000"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@start"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-08T08:00:00+00:00",
+          "event_end": "2026-11-09T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|d|2026-11-09",
+          "key": "google:1|primary|d|2026-11-09@900"
+        }
+      ]
+    },
+    {
+      "name": "key: the same under the pl-PL culture",
+      "zone": "Europe/Warsaw",
+      "culture": "pl-PL",
+      "starting_now": true,
+      "meetings": [
+        "c"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "c",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 1000000"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "d",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-09T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-08T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-10T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-09T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1000000,
+          "fire_at": "2024-12-11T23:20:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@1000000"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@start"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-08T08:00:00+00:00",
+          "event_end": "2026-11-09T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|d|2026-11-09",
+          "key": "google:1|primary|d|2026-11-09@900"
+        }
+      ]
+    },
+    {
+      "name": "list: the same reminder twice counts once",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 10",
+            "Popup 5"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 5,
+          "fire_at": "2026-11-06T09:55:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@5"
+        }
+      ]
+    },
+    {
+      "name": "list: negative and email reminders are left out",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup -5",
+            "Email 10",
+            "Popup 15"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 15,
+          "fire_at": "2026-11-06T09:45:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@15"
+        }
+      ]
+    },
+    {
+      "name": "list: every copy's reminders, in the order first seen",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [
+        "work",
+        "personal"
+      ],
+      "events": [
+        {
+          "account": "work",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 1"
+          ]
+        },
+        {
+          "account": "personal",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 5",
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0 1"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|primary|m|2026-11-06T09:00:00Z",
+          "key": "work|primary|m|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 5,
+          "fire_at": "2026-11-06T09:55:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|primary|m|2026-11-06T09:00:00Z",
+          "key": "work|primary|m|2026-11-06T09:00:00Z@5"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 1,
+          "fire_at": "2026-11-06T09:59:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|primary|m|2026-11-06T09:00:00Z",
+          "key": "work|primary|m|2026-11-06T09:00:00Z@1"
+        }
+      ]
+    },
+    {
+      "name": "list: a declined copy's reminders are left out",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "events": [
+        {
+          "account": "work",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "personal",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 30"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0 1"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|primary|m|2026-11-06T09:00:00Z",
+          "key": "work|primary|m|2026-11-06T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "list: an organiser's declined copy comes first, so nothing reminds",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "events": [
+        {
+          "account": "work",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": true,
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "personal",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 30"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0 1"
+      ],
+      "offsets": [],
+      "reminders": []
+    },
+    {
+      "name": "list: every copy declined",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [
+        "work",
+        "personal"
+      ],
+      "events": [
+        {
+          "account": "work",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "personal",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 30"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0 1"
+      ],
+      "offsets": [],
+      "reminders": []
+    },
+    {
+      "name": "list: each copy using defaults gets its own calendar's",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "personal",
+          "calendar": "p",
+          "reminders": [
+            "Popup 15",
+            "Popup 10",
+            "Email 5"
+          ]
+        },
+        {
+          "account": "work",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 99"
+          ]
+        }
+      ],
+      "account_order": [
+        "work",
+        "personal"
+      ],
+      "events": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0 1"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 15,
+          "fire_at": "2026-11-06T09:45:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|w|m|2026-11-06T09:00:00Z",
+          "key": "work|w|m|2026-11-06T09:00:00Z@15"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|w|m|2026-11-06T09:00:00Z",
+          "key": "work|w|m|2026-11-06T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "list: a calendar without defaults gives none",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": []
+    },
+    {
+      "name": "list: a whole-day series using defaults gets none",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "weekly",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-02",
+          "end": "2026-11-03",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-02",
+          "end": "2026-11-03",
+          "original_start": "2026-11-02"
+        },
+        {
+          "event": 0,
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "original_start": "2026-11-09"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-01T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-03T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-02T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-09T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-08T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-10T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-09T23:00:00Z +01:00:00"
+      ],
+      "reminders": []
+    },
+    {
+      "name": "list: a timed event given a whole-day occurrence uses defaults and starts at midnight",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-05T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-07T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-06T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-05T22:50:00+00:00",
+          "event_end": "2026-11-06T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06",
+          "key": "google:1|primary|m|2026-11-06@10"
+        }
+      ]
+    },
+    {
+      "name": "list: a whole-day event given a timed occurrence gets no defaults, but a starting-now alert",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@start"
+        }
+      ]
+    },
+    {
+      "name": "list: a cancelled event doesn't remind",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Cancelled",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": []
+    },
+    {
+      "name": "list: tentative and unanswered invitations remind",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "t",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Tentative",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "n",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T11:00:00+01:00",
+          "end": "2026-11-06T11:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T11:00:00+01:00",
+          "end": "2026-11-06T11:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|t|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|t|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T10:50:00+01:00",
+          "event_end": "2026-11-06T11:30:00+01:00",
+          "occurrence_key": "google:1|primary|n|2026-11-06T10:00:00Z",
+          "key": "google:1|primary|n|2026-11-06T10:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "list: nothing to plan",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [],
+      "occurrences": [],
+      "merged": [],
+      "offsets": [],
+      "reminders": []
+    },
+    {
+      "name": "starting now: turned off",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "starting now: not for a whole-day meeting",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-05T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-07T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-06T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "2026-11-05T22:00:00+00:00",
+          "event_end": "2026-11-06T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06",
+          "key": "google:1|primary|m|2026-11-06@60"
+        }
+      ]
+    },
+    {
+      "name": "starting now: a meeting with only email reminders",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Email 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@start"
+        }
+      ]
+    },
+    {
+      "name": "starting now: a declined copy's reminder at the start doesn't stop it",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [],
+      "account_order": [
+        "work",
+        "personal"
+      ],
+      "events": [
+        {
+          "account": "work",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "personal",
+          "calendar": "primary",
+          "id": "m",
+          "uid": "m@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 0"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0 1"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|primary|m|2026-11-06T09:00:00Z",
+          "key": "work|primary|m|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "work|primary|m|2026-11-06T09:00:00Z",
+          "key": "work|primary|m|2026-11-06T09:00:00Z@start"
+        }
+      ]
+    },
+    {
+      "name": "order: equal times written in two offsets keep the order given",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "b",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T09:00:00Z",
+          "end": "2026-11-06T09:30:00Z",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "a",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "c",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T04:00:00-05:00",
+          "end": "2026-11-06T04:30:00-05:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T09:00:00Z",
+          "end": "2026-11-06T09:30:00Z"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 2,
+          "start": "2026-11-06T04:00:00-05:00",
+          "end": "2026-11-06T04:30:00-05:00"
+        }
+      ],
+      "merged": [
+        "0",
+        "1",
+        "2"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T08:50:00+00:00",
+          "event_end": "2026-11-06T09:30:00+00:00",
+          "occurrence_key": "google:1|primary|b|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|b|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|a|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|a|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 2,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T03:50:00-05:00",
+          "event_end": "2026-11-06T04:30:00-05:00",
+          "occurrence_key": "google:1|primary|c|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|c|2026-11-06T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "order: several events' reminders by time",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "x",
+        "y",
+        "z"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "x",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60",
+            "Popup 5"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "y",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:30:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 45"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "z",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T09:00:00Z",
+          "end": "2026-11-06T09:30:00Z",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 0"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "2026-11-06T10:30:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "event": 2,
+          "start": "2026-11-06T09:00:00Z",
+          "end": "2026-11-06T09:30:00Z"
+        }
+      ],
+      "merged": [
+        "0",
+        "1",
+        "2"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "2026-11-06T09:00:00+01:00",
+          "event_end": "2026-11-06T11:00:00+01:00",
+          "occurrence_key": "google:1|primary|x|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|x|2026-11-06T09:00:00Z@60"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 45,
+          "fire_at": "2026-11-06T09:45:00+01:00",
+          "event_end": "2026-11-06T11:00:00+01:00",
+          "occurrence_key": "google:1|primary|y|2026-11-06T09:30:00Z",
+          "key": "google:1|primary|y|2026-11-06T09:30:00Z@45"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 5,
+          "fire_at": "2026-11-06T09:55:00+01:00",
+          "event_end": "2026-11-06T11:00:00+01:00",
+          "occurrence_key": "google:1|primary|x|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|x|2026-11-06T09:00:00Z@5"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:00:00+01:00",
+          "event_end": "2026-11-06T11:00:00+01:00",
+          "occurrence_key": "google:1|primary|x|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|x|2026-11-06T09:00:00Z@start"
+        },
+        {
+          "occurrence": 2,
+          "kind": "Reminder",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T09:00:00+00:00",
+          "event_end": "2026-11-06T09:30:00+00:00",
+          "occurrence_key": "google:1|primary|z|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|z|2026-11-06T09:00:00Z@0"
+        },
+        {
+          "occurrence": 1,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "2026-11-06T10:30:00+01:00",
+          "event_end": "2026-11-06T11:00:00+01:00",
+          "occurrence_key": "google:1|primary|y|2026-11-06T09:30:00Z",
+          "key": "google:1|primary|y|2026-11-06T09:30:00Z@start"
+        }
+      ]
+    },
+    {
+      "name": "midnight: Warsaw on the spring change",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-03-29",
+          "end": "2026-03-30",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-03-29",
+          "end": "2026-03-30"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-03-29T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-03-28T23:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-03-30T00:00:00 +02:00:00",
+        "Europe/Warsaw 2026-03-29T22:00:00Z +02:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-03-28T08:00:00+00:00",
+          "event_end": "2026-03-29T22:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-03-29",
+          "key": "google:1|primary|day|2026-03-29@900"
+        }
+      ]
+    },
+    {
+      "name": "midnight: the day after the spring change, two days and 15 hours before",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-03-30",
+          "end": "2026-03-31",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 2880",
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-03-30",
+          "end": "2026-03-31"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-03-30T00:00:00 +02:00:00",
+        "Europe/Warsaw 2026-03-29T22:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-03-31T00:00:00 +02:00:00",
+        "Europe/Warsaw 2026-03-30T22:00:00Z +02:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 2880,
+          "fire_at": "2026-03-27T22:00:00+00:00",
+          "event_end": "2026-03-30T22:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-03-30",
+          "key": "google:1|primary|day|2026-03-30@2880"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-03-29T07:00:00+00:00",
+          "event_end": "2026-03-30T22:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-03-30",
+          "key": "google:1|primary|day|2026-03-30@900"
+        }
+      ]
+    },
+    {
+      "name": "midnight: Warsaw on the autumn change",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-25",
+          "end": "2026-10-26",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900",
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-10-25",
+          "end": "2026-10-26"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-10-25T00:00:00 +02:00:00",
+        "Europe/Warsaw 2026-10-24T22:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-10-26T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-10-25T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-10-24T07:00:00+00:00",
+          "event_end": "2026-10-25T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-10-25",
+          "key": "google:1|primary|day|2026-10-25@900"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "2026-10-24T21:00:00+00:00",
+          "event_end": "2026-10-25T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-10-25",
+          "key": "google:1|primary|day|2026-10-25@60"
+        }
+      ]
+    },
+    {
+      "name": "midnight: days across the autumn change end at the last midnight",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-24",
+          "end": "2026-10-27",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 0"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-10-24",
+          "end": "2026-10-27"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-10-24T00:00:00 +02:00:00",
+        "Europe/Warsaw 2026-10-23T22:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-10-27T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-10-26T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 0,
+          "fire_at": "2026-10-23T22:00:00+00:00",
+          "event_end": "2026-10-26T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-10-24",
+          "key": "google:1|primary|day|2026-10-24@0"
+        }
+      ]
+    },
+    {
+      "name": "midnight: Santiago, where midnight is skipped",
+      "zone": "America/Santiago",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-09-06",
+          "end": "2026-09-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60",
+            "Popup 0"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-09-06",
+          "end": "2026-09-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "America/Santiago 2026-09-06T00:00:00 skipped",
+        "America/Santiago 2026-09-06T01:00:00 -03:00:00",
+        "America/Santiago 2026-09-06T04:00:00Z -03:00:00",
+        "America/Santiago 2026-09-07T00:00:00 -03:00:00",
+        "America/Santiago 2026-09-07T03:00:00Z -03:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "2026-09-06T03:00:00+00:00",
+          "event_end": "2026-09-07T03:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-09-06",
+          "key": "google:1|primary|day|2026-09-06@60"
+        },
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 0,
+          "fire_at": "2026-09-06T04:00:00+00:00",
+          "event_end": "2026-09-07T03:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-09-06",
+          "key": "google:1|primary|day|2026-09-06@0"
+        }
+      ]
+    },
+    {
+      "name": "midnight: the Azores, where midnight happens twice",
+      "zone": "Atlantic/Azores",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-25",
+          "end": "2026-10-26",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 30"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-10-25",
+          "end": "2026-10-26"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Atlantic/Azores 2026-10-25T00:00:00 -01:00:00",
+        "Atlantic/Azores 2026-10-25T01:00:00Z -01:00:00",
+        "Atlantic/Azores 2026-10-26T00:00:00 -01:00:00",
+        "Atlantic/Azores 2026-10-26T01:00:00Z -01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 30,
+          "fire_at": "2026-10-25T00:30:00+00:00",
+          "event_end": "2026-10-26T01:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-10-25",
+          "key": "google:1|primary|day|2026-10-25@30"
+        }
+      ]
+    },
+    {
+      "name": "midnight: Kiritimati, 14 hours ahead",
+      "zone": "Pacific/Kiritimati",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Pacific/Kiritimati 2026-11-06T00:00:00 +14:00:00",
+        "Pacific/Kiritimati 2026-11-05T10:00:00Z +14:00:00",
+        "Pacific/Kiritimati 2026-11-07T00:00:00 +14:00:00",
+        "Pacific/Kiritimati 2026-11-06T10:00:00Z +14:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-04T19:00:00+00:00",
+          "event_end": "2026-11-06T10:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-11-06",
+          "key": "google:1|primary|day|2026-11-06@900"
+        }
+      ]
+    },
+    {
+      "name": "midnight: Pago Pago, 11 hours behind",
+      "zone": "Pacific/Pago_Pago",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Pacific/Pago_Pago 2026-11-06T00:00:00 -11:00:00",
+        "Pacific/Pago_Pago 2026-11-06T11:00:00Z -11:00:00",
+        "Pacific/Pago_Pago 2026-11-07T00:00:00 -11:00:00",
+        "Pacific/Pago_Pago 2026-11-07T11:00:00Z -11:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-05T20:00:00+00:00",
+          "event_end": "2026-11-07T11:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-11-06",
+          "key": "google:1|primary|day|2026-11-06@900"
+        }
+      ]
+    },
+    {
+      "name": "midnight: Kathmandu, a quarter-hour offset",
+      "zone": "Asia/Kathmandu",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Asia/Kathmandu 2026-11-06T00:00:00 +05:45:00",
+        "Asia/Kathmandu 2026-11-05T18:15:00Z +05:45:00",
+        "Asia/Kathmandu 2026-11-07T00:00:00 +05:45:00",
+        "Asia/Kathmandu 2026-11-06T18:15:00Z +05:45:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-05T03:15:00+00:00",
+          "event_end": "2026-11-06T18:15:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-11-06",
+          "key": "google:1|primary|day|2026-11-06@900"
+        }
+      ]
+    },
+    {
+      "name": "midnight: UTC",
+      "zone": "Etc/UTC",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 900"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Etc/UTC 2026-11-06T00:00:00 +00:00:00",
+        "Etc/UTC 2026-11-06T00:00:00Z +00:00:00",
+        "Etc/UTC 2026-11-07T00:00:00 +00:00:00",
+        "Etc/UTC 2026-11-07T00:00:00Z +00:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 900,
+          "fire_at": "2026-11-05T09:00:00+00:00",
+          "event_end": "2026-11-07T00:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-11-06",
+          "key": "google:1|primary|day|2026-11-06@900"
+        }
+      ]
+    },
+    {
+      "name": "midnight: the viewer's zone, not the event's",
+      "zone": "America/New_York",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "America/New_York 2026-11-06T00:00:00 -05:00:00",
+        "America/New_York 2026-11-06T05:00:00Z -05:00:00",
+        "America/New_York 2026-11-07T00:00:00 -05:00:00",
+        "America/New_York 2026-11-07T05:00:00Z -05:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "2026-11-06T04:00:00+00:00",
+          "event_end": "2026-11-07T05:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-11-06",
+          "key": "google:1|primary|day|2026-11-06@60"
+        }
+      ]
+    },
+    {
+      "name": "midnight: a timed start and a whole-day end",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-08",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-08"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-08T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-07T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-07T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|day|2026-11-06T09:00:00Z@10"
+        }
+      ]
+    },
+    {
+      "name": "midnight: a whole-day start and a timed end",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06",
+          "end": "2026-11-07T12:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06",
+          "end": "2026-11-07T12:00:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T00:00:00 +01:00:00",
+        "Europe/Warsaw 2026-11-05T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "2026-11-05T22:00:00+00:00",
+          "event_end": "2026-11-07T12:00:00+01:00",
+          "occurrence_key": "google:1|primary|day|2026-11-06",
+          "key": "google:1|primary|day|2026-11-06@60"
+        }
+      ]
+    },
+    {
+      "name": "zone data: Vancouver on 2 November 2026",
+      "zone": "America/Vancouver",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-02",
+          "end": "2026-11-03",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-02",
+          "end": "2026-11-03"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "America/Vancouver 2026-11-02T00:00:00 -08:00:00",
+        "America/Vancouver 2026-11-02T08:00:00Z -08:00:00",
+        "America/Vancouver 2026-11-03T00:00:00 -08:00:00",
+        "America/Vancouver 2026-11-03T08:00:00Z -08:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "2026-11-02T07:00:00+00:00",
+          "event_end": "2026-11-03T08:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|2026-11-02",
+          "key": "google:1|primary|day|2026-11-02@60"
+        }
+      ]
+    },
+    {
+      "name": "range: five minutes before .NET's first moment",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "early",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T00:05:00Z",
+          "end": "0001-01-01T00:30:00Z",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 5"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0001-01-01T00:05:00Z",
+          "end": "0001-01-01T00:30:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 5,
+          "fire_at": "0001-01-01T00:00:00+00:00",
+          "event_end": "0001-01-01T00:30:00+00:00",
+          "occurrence_key": "google:1|primary|early|0001-01-01T00:05:00Z",
+          "key": "google:1|primary|early|0001-01-01T00:05:00Z@5"
+        }
+      ]
+    },
+    {
+      "name": "range: ten minutes before .NET's first moment",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "early",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T00:05:00Z",
+          "end": "0001-01-01T00:30:00Z",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0001-01-01T00:05:00Z",
+          "end": "0001-01-01T00:30:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: behind UTC, the clock goes before the year 1",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "early",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T00:05:00-05:00",
+          "end": "0001-01-01T00:30:00-05:00",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0001-01-01T00:05:00-05:00",
+          "end": "0001-01-01T00:30:00-05:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: ahead of UTC, the instant stays in the year 1",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "early",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T10:00:00+09:00",
+          "end": "0001-01-01T10:30:00+09:00",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 30"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0001-01-01T10:00:00+09:00",
+          "end": "0001-01-01T10:30:00+09:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 30,
+          "fire_at": "0001-01-01T09:30:00+09:00",
+          "event_end": "0001-01-01T10:30:00+09:00",
+          "occurrence_key": "google:1|primary|early|0001-01-01T01:00:00Z",
+          "key": "google:1|primary|early|0001-01-01T01:00:00Z@30"
+        }
+      ]
+    },
+    {
+      "name": "range: ahead of UTC, the instant goes before the year 1",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "early",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T10:00:00+09:00",
+          "end": "0001-01-01T10:30:00+09:00",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 61"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0001-01-01T10:00:00+09:00",
+          "end": "0001-01-01T10:30:00+09:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: the first day ahead of UTC, at its start",
+      "zone": "Etc/GMT-9",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01",
+          "end": "0001-01-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 0"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0001-01-01",
+          "end": "0001-01-02"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Etc/GMT-9 0001-01-01T00:00:00 +09:00:00",
+        "Etc/GMT-9 0001-01-01T00:00:00Z +09:00:00",
+        "Etc/GMT-9 0001-01-02T00:00:00 +09:00:00",
+        "Etc/GMT-9 0001-01-01T15:00:00Z +09:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 0,
+          "fire_at": "0001-01-01T00:00:00+00:00",
+          "event_end": "0001-01-01T15:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|0001-01-01",
+          "key": "google:1|primary|day|0001-01-01@0"
+        }
+      ]
+    },
+    {
+      "name": "range: the first day ahead of UTC, a minute before",
+      "zone": "Etc/GMT-9",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01",
+          "end": "0001-01-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 1"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "0001-01-01",
+          "end": "0001-01-02"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Etc/GMT-9 0001-01-01T00:00:00 +09:00:00",
+        "Etc/GMT-9 0001-01-01T00:00:00Z +09:00:00",
+        "Etc/GMT-9 0001-01-02T00:00:00 +09:00:00",
+        "Etc/GMT-9 0001-01-01T15:00:00Z +09:00:00"
+      ],
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: the most minutes there are",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10",
+            "Popup 2147483647"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: one occurrence out of range fails the whole plan",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "early",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T00:05:00Z",
+          "end": "0001-01-01T00:30:00Z",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "0001-01-01T00:05:00Z",
+          "end": "0001-01-01T00:30:00Z"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [],
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: the last days in Warsaw with no reminders",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-30",
+          "end": "9999-12-31",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-30",
+          "end": "9999-12-31"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 9999-12-30T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-29T23:00:00Z +01:00:00",
+        "Europe/Warsaw 9999-12-31T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-30T23:00:00Z +01:00:00"
+      ],
+      "reminders": []
+    },
+    {
+      "name": "range: the last days in Warsaw, ending past jiff's last moment",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-30",
+          "end": "9999-12-31",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-30",
+          "end": "9999-12-31"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 9999-12-30T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-29T23:00:00Z +01:00:00",
+        "Europe/Warsaw 9999-12-31T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-30T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "9999-12-29T22:00:00+00:00",
+          "event_end": "9999-12-30T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|9999-12-30",
+          "key": "google:1|primary|day|9999-12-30@60"
+        }
+      ]
+    },
+    {
+      "name": "range: the last day 12 hours behind UTC, starting past jiff's last moment",
+      "zone": "Etc/GMT+12",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-31",
+          "end": "9999-12-31",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-31",
+          "end": "9999-12-31"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Etc/GMT+12 9999-12-31T00:00:00 -12:00:00",
+        "Etc/GMT+12 9999-12-31T12:00:00Z -12:00:00",
+        "Etc/GMT+12 9999-12-31T00:00:00 -12:00:00",
+        "Etc/GMT+12 9999-12-31T12:00:00Z -12:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "9999-12-31T11:00:00+00:00",
+          "event_end": "9999-12-31T12:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|9999-12-31",
+          "key": "google:1|primary|day|9999-12-31@60"
+        }
+      ]
+    },
+    {
+      "name": "range: the days before in Warsaw",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-29",
+          "end": "9999-12-30",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-29",
+          "end": "9999-12-30"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 9999-12-29T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-28T23:00:00Z +01:00:00",
+        "Europe/Warsaw 9999-12-30T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-29T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "9999-12-28T22:00:00+00:00",
+          "event_end": "9999-12-29T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|9999-12-29",
+          "key": "google:1|primary|day|9999-12-29@60"
+        }
+      ]
+    },
+    {
+      "name": "range: the last days 14 hours ahead of UTC",
+      "zone": "Etc/GMT-14",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-30",
+          "end": "9999-12-31",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-30",
+          "end": "9999-12-31"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Etc/GMT-14 9999-12-30T00:00:00 +14:00:00",
+        "Etc/GMT-14 9999-12-29T10:00:00Z +14:00:00",
+        "Etc/GMT-14 9999-12-31T00:00:00 +14:00:00",
+        "Etc/GMT-14 9999-12-30T10:00:00Z +14:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "9999-12-29T09:00:00+00:00",
+          "event_end": "9999-12-30T10:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|9999-12-30",
+          "key": "google:1|primary|day|9999-12-30@60"
+        }
+      ]
+    },
+    {
+      "name": "range: a meeting just before jiff's last moment",
+      "zone": "Europe/Warsaw",
+      "starting_now": true,
+      "meetings": [
+        "m"
+      ],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-30T21:00:00Z",
+          "end": "9999-12-30T22:00:00Z",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-30T21:00:00Z",
+          "end": "9999-12-30T22:00:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "9999-12-30T20:50:00+00:00",
+          "event_end": "9999-12-30T22:00:00+00:00",
+          "occurrence_key": "google:1|primary|m|9999-12-30T21:00:00Z",
+          "key": "google:1|primary|m|9999-12-30T21:00:00Z@10"
+        },
+        {
+          "occurrence": 0,
+          "kind": "StartingNow",
+          "minutes_before": 0,
+          "fire_at": "9999-12-30T21:00:00+00:00",
+          "event_end": "9999-12-30T22:00:00+00:00",
+          "occurrence_key": "google:1|primary|m|9999-12-30T21:00:00Z",
+          "key": "google:1|primary|m|9999-12-30T21:00:00Z@start"
+        }
+      ]
+    }
+  ]
+}
