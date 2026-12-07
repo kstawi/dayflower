@@ -175,7 +175,7 @@ fn event(input: &Value) -> CalendarEvent {
 #[test]
 fn every_recorded_set_of_copies_merges_as_in_csharp() {
     let cases = corpus("display-merge");
-    assert!(cases.len() >= 27, "only {} cases", cases.len());
+    assert!(cases.len() >= 30, "only {} cases", cases.len());
 
     let mut differences = Vec::new();
     for case in &cases {
