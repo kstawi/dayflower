@@ -274,7 +274,7 @@ internal static partial class Corpus
             }
             catch (Exception ex)
             {
-                cases.Add(input with { Error = ex.GetType().Name });
+                cases.Add(input with { Error = ex.GetType().Name, Offsets = EditingOffsets(zone, time.DateTime) });
             }
         }
 
@@ -627,7 +627,11 @@ internal static partial class Corpus
             }
             catch (Exception ex)
             {
-                cases.Add(input with { Error = ex.GetType().Name });
+                cases.Add(input with
+                {
+                    Error = ex.GetType().Name,
+                    Offsets = EditingOffsets(zone, series.Start.DateTime, occurrenceTime.DateTime, start.DateTime),
+                });
             }
         }
 

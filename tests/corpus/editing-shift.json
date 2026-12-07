@@ -316,7 +316,11 @@
       "occurrence_start": "2026-11-16T09:00:00+01:00",
       "new_start": "2026-11-17",
       "new_end": "2026-11-17T10:00:00+01:00",
-      "error": "InvalidOperationException"
+      "error": "InvalidOperationException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00"
+      ]
     },
     {
       "name": "error: a timed start with an all-day end",
@@ -327,7 +331,12 @@
       "new_start": "2026-11-17T09:00:00+01:00",
       "new_end": "2026-11-18",
       "new_time_zone": "Europe/Warsaw",
-      "error": "InvalidOperationException"
+      "error": "InvalidOperationException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-17T08:00:00Z +01:00"
+      ]
     },
     {
       "name": "zone data: a series that started in Warsaw in summer 1975",

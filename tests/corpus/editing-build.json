@@ -834,7 +834,10 @@
       },
       "start": "2027-03-05T10:00:00-02:00",
       "time_zone": "America/Nuuk",
-      "error": "ArgumentException"
+      "error": "ArgumentException",
+      "offsets": [
+        "America/Nuuk 2027-03-05T12:00:00Z -02:00"
+      ]
     },
     {
       "name": "gap: 23:59:59 skipped in Nuuk in 2026",
@@ -846,7 +849,10 @@
       },
       "start": "2026-03-05T10:00:00-02:00",
       "time_zone": "America/Nuuk",
-      "error": "ArgumentException"
+      "error": "ArgumentException",
+      "offsets": [
+        "America/Nuuk 2026-03-05T12:00:00Z -02:00"
+      ]
     },
     {
       "name": "gap: 23:59:59 skipped in Pyongyang in 2018",
@@ -858,7 +864,10 @@
       },
       "start": "2018-04-06T10:00:00+08:30",
       "time_zone": "Asia/Pyongyang",
-      "error": "ArgumentException"
+      "error": "ArgumentException",
+      "offsets": [
+        "Asia/Pyongyang 2018-04-06T01:30:00Z +08:30"
+      ]
     },
     {
       "name": "zone data: Warsaw in summer 1975",
