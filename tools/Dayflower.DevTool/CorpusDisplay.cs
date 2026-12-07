@@ -188,29 +188,32 @@ internal static partial class Corpus
 
     // ---- Dayflower.Core.Display ---------------------------------------------------------------------------------
     //
-    // Cases that depend on a time zone record the UTC offsets .NET used, so the Rust tests can tell zone data that
-    // differs (docs/RUST-PORT.md, section 8, 2026-12-07) from code that does. .NET takes zone rules from Windows on the
+    // Cases that depend on a time zone record the UTC offsets .NET used, as "zone when offset", at instants ("...Z")
+    // and at the wall-clock times it placed in the zone, so the Rust tests can tell zone data that differs
+    // (docs/RUST-PORT.md, section 8, 2026-12-07) from code that does. .NET takes zone rules from Windows on the
     // recording PC, so those offsets can change with a Windows update.
 
     private sealed record HtmlTextCase(string Name, string? Html, string Text);
 
     /// <summary>
-    /// LocalSpan.Of over one event's start and end, viewed in <c>Zone</c>. <c>StartOffset</c> and <c>EndOffset</c> are
-    /// the zone's offsets at a timed start and end. The span's members are recorded from the span itself, Overlaps and
-    /// OverlapsDays for ranges around it, written as "from to result". <c>Error</c> is the exception .NET threw.
+    /// LocalSpan.Of over one event's start and end, viewed in <c>Zone</c>; <c>Offsets</c> has the zone's offsets at a
+    /// timed start and end. The span's members are recorded from the span itself, Overlaps and OverlapsDays for ranges
+    /// around it, written as "from to result". <c>Error</c> is the exception .NET threw.
     /// </summary>
     private sealed record LocalSpanCase(
-        string Name, string Start, string End, string Zone, string? StartOffset, string? EndOffset,
+        string Name, string Start, string End, string Zone, IReadOnlyList<string> Offsets,
         string? SpanStart = null, string? SpanEnd = null, bool? IsAllDay = null, bool? IsAllDayLike = null,
         string? FirstDay = null, string? LastDay = null, IReadOnlyList<string>? Overlaps = null,
         IReadOnlyList<string>? OverlapsDays = null, string? Error = null);
 
     /// <summary>
-    /// LocalDays.StartUtc; <c>Offset</c> is the zone's offset at the local time converted (midnight, or an hour later
-    /// where midnight is skipped) and <c>InvalidMidnight</c> whether .NET found midnight skipped.
+    /// LocalDays.StartUtc; <c>InvalidMidnight</c> is whether .NET found midnight skipped. <c>Offsets</c> has the
+    /// wall-clock times .NET placed in the zone (midnight, and an hour later where midnight is skipped) and the instant
+    /// it gave.
     /// </summary>
     private sealed record LocalDayCase(
-        string Name, string Day, string Zone, bool InvalidMidnight, string? Utc, string? Offset, string? Error = null);
+        string Name, string Day, string Zone, bool InvalidMidnight, IReadOnlyList<string> Offsets, string? Utc,
+        string? Error = null);
 
     /// <summary>LaneLayout.Arrange: spans as "index first last", placements as "index lane", in the order returned.</summary>
     private sealed record LaneCase(string Name, IReadOnlyList<string> Spans, IReadOnlyList<string> Placements);
@@ -237,10 +240,10 @@ internal static partial class Corpus
     private sealed record MergeCase(
         string Name, IReadOnlyList<string> AccountOrder, IReadOnlyList<MergeInput> Occurrences, IReadOnlyList<string> Groups);
 
-    /// <summary>WorldClock.Read; <c>ZoneOffset</c> and <c>HomeOffset</c> are the two zones' offsets at <c>Now</c>.</summary>
+    /// <summary>WorldClock.Read; <c>Offsets</c> has the two zones' offsets at <c>Now</c>.</summary>
     private sealed record WorldClockCase(
         string Name, string Now, string Zone, string Home, string Time, string Difference, int DayOffset,
-        string ZoneOffset, string HomeOffset);
+        IReadOnlyList<string> Offsets);
 
     /// <summary>
     /// One city zone from <c>From</c> to <c>To</c>: its offset at the start, every change after it as "instant offset",
@@ -403,8 +406,7 @@ internal static partial class Corpus
         {
             var tz = Zone(zone);
             EventTime s = Time(start, null), e = Time(end, null);
-            string? startOffset = s.DateTime is { } sd ? OffsetText(tz.GetUtcOffset(sd)) : null;
-            string? endOffset = e.DateTime is { } ed ? OffsetText(tz.GetUtcOffset(ed)) : null;
+            var offsets = new[] { s.DateTime, e.DateTime }.OfType<DateTimeOffset>().Select(m => InstantOffset(zone, tz, m)).ToList();
             LocalSpan span;
             try
             {
@@ -412,7 +414,7 @@ internal static partial class Corpus
             }
             catch (ArgumentOutOfRangeException ex)
             {
-                cases.Add(new LocalSpanCase(name, start, end, zone, startOffset, endOffset, Error: ex.GetType().Name));
+                cases.Add(new LocalSpanCase(name, start, end, zone, offsets, Error: ex.GetType().Name));
                 return;
             }
 
@@ -454,7 +456,7 @@ internal static partial class Corpus
             Days(span.FirstDay, span.FirstDay);
             Days(AddDays(span.FirstDay, -2), AddDays(span.LastDay, 2));
             cases.Add(new LocalSpanCase(
-                name, start, end, zone, startOffset, endOffset, WallText(span.Start), WallText(span.End), span.IsAllDay,
+                name, start, end, zone, offsets, WallText(span.Start), WallText(span.End), span.IsAllDay,
                 span.IsAllDayLike, Text(span.FirstDay), Text(span.LastDay), overlaps, days));
         }
 
@@ -522,15 +524,21 @@ internal static partial class Corpus
             var tz = Zone(zone);
             var midnight = day.ToDateTime(TimeOnly.MinValue);
             bool invalid = tz.IsInvalidTime(midnight);
+            var offsets = new List<string> { WallOffset(zone, tz, midnight) };
+            if (invalid)
+            {
+                offsets.Add(WallOffset(zone, tz, midnight.AddHours(1)));
+            }
+
             try
             {
                 var utc = LocalDays.StartUtc(day, tz);
-                var offset = tz.GetUtcOffset(invalid ? midnight.AddHours(1) : midnight);
-                cases.Add(new LocalDayCase(name, Text(day), zone, invalid, UtcText(utc), OffsetText(offset)));
+                offsets.Add(InstantOffset(zone, tz, utc));
+                cases.Add(new LocalDayCase(name, Text(day), zone, invalid, offsets, UtcText(utc)));
             }
             catch (ArgumentException e)
             {
-                cases.Add(new LocalDayCase(name, Text(day), zone, invalid, null, null, e.GetType().Name));
+                cases.Add(new LocalDayCase(name, Text(day), zone, invalid, offsets, null, e.GetType().Name));
             }
         }
 
@@ -788,7 +796,7 @@ internal static partial class Corpus
             var reading = WorldClock.Read(moment, z, h);
             cases.Add(new WorldClockCase(
                 name, now, zone, home, WallText(reading.Time), OffsetText(reading.Difference), reading.DayOffset,
-                OffsetText(z.GetUtcOffset(moment)), OffsetText(h.GetUtcOffset(moment))));
+                [InstantOffset(zone, z, moment), InstantOffset(home, h, moment)]));
         }
 
         // The C# tests' own readings (WorldClockTests).
@@ -950,6 +958,17 @@ internal static partial class Corpus
     private static IEnumerable<string> CityZones() => Cities.All.Select(c => c.ZoneId).Distinct();
 
     private static TimeZoneInfo Zone(string id) => TimeZoneInfo.FindSystemTimeZoneById(id);
+
+    /// <summary>"Europe/Warsaw 2026-11-06T15:00:00Z +01:00:00": the zone's offset at an instant.</summary>
+    private static string InstantOffset(string id, TimeZoneInfo zone, DateTimeOffset moment) =>
+        $"{id} {UtcText(moment)} {OffsetText(zone.GetUtcOffset(moment))}";
+
+    /// <summary>
+    /// "Europe/Warsaw 2026-11-06T00:00:00 +01:00:00": the offset .NET gives a wall-clock time in the zone (standard time
+    /// where it happens twice), or "skipped" where it doesn't happen.
+    /// </summary>
+    private static string WallOffset(string id, TimeZoneInfo zone, DateTime local) =>
+        $"{id} {WallText(local)} {(zone.IsInvalidTime(local) ? "skipped" : OffsetText(zone.GetUtcOffset(local)))}";
 
     /// <summary>"+01:00:00", "-04:56:02", "+26:00:00": a UTC offset or a difference between two.</summary>
     private static string OffsetText(TimeSpan offset)

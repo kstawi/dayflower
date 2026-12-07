@@ -8,8 +8,10 @@
       "time": "2026-11-05T21:30:00",
       "difference": "-06:00:00",
       "day_offset": -1,
-      "zone_offset": "-05:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "America/New_York 2026-11-06T02:30:00Z -05:00:00",
+        "Europe/Warsaw 2026-11-06T02:30:00Z +01:00:00"
+      ]
     },
     {
       "name": "test: Tokyo from Warsaw at 03:30",
@@ -19,8 +21,10 @@
       "time": "2026-11-06T11:30:00",
       "difference": "+08:00:00",
       "day_offset": 0,
-      "zone_offset": "+09:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "Asia/Tokyo 2026-11-06T02:30:00Z +09:00:00",
+        "Europe/Warsaw 2026-11-06T02:30:00Z +01:00:00"
+      ]
     },
     {
       "name": "test: New York from Warsaw on 20 March",
@@ -30,8 +34,10 @@
       "time": "2026-03-20T07:00:00",
       "difference": "-05:00:00",
       "day_offset": 0,
-      "zone_offset": "-04:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "America/New_York 2026-03-20T11:00:00Z -04:00:00",
+        "Europe/Warsaw 2026-03-20T11:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "test: New York from Warsaw on 20 April",
@@ -41,8 +47,10 @@
       "time": "2026-04-20T06:00:00",
       "difference": "-06:00:00",
       "day_offset": 0,
-      "zone_offset": "-04:00:00",
-      "home_offset": "+02:00:00"
+      "offsets": [
+        "America/New_York 2026-04-20T10:00:00Z -04:00:00",
+        "Europe/Warsaw 2026-04-20T10:00:00Z +02:00:00"
+      ]
     },
     {
       "name": "test: Kolkata from Warsaw",
@@ -52,8 +60,10 @@
       "time": "2026-11-06T16:30:00",
       "difference": "+04:30:00",
       "day_offset": 0,
-      "zone_offset": "+05:30:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "Asia/Kolkata 2026-11-06T11:00:00Z +05:30:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "New York from Warsaw before the US spring change",
@@ -63,8 +73,10 @@
       "time": "2026-03-07T07:00:00",
       "difference": "-06:00:00",
       "day_offset": 0,
-      "zone_offset": "-05:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "America/New_York 2026-03-07T12:00:00Z -05:00:00",
+        "Europe/Warsaw 2026-03-07T12:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "New York from Warsaw between the spring changes",
@@ -74,8 +86,10 @@
       "time": "2026-03-09T08:00:00",
       "difference": "-05:00:00",
       "day_offset": 0,
-      "zone_offset": "-04:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "America/New_York 2026-03-09T12:00:00Z -04:00:00",
+        "Europe/Warsaw 2026-03-09T12:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "New York from Warsaw after both spring changes",
@@ -85,8 +99,10 @@
       "time": "2026-03-30T08:00:00",
       "difference": "-06:00:00",
       "day_offset": 0,
-      "zone_offset": "-04:00:00",
-      "home_offset": "+02:00:00"
+      "offsets": [
+        "America/New_York 2026-03-30T12:00:00Z -04:00:00",
+        "Europe/Warsaw 2026-03-30T12:00:00Z +02:00:00"
+      ]
     },
     {
       "name": "New York from Warsaw between the autumn changes",
@@ -96,8 +112,10 @@
       "time": "2026-10-26T08:00:00",
       "difference": "-05:00:00",
       "day_offset": 0,
-      "zone_offset": "-04:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "America/New_York 2026-10-26T12:00:00Z -04:00:00",
+        "Europe/Warsaw 2026-10-26T12:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "New York from Warsaw after both autumn changes",
@@ -107,8 +125,10 @@
       "time": "2026-11-02T07:00:00",
       "difference": "-06:00:00",
       "day_offset": 0,
-      "zone_offset": "-05:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "America/New_York 2026-11-02T12:00:00Z -05:00:00",
+        "Europe/Warsaw 2026-11-02T12:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "Sydney from Warsaw in January",
@@ -118,8 +138,10 @@
       "time": "2026-01-15T23:00:00",
       "difference": "+10:00:00",
       "day_offset": 0,
-      "zone_offset": "+11:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "Australia/Sydney 2026-01-15T12:00:00Z +11:00:00",
+        "Europe/Warsaw 2026-01-15T12:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "Sydney from Warsaw in July",
@@ -129,8 +151,10 @@
       "time": "2026-07-15T22:00:00",
       "difference": "+08:00:00",
       "day_offset": 0,
-      "zone_offset": "+10:00:00",
-      "home_offset": "+02:00:00"
+      "offsets": [
+        "Australia/Sydney 2026-07-15T12:00:00Z +10:00:00",
+        "Europe/Warsaw 2026-07-15T12:00:00Z +02:00:00"
+      ]
     },
     {
       "name": "Kathmandu from Kolkata",
@@ -140,8 +164,10 @@
       "time": "2026-11-06T17:45:00",
       "difference": "+00:15:00",
       "day_offset": 0,
-      "zone_offset": "+05:45:00",
-      "home_offset": "+05:30:00"
+      "offsets": [
+        "Asia/Kathmandu 2026-11-06T12:00:00Z +05:45:00",
+        "Asia/Kolkata 2026-11-06T12:00:00Z +05:30:00"
+      ]
     },
     {
       "name": "Kolkata from Kathmandu",
@@ -151,8 +177,10 @@
       "time": "2026-11-06T17:30:00",
       "difference": "-00:15:00",
       "day_offset": 0,
-      "zone_offset": "+05:30:00",
-      "home_offset": "+05:45:00"
+      "offsets": [
+        "Asia/Kolkata 2026-11-06T12:00:00Z +05:30:00",
+        "Asia/Kathmandu 2026-11-06T12:00:00Z +05:45:00"
+      ]
     },
     {
       "name": "Auckland from Honolulu",
@@ -162,8 +190,10 @@
       "time": "2026-01-16T01:00:00",
       "difference": "+23:00:00",
       "day_offset": 1,
-      "zone_offset": "+13:00:00",
-      "home_offset": "-10:00:00"
+      "offsets": [
+        "Pacific/Auckland 2026-01-15T12:00:00Z +13:00:00",
+        "Pacific/Honolulu 2026-01-15T12:00:00Z -10:00:00"
+      ]
     },
     {
       "name": "Honolulu from Auckland",
@@ -173,8 +203,10 @@
       "time": "2026-01-15T02:00:00",
       "difference": "-23:00:00",
       "day_offset": -1,
-      "zone_offset": "-10:00:00",
-      "home_offset": "+13:00:00"
+      "offsets": [
+        "Pacific/Honolulu 2026-01-15T12:00:00Z -10:00:00",
+        "Pacific/Auckland 2026-01-15T12:00:00Z +13:00:00"
+      ]
     },
     {
       "name": "26 hours ahead, two days on the calendar",
@@ -184,8 +216,10 @@
       "time": "2026-11-07T01:00:00",
       "difference": "+26:00:00",
       "day_offset": 1,
-      "zone_offset": "+14:00:00",
-      "home_offset": "-12:00:00"
+      "offsets": [
+        "Etc/GMT-14 2026-11-06T11:00:00Z +14:00:00",
+        "Etc/GMT+12 2026-11-06T11:00:00Z -12:00:00"
+      ]
     },
     {
       "name": "26 hours behind",
@@ -195,8 +229,10 @@
       "time": "2026-11-05T23:00:00",
       "difference": "-26:00:00",
       "day_offset": -1,
-      "zone_offset": "-12:00:00",
-      "home_offset": "+14:00:00"
+      "offsets": [
+        "Etc/GMT+12 2026-11-06T11:00:00Z -12:00:00",
+        "Etc/GMT-14 2026-11-06T11:00:00Z +14:00:00"
+      ]
     },
     {
       "name": "the same zone",
@@ -206,8 +242,10 @@
       "time": "2026-11-06T13:00:00",
       "difference": "+00:00:00",
       "day_offset": 0,
-      "zone_offset": "+01:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T12:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T12:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "UTC from Warsaw",
@@ -217,8 +255,10 @@
       "time": "2026-11-06T12:00:00",
       "difference": "-01:00:00",
       "day_offset": 0,
-      "zone_offset": "+00:00:00",
-      "home_offset": "+01:00:00"
+      "offsets": [
+        "Etc/UTC 2026-11-06T12:00:00Z +00:00:00",
+        "Europe/Warsaw 2026-11-06T12:00:00Z +01:00:00"
+      ]
     },
     {
       "name": "Warsaw from UTC a second before its midnight",
@@ -228,8 +268,10 @@
       "time": "2026-11-06T23:59:59",
       "difference": "+01:00:00",
       "day_offset": 0,
-      "zone_offset": "+01:00:00",
-      "home_offset": "+00:00:00"
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T22:59:59Z +01:00:00",
+        "Etc/UTC 2026-11-06T22:59:59Z +00:00:00"
+      ]
     },
     {
       "name": "Warsaw from UTC at its midnight",
@@ -239,8 +281,10 @@
       "time": "2026-11-07T00:00:00",
       "difference": "+01:00:00",
       "day_offset": 1,
-      "zone_offset": "+01:00:00",
-      "home_offset": "+00:00:00"
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T23:00:00Z +01:00:00",
+        "Etc/UTC 2026-11-06T23:00:00Z +00:00:00"
+      ]
     },
     {
       "name": "New York from UTC after UTC's midnight",
@@ -250,8 +294,10 @@
       "time": "2026-11-06T19:30:00",
       "difference": "-05:00:00",
       "day_offset": -1,
-      "zone_offset": "-05:00:00",
-      "home_offset": "+00:00:00"
+      "offsets": [
+        "America/New_York 2026-11-07T00:30:00Z -05:00:00",
+        "Etc/UTC 2026-11-07T00:30:00Z +00:00:00"
+      ]
     },
     {
       "name": "older history: Warsaw in June 1990",
@@ -261,8 +307,10 @@
       "time": "1990-06-01T14:00:00",
       "difference": "+02:00:00",
       "day_offset": 0,
-      "zone_offset": "+02:00:00",
-      "home_offset": "+00:00:00"
+      "offsets": [
+        "Europe/Warsaw 1990-06-01T12:00:00Z +02:00:00",
+        "Etc/UTC 1990-06-01T12:00:00Z +00:00:00"
+      ]
     },
     {
       "name": "older history: Warsaw in October 1990",
@@ -272,8 +320,10 @@
       "time": "1990-10-15T14:00:00",
       "difference": "+02:00:00",
       "day_offset": 0,
-      "zone_offset": "+02:00:00",
-      "home_offset": "+00:00:00"
+      "offsets": [
+        "Europe/Warsaw 1990-10-15T12:00:00Z +02:00:00",
+        "Etc/UTC 1990-10-15T12:00:00Z +00:00:00"
+      ]
     },
     {
       "name": "range: year 1, behind UTC",
@@ -283,8 +333,10 @@
       "time": "0001-01-01T00:00:00",
       "difference": "+00:00:00",
       "day_offset": 0,
-      "zone_offset": "-05:00:00",
-      "home_offset": "+00:00:00"
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T02:00:00Z -05:00:00",
+        "Etc/UTC 0001-01-01T02:00:00Z +00:00:00"
+      ]
     },
     {
       "name": "range: year 1, both behind UTC",
@@ -294,8 +346,10 @@
       "time": "0001-01-01T00:00:00",
       "difference": "+00:00:00",
       "day_offset": 0,
-      "zone_offset": "-05:00:00",
-      "home_offset": "-12:00:00"
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T02:00:00Z -05:00:00",
+        "Etc/GMT+12 0001-01-01T02:00:00Z -12:00:00"
+      ]
     },
     {
       "name": "range: year 1, home behind UTC",
@@ -305,8 +359,10 @@
       "time": "0001-01-01T11:00:00",
       "difference": "+09:00:00",
       "day_offset": 0,
-      "zone_offset": "+09:00:00",
-      "home_offset": "-05:00:00"
+      "offsets": [
+        "Etc/GMT-9 0001-01-01T02:00:00Z +09:00:00",
+        "Etc/GMT+5 0001-01-01T02:00:00Z -05:00:00"
+      ]
     },
     {
       "name": "range: near jiff's last moment",
@@ -316,8 +372,10 @@
       "time": "9999-12-31T11:00:00",
       "difference": "+26:00:00",
       "day_offset": 1,
-      "zone_offset": "+14:00:00",
-      "home_offset": "-12:00:00"
+      "offsets": [
+        "Etc/GMT-14 9999-12-30T21:00:00Z +14:00:00",
+        "Etc/GMT+12 9999-12-30T21:00:00Z -12:00:00"
+      ]
     }
   ]
 }
