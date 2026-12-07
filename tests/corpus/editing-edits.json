@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "name": "nothing set",
+      "is_empty": true,
+      "affects_guests": false
+    },
+    {
+      "name": "only Summary",
+      "set": "Summary",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only Location",
+      "set": "Location",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only Description",
+      "set": "Description",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only Start",
+      "set": "Start",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only End",
+      "set": "End",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only Recurrence",
+      "set": "Recurrence",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only Guests",
+      "set": "Guests",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only GuestsCanModify",
+      "set": "GuestsCanModify",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only GuestsCanInviteOthers",
+      "set": "GuestsCanInviteOthers",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only GuestsCanSeeOtherGuests",
+      "set": "GuestsCanSeeOtherGuests",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only Meet",
+      "set": "Meet",
+      "is_empty": false,
+      "affects_guests": true
+    },
+    {
+      "name": "only Reminders",
+      "set": "Reminders",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only ColorId",
+      "set": "ColorId",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only IsBusy",
+      "set": "IsBusy",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only Visibility",
+      "set": "Visibility",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only Kind",
+      "set": "Kind",
+      "is_empty": false,
+      "affects_guests": false
+    },
+    {
+      "name": "only Workspace",
+      "set": "Workspace",
+      "is_empty": false,
+      "affects_guests": false
+    }
+  ]
+}
