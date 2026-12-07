@@ -32,6 +32,20 @@ const CHARACTERS: &str = concat!(
 /// The address `for_account` is asked for in every recorded link.
 const SOMEONE: &str = "someone@example.com";
 
+/// Decided differences, by golden case name (docs/RUST-PORT.md section 8). Decided by the project owner on 2026-12-07:
+/// where .NET's IPv6 parser overruns (eight groups and an empty ninth before a prefix or zone), C# `Find` and
+/// `Recognize` throw `IndexOutOfRangeException`; the port finds no link. The test checks that C# threw on each and
+/// that Rust finds nothing.
+const DECIDED: [&str; 5] = [
+    // meetings-find.json
+    "decided: IPv6 parser overrun in conference data",
+    "decided: IPv6 parser overrun with a zone, in conference data",
+    "decided: IPv6 parser overrun after a compressor, in conference data",
+    "decided: IPv6 parser overrun in a description",
+    // meetings-recognize.json
+    "decided: IPv6 parser overrun",
+];
+
 fn read(path: &str) -> Vec<Value> {
     let corpus: Value =
         serde_json::from_str(&std::fs::read_to_string(path).expect("the golden file is there"))
@@ -180,39 +194,93 @@ fn report(file: &str, compared: usize, differences: &[String]) {
     assert!(differences.is_empty(), "{}", differences.join("\n"));
 }
 
+/// Checks a case from [`DECIDED`]: C# threw there, and Rust found no link.
+fn check_decided(name: &str, case: &Value, rust_found: bool, differences: &mut Vec<String>) {
+    if text(case, "exception") != Some("IndexOutOfRangeException") {
+        differences.push(format!(
+            "{name}: decided because C# throws, but C# didn't: {case}"
+        ));
+    }
+    if rust_found {
+        differences.push(format!("{name}: decided to be no link, but Rust found one"));
+    }
+}
+
+/// A C# exception recorded for a case that isn't in [`DECIDED`] is a difference.
+fn undecided_exception(name: &str, case: &Value, differences: &mut Vec<String>) {
+    if let Some(exception) = text(case, "exception") {
+        differences.push(format!(
+            "{name}: C# threw {exception}, and no difference is decided here"
+        ));
+    }
+}
+
+/// Like [`report`], also checking the number of decided cases against the figure written in the test.
+fn report_with_decided(
+    file: &str,
+    compared: usize,
+    decided: usize,
+    expected: usize,
+    differences: &[String],
+) {
+    eprintln!(
+        "{file}: {compared} cases compared, {} different, {decided} decided",
+        differences.len()
+    );
+    assert!(differences.is_empty(), "{}", differences.join("\n"));
+    assert_eq!(decided, expected, "{file}: decided cases");
+}
+
 #[test]
 fn links_found_in_events_match_csharp() {
     let cases = read(FIND);
     assert!(
-        cases.len() >= 182,
+        cases.len() >= 186,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
 
-    let mut differences = Vec::new();
+    let (mut compared, mut decided, mut differences) = (0, 0, Vec::new());
     for case in &cases {
         let name = text(case, "name").expect("a name");
-        let rust = recorded(meetings::find(&event(case)).as_ref());
+        let link = meetings::find(&event(case));
+        if DECIDED.contains(&name) {
+            decided += 1;
+            check_decided(name, case, link.is_some(), &mut differences);
+            continue;
+        }
+
+        compared += 1;
+        undecided_exception(name, case, &mut differences);
+        let rust = recorded(link.as_ref());
         if rust != case["link"] {
             differences.push(format!("{name}\n  C#:   {}\n  Rust: {rust}", case["link"]));
         }
     }
-    report("meetings-find", cases.len(), &differences);
+    report_with_decided("meetings-find", compared, decided, 4, &differences);
 }
 
 #[test]
 fn recognized_links_and_their_accounts_match_csharp() {
     let cases = read(RECOGNIZE);
     assert!(
-        cases.len() >= 117,
+        cases.len() >= 118,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
 
-    let mut differences = Vec::new();
+    let (mut compared, mut decided, mut differences) = (0, 0, Vec::new());
     for case in &cases {
         let name = text(case, "name").expect("a name");
         let link = meetings::recognize(text(case, "url").expect("a url"));
+        if DECIDED.contains(&name) {
+            decided += 1;
+            check_decided(name, case, link.is_some(), &mut differences);
+            continue;
+        }
+
+        compared += 1;
+        undecided_exception(name, case, &mut differences);
         let rust = recorded(link.as_ref());
         if rust != case["link"] {
             differences.push(format!("{name}\n  C#:   {}\n  Rust: {rust}", case["link"]));
@@ -241,7 +309,7 @@ fn recognized_links_and_their_accounts_match_csharp() {
             }
         }
     }
-    report("meetings-recognize", cases.len(), &differences);
+    report_with_decided("meetings-recognize", compared, decided, 1, &differences);
 }
 
 #[test]

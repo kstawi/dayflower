@@ -403,9 +403,10 @@ fn dotted_ipv4_end(bytes: &[u8], start: usize) -> Option<usize> {
 /// Every ":" ends a group, so an empty one is a zero; the groups after "::" move to the end. A dotted IPv4 address is
 /// read only after a "::" or six groups, and only when its first dot is within four characters.
 ///
-/// `None` for eight groups and an empty ninth before a prefix ("[1:2:3:4:5:6:7:8:/64]"), which [`ipv6_end`] accepts
-/// and .NET's `Parse` then overruns: `Uri.TryCreate` throws `IndexOutOfRangeException` there, out of the C# detector.
-/// Not a link here, which is a difference from C# awaiting the project owner's decision.
+/// `None` for eight groups and an empty ninth before a prefix or zone ("[1:2:3:4:5:6:7:8:/64]"), which [`ipv6_end`]
+/// accepts and .NET's `Parse` then overruns: `Uri.TryCreate` throws `IndexOutOfRangeException` there, out of the C#
+/// detector. The project owner decided on 2026-12-07 that the port finds no link there (docs/RUST-PORT.md section 8);
+/// `DECIDED` in `tests/corpus_meetings.rs` lists the cases.
 fn ipv6(address: &str) -> Option<[u16; 8]> {
     /// Stores the next group, counting those past the eighth.
     fn push(groups: &mut [u16; 8], count: &mut usize, value: u16) {
