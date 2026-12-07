@@ -104,7 +104,7 @@ fn built_rules_match_what_google_writes() {
         ..RecurrenceRule::default()
     };
     assert_eq!(
-        rule(RepeatFrequency::Weekly).to_rrule(&friday10()),
+        rule(RepeatFrequency::Weekly).to_rrule(&friday10()).unwrap(),
         "RRULE:FREQ=WEEKLY;BYDAY=FR"
     );
     assert_eq!(
@@ -113,7 +113,8 @@ fn built_rules_match_what_google_writes() {
             days: vec![Weekday::Wednesday, Weekday::Monday],
             ..rule(RepeatFrequency::Weekly)
         }
-        .to_rrule(&friday10()),
+        .to_rrule(&friday10())
+        .unwrap(),
         "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE"
     );
     assert_eq!(
@@ -121,7 +122,8 @@ fn built_rules_match_what_google_writes() {
             week_of_month: Some(WeekOfMonth::Last),
             ..rule(RepeatFrequency::Monthly)
         }
-        .to_rrule(&friday10()),
+        .to_rrule(&friday10())
+        .unwrap(),
         "RRULE:FREQ=MONTHLY;BYDAY=-1FR"
     );
     assert_eq!(
@@ -129,7 +131,8 @@ fn built_rules_match_what_google_writes() {
             count: Some(5),
             ..rule(RepeatFrequency::Daily)
         }
-        .to_rrule(&friday10()),
+        .to_rrule(&friday10())
+        .unwrap(),
         "RRULE:FREQ=DAILY;COUNT=5"
     );
 }
@@ -143,11 +146,12 @@ fn until_is_the_end_of_that_day_in_utc_for_timed_events_and_a_date_for_all_day_o
     };
 
     assert_eq!(
-        rule.to_rrule(&friday10()),
+        rule.to_rrule(&friday10()).unwrap(),
         "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z"
     );
     assert_eq!(
-        rule.to_rrule(&EventTime::all_day(date(2026, 11, 6))),
+        rule.to_rrule(&EventTime::all_day(date(2026, 11, 6)))
+            .unwrap(),
         "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218"
     );
 }
@@ -163,7 +167,7 @@ fn a_built_rule_reads_back_the_same() {
     };
 
     assert_eq!(
-        RecurrenceRule::parse(&rule.to_rrule(&friday10()), &friday10()),
+        RecurrenceRule::parse(&rule.to_rrule(&friday10()).unwrap(), &friday10()),
         Ok(Some(rule))
     );
 }

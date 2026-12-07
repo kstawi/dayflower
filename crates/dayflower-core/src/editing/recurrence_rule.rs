@@ -8,8 +8,9 @@
 use std::collections::HashMap;
 use std::fmt::{self, Write as _};
 
-use jiff::civil::{Date, Time, Weekday};
-use jiff::tz::TimeZone;
+use jiff::civil::{self, Date, DateTime, Time, Weekday};
+use jiff::tz::{AmbiguousOffset, Offset, TimeZone};
+use jiff::{SignedDuration, Timestamp};
 
 use super::{find_zone, is_rule, local};
 use crate::calendar::{CalendarDate, DateNames, DateOutsideCalendar};
@@ -125,6 +126,32 @@ impl fmt::Display for DuplicatePart {
 
 impl std::error::Error for DuplicatePart {}
 
+/// An UNTIL day whose end can't be written as a time in UTC (C# throws there).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UnwritableUntil {
+    /// A clock change skips 23:59:59 that day in the series' zone.
+    Skipped { until: Date },
+    /// The series has no zone jiff knows, and 23:59:59 that day in its offset is after 31 December 9999 in UTC.
+    OutOfRange { until: Date },
+}
+
+impl fmt::Display for UnwritableUntil {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Skipped { until } => write!(
+                f,
+                "The repeat rule can't end on {until}: a clock change skips the end of that day"
+            ),
+            Self::OutOfRange { until } => write!(
+                f,
+                "The repeat rule can't end on {until}: the end of that day is after 31 December 9999 in UTC"
+            ),
+        }
+    }
+}
+
+impl std::error::Error for UnwritableUntil {}
+
 /// iCalendar's weekday codes, Sunday first, as .NET numbers `DayOfWeek`.
 const DAY_CODES: [&str; 7] = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
 
@@ -221,12 +248,9 @@ impl RecurrenceRule {
         Some(rule)
     }
 
-    /// The RRULE line for an event starting at `start`.
-    ///
-    /// # Panics
-    ///
-    /// If the end of the `until` day is past the last instant jiff can hold (late on 30 December 9999).
-    pub fn to_rrule(&self, start: &EventTime) -> String {
+    /// The RRULE line for an event starting at `start`, or an error for an UNTIL day whose end can't be written in
+    /// UTC, where C# throws.
+    pub fn to_rrule(&self, start: &EventTime) -> Result<String, UnwritableUntil> {
         let start_date = start_date(start);
         let mut text = format!("RRULE:FREQ={}", self.frequency.code());
         if self.interval > 1 {
@@ -253,9 +277,9 @@ impl RecurrenceRule {
         if let Some(count) = self.count {
             write!(text, ";COUNT={count}").unwrap();
         } else if let Some(until) = self.until {
-            write!(text, ";UNTIL={}", format_until(until, start)).unwrap();
+            write!(text, ";UNTIL={}", format_until(until, start)?).unwrap();
         }
-        text
+        Ok(text)
     }
 
     /// "Weekly on Monday and Wednesday", "Every 2 months on the last Friday, 10 times": English words with the day
@@ -402,7 +426,7 @@ fn parse_int(text: &str) -> Option<i32> {
 }
 
 /// UNTIL as C# reads it: a date, or a time with or without "Z" that is read as UTC either way, then taken as the day
-/// it falls on in the start's zone (in UTC when the zone is missing or unknown).
+/// it falls on in the start's zone, kept within .NET's dates (in UTC when the zone is missing or unknown).
 fn parse_until(value: &str, start: &EventTime) -> Option<Date> {
     if value.len() == 8
         && let Some(date) = read_date(value)
@@ -417,11 +441,11 @@ fn parse_until(value: &str, start: &EventTime) -> Option<Date> {
         return None;
     }
     let number = |at: usize| time[at..at + 2].parse::<i8>().ok();
-    let moment =
-        read_date(date)?.to_datetime(Time::new(number(0)?, number(2)?, number(4)?, 0).ok()?);
-    let utc = TimeZone::UTC.to_timestamp(moment).ok()?;
-    let zone = find_zone(start.zone()).unwrap_or(TimeZone::UTC);
-    Some(zone.to_datetime(utc).date())
+    let utc = read_date(date)?.to_datetime(Time::new(number(0)?, number(2)?, number(4)?, 0).ok()?);
+    Some(match find_zone(start.zone()) {
+        Some(zone) => shift_within_dotnet(utc, duration(offset_at(&zone, utc))).date(),
+        None => utc.date(),
+    })
 }
 
 /// "yyyyMMdd" as .NET reads it: eight ASCII digits making a date in the years 1 to 9999.
@@ -437,19 +461,59 @@ fn read_date(text: &str) -> Option<Date> {
 }
 
 /// UNTIL as Google writes it: a date for all-day series, the end of that day in UTC for timed ones.
-fn format_until(until: Date, start: &EventTime) -> String {
+fn format_until(until: Date, start: &EventTime) -> Result<String, UnwritableUntil> {
     let EventTime::At { moment, zone } = start else {
-        return until.strftime("%Y%m%d").to_string();
+        return Ok(until.strftime("%Y%m%d").to_string());
     };
     let end_of_day = until.at(23, 59, 59, 0);
     let utc = match find_zone(zone.as_deref()) {
-        // A 23:59:59 that happens twice is its later pass, the zone's standard time, as .NET takes it.
-        Some(zone) => zone.to_ambiguous_timestamp(end_of_day).later(),
-        None => moment.offset().to_timestamp(end_of_day),
+        Some(zone) => {
+            let offset = match zone.to_ambiguous_timestamp(end_of_day).offset() {
+                AmbiguousOffset::Unambiguous { offset } => offset,
+                // A 23:59:59 that happens twice is its later pass, the zone's standard time, as .NET takes it.
+                AmbiguousOffset::Fold { after, .. } => after,
+                AmbiguousOffset::Gap { .. } => return Err(UnwritableUntil::Skipped { until }),
+            };
+            shift_within_dotnet(end_of_day, -duration(offset))
+        }
+        // Without a zone C# builds a DateTimeOffset, which throws past 31 December 9999 in UTC, where jiff's dates end
+        // too.
+        None => end_of_day
+            .checked_sub(duration(moment.offset()))
+            .map_err(|_| UnwritableUntil::OutOfRange { until })?,
     };
-    utc.expect("the end of the UNTIL day is a time jiff can hold")
-        .strftime("%Y%m%dT%H%M%SZ")
-        .to_string()
+    Ok(utc.strftime("%Y%m%dT%H%M%SZ").to_string())
+}
+
+/// .NET's first and last `DateTime`. C# keeps a time it converts between zones within them.
+const DOTNET_MIN: DateTime = civil::datetime(1, 1, 1, 0, 0, 0, 0);
+const DOTNET_MAX: DateTime = civil::datetime(9999, 12, 31, 23, 59, 59, 999_999_900);
+
+/// `time` moved by `by` in civil time, kept within .NET's dates as C# keeps it.
+fn shift_within_dotnet(time: DateTime, by: SignedDuration) -> DateTime {
+    time.checked_add(by)
+        .unwrap_or(if by.is_negative() {
+            DOTNET_MIN
+        } else {
+            DOTNET_MAX
+        })
+        .clamp(DOTNET_MIN, DOTNET_MAX)
+}
+
+/// The offset `zone` has at the UTC time `utc`; past the instants jiff can hold, the one it has at the nearest.
+fn offset_at(zone: &TimeZone, utc: DateTime) -> Offset {
+    let instant = TimeZone::UTC
+        .to_timestamp(utc)
+        .unwrap_or(if utc.year() > 0 {
+            Timestamp::MAX
+        } else {
+            Timestamp::MIN
+        });
+    zone.to_offset(instant)
+}
+
+fn duration(offset: Offset) -> SignedDuration {
+    SignedDuration::from_secs(i64::from(offset.seconds()))
 }
 
 /// "a", "a and b", "a, b and c".

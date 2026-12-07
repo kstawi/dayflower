@@ -21,7 +21,9 @@ mod recurrence_rule;
 pub mod series_shift;
 pub mod series_split;
 
-pub use recurrence_rule::{DuplicatePart, RecurrenceRule, RepeatFrequency, WeekOfMonth};
+pub use recurrence_rule::{
+    DuplicatePart, RecurrenceRule, RepeatFrequency, UnwritableUntil, WeekOfMonth,
+};
 
 /// A guest in an edit: who, and whether they're optional.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

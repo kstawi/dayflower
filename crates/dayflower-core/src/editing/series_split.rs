@@ -8,7 +8,7 @@
 use std::fmt;
 use std::sync::LazyLock;
 
-use jiff::{RoundMode, SignedDuration, Timestamp, TimestampRound, ToSpan, Unit};
+use jiff::{SignedDuration, Timestamp, ToSpan};
 use regex::{NoExpand, Regex};
 
 use super::is_rule;
@@ -109,16 +109,7 @@ pub fn occurrences_before(
     if to <= from {
         return Ok(0);
     }
-    // C# hands Ical.Net the range's end cut to whole seconds, so an occurrence in the same second as a later
-    // `occurrence_start` isn't found. `expand` keeps the fraction, so it gets the cut end here.
-    let search_to = to
-        .round(
-            TimestampRound::new()
-                .smallest(Unit::Second)
-                .mode(RoundMode::Floor),
-        )
-        .unwrap_or(to);
-    Ok(expand(series, from, search_to)?
+    Ok(expand(series, from, to)?
         .iter()
         .filter(|occurrence| occurrence.start.earliest_utc() < to)
         .count())

@@ -13,21 +13,23 @@
 mod common;
 
 use std::collections::HashMap;
-use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 
 use common::{time, weekday};
 use dayflower_core::calendar::{CalendarSystem, DateNames};
 use dayflower_core::editing::series_shift::move_series;
 use dayflower_core::editing::series_split::{continue_after, end_before, occurrences_before};
 use dayflower_core::editing::{
-    EventEdit, EventTarget, GuestEdit, RecurrenceRule, RepeatFrequency, WeekOfMonth,
+    EventEdit, EventTarget, GuestEdit, RecurrenceRule, RepeatFrequency, UnwritableUntil,
+    WeekOfMonth,
 };
 use dayflower_core::model::{
     CalendarEvent, EventKey, EventKind, EventTime, EventVisibility, ReminderSettings,
     WorkspaceDetails,
 };
 use jiff::Timestamp;
-use jiff::tz::TimeZone;
+use jiff::civil::DateTime;
+use jiff::tz::{AmbiguousOffset, TimeZone};
 use serde_json::{Map, Value, json};
 
 /// A case the project owner decided should differ from the C# output (docs/RUST-PORT.md, section 8).
@@ -47,14 +49,34 @@ const DECIDED_BUILD: &[Decided] = &[
         csharp: r#"RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=19750627T215959Z | {"days":["Friday"],"frequency":"Weekly","interval":1,"until":"1975-06-27"}"#,
         rust: r#"RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=19750627T225959Z | {"days":["Friday"],"frequency":"Weekly","interval":1,"until":"1975-06-27"}"#,
     },
-    // Samoa skipped 30 December 2011. Both write its 23:59:59 at -10:00, but reading that instant back, IANA's data
-    // has already moved to +14:00 (31 December) where Windows' still has -10:00 (30 December).
+    // Samoa skipped 30 December 2011 in IANA's data, so its 23:59:59 can't be written, as where C# finds a time
+    // skipped; Windows' data has that day at -10:00.
     Decided {
         case: "zone data: Apia's skipped 30 December 2011",
         csharp: r#"RRULE:FREQ=DAILY;UNTIL=20111231T095959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2011-12-30"}"#,
-        rust: r#"RRULE:FREQ=DAILY;UNTIL=20111231T095959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2011-12-31"}"#,
+        rust: "throws ArgumentException",
+    },
+    // Almaty moved from +06:00 to +05:00 at midnight on 1 March 2024 in IANA's data, so 23:00 to 24:00 on 29 February
+    // happens twice and the later pass (+05:00) is taken; Windows' data on the recording PC has no change.
+    Decided {
+        case: "zone data: Almaty until 2024-02-29",
+        csharp: r#"RRULE:FREQ=DAILY;UNTIL=20240229T175959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2024-02-29"}"#,
+        rust: r#"RRULE:FREQ=DAILY;UNTIL=20240229T185959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2024-02-29"}"#,
+    },
+    // The same move: 1 March 2024 is +05:00 in IANA's data.
+    Decided {
+        case: "zone data: Almaty until 2024-03-01",
+        csharp: r#"RRULE:FREQ=DAILY;UNTIL=20240301T175959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2024-03-01"}"#,
+        rust: r#"RRULE:FREQ=DAILY;UNTIL=20240301T185959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2024-03-01"}"#,
     },
 ];
+
+/// 2026-12-07, as above: in the year 1, IANA's data has New York on local mean time (-04:56:02), Windows' on -05:00.
+const DECIDED_PARSE: &[Decided] = &[Decided {
+    case: "zone data: the first second .NET has, read in New York",
+    csharp: r#"{"days":[],"frequency":"Daily","interval":1,"until":"0001-01-01"} | RRULE:FREQ=DAILY;UNTIL=00010102T045959Z"#,
+    rust: r#"{"days":[],"frequency":"Daily","interval":1,"until":"0001-01-01"} | RRULE:FREQ=DAILY;UNTIL=00010102T045601Z"#,
+}];
 
 /// 2026-12-07, as above: the series' first day keeps 10:00 local time, which IANA's data puts at +01:00.
 const DECIDED_SHIFT: &[Decided] = &[Decided {
@@ -64,7 +86,16 @@ const DECIDED_SHIFT: &[Decided] = &[Decided {
 }];
 
 /// Zones whose offsets jiff and Windows' data may give differently from 2020 on (docs/RUST-PORT.md, section 8).
-const BEHIND_IN_WINDOWS: [&str; 3] = ["America/Vancouver", "America/Edmonton", "Africa/Casablanca"];
+const BEHIND_IN_WINDOWS: [&str; 5] = [
+    "America/Vancouver",
+    "America/Edmonton",
+    "Africa/Casablanca",
+    "Asia/Almaty",
+    "America/Scoresbysund",
+];
+
+/// The message `move_series` panics with where C# throws.
+const MIXED_KINDS: &str = "the new start and end must both be all-day or both timed";
 
 fn corpus(name: &str) -> Vec<Value> {
     let path = format!(
@@ -98,8 +129,10 @@ fn start(case: &Value, field: &str, zone: &str) -> EventTime {
     time(&text(case, field), case[zone].as_str())
 }
 
-/// Whether jiff gives any instant the case recorded another offset than C# used. Panics on a difference from 2020 on
-/// outside the zones where Windows' data is known to be behind: that is a finding, not a decided difference.
+/// Whether jiff gives anything the case recorded in a zone another offset than C# used: an instant read in the zone
+/// ("...Z"), or a wall-clock time placed in it, the later pass where it happens twice, none where it is skipped.
+/// Panics on a difference from 2020 on outside the zones where Windows' data is known to be behind: that is a finding,
+/// not a decided difference.
 fn zone_data_differs(case: &Value) -> bool {
     let Some(offsets) = case["offsets"].as_array() else {
         return false;
@@ -107,23 +140,41 @@ fn zone_data_differs(case: &Value) -> bool {
     let mut differs = false;
     for entry in offsets {
         let entry = entry.as_str().unwrap();
-        let [zone, instant, offset] = entry.split(' ').collect::<Vec<_>>()[..] else {
-            panic!("{entry:?} is a zone, an instant and an offset");
+        let [zone, when, offset] = entry.split(' ').collect::<Vec<_>>()[..] else {
+            panic!("{entry:?} is a zone, a time and an offset");
         };
-        let instant: Timestamp = instant.parse().unwrap();
         let sign = if offset.starts_with('-') { -1 } else { 1 };
         let (hours, minutes) = offset[1..].split_once(':').unwrap();
         let csharp =
             sign * (hours.parse::<i32>().unwrap() * 3600 + minutes.parse::<i32>().unwrap() * 60);
-        let jiff = TimeZone::get(zone)
-            .unwrap_or_else(|e| panic!("{zone} is in jiff's database: {e}"))
-            .to_offset(instant)
-            .seconds();
-        if jiff != csharp {
+        let tz =
+            TimeZone::get(zone).unwrap_or_else(|e| panic!("{zone} is in jiff's database: {e}"));
+        let (jiff, year) = match when.strip_suffix('Z') {
+            Some(_) => {
+                // C# can go up to 31 December 9999; jiff's last instant is late on the 30th.
+                let instant: Timestamp = when.parse().unwrap_or_else(|e| {
+                    assert!(when.starts_with("9999-12-3"), "{when:?} is an instant: {e}");
+                    Timestamp::MAX
+                });
+                (
+                    Some(tz.to_offset(instant)),
+                    when[..4].parse::<i32>().unwrap(),
+                )
+            }
+            None => {
+                let local: DateTime = when.parse().unwrap();
+                let offset = match tz.to_ambiguous_timestamp(local).offset() {
+                    AmbiguousOffset::Unambiguous { offset } => Some(offset),
+                    AmbiguousOffset::Fold { after, .. } => Some(after),
+                    AmbiguousOffset::Gap { .. } => None,
+                };
+                (offset, i32::from(local.year()))
+            }
+        };
+        if jiff.map(|o| o.seconds()) != Some(csharp) {
             assert!(
-                instant < "2020-01-01T00:00:00Z".parse().unwrap()
-                    || BEHIND_IN_WINDOWS.contains(&zone),
-                "{}: jiff puts {instant} in {zone} at {jiff} s from UTC where C# used {offset}; a finding to report",
+                year < 2020 || BEHIND_IN_WINDOWS.contains(&zone),
+                "{}: jiff puts {when} in {zone} at {jiff:?} where C# used {offset}; a finding to report",
                 text(case, "name")
             );
             differs = true;
@@ -257,6 +308,14 @@ fn rule_of(value: &Value) -> RecurrenceRule {
     }
 }
 
+/// The .NET exception C# throws where `to_rrule` returns `error`.
+fn thrown(error: UnwritableUntil) -> String {
+    match error {
+        UnwritableUntil::Skipped { .. } => "throws ArgumentException".into(),
+        UnwritableUntil::OutOfRange { .. } => "throws ArgumentOutOfRangeException".into(),
+    }
+}
+
 /// What `RecurrenceRule::parse` gave: "error", "none", or the rule and the line it writes.
 fn parsed(
     result: Result<Option<RecurrenceRule>, impl std::error::Error>,
@@ -265,7 +324,11 @@ fn parsed(
     match result {
         Err(_) => "error".into(),
         Ok(None) => "none".into(),
-        Ok(Some(rule)) => format!("{} | {}", rule_json(&rule), rule.to_rrule(start)),
+        Ok(Some(rule)) => format!(
+            "{} | {}",
+            rule_json(&rule),
+            rule.to_rrule(start).unwrap_or_else(thrown)
+        ),
     }
 }
 
@@ -275,9 +338,9 @@ fn parsed(
 fn every_recorded_rule_reads_as_in_csharp() {
     compare(
         "editing-parse",
-        106,
-        &[],
-        0,
+        110,
+        DECIDED_PARSE,
+        1,
         |case| match (case.get("error"), case.get("rule")) {
             (Some(_), _) => "error".into(),
             (None, None) => "none".into(),
@@ -294,16 +357,20 @@ fn every_recorded_rule_reads_as_in_csharp() {
 fn every_built_rule_is_written_as_in_csharp() {
     compare(
         "editing-build",
-        34,
+        45,
         DECIDED_BUILD,
-        2,
-        |case| match case.get("read_back") {
-            Some(rule) => format!("{} | {rule}", text(case, "line")),
-            None => format!("{} | none", text(case, "line")),
+        4,
+        |case| match (case.get("error"), case.get("read_back")) {
+            (Some(error), _) => format!("throws {}", error.as_str().unwrap()),
+            (None, Some(rule)) => format!("{} | {rule}", text(case, "line")),
+            (None, None) => format!("{} | none", text(case, "line")),
         },
         |case| {
             let start = start(case, "start", "time_zone");
-            let line = rule_of(&case["rule"]).to_rrule(&start);
+            let line = match rule_of(&case["rule"]).to_rrule(&start) {
+                Ok(line) => line,
+                Err(error) => return thrown(error),
+            };
             match RecurrenceRule::parse(&line, &start) {
                 Ok(Some(rule)) => format!("{line} | {}", rule_json(&rule)),
                 Ok(None) => format!("{line} | none"),
@@ -444,11 +511,14 @@ fn every_shift_matches_csharp() {
                 start(case, "new_start", "new_time_zone"),
                 start(case, "new_end", "new_time_zone"),
             );
-            // C# throws where the new start and end aren't the same kind; Rust panics.
-            catch_unwind(AssertUnwindSafe(|| {
+            // C# throws where the new start and end aren't the same kind; Rust panics, and only there.
+            match catch_unwind(AssertUnwindSafe(|| {
                 move_series(&series, &occurrence, &new_start, &new_end)
-            }))
-            .map_or_else(|_| "error".into(), |(s, e)| format!("{s} | {e}"))
+            })) {
+                Ok((start, end)) => format!("{start} | {end}"),
+                Err(panic) if panic.downcast_ref::<&str>() == Some(&MIXED_KINDS) => "error".into(),
+                Err(panic) => resume_unwind(panic),
+            }
         },
     );
 }
