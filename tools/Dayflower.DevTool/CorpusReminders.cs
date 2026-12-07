@@ -66,12 +66,14 @@ internal static partial class Corpus
     /// <summary>
     /// InvitationWatch at <c>Now</c>: each event's Key, and IsOpen as "true", "false" or the exception thrown, then the
     /// FindNew calls in order, starting from <c>Known</c> and <c>Seeded</c>. <c>Offsets</c> has each series' zone
-    /// offsets at its start, at Now and a year later.
+    /// offsets at its start, at Now and a year later. <c>Ahead</c> has, for each event, the start of the first
+    /// occurrence the resolver finds in the year from Now, as IsOpen looks for one: null for a one-off event, a series
+    /// with none, or where .NET throws.
     /// </summary>
     private sealed record InvitationCase(
         string Name, string Now, IReadOnlyList<ReminderEvent> Events, IReadOnlyList<string> Known,
         IReadOnlyList<string> Seeded, IReadOnlyList<string> Offsets, IReadOnlyList<string> Keys,
-        IReadOnlyList<string> Open, IReadOnlyList<InvitationStep> Steps);
+        IReadOnlyList<string> Open, IReadOnlyList<string?> Ahead, IReadOnlyList<InvitationStep> Steps);
 
     private static void RecordReminders(string folder)
     {
@@ -515,6 +517,12 @@ internal static partial class Corpus
                 }
             }
 
+            var ahead = built
+                .Select(e => e.IsSeries && ReminderYearLater(at) is { } later
+                    && OccurrenceResolver.Resolve([e], at, later) is [var first, ..]
+                    ? ReminderText(first.Start)
+                    : null)
+                .ToList();
             var open = built.Select(e =>
             {
                 try
@@ -551,7 +559,7 @@ internal static partial class Corpus
             }
 
             cases.Add(new InvitationCase(
-                name, now, events, known, seeded, offsets, built.Select(InvitationWatch.Key).ToList(), open, results));
+                name, now, events, known, seeded, offsets, built.Select(InvitationWatch.Key).ToList(), open, ahead, results));
         }
 
         const string noon = "2026-11-06T12:00:00+01:00";
@@ -666,6 +674,9 @@ internal static partial class Corpus
             [Weekly("days", "9998-12-01", "9998-12-02"),
              Weekly("ended days", "9998-12-01", "9998-12-02", "RRULE:FREQ=WEEKLY;UNTIL=99981215")],
             [], one, ([0, 1], one));
+        Add("year: the only occurrence ahead is past jiff's last moment", "9998-12-31T12:00:00Z",
+            [Weekly("yearly", "9998-12-30T23:00:00Z", "9998-12-30T23:30:00Z", "RRULE:FREQ=YEARLY") with { Zone = "Etc/UTC" }],
+            [], one, ([0], one));
         Add("year: a year from now in 9999 on the clock, past it in UTC", "9998-12-31T23:00:00-05:00",
             [Weekly("weekly", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z") with { Zone = "Etc/UTC" },
              Invite("once", "9999-01-04T10:00:00Z", "9999-01-04T11:00:00Z") with { Zone = "Etc/UTC" }],
