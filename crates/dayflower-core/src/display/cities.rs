@@ -2,8 +2,12 @@
 // Copyright (C) 2026 kstawi
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
-//! Cities people look up most, for the world clock's search. Ported from `City` and `Cities`; `Cities.Find` comes with
-//! the Search step, as it folds text the way search does.
+//! Cities people look up most, for the world clock's search. Ported from `City` and `Cities`; [`find`] folds text the
+//! way search does.
+
+use std::cmp::Ordering;
+
+use crate::search::{InvalidUnicode, fold_valid, words};
 
 /// A city to pick for the world clock, with its IANA time zone.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -159,3 +163,53 @@ pub const ALL: &[City] = &[
     city("Wellington", "New Zealand", "Pacific/Auckland"),
     city("UTC", "Coordinated Universal Time", "Etc/UTC"),
 ];
+
+/// How many cities [`find`] gives at most, as C#'s default.
+pub const DEFAULT_LIMIT: usize = 12;
+
+/// Cities whose name or country starts with the query's words (accents ignored), at most `limit` of them: those whose
+/// name starts with the first word first, then the others, each in the order `compare_names` gives their names. C#
+/// sorts with the user's culture; Rust takes the order from the caller (decided 2026-12-07), and
+/// [`invariant_order`] is the one the app starts with. An error for a query holding U+FFFE, as C# throws.
+pub fn find(
+    query: &str,
+    limit: usize,
+    mut compare_names: impl FnMut(&str, &str) -> Ordering,
+) -> Result<Vec<City>, InvalidUnicode> {
+    let words = words(query)?;
+    let Some(first) = words.first() else {
+        return Ok(Vec::new());
+    };
+
+    let mut found: Vec<(bool, City)> = ALL
+        .iter()
+        .filter_map(|city| {
+            let (name, country) = (fold_valid(city.name), fold_valid(city.country));
+            words
+                .iter()
+                .all(|w| starts_a_word(&name, w) || starts_a_word(&country, w))
+                .then(|| (!name.starts_with(first.as_str()), *city))
+        })
+        .collect();
+    // Stable, as LINQ's OrderBy is; `false` first, so names that start with the first word lead.
+    found.sort_by(|(a_later, a), (b_later, b)| {
+        a_later
+            .cmp(b_later)
+            .then_with(|| compare_names(a.name, b.name))
+    });
+    Ok(found
+        .into_iter()
+        .take(limit)
+        .map(|(_, city)| city)
+        .collect())
+}
+
+/// The order .NET's invariant culture gives the cities' names: by their folded names, then as written. Checked against
+/// .NET on every name in [`ALL`] (`tests/corpus/search-cities.json`); it is no general collation.
+pub fn invariant_order(a: &str, b: &str) -> Ordering {
+    fold_valid(a).cmp(&fold_valid(b)).then_with(|| a.cmp(b))
+}
+
+fn starts_a_word(text: &str, word: &str) -> bool {
+    text.starts_with(word) || text.contains(&format!(" {word}"))
+}
