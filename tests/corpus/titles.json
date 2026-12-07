@@ -441,6 +441,62 @@
       "title": "جمادى الآخرة – رجب 1448"
     },
     {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "جمعه, 15 آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "جمعه, آبان 15, 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "آبان – آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "دی 1405 – دی 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "آبان – آذر 1405"
+    },
+    {
       "names": "pl-PL",
       "regional": "pl-PL",
       "short_date_pattern": "d.MM.yyyy",
@@ -1207,6 +1263,134 @@
       "kind": "Week",
       "anchor": "2027-12-31",
       "title": "дек. 2027 – янв. 2028"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2025-03-19",
+      "title": "چهارشنبه, 29 اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2025-03-20",
+      "title": "پنجشنبه, 30 اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2025-03-21",
+      "title": "جمعه, 1 فروردین 1404"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "0622-03-22",
+      "title": "جمعه, 1 فروردین 0001"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2025-03-20",
+      "title": "اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2025-03-19",
+      "title": "اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2025-03-10",
+      "title": "اسفند – فروردین 1404"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "1900-04-30",
+      "title": "الاثنين, 1 محرم 1318"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2077-11-16",
+      "title": "الثلاثاء, 30 ذو الحجة 1500"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2077-11-10",
+      "title": "ذو الحجة 1500"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2077-11-16",
+      "title": "ذو الحجة 1500"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "0001-01-01",
+      "title": "วันจันทร์, 1 มกราคม 0544"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "9999-12-20",
+      "title": "ธันวาคม 10542"
     },
     {
       "names": "en-US",

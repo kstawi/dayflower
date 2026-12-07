@@ -3,6 +3,7 @@
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
 using System.Globalization;
+using System.Text;
 using Dayflower.Core.Calendar;
 
 /// <summary>
@@ -24,7 +25,18 @@ internal static partial class Corpus
         string Culture, string Calendar, string[] DayNames, string[] MonthNames, string[] MonthGenitiveNames,
         string[] AbbreviatedMonthNames, string[] AbbreviatedMonthGenitiveNames);
 
-    private sealed record TitleCase(string Names, string Regional, string ShortDatePattern, string Kind, string Anchor, string Title);
+    private sealed record TitleCase(
+        string Names, string Regional, string ShortDatePattern, string Kind, string Anchor, string? Title, string? Error);
+
+    /// <summary>
+    /// A calendar some display languages default to, as .NET computes it: its range, and enough to rebuild every date in
+    /// it. Thai years are Gregorian ones plus <see cref="YearOffset"/>; Persian years have months of 31 days (1 to 6),
+    /// 30 (7 to 11) and 29 or 30 (12, 30 in <see cref="LeapYears"/>, a '1' or '0' per year from
+    /// <see cref="FirstYear"/>); each Umm al-Qura year is listed as its first Gregorian day and its 12 month lengths.
+    /// </summary>
+    private sealed record CalendarTableCase(
+        string Calendar, string MinSupported, string MaxSupported, int FirstYear, string FirstDay, int? YearOffset,
+        string? LeapYears, IReadOnlyList<string>? Years);
 
     private static readonly CalendarViewKind[] Kinds =
         [CalendarViewKind.Day, CalendarViewKind.Week, CalendarViewKind.Month, CalendarViewKind.Agenda];
@@ -55,8 +67,8 @@ internal static partial class Corpus
     private static void RecordTitles(string folder)
     {
         // Display languages: the app's own, the owner's, one with month names that change after a day number, one
-        // with other letters, and three whose default calendar may not be the Gregorian one.
-        string[] names = ["en-US", "pl-PL", "de-DE", "ru-RU", "ja-JP", "th-TH", "ar-SA"];
+        // with other letters, and the three calendars other than the Gregorian one that .NET cultures default to.
+        string[] names = ["en-US", "pl-PL", "de-DE", "ru-RU", "ja-JP", "th-TH", "ar-SA", "fa-IR"];
         Write(folder, "date-names", names.Select(n => DateNames(CultureInfo.GetCultureInfo(n))).ToList());
 
         var regional = new List<(string Label, CultureInfo Culture)>
@@ -76,8 +88,18 @@ internal static partial class Corpus
         void Add(string namesCulture, (string Label, CultureInfo Culture) region, CalendarViewKind kind, string anchor)
         {
             var formatter = new PeriodTitleFormatter(CultureInfo.GetCultureInfo(namesCulture), region.Culture);
-            string title = formatter.Format(new CalendarPeriod(kind, Day(anchor), DayOfWeek.Monday));
-            cases.Add(new TitleCase(namesCulture, region.Label, region.Culture.DateTimeFormat.ShortDatePattern, kind.ToString(), anchor, title));
+            string? title = null, error = null;
+            try
+            {
+                title = formatter.Format(new CalendarPeriod(kind, Day(anchor), DayOfWeek.Monday));
+            }
+            catch (ArgumentOutOfRangeException e)
+            {
+                error = e.GetType().Name;
+            }
+
+            cases.Add(new TitleCase(
+                namesCulture, region.Label, region.Culture.DateTimeFormat.ShortDatePattern, kind.ToString(), anchor, title, error));
         }
 
         // The C# tests' own cases.
@@ -113,6 +135,26 @@ internal static partial class Corpus
             }
         }
 
+        // The edges of the other calendars: a Persian year that ends on the 30th of its last month and the next one,
+        // and the first and last days each calendar can write, with the days just outside.
+        foreach (string anchor in new[] { "2025-03-19", "2025-03-20", "2025-03-21", "0622-03-22", "0622-03-21" })
+        {
+            Add("fa-IR", polish, CalendarViewKind.Day, anchor);
+        }
+
+        Add("fa-IR", polish, CalendarViewKind.Month, "2025-03-20");
+        Add("fa-IR", polish, CalendarViewKind.Week, "2025-03-19");
+        Add("fa-IR", polish, CalendarViewKind.Agenda, "2025-03-10");
+        foreach (string anchor in new[] { "1900-04-30", "1900-04-29", "2077-11-16", "2077-11-17" })
+        {
+            Add("ar-SA", polish, CalendarViewKind.Day, anchor);
+        }
+
+        Add("ar-SA", polish, CalendarViewKind.Week, "2077-11-10");
+        Add("ar-SA", polish, CalendarViewKind.Week, "2077-11-16");
+        Add("th-TH", polish, CalendarViewKind.Day, "0001-01-01");
+        Add("th-TH", polish, CalendarViewKind.Week, "9999-12-20");
+
         // Every regional format: which comes first, day or month.
         foreach (var region in regional)
         {
@@ -120,6 +162,72 @@ internal static partial class Corpus
         }
 
         Write(folder, "titles", cases);
+    }
+
+    private static void RecordCalendars(string folder)
+    {
+        Write(folder, "calendars", new[]
+        {
+            Table(new ThaiBuddhistCalendar()),
+            Table(new PersianCalendar()),
+            Table(new UmAlQuraCalendar()),
+        });
+    }
+
+    private static CalendarTableCase Table(Calendar calendar)
+    {
+        var (min, max) = (calendar.MinSupportedDateTime, calendar.MaxSupportedDateTime);
+        int firstYear = calendar.GetYear(min), lastYear = calendar.GetYear(max);
+        string first = Text(DateOnly.FromDateTime(calendar.ToDateTime(firstYear, 1, 1, 0, 0, 0, 0)));
+        string Range(DateTime d) => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        string Name = calendar.GetType().Name;
+
+        if (calendar is ThaiBuddhistCalendar)
+        {
+            // Check what the table claims: every 1 January is the 1st day of the 1st month, the year shifted by 543.
+            for (int year = 1; year <= 9999; year++)
+            {
+                var day = new DateTime(year, 1, 1);
+                if (calendar.GetYear(day) != year + 543 || calendar.GetMonth(day) != 1 || calendar.GetDayOfMonth(day) != 1)
+                {
+                    throw new InvalidOperationException($"Thai year of {day:yyyy-MM-dd} isn't the Gregorian one plus 543.");
+                }
+            }
+
+            return new CalendarTableCase(Name, Range(min), Range(max), firstYear, first, 543, null, null);
+        }
+
+        if (calendar is PersianCalendar)
+        {
+            var leap = new StringBuilder();
+            for (int year = firstYear; year <= lastYear; year++)
+            {
+                // The range ends part way through a month of the last year, which .NET reports as a short month.
+                for (int month = 1; month <= 12 && (year < lastYear || month < calendar.GetMonth(max)); month++)
+                {
+                    int days = calendar.GetDaysInMonth(year, month);
+                    int expected = month <= 6 ? 31 : month <= 11 ? 30 : calendar.IsLeapYear(year) ? 30 : 29;
+                    if (days != expected)
+                    {
+                        throw new InvalidOperationException($"Persian month {year}-{month} has {days} days, not {expected}.");
+                    }
+                }
+
+                leap.Append(calendar.IsLeapYear(year) ? '1' : '0');
+            }
+
+            return new CalendarTableCase(Name, Range(min), Range(max), firstYear, first, null, leap.ToString(), null);
+        }
+
+        var years = new List<string>();
+        for (int year = firstYear; year <= lastYear; year++)
+        {
+            string start = Text(DateOnly.FromDateTime(calendar.ToDateTime(year, 1, 1, 0, 0, 0, 0)));
+            var lengths = Enumerable.Range(1, 12).Select(m => calendar.GetDaysInMonth(year, m));
+            years.Add($"{start} {string.Join(' ', lengths)}");
+        }
+
+        return new CalendarTableCase(Name, Range(min), Range(max), firstYear, first, null, null, years);
     }
 
     private static DateNamesCase DateNames(CultureInfo culture)

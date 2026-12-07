@@ -13,7 +13,8 @@ using Dayflower.Core.Model;
 /// <summary>
 /// Records the golden files of the Rust port (docs/RUST-PORT.md, section 3): made-up inputs and what the C# Core
 /// returns for them, as JSON in tests/corpus, read by the Rust tests. Only invented events go in: the repo is public.
-/// The output depends on nothing but the inputs here, so recording twice gives the same files.
+/// The output depends on nothing but the inputs here and, for day and month names, this machine's culture data, so
+/// recording twice on one machine gives the same files.
 /// </summary>
 /// <remarks>
 /// Each module's cases live in their own file (Corpus&lt;Module&gt;.cs) with one <c>private static void
