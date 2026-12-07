@@ -43,13 +43,21 @@ internal static partial class Corpus
     /// <summary>A provider's names, the same for every link to it.</summary>
     private sealed record ProviderRow(string Provider, string ProviderName, string JoinLabel);
 
+    /// <remarks>
+    /// Exception is the type of what Find threw instead of giving a link: IndexOutOfRangeException where .NET's IPv6
+    /// parser overruns (a decided difference, docs/RUST-PORT.md section 8).
+    /// </remarks>
     private sealed record FindCase(
-        string Name, string? Location, string? Description, string? HangoutLink, ConferenceCase? Conference, LinkCase? Link);
+        string Name, string? Location, string? Description, string? HangoutLink, ConferenceCase? Conference, LinkCase? Link,
+        string? Exception);
 
     private sealed record AccountCase(string? Email, string? Uri, string? Error);
 
-    /// <summary>Recognize's link, and for a few Meet links what ForAccount opens for each of <see cref="Emails"/>.</summary>
-    private sealed record RecognizeCase(string Name, string Url, LinkCase? Link, IReadOnlyList<AccountCase>? Accounts);
+    /// <summary>
+    /// Recognize's link, and for a few Meet links what ForAccount opens for each of <see cref="Emails"/>; Exception as in
+    /// <see cref="FindCase"/>.
+    /// </summary>
+    private sealed record RecognizeCase(string Name, string Url, LinkCase? Link, IReadOnlyList<AccountCase>? Accounts, string? Exception);
 
     /// <summary>An address as the only video entry point of an event's conference data, with no solution name.</summary>
     /// <remarks>
@@ -159,6 +167,15 @@ internal static partial class Corpus
             Found("test: Non_web_links_are_never_opened (conference data)", conference: Conf("Evil", ("video", "file:///C:/x.exe"))),
 
             // Conference data: the first video entry point only, its address unwrapped and classified, else the solution name.
+            // Decided 2026-12-07: where .NET's IPv6 parser overruns (eight groups and an empty ninth before a prefix or zone),
+            // Find throws IndexOutOfRangeException in C#; the Rust port finds no link.
+            Found("decided: IPv6 parser overrun in conference data", conference: Conf(null, ("video", "https://[1:2:3:4:5:6:7:8:/64]/x"))),
+            Found("decided: IPv6 parser overrun with a zone, in conference data",
+                  conference: Conf(null, ("video", "https://[1:2:3:4:5:6:7:8:%z/64]/x"))),
+            Found("decided: IPv6 parser overrun after a compressor, in conference data",
+                  conference: Conf(null, ("video", "https://[::1:2:3:4:5:6:7:/64]/x"))),
+            Found("decided: IPv6 parser overrun in a description", description: "Join https://[1:2:3:4:5:6:7:8:/64]/x"),
+
             Found("conference: no solution name, unknown service", conference: Conf(null, ("video", "https://video.example.com/r/1"))),
             Found("conference: empty solution name", conference: Conf("", ("video", "https://video.example.com/r/1"))),
             Found("conference: solution name ZOOM", conference: Conf("ZOOM", ("video", "https://video.example.com/r/1"))),
@@ -324,6 +341,7 @@ internal static partial class Corpus
             Recognized("non-ascii host: Kelvin sign makes a Slack huddle", "https://app.slac\u212A.com/huddle/T012AB3C4/C012AB3C4"),
             Recognized("non-ascii host: dotted capital I is not i", "https://teams.m\u0130crosoft.com/meet/1"),
             Recognized("non-ascii host: fullwidth letters are not zoom", "https://ｚｏｏｍ.us/j/1"),
+            Recognized("decided: IPv6 parser overrun", "https://[1:2:3:4:5:6:7:8:/64]/x"),
         };
         string[] urls =
         [
@@ -834,12 +852,29 @@ internal static partial class Corpus
         var info = conference is null
             ? null
             : new ConferenceInfo(conference.SolutionName, conference.EntryPoints.Select(p => new ConferenceEntryPoint(p.Type, p.Uri, null)).ToList());
-        return new FindCase(name, location, description, hangout, conference, LinkCaseOf(MeetingLinkDetector.Find(MeetingEvent(location, description, hangout, info))));
+        try
+        {
+            var link = MeetingLinkDetector.Find(MeetingEvent(location, description, hangout, info));
+            return new FindCase(name, location, description, hangout, conference, LinkCaseOf(link), null);
+        }
+        catch (IndexOutOfRangeException e)
+        {
+            return new FindCase(name, location, description, hangout, conference, null, e.GetType().Name);
+        }
     }
 
     private static RecognizeCase Recognized(string name, string url, bool everyEmail = false)
     {
-        var link = MeetingLinkDetector.Recognize(url);
+        MeetingLink? link;
+        try
+        {
+            link = MeetingLinkDetector.Recognize(url);
+        }
+        catch (IndexOutOfRangeException e)
+        {
+            return new RecognizeCase(name, url, null, null, e.GetType().Name);
+        }
+
         return new RecognizeCase(
             name, url, LinkCaseOf(link),
             link is not null && everyEmail
@@ -848,7 +883,8 @@ internal static partial class Corpus
                     var (uri, error) = Opened(link, email);
                     return new AccountCase(email, uri, error);
                 }).ToList()
-                : null);
+                : null,
+            null);
     }
 
     private static AddressCase Address(string group, string uri)

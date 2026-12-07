@@ -424,6 +424,47 @@
       }
     },
     {
+      "name": "decided: IPv6 parser overrun in conference data",
+      "conference": {
+        "entry_points": [
+          {
+            "type": "video",
+            "uri": "https://[1:2:3:4:5:6:7:8:/64]/x"
+          }
+        ]
+      },
+      "exception": "IndexOutOfRangeException"
+    },
+    {
+      "name": "decided: IPv6 parser overrun with a zone, in conference data",
+      "conference": {
+        "entry_points": [
+          {
+            "type": "video",
+            "uri": "https://[1:2:3:4:5:6:7:8:%z/64]/x"
+          }
+        ]
+      },
+      "exception": "IndexOutOfRangeException"
+    },
+    {
+      "name": "decided: IPv6 parser overrun after a compressor, in conference data",
+      "conference": {
+        "entry_points": [
+          {
+            "type": "video",
+            "uri": "https://[::1:2:3:4:5:6:7:/64]/x"
+          }
+        ]
+      },
+      "exception": "IndexOutOfRangeException"
+    },
+    {
+      "name": "decided: IPv6 parser overrun in a description",
+      "description": "Join https://[1:2:3:4:5:6:7:8:/64]/x",
+      "exception": "IndexOutOfRangeException"
+    },
+    {
       "name": "conference: no solution name, unknown service",
       "conference": {
         "entry_points": [
