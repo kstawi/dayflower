@@ -110,6 +110,14 @@ const DECIDED_SHIFT: &[Decided] = &[
         csharp: "1975-06-02T10:00:00+02:00 [Europe/Warsaw] | 1975-06-02T10:30:00+02:00 [Europe/Warsaw]",
         rust: "1975-06-02T10:00:00+01:00 [Europe/Warsaw] | 1975-06-02T10:30:00+01:00 [Europe/Warsaw]",
     },
+    // Volgograd moved from +04:00 to +03:00 at 02:00 on 27 December 2020 in IANA's data, so 01:30 that night happens
+    // twice and the later pass (+03:00) is taken; Windows' data on the recording PC has +04:00.
+    Decided {
+        why: Why::ZoneData,
+        case: "zone data: Volgograd's first day, the night its clocks went back",
+        csharp: "2020-12-27T01:30:00+04:00 [Europe/Volgograd] | 2020-12-27T02:30:00+04:00 [Europe/Volgograd]",
+        rust: "2020-12-27T01:30:00+03:00 [Europe/Volgograd] | 2020-12-27T02:30:00+03:00 [Europe/Volgograd]",
+    },
     // .NET doesn't know Troll, so C# moves the series in the start's offset. In IANA's data, Troll's clocks skip from
     // 01:00 to 03:00 that day; 01:30 is still skipped an hour later, so it is the later of its two readings.
     Decided {
@@ -123,6 +131,13 @@ const DECIDED_SHIFT: &[Decided] = &[
         why: Why::PastJiff,
         case: "jiff range: a timed move past jiff's last instant",
         csharp: "9999-12-31T10:00:00+00:00 | 9999-12-31T11:00:00+00:00",
+        rust: "throws ArgumentOutOfRangeException",
+    },
+    // The same, through New York's zone: the new start is 04:30 UTC on 31 December 9999.
+    Decided {
+        why: Why::PastJiff,
+        case: "jiff range: a move in New York past jiff's last instant",
+        csharp: "9999-12-30T23:30:00-05:00 [America/New_York] | 9999-12-31T00:00:00-05:00 [America/New_York]",
         rust: "throws ArgumentOutOfRangeException",
     },
 ];
@@ -505,7 +520,7 @@ fn every_description_reads_as_in_csharp() {
 fn every_split_matches_csharp() {
     compare(
         "editing-split",
-        52,
+        53,
         &[],
         0,
         // In the order the app calls them: OccurrencesBefore (or the given count), ContinueAfter, EndBefore; the
@@ -563,9 +578,9 @@ fn every_split_matches_csharp() {
 fn every_shift_matches_csharp() {
     compare(
         "editing-shift",
-        32,
+        34,
         DECIDED_SHIFT,
-        3,
+        5,
         |case| match case.get("error") {
             Some(error) => format!("throws {}", error.as_str().unwrap()),
             None => format!("{} | {}", text(case, "start"), text(case, "end")),
