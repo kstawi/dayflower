@@ -575,7 +575,7 @@ fn every_due_matches_csharp() {
 fn every_invitation_check_matches_csharp() {
     compare(
         "reminders-invitations",
-        44,
+        45,
         DECIDED_INVITATIONS,
         DECIDED_INVITATIONS_COUNT,
         |case| {
