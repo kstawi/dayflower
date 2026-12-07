@@ -23,6 +23,11 @@ use crate::model::{CalendarEvent, EventStatus, EventTime};
 /// Stops runaway rules; no view needs more occurrences of one event than this.
 pub const MAX_OCCURRENCES: usize = 5000;
 
+/// .NET's first date; jiff's last is .NET's too.
+const DOTNET_FIRST_DAY: Date = jiff::civil::date(1, 1, 1);
+
+const OUTSIDE_DOTNET: &str = "the range to look in runs past the years 1 to 9999";
+
 /// One occurrence of a repeating event, before any per-occurrence changes are applied.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SeriesOccurrence {
@@ -68,10 +73,20 @@ pub fn expand(
             let length = (*end - *start).get_days();
             // Start looking one event length plus a day before the range, so occurrences that began earlier but are
             // still going are included.
+            // Outside .NET's dates C# throws, here and where Ical.Net takes the length off the search start once more.
             let search_from = utc_date(from)
                 .checked_sub((length.max(1) + 1).days())
-                .unwrap_or(Date::MIN);
-            let search_to = utc_date(to).checked_add(2.days()).unwrap_or(Date::MAX);
+                .ok()
+                .filter(|day| {
+                    *day >= DOTNET_FIRST_DAY
+                        && day
+                            .checked_sub(length.days())
+                            .is_ok_and(|day| day >= DOTNET_FIRST_DAY)
+                })
+                .ok_or_else(|| error(OUTSIDE_DOTNET.to_owned()))?;
+            let search_to = utc_date(to)
+                .checked_add(2.days())
+                .map_err(|_| error(OUTSIDE_DOTNET.to_owned()))?;
             // All-day series are laid out in UTC, so a day is the same day everywhere.
             let layout = Layout {
                 first: midnight_utc(*start),
@@ -104,10 +119,19 @@ pub fn expand(
                 whole_seconds(end.timestamp()),
             );
             let length = last.duration_since(first);
-            let search_from = whole_seconds(
-                from.checked_sub(end.timestamp().duration_since(start.timestamp()))
-                    .unwrap_or(Timestamp::MIN),
-            );
+            // Outside .NET's dates C# throws, here and where Ical.Net takes the length off the search start once more.
+            let dotnet_first = midnight_utc(DOTNET_FIRST_DAY);
+            let search_from = from
+                .checked_sub(end.timestamp().duration_since(start.timestamp()))
+                .ok()
+                .filter(|moment| *moment >= dotnet_first)
+                .map(whole_seconds)
+                .filter(|moment| {
+                    moment
+                        .checked_sub(length)
+                        .is_ok_and(|moment| moment >= dotnet_first)
+                })
+                .ok_or_else(|| error(OUTSIDE_DOTNET.to_owned()))?;
             let search_to = whole_seconds(to);
             // An unknown or missing zone repeats in UTC, keeping its name, as Ical.Net does.
             let known = zone.as_deref().and_then(|name| TimeZone::get(name).ok());
