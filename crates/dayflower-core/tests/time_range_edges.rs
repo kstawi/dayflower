@@ -47,3 +47,36 @@ fn a_series_reaching_the_last_day_stops_before_it() {
         ]
     );
 }
+
+/// C# writes a series' start and end into the iCalendar text Ical.Net reads in whole seconds, so fractions of a
+/// second are dropped from both, and from the occurrences' length (`RecurrenceExpander.cs`, `AppendDateTime`). The
+/// golden files write times to the second, so they can't show this; it is checked here.
+#[test]
+fn fractions_of_a_second_are_dropped_as_ical_net_drops_them() {
+    let series = common::timed(
+        "fractions",
+        "2026-11-02T09:00:00.25Z",
+        "2026-11-02T10:00:00.75Z",
+        None,
+        &["RRULE:FREQ=DAILY;COUNT=2"],
+    );
+
+    let occurrences = expand(&series, utc(2026, 11, 1, 0), utc(2026, 11, 5, 0)).unwrap();
+
+    let times: Vec<_> = occurrences
+        .iter()
+        .map(|o| {
+            (
+                o.start.moment().unwrap().timestamp(),
+                o.end.moment().unwrap().timestamp(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        times,
+        [
+            (utc(2026, 11, 2, 9), utc(2026, 11, 2, 10)),
+            (utc(2026, 11, 3, 9), utc(2026, 11, 3, 10)),
+        ]
+    );
+}
