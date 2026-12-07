@@ -405,8 +405,9 @@ fn dotted_ipv4_end(bytes: &[u8], start: usize) -> Option<usize> {
 ///
 /// `None` for eight groups and an empty ninth before a prefix or zone ("[1:2:3:4:5:6:7:8:/64]"), which [`ipv6_end`]
 /// accepts and .NET's `Parse` then overruns: `Uri.TryCreate` throws `IndexOutOfRangeException` there, out of the C#
-/// detector. The project owner decided on 2026-12-07 that the port finds no link there (docs/RUST-PORT.md section 8);
-/// `DECIDED` in `tests/corpus_meetings.rs` lists the cases.
+/// detector. The project owner decided on 2026-12-07 that such an address is no link in the port, read past as any
+/// address that can't be read is: a later link still counts, and a redirect wrapper around it stays the link
+/// (docs/RUST-PORT.md section 8). `DECIDED` in `tests/corpus_meetings.rs` lists the cases.
 fn ipv6(address: &str) -> Option<[u16; 8]> {
     /// Stores the next group, counting those past the eighth.
     fn push(groups: &mut [u16; 8], count: &mut usize, value: u16) {

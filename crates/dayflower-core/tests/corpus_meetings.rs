@@ -32,19 +32,53 @@ const CHARACTERS: &str = concat!(
 /// The address `for_account` is asked for in every recorded link.
 const SOMEONE: &str = "someone@example.com";
 
-/// Decided differences, by golden case name (docs/RUST-PORT.md section 8). Decided by the project owner on 2026-12-07:
-/// where .NET's IPv6 parser overruns (eight groups and an empty ninth before a prefix or zone), C# `Find` and
-/// `Recognize` throw `IndexOutOfRangeException`; the port finds no link. The test checks that C# threw on each and
-/// that Rust finds nothing.
-const DECIDED: [&str; 5] = [
+/// Decided differences, by golden case name, with the link Rust gives written out (docs/RUST-PORT.md section 8).
+/// Decided by the project owner on 2026-12-07: where .NET's IPv6 parser overruns (eight groups and an empty ninth before
+/// a prefix or zone), C# `Find` and `Recognize` throw `IndexOutOfRangeException`; in the port that address is no link,
+/// and `find` reads on as past any address it can't read, so a later link counts and a wrapper around it stays the
+/// link. The test checks that C# threw on each and that Rust gives the link written here.
+const DECIDED: [(&str, Option<(MeetingProvider, &str)>); 9] = [
     // meetings-find.json
-    "decided: IPv6 parser overrun in conference data",
-    "decided: IPv6 parser overrun with a zone, in conference data",
-    "decided: IPv6 parser overrun after a compressor, in conference data",
-    "decided: IPv6 parser overrun in a description",
+    ("decided: IPv6 parser overrun in conference data", None),
+    (
+        "decided: IPv6 parser overrun with a zone, in conference data",
+        None,
+    ),
+    (
+        "decided: IPv6 parser overrun after a compressor, in conference data",
+        None,
+    ),
+    ("decided: IPv6 parser overrun in a description", None),
+    (
+        "decided: IPv6 parser overrun in conference data, with a Zoom link in the location",
+        Some((MeetingProvider::Zoom, "https://zoom.us/j/1")),
+    ),
+    (
+        "decided: IPv6 parser overrun in a description, before a Zoom link",
+        Some((MeetingProvider::Zoom, "https://zoom.us/j/1")),
+    ),
+    (
+        "decided: IPv6 parser overrun wrapped by safe links, in conference data",
+        Some((
+            MeetingProvider::Other,
+            "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2F%5B1%3A2%3A3%3A4%3A5%3A6%3A7%3A8%3A%2F64%5D%2Fx",
+        )),
+    ),
+    (
+        "decided: IPv6 parser overrun wrapped by a Google redirect in a description, before a Zoom link",
+        Some((MeetingProvider::Zoom, "https://zoom.us/j/1")),
+    ),
     // meetings-recognize.json
-    "decided: IPv6 parser overrun",
+    ("decided: IPv6 parser overrun", None),
 ];
+
+/// The link [`DECIDED`] writes out for a golden case, if the case is there.
+fn decided(name: &str) -> Option<Option<(MeetingProvider, &'static str)>> {
+    DECIDED
+        .iter()
+        .find(|(decided, _)| *decided == name)
+        .map(|&(_, link)| link)
+}
 
 fn read(path: &str) -> Vec<Value> {
     let corpus: Value =
@@ -194,15 +228,24 @@ fn report(file: &str, compared: usize, differences: &[String]) {
     assert!(differences.is_empty(), "{}", differences.join("\n"));
 }
 
-/// Checks a case from [`DECIDED`]: C# threw there, and Rust found no link.
-fn check_decided(name: &str, case: &Value, rust_found: bool, differences: &mut Vec<String>) {
+/// Checks a case from [`DECIDED`]: C# threw there, and Rust gave the link written out.
+fn check_decided(
+    name: &str,
+    case: &Value,
+    rust: Option<&MeetingLink>,
+    decided: Option<(MeetingProvider, &str)>,
+    differences: &mut Vec<String>,
+) {
     if text(case, "exception") != Some("IndexOutOfRangeException") {
         differences.push(format!(
             "{name}: decided because C# throws, but C# didn't: {case}"
         ));
     }
-    if rust_found {
-        differences.push(format!("{name}: decided to be no link, but Rust found one"));
+    let rust = rust.map(|link| (link.provider, link.uri.as_str()));
+    if rust != decided {
+        differences.push(format!(
+            "{name}\n  decided: {decided:?}\n  Rust:    {rust:?}"
+        ));
     }
 }
 
@@ -235,18 +278,18 @@ fn report_with_decided(
 fn links_found_in_events_match_csharp() {
     let cases = read(FIND);
     assert!(
-        cases.len() >= 186,
+        cases.len() >= 190,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
 
-    let (mut compared, mut decided, mut differences) = (0, 0, Vec::new());
+    let (mut compared, mut decided_count, mut differences) = (0, 0, Vec::new());
     for case in &cases {
         let name = text(case, "name").expect("a name");
         let link = meetings::find(&event(case));
-        if DECIDED.contains(&name) {
-            decided += 1;
-            check_decided(name, case, link.is_some(), &mut differences);
+        if let Some(expected) = decided(name) {
+            decided_count += 1;
+            check_decided(name, case, link.as_ref(), expected, &mut differences);
             continue;
         }
 
@@ -257,7 +300,7 @@ fn links_found_in_events_match_csharp() {
             differences.push(format!("{name}\n  C#:   {}\n  Rust: {rust}", case["link"]));
         }
     }
-    report_with_decided("meetings-find", compared, decided, 4, &differences);
+    report_with_decided("meetings-find", compared, decided_count, 8, &differences);
 }
 
 #[test]
@@ -269,13 +312,13 @@ fn recognized_links_and_their_accounts_match_csharp() {
         cases.len()
     );
 
-    let (mut compared, mut decided, mut differences) = (0, 0, Vec::new());
+    let (mut compared, mut decided_count, mut differences) = (0, 0, Vec::new());
     for case in &cases {
         let name = text(case, "name").expect("a name");
         let link = meetings::recognize(text(case, "url").expect("a url"));
-        if DECIDED.contains(&name) {
-            decided += 1;
-            check_decided(name, case, link.is_some(), &mut differences);
+        if let Some(expected) = decided(name) {
+            decided_count += 1;
+            check_decided(name, case, link.as_ref(), expected, &mut differences);
             continue;
         }
 
@@ -309,7 +352,13 @@ fn recognized_links_and_their_accounts_match_csharp() {
             }
         }
     }
-    report_with_decided("meetings-recognize", compared, decided, 1, &differences);
+    report_with_decided(
+        "meetings-recognize",
+        compared,
+        decided_count,
+        1,
+        &differences,
+    );
 }
 
 #[test]
