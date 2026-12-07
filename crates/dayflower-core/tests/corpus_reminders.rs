@@ -104,8 +104,16 @@ const DECIDED_INVITATIONS: &[Decided] = &[
         csharp: r#"{"keys":["google:1|me@example.com|yearly"],"open":["true"],"steps":[{"announced":[0],"error":null,"known":["google:1|me@example.com|yearly"],"seeded":["google:1"]}]}"#,
         rust: r#"{"keys":["google:1|me@example.com|yearly"],"open":["false"],"steps":[{"announced":[],"error":null,"known":[],"seeded":["google:1"]}]}"#,
     },
+    // The same, through an occurrence that starts at 21:30 UTC on 30 December 9999 and ends at 22:30, after jiff's last
+    // moment: Rust can't hold its end, so it can't see it either.
+    Decided {
+        case: "year: the only occurrence ahead ends past jiff's last moment",
+        why: Why::PastJiff,
+        csharp: r#"{"keys":["google:1|me@example.com|yearly"],"open":["true"],"steps":[{"announced":[0],"error":null,"known":["google:1|me@example.com|yearly"],"seeded":["google:1"]}]}"#,
+        rust: r#"{"keys":["google:1|me@example.com|yearly"],"open":["false"],"steps":[{"announced":[],"error":null,"known":[],"seeded":["google:1"]}]}"#,
+    },
 ];
-const DECIDED_INVITATIONS_COUNT: usize = 1;
+const DECIDED_INVITATIONS_COUNT: usize = 2;
 
 /// Zones whose offsets jiff and Windows' data may give differently from 2020 on (docs/RUST-PORT.md, section 8).
 const BEHIND_IN_WINDOWS: [&str; 9] = [
@@ -217,9 +225,10 @@ fn zone_data_differs(case: &Value) -> bool {
 }
 
 /// Whether what C# relied on is after jiff's last moment (22:00 UTC on 30 December 9999), so jiff can't read it: for an
-/// invitation check, the first occurrence ahead C# found for a series (the case's `ahead`); otherwise a time in C#'s
-/// output, or an instant C# placed in a zone (such as an all-day start, from the case's offsets).
-fn past_jiff(case: &Value, want: &Value) -> bool {
+/// invitation check, the start or end of the first occurrence ahead C# found (the case's `ahead`) for an event whose
+/// answer `decided` changes; otherwise a time in C#'s output, or an instant C# placed in a zone (such as an all-day
+/// start, from the case's offsets).
+fn past_jiff(case: &Value, want: &Value, decided: &Value) -> bool {
     fn times(value: &Value, found: &mut Vec<String>) {
         match value {
             Value::String(s) => found.push(s.clone()),
@@ -230,8 +239,13 @@ fn past_jiff(case: &Value, want: &Value) -> bool {
     }
     let mut found = Vec::new();
     if case["ahead"].is_array() {
-        times(&case["ahead"], &mut found);
-        return found.iter().any(|t| unreadable_in_9999(t));
+        return list(&case["ahead"])
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| want["open"][*i] != decided["open"][*i])
+            .filter_map(|(_, ahead)| ahead.as_str())
+            .flat_map(|ahead| ahead.split(' '))
+            .any(unreadable_in_9999);
     }
     times(want, &mut found);
     // Only instants: a wall-clock time in a zone never reads as one.
@@ -282,17 +296,18 @@ fn compare(
                 serde_json::from_str::<Value>(decision.csharp).unwrap(),
                 "{name}: the C# output changed, so the decision needs a fresh look"
             );
+            let rust_decided: Value = serde_json::from_str(decision.rust).unwrap();
             match decision.why {
                 Why::ZoneData => assert!(
                     zone_data,
                     "{name}: decided as zone data, but jiff gives everything the offset C# used"
                 ),
                 Why::PastJiff => assert!(
-                    past_jiff(case, &want),
+                    past_jiff(case, &want, &rust_decided),
                     "{name}: decided as past jiff's last moment, but nothing C# relied on is after it"
                 ),
             }
-            want = serde_json::from_str(decision.rust).unwrap();
+            want = rust_decided;
             used += 1;
         }
         let got = rust(case);
@@ -593,7 +608,7 @@ fn every_due_matches_csharp() {
 fn every_invitation_check_matches_csharp() {
     compare(
         "reminders-invitations",
-        46,
+        47,
         DECIDED_INVITATIONS,
         DECIDED_INVITATIONS_COUNT,
         |case| {
