@@ -229,6 +229,7 @@ internal static partial class Corpus
         Add("range: the last hour jiff has, read in Warsaw", "RRULE:FREQ=DAILY;UNTIL=99991230T215959Z");
         Add("range: 9999-12-31 for a start without a zone, behind UTC", "RRULE:FREQ=DAILY;UNTIL=99991231", "2026-11-06T09:00:00-05:00", null);
         Add("zone data: the first second .NET has, read in New York", "RRULE:FREQ=DAILY;UNTIL=00010101T000000Z", "2026-11-06T09:00:00-05:00", NewYork);
+        Add("range: a start whose local day is before .NET's first, its day of the month", "RRULE:FREQ=MONTHLY;BYMONTHDAY=1", "0001-01-01T03:00:00Z", "Etc/GMT+5");
 
         // The start's day, weekday and month are its date in its own zone.
         Add("start: all day", "RRULE:FREQ=WEEKLY;BYDAY=FR", "2026-11-06", null);
@@ -342,6 +343,9 @@ internal static partial class Corpus
         Add("zone data: Apia's skipped 30 December 2011", Rule(RepeatFrequency.Daily, until: "2011-12-30"), "2011-12-01T10:00:00-10:00", "Pacific/Apia");
         Add("zone data: Almaty until 2024-02-29", Rule(RepeatFrequency.Daily, until: "2024-02-29"), "2024-02-01T10:00:00+06:00", "Asia/Almaty");
         Add("zone data: Almaty until 2024-03-01", Rule(RepeatFrequency.Daily, until: "2024-03-01"), "2024-02-01T10:00:00+06:00", "Asia/Almaty");
+
+        // A start whose local time is before .NET's first date: C# keeps it at that date.
+        Add("range: weekly on a start whose local day is before .NET's first", Rule(RepeatFrequency.Weekly), "0001-01-01T03:00:00Z", "Etc/GMT+5");
         return cases;
     }
 
@@ -465,6 +469,9 @@ internal static partial class Corpus
         Add("calendar: ar-SA weekly, which writes no date", "ar-SA", "RRULE:FREQ=WEEKLY;COUNT=3", "2080-01-05", null);
         Add("calendar: fa-IR on the first day", "fa-IR", "RRULE:FREQ=YEARLY", "0622-03-22", null);
         Add("calendar: fa-IR on the day before", "fa-IR", "RRULE:FREQ=YEARLY", "0622-03-21", null);
+
+        // A start whose local time is before .NET's first date: C# keeps it at that date.
+        Add("range: yearly on a start whose local day is before .NET's first", "en-US", "RRULE:FREQ=YEARLY", "0001-01-01T03:00:00Z", "Etc/GMT+5");
         return cases;
     }
 
@@ -481,6 +488,8 @@ internal static partial class Corpus
             cases.Add(EditingSplitOne(new EditingSplitCase(name, recurrence, occurrence, zone, start, end)));
         void Lines(string name, int given, string occurrence, params string[] recurrence) =>
             cases.Add(EditingSplitOne(new EditingSplitCase(name, recurrence, occurrence, Warsaw, Given: given)));
+        void LinesIn(string? zone, string name, int given, string occurrence, params string[] recurrence) =>
+            cases.Add(EditingSplitOne(new EditingSplitCase(name, recurrence, occurrence, zone, Given: given)));
 
         // The C# tests' own cases (SeriesSplitTests).
         Add("test: original series ends just before the split", "2026-11-02T09:00:00+01:00", "2026-11-02T09:30:00+01:00",
@@ -539,6 +548,17 @@ internal static partial class Corpus
         Add("time: the occurrence half a second after its slot", "2026-11-02T09:00:00+01:00", "2026-11-02T09:15:00+01:00", "2026-11-06T09:00:00.5+01:00", Daily10);
         AddIn(null, "zone: no time zone", "2026-11-02T09:00:00+01:00", "2026-11-02T09:15:00+01:00", "2026-11-06T09:00:00+01:00", Daily10);
         AddIn("Mars/Olympus", "zone: an unknown time zone", "2026-11-02T09:00:00+01:00", "2026-11-02T09:15:00+01:00", "2026-11-06T09:00:00+01:00", Daily10);
+
+        // .NET's first date: C# throws where a day or second before it is needed.
+        LinesIn(null, "range: an all-day occurrence on .NET's first day", 0, "0001-01-01", "RRULE:FREQ=DAILY;COUNT=5");
+        LinesIn(null, "range: an occurrence at .NET's first second", 0, "0001-01-01T00:00:00Z", "RRULE:FREQ=DAILY;COUNT=5");
+        LinesIn(null, "range: an occurrence half a second after .NET's first second", 0, "0001-01-01T00:00:00.5Z", "RRULE:FREQ=DAILY;COUNT=5");
+        LinesIn(null, "range: an occurrence a second after .NET's first second", 0, "0001-01-01T00:00:01Z", "RRULE:FREQ=DAILY;COUNT=5");
+        AddIn(null, "range: a series on .NET's first day, counted", "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z", "0001-01-05T10:00:00Z", "RRULE:FREQ=DAILY");
+        AddIn(null, "range: a series on .NET's second day, counted", "0001-01-02T10:00:00Z", "0001-01-02T11:00:00Z", "0001-01-05T10:00:00Z", "RRULE:FREQ=DAILY");
+        AddIn(null, "range: an all-day series on .NET's first day, counted", "0001-01-01", "0001-01-02", "0001-01-05", "RRULE:FREQ=DAILY");
+        AddIn(null, "range: an all-day series on .NET's second day, counted", "0001-01-02", "0001-01-03", "0001-01-05", "RRULE:FREQ=DAILY");
+        AddIn(null, "range: an all-day series on .NET's third day, counted", "0001-01-03", "0001-01-04", "0001-01-05", "RRULE:FREQ=DAILY");
         return cases;
     }
 
@@ -678,6 +698,18 @@ internal static partial class Corpus
         Add("error: a timed start with an all-day end", Monday9, Monday930, Warsaw, Monday16, "2026-11-17T09:00:00+01:00", "2026-11-18", Warsaw);
 
         // Zone data: Windows' rules (C#) against IANA's (Rust).
+        // The ends of .NET's dates (an RDATE can put an occurrence before the series' start): C# throws past them.
+        Add("range: an all-day move past 9999-12-31", "9999-12-30", "9999-12-31", null, "9999-12-01", "9999-12-02", "9999-12-03", null);
+        Add("range: an all-day move before the year 1", "0001-01-03", "0001-01-04", null, "0001-01-10", "0001-01-05", "0001-01-06", null);
+        Add("range: a timed move before the year 1", "0001-01-03T10:00:00Z", "0001-01-03T11:00:00Z", null, "0001-01-10T10:00:00Z",
+            "0001-01-05T10:00:00Z", "0001-01-05T11:00:00Z", null);
+        Add("range: a timed move to a start before the year 1 in UTC", "0001-01-02T00:30:00+01:00", "0001-01-02T01:00:00+01:00", null,
+            "0001-01-09T00:30:00+01:00", "0001-01-08T00:30:00+01:00", "0001-01-08T01:00:00+01:00", null);
+        Add("range: a start whose local day is before .NET's first", "0001-01-01T03:00:00Z", "0001-01-01T03:30:00Z", "Etc/GMT+5",
+            "0001-01-08T03:00:00Z", "0001-01-08T04:00:00Z", "0001-01-08T04:30:00Z", "Etc/GMT+5");
+        Add("jiff range: a timed move past jiff's last instant", "9999-12-30T10:00:00Z", "9999-12-30T11:00:00Z", null, "9999-12-01T10:00:00Z",
+            "9999-12-02T10:00:00Z", "9999-12-02T11:00:00Z", null);
+
         Add("zone data: a series that started in Warsaw in summer 1975", "1975-06-02T09:00:00+01:00", "1975-06-02T09:30:00+01:00", Warsaw,
             Monday16, "2026-11-16T10:00:00+01:00", "2026-11-16T10:30:00+01:00", Warsaw);
         return cases;

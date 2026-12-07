@@ -962,6 +962,27 @@
         "Asia/Almaty 2024-03-01T23:59:59 +06:00",
         "Asia/Almaty 2024-03-01T17:59:59Z +06:00"
       ]
+    },
+    {
+      "name": "range: weekly on a start whose local day is before .NET's first",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": []
+      },
+      "start": "0001-01-01T03:00:00Z",
+      "time_zone": "Etc/GMT+5",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+      "read_back": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Monday"
+        ]
+      },
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T03:00:00Z -05:00"
+      ]
     }
   ]
 }

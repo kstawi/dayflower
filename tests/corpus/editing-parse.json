@@ -1301,6 +1301,21 @@
       ]
     },
     {
+      "name": "range: a start whose local day is before .NET's first, its day of the month",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1",
+      "start": "0001-01-01T03:00:00Z",
+      "time_zone": "Etc/GMT+5",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY",
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T03:00:00Z -05:00"
+      ]
+    },
+    {
       "name": "start: all day",
       "line": "RRULE:FREQ=WEEKLY;BYDAY=FR",
       "start": "2026-11-06",

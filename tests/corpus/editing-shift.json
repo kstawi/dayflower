@@ -339,6 +339,70 @@
       ]
     },
     {
+      "name": "range: an all-day move past 9999-12-31",
+      "series_start": "9999-12-30",
+      "series_end": "9999-12-31",
+      "occurrence_start": "9999-12-01",
+      "new_start": "9999-12-02",
+      "new_end": "9999-12-03",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day move before the year 1",
+      "series_start": "0001-01-03",
+      "series_end": "0001-01-04",
+      "occurrence_start": "0001-01-10",
+      "new_start": "0001-01-05",
+      "new_end": "0001-01-06",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a timed move before the year 1",
+      "series_start": "0001-01-03T10:00:00Z",
+      "series_end": "0001-01-03T11:00:00Z",
+      "occurrence_start": "0001-01-10T10:00:00Z",
+      "new_start": "0001-01-05T10:00:00Z",
+      "new_end": "0001-01-05T11:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a timed move to a start before the year 1 in UTC",
+      "series_start": "0001-01-02T00:30:00+01:00",
+      "series_end": "0001-01-02T01:00:00+01:00",
+      "occurrence_start": "0001-01-09T00:30:00+01:00",
+      "new_start": "0001-01-08T00:30:00+01:00",
+      "new_end": "0001-01-08T01:00:00+01:00",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a start whose local day is before .NET's first",
+      "series_start": "0001-01-01T03:00:00Z",
+      "series_end": "0001-01-01T03:30:00Z",
+      "series_time_zone": "Etc/GMT+5",
+      "occurrence_start": "0001-01-08T03:00:00Z",
+      "new_start": "0001-01-08T04:00:00Z",
+      "new_end": "0001-01-08T04:30:00Z",
+      "new_time_zone": "Etc/GMT+5",
+      "start": "0001-01-01T23:00:00-05:00 [Etc/GMT+5]",
+      "end": "0001-01-01T23:30:00-05:00 [Etc/GMT+5]",
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T03:00:00Z -05:00",
+        "Etc/GMT+5 0001-01-08T03:00:00Z -05:00",
+        "Etc/GMT+5 0001-01-08T04:00:00Z -05:00",
+        "Etc/GMT+5 0001-01-01T23:00:00 -05:00"
+      ]
+    },
+    {
+      "name": "jiff range: a timed move past jiff's last instant",
+      "series_start": "9999-12-30T10:00:00Z",
+      "series_end": "9999-12-30T11:00:00Z",
+      "occurrence_start": "9999-12-01T10:00:00Z",
+      "new_start": "9999-12-02T10:00:00Z",
+      "new_end": "9999-12-02T11:00:00Z",
+      "start": "9999-12-31T10:00:00+00:00",
+      "end": "9999-12-31T11:00:00+00:00"
+    },
+    {
       "name": "zone data: a series that started in Warsaw in summer 1975",
       "series_start": "1975-06-02T09:00:00+01:00",
       "series_end": "1975-06-02T09:30:00+01:00",

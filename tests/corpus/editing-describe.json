@@ -2078,6 +2078,17 @@
       "line": "RRULE:FREQ=YEARLY",
       "start": "0622-03-21",
       "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: yearly on a start whose local day is before .NET's first",
+      "names": "en-US",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0001-01-01T03:00:00Z",
+      "time_zone": "Etc/GMT+5",
+      "description": "Annually on 1 January",
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T03:00:00Z -05:00"
+      ]
     }
   ]
 }
