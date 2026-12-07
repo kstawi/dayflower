@@ -42,13 +42,13 @@ struct Decided {
     rust: &'static str,
 }
 
-/// What lets a case differ: a decision of 2026-12-07, or a question awaiting one.
+/// Which decision of 2026-12-07 lets a case differ.
 #[derive(Clone, Copy)]
 enum Why {
     /// Zone rules come from IANA's data, not Windows': jiff gives something the case placed in a zone another offset.
     ZoneData,
-    /// Awaiting the project owner's ruling, not decided yet: C# gives a time on 31 December 9999, past jiff's last
-    /// instant, which an `EventTime` can't hold. Section 8's 2026-12-07 line on jiff's range covers repeating events.
+    /// The Rust app's dates end where jiff's do, late on 30 December 9999, about a day before .NET's: C# gives a time
+    /// on 31 December 9999.
     PastJiff,
 }
 
@@ -102,7 +102,7 @@ const DECIDED_SHIFT: &[Decided] = &[
         csharp: "1975-06-02T10:00:00+02:00 [Europe/Warsaw] | 1975-06-02T10:30:00+02:00 [Europe/Warsaw]",
         rust: "1975-06-02T10:00:00+01:00 [Europe/Warsaw] | 1975-06-02T10:30:00+01:00 [Europe/Warsaw]",
     },
-    // Awaiting a ruling (see `Why::PastJiff`): a series moved to 9999-12-31T10:00Z can't be held in an `EventTime`.
+    // 2026-12-07: the Rust app's dates end where jiff's do, so a series moved to 9999-12-31T10:00Z is out of range.
     Decided {
         why: Why::PastJiff,
         case: "jiff range: a timed move past jiff's last instant",

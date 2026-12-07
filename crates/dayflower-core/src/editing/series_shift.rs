@@ -19,9 +19,9 @@ use crate::model::{CalendarEvent, EventTime};
 /// `new_start` has none.
 ///
 /// An error where the series would move outside C#'s dates, before 1 January of the year 1 or after 31 December 9999
-/// (C# throws there), or past the last instant jiff can hold, late on 30 December 9999, which an `EventTime` can't
-/// hold (C# gives a value there; whether that may differ awaits the project owner's ruling). An occurrence an RDATE
-/// puts before the series' start can do that.
+/// (C# throws there), or past the last instant jiff can hold, late on 30 December 9999, where the Rust app's dates end
+/// though C# gives a value (docs/RUST-PORT.md, section 8, 2026-12-07). An occurrence an RDATE puts before the series'
+/// start can do that.
 ///
 /// # Panics
 ///

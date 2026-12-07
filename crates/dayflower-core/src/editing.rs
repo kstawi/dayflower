@@ -129,8 +129,8 @@ pub struct Rsvp {
 }
 
 /// A date or time C# can't hold, where it throws: before 1 January of the year 1 or after 31 December 9999. Also a
-/// time C# can hold past the last instant jiff can, late on 30 December 9999, which an `EventTime` can't hold (whether
-/// that may differ from C# awaits the project owner's ruling).
+/// time C# can hold past the last instant jiff can, late on 30 December 9999, where the Rust app's dates end
+/// (docs/RUST-PORT.md, section 8, 2026-12-07).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OutOfRange;
 
