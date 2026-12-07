@@ -4,8 +4,8 @@ Step 2 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md). This file is the ledger 
 which C# items and tests have a Rust counterpart, which golden files check them, and every difference that was decided
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
-Status: the model, repeating events, calendar periods and headings, and the display maths are ported; editing and
-meeting links are in review. Reminders, search and the sync engine follow, each after its golden files.
+Status: the model, repeating events, calendar periods and headings, the display maths and meeting links are ported;
+editing is in review. Reminders, search and the sync engine follow, each after its golden files.
 
 ## Items
 
@@ -31,6 +31,10 @@ meeting links are in review. Reminders, search and the sync engine follow, each 
 | `Display/LocalDays` | `display::local_days::start_utc` | Never panics: a midnight still skipped an hour later starts when the clocks start again (Apia, 30 December 2011, in IANA's data), and days before the year 1 give .NET's first moment. |
 | `Display/TimeGridLayout`, `TimeSlot`, `SlotPlacement` | `display::time_grid_layout` | `DEFAULT_MINIMUM_MINUTES` stands for C#'s default parameter; sorting and the maximum follow .NET's rules for NaN and -0. |
 | `Display/WorldClock`, `WorldClockReading` | `display::world_clock` | |
+| `Meetings/MeetingProvider` | `meetings::MeetingProvider` | |
+| `Meetings/MeetingLink` | `meetings::MeetingLink` | Its `Uri` is a `WebUri`: `as_str()` is .NET's `OriginalString`, the text the app opens (CsWinRT hands Windows `OriginalString`), and the other accessors are .NET's normalised parts; `Uri.ToString()` isn't ported. `JoinLabel` returns a `String`. `ForAccount` returns `Result<WebUri, InvalidUri>` where `UriBuilder` throws. |
+| `Meetings/MeetingLinkDetector.Find`, `.Recognize` | `meetings::find`, `meetings::recognize` | An address that overruns .NET's IPv6 parser is no link (decided 2026-12-07), and `find` reads on past it. |
+| .NET's `Uri` for http and https, `UriBuilder`, `Uri.EscapeDataString`/`UnescapeDataString`, as the detector uses them | `meetings::WebUri` (`src/meetings/uri.rs`), with .NET's letter and normaliser data in `src/meetings/unicode.rs` | IPv4 first (when the host starts with a digit), then DNS and UNC names as `DomainNameHelper` and `UncNameHelper` check them; "localhost" and "loopback" become "localhost"; .NET's IPv6 validator and parser ported as they are; escaping in .NET's two passes on UTF-16 units; the fragment trimmed in IRI mode; NFC as .NET's older normaliser does it; the builder always writes the port. |
 | `Display/City`, `Cities.All` | `display::cities` | `Cities.Find` moves to the Search module (it uses Search's folding and the user's sort order). |
 
 ### Repeating events
@@ -84,6 +88,10 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/display-zone-sweep.json` | `WorldClock.Read` and the offset changes of every city zone, 2020 to 2030 | 2,682 readings, 88 zones | `tests/corpus_display_time.rs` | 2,682 / 0 (22 decided); changes: 3 zones decided |
 | `tests/corpus/display-cities.json` | `Cities.All` | 131 | `tests/corpus_display_time.rs` | 131 / 0 |
 | `tests/corpus/display-city-search.json` | `Cities.Find` | 37 | none yet: the Search module reads it | – |
+| `tests/corpus/meetings-find.json` | `MeetingLinkDetector.Find` | 190 | `tests/corpus_meetings.rs` | 182 / 0 (8 decided) |
+| `tests/corpus/meetings-recognize.json` | `Recognize`, and `ForAccount` for 8 e-mails on 2 Meet links | 118 | `tests/corpus_meetings.rs` | 117 / 0 (1 decided) |
+| `tests/corpus/meetings-uri.json` | .NET's `Uri`, through `Find`'s conference data, each also under a solution name with "Meet" in it | 413 | `tests/corpus_meetings.rs` | 826 / 0 |
+| `tests/corpus/meetings-chars.json` | provider names; each ASCII character and percent escape in each part of an address; HTML entities; host shapes; lone `%` bodies; .NET's normaliser and letters, per code point | 786 rows | `tests/corpus_meetings.rs`, and a unit test in `src/meetings/unicode.rs` | 257,472 / 0; host shapes 2,800 / 0, UNC hosts 65,132 / 0, lone `%` 576 / 0, normaliser 100 / 0, hosts and text 63,788 / 0 each |
 
 Each file starts with the C# tests' own cases (names starting `test:`) and adds the risks listed in the plan's
 section 4 for that module. A case that turns on a time zone lists the offsets C# used, at instants and at wall-clock
@@ -93,7 +101,7 @@ only in the zones each test names as known to be behind in Windows' data.
 ## C# tests
 
 167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count, where each row of a `[Theory]` counts as one.
-Ported so far: 71, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
+Ported so far: 107, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
 table.
 
 | C# (`tests/Dayflower.Core.Tests`) | Rust (`crates/dayflower-core/tests`) |
@@ -104,6 +112,7 @@ table.
 | `CalendarPeriodTests`: all 15 cases (9 tests, two of them `[Theory]`s of 4 rows) | `calendar_period.rs` (9 tests) |
 | `PeriodTitleFormatterTests`: all 6 | `period_title_formatter.rs`, with the English names written out |
 | `DisplayTests`: all 26 cases (`CalendarGridTests` 2, `LocalSpanTests` 5, `TimeGridLayoutTests` 4, `LaneLayoutTests` 1, `DuplicateMergerTests` 5, `HtmlTextTests` a `[Theory]` of 9 rows) | `display_calendar_grid.rs`, `display_local_span.rs`, `display_time_grid_layout.rs`, `display_lane_layout.rs`, `display_duplicate_merger.rs`, `display_html_text.rs` |
+| `MeetingLinkDetectorTests`: all 36 cases (14 `[Fact]`s and three `[Theory]`s of 2, 10 and 10 rows) | `meeting_link_detector.rs` (17 tests). `Meet_opens_as_the_given_account` expects `https://meet.google.com:443/abc-defg-hij?hs=122&authuser=kacper%40example.com`: the C# test compares `Uri.ToString()`, which drops the port, but the app opens `OriginalString`, which `UriBuilder` writes with it. The other `ToString()` asserts compare `as_str()`, which reads the same for those addresses. |
 | `WorldClockTests` (in `SearchAndClockTests.cs`): 4 of 5; `Every_city_has_a_time_zone_windows_knows` becomes `every_citys_time_zone_is_known_to_jiff` | `display_world_clock.rs`. `Cities_are_found_by_the_start_of_their_name_or_country` moves to the Search module. |
 
 Rust only:
@@ -112,7 +121,9 @@ Rust only:
 - `corpus_calendars.rs::persian_dates_match_dotnet_spot_checks`, four Persian dates .NET printed (the recorder also
   checks that each Persian year starts where the leap years before it put it);
 - `display_local_span.rs`: a day skipped entirely (Apia) and days before the year 1;
-- `text::tests::html_entities_are_the_names_dotnet_knows`, a unit test in `src/text.rs`.
+- `text::tests::html_entities_are_the_names_dotnet_knows`, a unit test in `src/text.rs`;
+- `meetings::unicode::tests::the_normaliser_table_is_what_the_golden_file_implies`, a unit test in
+  `src/meetings/unicode.rs`.
 
 ## Decided differences
 
@@ -127,6 +138,9 @@ which also fails if the C# output it was decided against changes.
   autumn hour included (C# lost the occurrences after it). Two cases.
 - 2026-12-07: dates end where jiff's do, at 22:00 UTC on 30 December 9999, a day before .NET's. Recurrence: one case;
   local days: two.
+- 2026-12-07: an address that overruns .NET's IPv6 parser (eight groups and an empty ninth before a prefix or zone,
+  such as `https://[1:2:3:4:5:6:7:8:/64]/x`) is no link, and `find` reads on past it as past any address it can't
+  read; C# throws `IndexOutOfRangeException`. Nine cases, in `tests/corpus_meetings.rs`.
 - 2026-12-07: zone rules come from IANA's data, not Windows'. Recurrence: a daily series in Vancouver across
   1 November 2026. Display: 22 world-clock readings and 3 zones' change lists (Vancouver, Edmonton, Casablanca), one
   local day (Casablanca, 15 January 2026), and the world clock in Warsaw in October 1990.
@@ -156,6 +170,10 @@ which also fails if the C# output it was decided against changes.
 - A span that ends in the second pass of a repeated autumn hour, before its start on the clock, has no length.
 - Copies without a UID merge when they are the same event on one calendar at one start.
 - The world clock shows a difference of under a minute as "+0h".
+- Meeting links: a solution name containing "Meet" counts as Google Meet, and `for_account` then adds `authuser` to a
+  non-Google address; `for_account` errs on a Meet link with a password and no user name; the opened Meet link carries
+  `:443`; only the first video entry point is tried; the display text shows a path's non-ASCII letters escaped; a UNC
+  host keeps its characters as typed; "loopback" becomes "localhost"; the Kelvin sign in a host lower-cases to "k".
 
 ## Follow-ups
 

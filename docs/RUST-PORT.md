@@ -201,6 +201,13 @@ Bugs and improvements found during the port, fixed after parity.
   and a link inside a link keeps the outer address; copies of one event without a UID on one calendar merge; a
   world-clock difference under a minute reads "+0h". `crates/dayflower-core/PORTING.md`, "Quirks kept", lists each with
   its golden case.
+- **C# bugs in meeting links, kept for parity except the crash (found in step 2, 2026-12-07).** A conference
+  solution named like "Acme Meeting" counts as Google Meet, and opening it for an account adds Google's `authuser` to
+  a non-Google address; a Meet link with a password and no user name can't be opened for an account (`UriBuilder`
+  throws, the app logs it and Join does nothing); the opened Meet address carries `:443`; only the first video entry
+  point is tried; the shortened link text shows non-ASCII path letters escaped. And `MeetingLinkDetector` throws
+  `IndexOutOfRangeException` on an address that overruns .NET's IPv6 parser, even beside a usable link, which the Rust
+  port doesn't copy (section 8).
 - **Headings that may read wrong, kept for parity (found in step 2, 2026-12-07).** `PeriodTitleFormatter` puts the day
   before the month only when the regional short date pattern's first `d` comes before its first `M`, so a Swedish
   `yyyy-MM-dd` format gives "Friday, November 6, 2026", and a custom format starting with the weekday (`ddd`) counts
@@ -254,5 +261,13 @@ Dated changes to this contract and why.
   Windows' own names such as "Central European Standard Time" aren't. .NET finds a name in another case only after
   its proper spelling was looked up in the same run, and does know Windows' names; Google and the app's own picker
   only write correctly spelled IANA names.
+- 2026-12-07, decided by the project owner: an address that overruns .NET's IPv6 parser (eight groups and an empty
+  ninth before a prefix or zone, such as `https://[1:2:3:4:5:6:7:8:/64]/x`) is no meeting link, and the detector
+  reads on past it to any later link; C# throws `IndexOutOfRangeException` there (section 7). Nine cases are written
+  out in `DECIDED` in `crates/dayflower-core/tests/corpus_meetings.rs`. On the same day, the full copy of .NET's
+  address rules for meeting links was approved.
+- 2026-12-07 (the port's own choice, no change in what the app does): a meeting link exposes the text the app opens
+  (.NET's `OriginalString`), not `Uri.ToString()`, so the ported `Meet_opens_as_the_given_account` expects the opened
+  address with `:443`, which C#'s test hid by comparing `ToString()`.
 - 2026-12-07, decided by the project owner (the year-9999 answer above): the Rust app's dates end where jiff's do,
   in every module. A result C# gives past that point is an error in Rust, written out as decided.
