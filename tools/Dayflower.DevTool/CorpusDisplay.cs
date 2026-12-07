@@ -761,6 +761,14 @@ internal static partial class Corpus
             Copy("work", "w", "Accepted", uid: ""), Copy("work", "w", "Accepted", uid: null));
         Add("no uid: the same event ID on two calendars stays apart", personalThenWork,
             Copy("work", "w", "Accepted", uid: null), Copy("work", "w2", "Accepted", uid: null));
+        // Each part of the key without a UID on its own: account, event ID and start.
+        Add("no uid: the same calendar and event ID on two accounts stays apart", personalThenWork,
+            Copy("personal", "w", "Accepted", uid: null), Copy("work", "w", "Accepted", uid: null));
+        Add("no uid: two event IDs on one calendar at one start stay apart", personalThenWork,
+            new MergeInput("work", "w", "m1", null, null, "Accepted", false, "2026-11-06T10:00:00+01:00", "2026-11-06T11:00:00+01:00", null),
+            new MergeInput("work", "w", "m2", null, null, "Accepted", false, "2026-11-06T10:00:00+01:00", "2026-11-06T11:00:00+01:00", null));
+        Add("no uid: one event ID at two starts stays apart", personalThenWork,
+            Copy("work", "w", "Accepted", uid: null), Copy("work", "w", "Accepted", uid: null, start: "2026-11-06T12:00:00+01:00", end: "2026-11-06T13:00:00+01:00"));
         Add("no uid: compared by start, not original start", personalThenWork,
             Copy("work", "w", "Accepted", uid: null, originalStart: "2026-11-06T09:00:00+01:00"), Copy("work", "w", "Accepted", uid: null));
         Add("groups in the order they first appear", personalThenWork,

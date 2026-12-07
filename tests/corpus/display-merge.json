@@ -927,6 +927,103 @@
       ]
     },
     {
+      "name": "no uid: the same calendar and event ID on two accounts stays apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "no uid: two event IDs on one calendar at one start stay apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m1",
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m2",
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "no uid: one event ID at two starts stays apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T12:00:00+01:00",
+          "end": "2026-11-06T13:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
       "name": "no uid: compared by start, not original start",
       "account_order": [
         "personal",
