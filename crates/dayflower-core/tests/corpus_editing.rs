@@ -77,6 +77,14 @@ const DECIDED_BUILD: &[Decided] = &[
         csharp: r#"RRULE:FREQ=DAILY;UNTIL=20240229T175959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2024-02-29"}"#,
         rust: r#"RRULE:FREQ=DAILY;UNTIL=20240229T185959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2024-02-29"}"#,
     },
+    // Volgograd moved from +04:00 to +03:00 on 27 December 2020 in IANA's data; Windows' data on the recording PC has
+    // +05:00 before that.
+    Decided {
+        why: Why::ZoneData,
+        case: "zone data: Volgograd until 2020-12-26",
+        csharp: r#"RRULE:FREQ=DAILY;UNTIL=20201226T185959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2020-12-26"}"#,
+        rust: r#"RRULE:FREQ=DAILY;UNTIL=20201226T195959Z | {"days":[],"frequency":"Daily","interval":1,"until":"2020-12-26"}"#,
+    },
     // The same move: 1 March 2024 is +05:00 in IANA's data.
     Decided {
         why: Why::ZoneData,
@@ -102,6 +110,14 @@ const DECIDED_SHIFT: &[Decided] = &[
         csharp: "1975-06-02T10:00:00+02:00 [Europe/Warsaw] | 1975-06-02T10:30:00+02:00 [Europe/Warsaw]",
         rust: "1975-06-02T10:00:00+01:00 [Europe/Warsaw] | 1975-06-02T10:30:00+01:00 [Europe/Warsaw]",
     },
+    // .NET doesn't know Troll, so C# moves the series in the start's offset. In IANA's data, Troll's clocks skip from
+    // 01:00 to 03:00 that day; 01:30 is still skipped an hour later, so it is the later of its two readings.
+    Decided {
+        why: Why::ZoneData,
+        case: "zone data: Troll, a zone .NET doesn't know, skips two hours",
+        csharp: "2026-03-29T01:30:00+02:00 [Antarctica/Troll] | 2026-03-29T02:00:00+02:00 [Antarctica/Troll]",
+        rust: "2026-03-29T04:30:00+02:00 [Antarctica/Troll] | 2026-03-29T05:00:00+02:00 [Antarctica/Troll]",
+    },
     // 2026-12-07: the Rust app's dates end where jiff's do, so a series moved to 9999-12-31T10:00Z is out of range.
     Decided {
         why: Why::PastJiff,
@@ -112,12 +128,16 @@ const DECIDED_SHIFT: &[Decided] = &[
 ];
 
 /// Zones whose offsets jiff and Windows' data may give differently from 2020 on (docs/RUST-PORT.md, section 8).
-const BEHIND_IN_WINDOWS: [&str; 5] = [
+const BEHIND_IN_WINDOWS: [&str; 8] = [
     "America/Vancouver",
     "America/Edmonton",
     "Africa/Casablanca",
     "Asia/Almaty",
     "America/Scoresbysund",
+    "Europe/Volgograd",
+    // Zones .NET doesn't know, so C# treats them as no zone.
+    "Antarctica/Troll",
+    "America/Ciudad_Juarez",
 ];
 
 /// The message `move_series` panics with where C# throws.
@@ -166,6 +186,18 @@ fn zone_data_differs(case: &Value) -> bool {
     let mut differs = false;
     for entry in offsets {
         let entry = entry.as_str().unwrap();
+        // A zone .NET doesn't know: C# treated it as no zone, which differs where jiff knows it.
+        if let Some(zone) = entry.strip_suffix(" unknown") {
+            if TimeZone::get(zone).is_ok() {
+                assert!(
+                    BEHIND_IN_WINDOWS.contains(&zone),
+                    "{}: jiff knows {zone} where .NET doesn't; a finding to report",
+                    text(case, "name")
+                );
+                differs = true;
+            }
+            continue;
+        }
         let [zone, when, offset] = entry.split(' ').collect::<Vec<_>>()[..] else {
             panic!("{entry:?} is a zone, a time and an offset");
         };
@@ -389,9 +421,9 @@ fn every_recorded_rule_reads_as_in_csharp() {
 fn every_built_rule_is_written_as_in_csharp() {
     compare(
         "editing-build",
-        47,
+        49,
         DECIDED_BUILD,
-        4,
+        5,
         |case| match (case.get("error"), case.get("read_back")) {
             (Some(error), _) => format!("throws {}", error.as_str().unwrap()),
             (None, Some(rule)) => format!("{} | {rule}", text(case, "line")),
@@ -473,7 +505,7 @@ fn every_description_reads_as_in_csharp() {
 fn every_split_matches_csharp() {
     compare(
         "editing-split",
-        49,
+        52,
         &[],
         0,
         // In the order the app calls them: OccurrencesBefore (or the given count), ContinueAfter, EndBefore; the
@@ -531,9 +563,9 @@ fn every_split_matches_csharp() {
 fn every_shift_matches_csharp() {
     compare(
         "editing-shift",
-        29,
+        32,
         DECIDED_SHIFT,
-        2,
+        3,
         |case| match case.get("error") {
             Some(error) => format!("throws {}", error.as_str().unwrap()),
             None => format!("{} | {}", text(case, "start"), text(case, "end")),

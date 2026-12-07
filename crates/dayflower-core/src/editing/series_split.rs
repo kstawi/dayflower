@@ -44,10 +44,11 @@ impl std::error::Error for UnreadableCount {}
 /// Why [`occurrences_before`] can't count, where C# throws.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CountError {
-    /// [`expand`] can't go through the series: its repeat rule can't be read, or the search runs past the years 1 to
-    /// 9999 (a series that starts on .NET's first days, for one).
+    /// [`expand`] can't go through the series: its repeat rule can't be read, or its search runs past the years 1 to
+    /// 9999 (an all-day series that starts on .NET's third or fourth day, for one).
     Unreadable(RecurrenceError),
-    /// The occurrence is an all-day one on 1 January of the year 1, whose earliest instant is before .NET's first.
+    /// The series starts too close to 1 January of the year 1 for C#'s search to start a day before it, or the
+    /// occurrence is an all-day one on that day, whose earliest instant is before .NET's first.
     OutOfRange,
 }
 
@@ -149,15 +150,22 @@ pub fn continue_after(
 
 /// How many occurrences of `series` come before `occurrence_start`, as [`expand`] finds them: at most
 /// [`MAX_OCCURRENCES`](crate::recurrence::MAX_OCCURRENCES), without the dates EXDATE takes out and with those RDATE
-/// adds. An error where C# throws: a series `expand` can't go through (an unreadable rule, or a search past the years 1
-/// to 9999), or an all-day occurrence on 1 January of the year 1.
+/// adds. An error where C# throws: a series that starts too close to 1 January of the year 1, an all-day occurrence on
+/// that day, or a series `expand` can't go through (an unreadable rule, or a search past the years 1 to 9999).
 pub fn occurrences_before(
     series: &CalendarEvent,
     occurrence_start: &EventTime,
 ) -> Result<usize, CountError> {
-    // C# throws where the occurrence's earliest instant is before its first date. Where the day before the series'
-    // earliest instant is, it throws too, and so does `expand`, whose search starts there or earlier (and returning
-    // early below needs an occurrence before that, which this catches first).
+    // C# throws where the day before the series' earliest instant, or the occurrence's earliest instant, is before its
+    // first date. `expand` would catch the first for a series, but returns nothing at once for an event without
+    // recurrence lines.
+    let earliest = dotnet_earliest_utc(&series.start)?;
+    if !earliest
+        .checked_sub(SignedDuration::from_hours(24))
+        .is_ok_and(|from| from >= DOTNET_MIN)
+    {
+        return Err(CountError::OutOfRange);
+    }
     dotnet_earliest_utc(occurrence_start)?;
 
     let from = series
