@@ -180,7 +180,7 @@ fn report(file: &str, compared: usize, differences: &[String]) {
 fn links_found_in_events_match_csharp() {
     let cases = read(FIND);
     assert!(
-        cases.len() >= 180,
+        cases.len() >= 182,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -200,7 +200,7 @@ fn links_found_in_events_match_csharp() {
 fn recognized_links_and_their_accounts_match_csharp() {
     let cases = read(RECOGNIZE);
     assert!(
-        cases.len() >= 43,
+        cases.len() >= 117,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -264,6 +264,14 @@ fn addresses_read_as_dotnet_reads_them() {
 #[test]
 fn characters_in_addresses_read_as_dotnet_reads_them() {
     let rows = read(CHARACTERS);
+    // The rows are found by their keys, so a file missing some would compare fewer cases and still pass.
+    for (key, expected) in [("provider_name", 10), ("ascii", 128), ("text", 326)] {
+        let found = rows.iter().filter(|row| row.get(key).is_some()).count();
+        assert_eq!(
+            found, expected,
+            "{found} rows with {key:?}: was the golden file recorded in full?"
+        );
+    }
     let (mut compared, mut differences) = (0, Vec::new());
     let mut check = |what: String, csharp: Option<&str>, rust: Option<String>| {
         compared += 1;
