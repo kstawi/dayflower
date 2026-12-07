@@ -107,7 +107,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Weekly on Friday, until 18 Dec",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00"
       ]
     },
     {
@@ -294,7 +295,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first Friday, until 30 Jun 2027",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -470,7 +472,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first piątek, until 30 cze 2027",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -646,7 +649,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first Freitag, until 30 Juni 2027",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -822,7 +826,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first пятница, until 30 июн. 2027",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -998,7 +1003,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first 金曜日, until 30 6月 2027",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -1174,7 +1180,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first วันศุกร์, until 30 มิ.ย. 2570",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -1350,7 +1357,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first الجمعة, until 25 محرم 1449",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -1526,7 +1534,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Every 3 months on the first جمعه, until 9 تیر 1406",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2027-06-30T21:59:59Z +02:00"
       ]
     },
     {
@@ -1716,7 +1725,8 @@
       "time_zone": "Europe/Warsaw",
       "description": "Daily, until 19 Dec",
       "offsets": [
-        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:30:00Z +01:00"
       ]
     },
     {

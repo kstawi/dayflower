@@ -320,7 +320,7 @@ internal static partial class Corpus
         {
             var time = Time(start, zone);
             var rule = RecurrenceRule.Parse(line, time) ?? throw new InvalidOperationException($"{name}: {line} doesn't read as a rule.");
-            var input = new EditingDescribeCase(name, names, line, start, zone, Offsets: EditingOffsets(zone, time.DateTime));
+            var input = new EditingDescribeCase(name, names, line, start, zone, Offsets: EditingOffsets(zone, time.DateTime, EditingUntilInstant(line)));
             try
             {
                 cases.Add(input with { Description = rule.Describe(time, CultureInfo.GetCultureInfo(names)) });
