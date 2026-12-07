@@ -71,8 +71,23 @@ const DECIDED_PLAN: &[Decided] = &[
         csharp: r#"{"error":null,"merged":["0"],"reminders":[{"event_end":"9999-12-31T12:00:00+00:00","fire_at":"9999-12-31T11:00:00+00:00","key":"google:1|primary|day|9999-12-31@60","kind":"Reminder","minutes_before":60,"occurrence":0,"occurrence_key":"google:1|primary|day|9999-12-31"}]}"#,
         rust: r#"{"error":"ArgumentOutOfRangeException","merged":["0"],"reminders":null}"#,
     },
+    // The day starts at 23:00 UTC on 30 December in Warsaw, past jiff's last moment, though its reminder and its end
+    // (which comes before its start) don't. An all-day event that starts past jiff's last moment is the error, as in
+    // LocalSpan::of (decided 2026-12-07).
+    Decided {
+        case: "range: the last day in Warsaw, starting past jiff's last moment, its reminder and end before it",
+        why: Why::PastJiff,
+        csharp: r#"{"error":null,"merged":["0"],"reminders":[{"event_end":"9999-12-29T23:00:00+00:00","fire_at":"9999-12-30T22:00:00+00:00","key":"google:1|primary|day|9999-12-31@60","kind":"Reminder","minutes_before":60,"occurrence":0,"occurrence_key":"google:1|primary|day|9999-12-31"}]}"#,
+        rust: r#"{"error":"ArgumentOutOfRangeException","merged":["0"],"reminders":null}"#,
+    },
+    Decided {
+        case: "range: the last day in Warsaw, starting past jiff's last moment, with a timed end before it",
+        why: Why::PastJiff,
+        csharp: r#"{"error":null,"merged":["0"],"reminders":[{"event_end":"9999-12-30T12:00:00+00:00","fire_at":"9999-12-30T21:00:00+00:00","key":"google:1|primary|day|9999-12-31@120","kind":"Reminder","minutes_before":120,"occurrence":0,"occurrence_key":"google:1|primary|day|9999-12-31"}]}"#,
+        rust: r#"{"error":"ArgumentOutOfRangeException","merged":["0"],"reminders":null}"#,
+    },
 ];
-const DECIDED_PLAN_COUNT: usize = 3;
+const DECIDED_PLAN_COUNT: usize = 5;
 
 const DECIDED_DUE: &[Decided] = &[];
 const DECIDED_DUE_COUNT: usize = 0;
@@ -102,7 +117,7 @@ const BEHIND_IN_WINDOWS: [&str; 9] = [
     "America/Ciudad_Juarez",
 ];
 
-/// What C# throws where Rust returns [`OutOfRange`].
+/// What C# throws, and how Rust's [`OutOfRange`] is written in the comparisons and the `DECIDED` lists.
 const THROWN: &str = "ArgumentOutOfRangeException";
 
 fn corpus(name: &str) -> Vec<Value> {
@@ -197,8 +212,8 @@ fn zone_data_differs(case: &Value) -> bool {
     differs
 }
 
-/// Whether C#'s output, or an instant C# placed in a zone, is after jiff's last moment (22:00 UTC on 30 December
-/// 9999), so jiff can't read it.
+/// Whether C#'s output, or an instant C# placed in a zone (such as an all-day start, from the case's offsets), is after
+/// jiff's last moment (22:00 UTC on 30 December 9999), so jiff can't read it.
 fn past_jiff(case: &Value, want: &Value) -> bool {
     fn times(value: &Value, found: &mut Vec<String>) {
         match value {
@@ -475,7 +490,7 @@ fn reminder_json(r: &PlannedReminder<'_>, merged: &[MergedOccurrence<'_>]) -> Va
 fn every_plan_matches_csharp() {
     compare(
         "reminders-plan",
-        78,
+        80,
         DECIDED_PLAN,
         DECIDED_PLAN_COUNT,
         |case| json!({"merged": case["merged"], "reminders": case["reminders"], "error": case["error"]}),
