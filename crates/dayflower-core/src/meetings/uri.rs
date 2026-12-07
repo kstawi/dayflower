@@ -81,11 +81,25 @@ impl WebUri {
             Some((user_info, host)) => (escape(user_info, Part::UserInfo), host),
             None => (String::new(), authority),
         };
-        let (host, port) = match host_and_port.split_once(':') {
-            Some((host, port)) => (host, port_number(port, scheme)?),
-            None => (host_and_port, scheme.default_port()),
+        // After an IPv6 address, anything but a port starts the path: "https://[::1]x" has the path "/x".
+        let (host, port, path_start) = if let Some(bracketed) = host_and_port.strip_prefix('[') {
+            let (address, after) = bracketed.split_once(']')?;
+            let host = format!("[{}]", ipv6_text(ipv6(address)?));
+            match after.strip_prefix(':') {
+                Some(port) => (host, port_number(port, scheme)?, ""),
+                None => (host, scheme.default_port(), after),
+            }
+        } else {
+            let (host, port) = match host_and_port.split_once(':') {
+                Some((host, port)) => (host, port_number(port, scheme)?),
+                None => (host_and_port, scheme.default_port()),
+            };
+            let host = match ipv4(host) {
+                Some(address) => std::net::Ipv4Addr::from(address).to_string(),
+                None => host_name(host)?,
+            };
+            (host, port, "")
         };
-        let host = host_name(host)?;
         let (rest, fragment) = rest.split_at(rest.find('#').unwrap_or(rest.len()));
         let (path, query) = rest.split_at(rest.find('?').unwrap_or(rest.len()));
         Some(Self {
@@ -94,7 +108,7 @@ impl WebUri {
             user_info,
             host,
             port,
-            path: absolute_path(path),
+            path: absolute_path(&format!("{path_start}{path}")),
             query: escape(query, Part::Query),
             fragment: escape(fragment, Part::Fragment),
         })
@@ -197,6 +211,159 @@ fn port_number(text: &str, scheme: Scheme) -> Option<u16> {
             .is_ascii_digit()
             .then(|| port.checked_mul(10)?.checked_add(u16::from(digit - b'0')))?
     })
+}
+
+/// An IPv4 address as .NET reads one in a host: up to four parts, each decimal, octal ("0" first) or hex ("0x" first),
+/// where the last fills the bytes the others leave, so "127.1" is 127.0.0.1 and "0127.0.0.1" is 87.0.0.1. Anything else
+/// is read as a host name instead.
+fn ipv4(host: &str) -> Option<u32> {
+    let parts: Vec<u32> = host.split('.').map(ipv4_part).collect::<Option<_>>()?;
+    let (&last, leading) = parts.split_last()?;
+    if leading.len() > 3 || leading.iter().any(|&part| part > 0xFF) {
+        return None;
+    }
+
+    // The leading parts are the top bytes; the last must fit in the bytes left.
+    let last_bytes = 4 - leading.len();
+    if u64::from(last) >> (8 * last_bytes) != 0 {
+        return None;
+    }
+    let top = leading
+        .iter()
+        .zip([24, 16, 8])
+        .fold(0, |address, (&part, shift)| address | part << shift);
+    Some(top | last)
+}
+
+fn ipv4_part(part: &str) -> Option<u32> {
+    let (digits, radix) =
+        if let Some(hex) = part.strip_prefix("0x").or_else(|| part.strip_prefix("0X")) {
+            (hex, 16)
+        } else if part.len() > 1 && part.starts_with('0') {
+            (&part[1..], 8)
+        } else {
+            (part, 10)
+        };
+    if digits.is_empty() || !digits.chars().all(|c| c.is_digit(radix)) {
+        return None;
+    }
+    // Too big for an address is no address at all.
+    digits.chars().try_fold(0_u32, |value, digit| {
+        value
+            .checked_mul(radix)?
+            .checked_add(digit.to_digit(radix)?)
+    })
+}
+
+/// An IPv6 address between brackets, as its eight 16-bit groups; a scope ("%eth0") is dropped, as .NET drops it from
+/// the host. The last part may be an IPv4 address in dotted decimal.
+fn ipv6(address: &str) -> Option<[u16; 8]> {
+    let address = address
+        .split_once('%')
+        .map_or(address, |(address, _scope)| address);
+    let (head, tail) = match address.split_once("::") {
+        Some((head, tail)) => (head, Some(tail)),
+        None => (address, None),
+    };
+    let head = ipv6_groups(head, tail.is_none())?;
+    let tail = match tail {
+        Some(tail) => Some(ipv6_groups(tail, true)?),
+        None => None,
+    };
+    let mut groups = [0; 8];
+    match tail {
+        None if head.len() == 8 => groups.copy_from_slice(&head),
+        Some(tail) if head.len() + tail.len() < 8 => {
+            groups[..head.len()].copy_from_slice(&head);
+            groups[8 - tail.len()..].copy_from_slice(&tail);
+        }
+        _ => return None,
+    }
+    Some(groups)
+}
+
+/// The groups of one side of an IPv6 address's "::": up to four hex digits each, and an IPv4 address (two groups)
+/// allowed at the very end.
+fn ipv6_groups(text: &str, ends_address: bool) -> Option<Vec<u16>> {
+    if text.is_empty() {
+        return Some(Vec::new());
+    }
+
+    let pieces: Vec<&str> = text.split(':').collect();
+    let mut groups = Vec::with_capacity(8);
+    for (at, piece) in pieces.iter().enumerate() {
+        if piece.contains('.') {
+            if !ends_address || at + 1 != pieces.len() {
+                return None;
+            }
+            let bytes: Vec<u8> = piece
+                .split('.')
+                .map(|byte| {
+                    let digits =
+                        (1..=3).contains(&byte.len()) && byte.bytes().all(|b| b.is_ascii_digit());
+                    digits.then(|| byte.parse().ok()).flatten()
+                })
+                .collect::<Option<_>>()?;
+            let [a, b, c, d] = bytes[..] else {
+                return None;
+            };
+            groups.extend([u16::from_be_bytes([a, b]), u16::from_be_bytes([c, d])]);
+        } else if (1..=4).contains(&piece.len()) && piece.chars().all(|c| c.is_ascii_hexdigit()) {
+            groups.push(u16::from_str_radix(piece, 16).ok()?);
+        } else {
+            return None;
+        }
+    }
+    (groups.len() <= 8).then_some(groups)
+}
+
+/// An IPv6 address as .NET writes it in a host: lower-case hex, the longest run of two or more zero groups (the first,
+/// on a tie) written "::", and the last two groups in dotted decimal for the forms that carry an IPv4 address
+/// ("::1.2.3.4", "::ffff:1.2.3.4", "::ffff:0:1.2.3.4" and ISATAP's "…:0:5efe:1.2.3.4").
+fn ipv6_text(groups: [u16; 8]) -> String {
+    let ipv4_at_end = (groups[..4] == [0; 4]
+        && groups[6] != 0
+        && matches!((groups[4], groups[5]), (0, 0 | 0xFFFF) | (0xFFFF, 0)))
+        || (groups[4], groups[5]) == (0, 0x5EFE);
+    let (zeros_start, zeros_end) = longest_zero_run(&groups);
+    let mut text = String::new();
+    for (at, group) in groups.iter().enumerate() {
+        if ipv4_at_end && at == 6 {
+            let [a, b] = groups[6].to_be_bytes();
+            let [c, d] = groups[7].to_be_bytes();
+            text.push_str(&format!(":{a}.{b}.{c}.{d}"));
+            break;
+        }
+        if at == zeros_start {
+            text.push(':');
+        }
+        if (zeros_start..zeros_end).contains(&at) {
+            if zeros_end == groups.len() {
+                text.push(':');
+                break;
+            }
+            continue;
+        }
+        if at != 0 {
+            text.push(':');
+        }
+        text.push_str(&format!("{group:x}"));
+    }
+    text
+}
+
+/// The first longest run of at least two zero groups, as start and end; an empty range at 8 when there is none.
+fn longest_zero_run(groups: &[u16; 8]) -> (usize, usize) {
+    let mut longest = (groups.len(), groups.len());
+    let mut at = 0;
+    while at < groups.len() {
+        let length = groups[at..].iter().take_while(|&&group| group == 0).count();
+        if length >= 2 && length > longest.1 - longest.0 {
+            longest = (at, at + length);
+        }
+        at += length.max(1);
+    }
+    longest
 }
 
 /// A host name: letters, digits, "-", "_" and dots, with no empty label but the one after a final dot. .NET puts it in

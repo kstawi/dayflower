@@ -33,7 +33,7 @@ const CHARACTERS: &str = concat!(
 const SOMEONE: &str = "someone@example.com";
 
 /// Hosts not read as .NET reads them yet, by case name prefix or address group (the next stages of this port).
-const HOSTS_NOT_PORTED: [&str; 2] = ["ip host", "non-ascii host"];
+const HOSTS_NOT_PORTED: [&str; 1] = ["non-ascii host"];
 
 /// Links in a location or description wait for the HTML decoder.
 const TEXT_NOT_PORTED: bool = true;
