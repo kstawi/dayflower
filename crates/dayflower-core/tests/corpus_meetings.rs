@@ -32,9 +32,6 @@ const CHARACTERS: &str = concat!(
 /// The address `for_account` is asked for in every recorded link.
 const SOMEONE: &str = "someone@example.com";
 
-/// Hosts not read as .NET reads them yet, by case name prefix or address group (the next stages of this port).
-const HOSTS_NOT_PORTED: [&str; 1] = ["non-ascii host"];
-
 /// Links in a location or description wait for the HTML decoder.
 const TEXT_NOT_PORTED: bool = true;
 
@@ -47,12 +44,6 @@ fn read(path: &str) -> Vec<Value> {
 
 fn text<'a>(value: &'a Value, field: &str) -> Option<&'a str> {
     value.get(field).and_then(Value::as_str)
-}
-
-fn not_ported(label: &str) -> bool {
-    HOSTS_NOT_PORTED
-        .iter()
-        .any(|prefix| label.starts_with(prefix))
 }
 
 fn has_text(case: &Value) -> bool {
@@ -199,7 +190,7 @@ fn links_found_in_events_match_csharp() {
     let (mut compared, mut skipped, mut differences) = (0, 0, Vec::new());
     for case in &cases {
         let name = text(case, "name").expect("a name");
-        if not_ported(name) || (TEXT_NOT_PORTED && has_text(case)) {
+        if TEXT_NOT_PORTED && has_text(case) {
             skipped += 1;
             continue;
         }
@@ -222,15 +213,9 @@ fn recognized_links_and_their_accounts_match_csharp() {
         cases.len()
     );
 
-    let (mut compared, mut skipped, mut differences) = (0, 0, Vec::new());
+    let mut differences = Vec::new();
     for case in &cases {
         let name = text(case, "name").expect("a name");
-        if not_ported(name) {
-            skipped += 1;
-            continue;
-        }
-
-        compared += 1;
         let link = meetings::recognize(text(case, "url").expect("a url"));
         let rust = recorded(link.as_ref());
         if rust != case["link"] {
@@ -260,7 +245,7 @@ fn recognized_links_and_their_accounts_match_csharp() {
             }
         }
     }
-    report("meetings-recognize", compared, skipped, &differences);
+    report("meetings-recognize", cases.len(), 0, &differences);
 }
 
 #[test]
@@ -272,21 +257,15 @@ fn addresses_read_as_dotnet_reads_them() {
         cases.len()
     );
 
-    let (mut compared, mut skipped, mut differences) = (0, 0, Vec::new());
+    let mut differences = Vec::new();
     for case in &cases {
         let uri = text(case, "uri").expect("a uri");
-        if not_ported(text(case, "group").expect("a group")) {
-            skipped += 1;
-            continue;
-        }
-
-        compared += 1;
         let rust = recorded(link_in(uri).as_ref());
         if rust != case["link"] {
             differences.push(format!("{uri:?}\n  C#:   {}\n  Rust: {rust}", case["link"]));
         }
     }
-    report("meetings-uri", compared, skipped, &differences);
+    report("meetings-uri", cases.len(), 0, &differences);
 }
 
 /// The ASCII and percent-escape rows, the escaped-UTF-8 sweeps and the provider names.
@@ -388,30 +367,15 @@ fn characters_in_addresses_read_as_dotnet_reads_them() {
         }
     }
 
-    // Escaped UTF-8 of every code point in each part: upper case, or as written where the sweeps say so. Every code
-    // point of the Basic Multilingual Plane is tried, and above it the ends of each recorded run and every 4,099th.
+    // Escaped UTF-8 of each code point in each part: upper case, or as written where the sweeps say so.
     let sweeps = [
         "escaped path",
         "escaped query",
         "escaped fragment",
         "escaped user info",
     ];
-    let runs: Vec<(&str, u32, u32, &str)> = rows
-        .iter()
-        .filter_map(|row| {
-            let sweep = text(row, "sweep")?;
-            let first = u32::try_from(row["first"].as_u64()?).ok()?;
-            let last = u32::try_from(row["last"].as_u64()?).ok()?;
-            Some((sweep, first, last, text(row, "outcome")?))
-        })
-        .collect();
-    let ends = runs.iter().flat_map(|&(_, first, last, _)| [first, last]);
-    let code_points: Vec<char> = (0x80..0x1_0000)
-        .chain((0x1_0000..=0x10_FFFF).step_by(4_099))
-        .chain(ends)
-        .filter_map(char::from_u32)
-        .collect();
-    for c in code_points {
+    let runs = sweep_runs(&rows);
+    for c in sampled_code_points(&runs) {
         let mut utf8 = [0; 4];
         let written: String = c
             .encode_utf8(&mut utf8)
@@ -425,12 +389,7 @@ fn characters_in_addresses_read_as_dotnet_reads_them() {
             ("https://video.example.com/#a", "b"),
             ("https://a", "b@video.example.com/"),
         ]) {
-            let csharp = runs
-                .iter()
-                .find(|&&(name, first, last, _)| {
-                    name == sweep && (first..=last).contains(&u32::from(c))
-                })
-                .map_or("upper", |run| run.3);
+            let csharp = recorded_outcome(&runs, sweep, c).unwrap_or("upper");
             let link = link_in(&format!("{prefix}{written}{suffix}"));
             let part = link.as_ref().map(|link| match sweep {
                 "escaped path" => link.uri.absolute_path(),
@@ -453,6 +412,64 @@ fn characters_in_addresses_read_as_dotnet_reads_them() {
     }
 
     report("meetings-chars", compared, 0, &differences);
+}
+
+/// Every code point in `https://a?b.example/` gives the host "a?b.example" in normalisation form C (the sweep's rule),
+/// or what the "host" sweep lists.
+#[test]
+fn hosts_read_as_dotnet_reads_them() {
+    let rows = read(CHARACTERS);
+    let runs = sweep_runs(&rows);
+    let nfc = icu_normalizer::ComposingNormalizerBorrowed::new_nfc();
+    let mut differences = Vec::new();
+    let code_points = sampled_code_points(&runs);
+    for &c in &code_points {
+        let rule = nfc.normalize(&format!("a{c}b.example")).into_owned();
+        let csharp = recorded_outcome(&runs, "host", c).unwrap_or(&rule);
+        let link = link_in(&format!("https://a{c}b.example/"));
+        let rust = link.as_ref().map_or("rejected", |link| link.uri.host());
+        if rust != csharp {
+            let code = u32::from(c);
+            differences.push(format!(
+                "U+{code:04X}\n  C#:   {csharp:?}\n  Rust: {rust:?}"
+            ));
+        }
+    }
+    report("meetings-chars hosts", code_points.len(), 0, &differences);
+}
+
+/// The sweeps' recorded runs: sweep, first and last code point, and outcome.
+fn sweep_runs(rows: &[Value]) -> Vec<(&str, u32, u32, &str)> {
+    rows.iter()
+        .filter_map(|row| {
+            let sweep = text(row, "sweep")?;
+            let first = u32::try_from(row["first"].as_u64()?).ok()?;
+            let last = u32::try_from(row["last"].as_u64()?).ok()?;
+            Some((sweep, first, last, text(row, "outcome")?))
+        })
+        .collect()
+}
+
+/// What a sweep recorded for `c`, if `c` breaks the sweep's rule.
+fn recorded_outcome<'a>(
+    runs: &[(&str, u32, u32, &'a str)],
+    sweep: &str,
+    c: char,
+) -> Option<&'a str> {
+    runs.iter()
+        .find(|&&(name, first, last, _)| name == sweep && (first..=last).contains(&u32::from(c)))
+        .map(|run| run.3)
+}
+
+/// The code points a sweep is checked on: all of the Basic Multilingual Plane from U+0080, and above it the ends of
+/// every recorded run and every 4,099th code point (the recorder went through all of them).
+fn sampled_code_points(runs: &[(&str, u32, u32, &str)]) -> Vec<char> {
+    let ends = runs.iter().flat_map(|&(_, first, last, _)| [first, last]);
+    (0x80..0x1_0000)
+        .chain((0x1_0000..=0x10_FFFF).step_by(4_099))
+        .chain(ends)
+        .filter_map(char::from_u32)
+        .collect()
 }
 
 fn provider(name: &str) -> MeetingProvider {

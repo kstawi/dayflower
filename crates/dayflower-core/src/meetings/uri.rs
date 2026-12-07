@@ -8,6 +8,10 @@
 
 use std::fmt;
 
+use icu_normalizer::ComposingNormalizerBorrowed;
+
+use crate::text::to_lower_invariant;
+
 /// An absolute http or https address, read as .NET's `Uri` reads it.
 ///
 /// [`as_str`](Self::as_str) is the text as written, which is what the app opens: the C# app hands Windows
@@ -41,7 +45,8 @@ impl WebUri {
         &self.user_info
     }
 
-    /// The host in lower case.
+    /// The host as .NET writes it: a name in lower case (see `host_name` for the non-ASCII rules), an IPv4 address in
+    /// dotted decimal, or an IPv6 address in brackets.
     pub fn host(&self) -> &str {
         &self.host
     }
@@ -366,15 +371,42 @@ fn longest_zero_run(groups: &[u16; 8]) -> (usize, usize) {
     longest
 }
 
-/// A host name: letters, digits, "-", "_" and dots, with no empty label but the one after a final dot. .NET puts it in
-/// lower case.
+/// A host name as .NET reads it.
+///
+/// It may hold ASCII letters, digits, "-", "_" and dots, and any non-ASCII character but U+0080 to U+009F and U+FFFE,
+/// with no empty label but the one after a final dot ("。", "．" and "｡" count as dots here, though they stay as
+/// written). Then .NET takes out bidi controls, puts the name in Unicode normalisation form C, and lower-cases it, all
+/// of it, only when it then has an ASCII capital: "BÜCHER" becomes "bücher", "Ü" stays "Ü", and the Kelvin sign "K"
+/// composes to "K" and so becomes "k".
 fn host_name(host: &str) -> Option<String> {
-    let valid_letters = host
-        .bytes()
-        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'));
-    let labels = host.strip_suffix('.').unwrap_or(host);
-    (valid_letters && labels.split('.').all(|label| !label.is_empty()))
-        .then(|| host.to_ascii_lowercase())
+    let valid_characters = host.chars().all(|c| {
+        if c.is_ascii() {
+            c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.')
+        } else {
+            !matches!(c, '\u{80}'..='\u{9F}' | '\u{FFFE}')
+        }
+    });
+    let is_dot = |c: char| matches!(c, '.' | '\u{3002}' | '\u{FF0E}' | '\u{FF61}');
+    let labels = host.strip_suffix(is_dot).unwrap_or(host);
+    if !valid_characters || labels.split(is_dot).any(str::is_empty) {
+        return None;
+    }
+
+    if host.is_ascii() {
+        return Some(host.to_ascii_lowercase());
+    }
+    let without_bidi: String = host
+        .chars()
+        .filter(|c| !matches!(c, '\u{200E}' | '\u{200F}' | '\u{202A}'..='\u{202E}'))
+        .collect();
+    let composed = ComposingNormalizerBorrowed::new_nfc()
+        .normalize(&without_bidi)
+        .into_owned();
+    Some(if composed.bytes().any(|b| b.is_ascii_uppercase()) {
+        to_lower_invariant(&composed)
+    } else {
+        composed
+    })
 }
 
 /// The parts of an address that .NET escapes; each escapes the same characters, but a code point's escaped UTF-8 is
