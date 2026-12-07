@@ -1228,6 +1228,69 @@
       "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z"
     },
     {
+      "name": "range: the last second .NET has, read in Warsaw",
+      "line": "RRULE:FREQ=DAILY;UNTIL=99991231T235959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "9999-12-31"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=99991231T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 9999-12-31T23:59:59Z +01:00"
+      ]
+    },
+    {
+      "name": "range: the last hour jiff has, read in Warsaw",
+      "line": "RRULE:FREQ=DAILY;UNTIL=99991230T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "9999-12-30"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=99991230T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 9999-12-30T21:59:59Z +01:00"
+      ]
+    },
+    {
+      "name": "range: 9999-12-31 for a start without a zone, behind UTC",
+      "line": "RRULE:FREQ=DAILY;UNTIL=99991231",
+      "start": "2026-11-06T09:00:00-05:00",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "9999-12-31"
+      },
+      "rewritten": "throws ArgumentOutOfRangeException"
+    },
+    {
+      "name": "zone data: the first second .NET has, read in New York",
+      "line": "RRULE:FREQ=DAILY;UNTIL=00010101T000000Z",
+      "start": "2026-11-06T09:00:00-05:00",
+      "time_zone": "America/New_York",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "0001-01-01"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=00010102T045959Z",
+      "offsets": [
+        "America/New_York 2026-11-06T14:00:00Z -05:00",
+        "America/New_York 0001-01-01T00:00:00Z -05:00"
+      ]
+    },
+    {
       "name": "start: all day",
       "line": "RRULE:FREQ=WEEKLY;BYDAY=FR",
       "start": "2026-11-06",

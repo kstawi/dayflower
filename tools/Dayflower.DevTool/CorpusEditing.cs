@@ -25,7 +25,10 @@ internal static partial class Corpus
     private sealed record EditingRule(
         string Frequency, int Interval, IReadOnlyList<string> Days, int? WeekOfMonth, int? Count, string? Until);
 
-    /// <summary>RecurrenceRule.Parse of a line for a start, and the parsed rule written back by ToRRule.</summary>
+    /// <summary>
+    /// RecurrenceRule.Parse of a line for a start, and the parsed rule written back by ToRRule ("throws" and the
+    /// exception's name where ToRRule throws; <c>Error</c> is Parse's own).
+    /// </summary>
     private sealed record EditingParseCase(
         string Name, string Line, string Start, string? TimeZone, EditingRule? Rule = null, string? Rewritten = null,
         string? Error = null, IReadOnlyList<string>? Offsets = null);
@@ -91,7 +94,7 @@ internal static partial class Corpus
             try
             {
                 var rule = RecurrenceRule.Parse(line, time);
-                cases.Add(rule is null ? input : input with { Rule = EditingRuleOf(rule), Rewritten = rule.ToRRule(time) });
+                cases.Add(rule is null ? input : input with { Rule = EditingRuleOf(rule), Rewritten = EditingRewrite(rule, time) });
             }
             catch (Exception ex)
             {
@@ -204,6 +207,12 @@ internal static partial class Corpus
         Add("until: a UTC time on a start without a zone", "RRULE:FREQ=WEEKLY;UNTIL=20261218T233000Z", Friday10, null);
         Add("until: a UTC time with an unknown zone", "RRULE:FREQ=WEEKLY;UNTIL=20261218T233000Z", Friday10, "Mars/Olympus");
 
+        // The ends of .NET's dates: a time past them in the start's zone is kept at them.
+        Add("range: the last second .NET has, read in Warsaw", "RRULE:FREQ=DAILY;UNTIL=99991231T235959Z");
+        Add("range: the last hour jiff has, read in Warsaw", "RRULE:FREQ=DAILY;UNTIL=99991230T215959Z");
+        Add("range: 9999-12-31 for a start without a zone, behind UTC", "RRULE:FREQ=DAILY;UNTIL=99991231", "2026-11-06T09:00:00-05:00", null);
+        Add("zone data: the first second .NET has, read in New York", "RRULE:FREQ=DAILY;UNTIL=00010101T000000Z", "2026-11-06T09:00:00-05:00", NewYork);
+
         // The start's day, weekday and month are its date in its own zone.
         Add("start: all day", "RRULE:FREQ=WEEKLY;BYDAY=FR", "2026-11-06", null);
         Add("start: the next day in Warsaw", "RRULE:FREQ=MONTHLY;BYDAY=1SA", "2026-11-06T23:30:00Z");
@@ -241,7 +250,7 @@ internal static partial class Corpus
                 {
                     Line = rrule,
                     ReadBack = back is null ? null : EditingRuleOf(back),
-                    Offsets = EditingOffsetsUsed(zone, z => EditingInstants(z, time.DateTime).Concat(EditingUntilWritten(rrule, rule.Until))),
+                    Offsets = EditingOffsetsUsed(zone, z => EditingInstants(z, time.DateTime).Concat(EditingUntilWritten(z, rrule, rule.Until))),
                 });
             }
             catch (Exception ex)
@@ -296,18 +305,49 @@ internal static partial class Corpus
         Add("until: a UTC start without a zone", Rule(RepeatFrequency.Weekly, until: "2026-12-18"), "2026-11-06T10:00:00Z", null);
         Add("until: a year before 1000", Rule(RepeatFrequency.Weekly, until: "0999-02-01"), "0999-01-01", null);
 
+        // The ends of .NET's dates: a time in UTC past them is kept at them, except without a zone, where C# throws.
+        Add("range: until 9999-12-31 in Warsaw", Rule(RepeatFrequency.Daily, until: "9999-12-31"));
+        Add("range: until 9999-12-30 in Warsaw", Rule(RepeatFrequency.Daily, until: "9999-12-30"));
+        Add("range: until 9999-12-31 in New York, past .NET's last second", Rule(RepeatFrequency.Daily, until: "9999-12-31"), "2026-11-06T09:00:00-05:00", NewYork);
+        Add("range: until 9999-12-31 without a zone, ahead of UTC", Rule(RepeatFrequency.Daily, until: "9999-12-31"), Friday10, null);
+        Add("range: until 9999-12-31 without a zone, behind UTC", Rule(RepeatFrequency.Daily, until: "9999-12-31"), "2026-11-06T09:00:00-05:00", null);
+        Add("range: until 9999-12-31 with an unknown zone, behind UTC", Rule(RepeatFrequency.Daily, until: "9999-12-31"), "2026-11-06T09:00:00-05:00", "Mars/Olympus");
+
+        // A clock change that skips 23:59:59 on the last day: C# throws.
+        Add("gap: 23:59:59 skipped in Nuuk in 2027", Rule(RepeatFrequency.Daily, until: "2027-03-27"), "2027-03-05T10:00:00-02:00", "America/Nuuk");
+        Add("gap: 23:59:59 skipped in Nuuk in 2026", Rule(RepeatFrequency.Daily, until: "2026-03-28"), "2026-03-05T10:00:00-02:00", "America/Nuuk");
+        Add("gap: 23:59:59 skipped in Pyongyang in 2018", Rule(RepeatFrequency.Daily, until: "2018-05-04"), "2018-04-06T10:00:00+08:30", "Asia/Pyongyang");
+
         // Zone data: Windows' rules (C#) against IANA's (Rust).
         Add("zone data: Warsaw in summer 1975", Rule(RepeatFrequency.Weekly, until: "1975-06-27"), "1975-06-06T09:00:00+01:00");
         Add("zone data: Apia's skipped 30 December 2011", Rule(RepeatFrequency.Daily, until: "2011-12-30"), "2011-12-01T10:00:00-10:00", "Pacific/Apia");
+        Add("zone data: Almaty until 2024-02-29", Rule(RepeatFrequency.Daily, until: "2024-02-29"), "2024-02-01T10:00:00+06:00", "Asia/Almaty");
+        Add("zone data: Almaty until 2024-03-01", Rule(RepeatFrequency.Daily, until: "2024-03-01"), "2024-02-01T10:00:00+06:00", "Asia/Almaty");
         return cases;
     }
 
-    /// <summary>The UNTIL instant written for a timed start, with the offset .NET used for 23:59:59 that day.</summary>
-    private static IEnumerable<(DateTimeOffset Instant, TimeSpan Offset)> EditingUntilWritten(string rrule, DateOnly? until)
+    /// <summary>
+    /// The UNTIL instant written for a timed start, with the offset .NET used for 23:59:59 that day (taken from the
+    /// local time, as ConvertTimeToUtc does, so a result kept at .NET's last second still shows the zone's offset).
+    /// </summary>
+    private static IEnumerable<(DateTimeOffset Instant, TimeSpan Offset)> EditingUntilWritten(TimeZoneInfo zone, string rrule, DateOnly? until)
     {
         if (until is { } day && EditingUntilInstant(rrule) is { } utc)
         {
-            yield return (utc, day.ToDateTime(new TimeOnly(23, 59, 59)) - utc.UtcDateTime);
+            yield return (utc, zone.GetUtcOffset(day.ToDateTime(new TimeOnly(23, 59, 59))));
+        }
+    }
+
+    /// <summary>What ToRRule writes, or "throws" and the exception's name.</summary>
+    private static string EditingRewrite(RecurrenceRule rule, EventTime start)
+    {
+        try
+        {
+            return rule.ToRRule(start);
+        }
+        catch (Exception ex)
+        {
+            return $"throws {ex.GetType().Name}";
         }
     }
 
