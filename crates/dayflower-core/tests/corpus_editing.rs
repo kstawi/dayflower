@@ -133,15 +133,22 @@ fn zone_data_differs(case: &Value) -> bool {
 }
 
 /// Compares every case's C# output with Rust's, both as text, letting only `decided` cases differ, and checks that
-/// there were `expected_decided` of them, a figure written by hand at each call.
+/// the file has at least `minimum` cases and there were `expected_decided` decided ones, figures written by hand at
+/// each call.
 fn compare(
     file: &str,
+    minimum: usize,
     decided: &[Decided],
     expected_decided: usize,
     csharp: impl Fn(&Value) -> String,
     rust: impl Fn(&Value) -> String,
 ) {
     let cases = corpus(file);
+    assert!(
+        cases.len() >= minimum,
+        "{file}: only {} cases: was the golden file recorded in full?",
+        cases.len()
+    );
     let mut differences = Vec::new();
     let mut used = 0;
     for case in &cases {
@@ -268,6 +275,7 @@ fn parsed(
 fn every_recorded_rule_reads_as_in_csharp() {
     compare(
         "editing-parse",
+        106,
         &[],
         0,
         |case| match (case.get("error"), case.get("rule")) {
@@ -286,6 +294,7 @@ fn every_recorded_rule_reads_as_in_csharp() {
 fn every_built_rule_is_written_as_in_csharp() {
     compare(
         "editing-build",
+        34,
         DECIDED_BUILD,
         2,
         |case| match case.get("read_back") {
@@ -343,6 +352,7 @@ fn every_description_reads_as_in_csharp() {
         .collect();
     compare(
         "editing-describe",
+        208,
         &[],
         0,
         |case| match case.get("description") {
@@ -364,6 +374,7 @@ fn every_description_reads_as_in_csharp() {
 fn every_split_matches_csharp() {
     compare(
         "editing-split",
+        39,
         &[],
         0,
         |case| {
@@ -414,6 +425,7 @@ fn every_split_matches_csharp() {
 fn every_shift_matches_csharp() {
     compare(
         "editing-shift",
+        23,
         DECIDED_SHIFT,
         1,
         |case| match case.get("error") {
@@ -445,6 +457,7 @@ fn every_shift_matches_csharp() {
 fn every_edit_says_what_it_sets_as_in_csharp() {
     compare(
         "editing-edits",
+        18,
         &[],
         0,
         |case| format!("{} {}", case["is_empty"], case["affects_guests"]),
@@ -481,6 +494,7 @@ fn every_edit_says_what_it_sets_as_in_csharp() {
 fn every_target_names_its_series_as_in_csharp() {
     compare(
         "editing-targets",
+        4,
         &[],
         0,
         |case| {
