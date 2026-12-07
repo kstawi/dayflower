@@ -113,6 +113,38 @@ internal static partial class Corpus
         Add("range: a series starting at a fraction of a second",
             "2026-11-02T09:00:00.25Z", "2026-11-02T10:00:00.75Z", "UTC", "2026-11-01T00:00:00Z", "2026-11-05T00:00:00Z",
             "RRULE:FREQ=DAILY");
+        // Where the search range runs past .NET's first or last date, the C# expander throws (RecurrenceExpander.cs).
+        Add("range: an all-day search starting before the year 1",
+            "0001-01-01", "0001-01-02", null, "0001-01-02T00:00:00Z", "0001-01-10T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: an all-day search ending after 9999-12-31",
+            "9999-12-20", "9999-12-21", null, "9999-12-25T00:00:00Z", "9999-12-30T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: an all-day search ending on 9999-12-31",
+            "9999-12-20", "9999-12-21", null, "9999-12-25T00:00:00Z", "9999-12-29T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: a timed search starting before the year 1",
+            "0001-01-01T10:00:00Z", "0001-01-02T10:00:00Z", "UTC", "0001-01-01T12:00:00Z", "0001-01-05T00:00:00Z", "RRULE:FREQ=DAILY");
+        // Ical.Net takes the event's length off the search start once more, and throws before the year 1 too.
+        Add("range: a timed search starting at the year 1",
+            "0001-01-01T10:00:00Z", "0001-01-02T10:00:00Z", "UTC", "0001-01-02T12:00:00Z", "0001-01-05T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: a day-long event, searched from where two lengths back is the year 1",
+            "0001-01-03T10:00:00Z", "0001-01-04T10:00:00Z", "UTC", "0001-01-03T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: a day-long event, searched from a second later than that",
+            "0001-01-03T10:00:00Z", "0001-01-04T10:00:00Z", "UTC", "0001-01-02T23:59:59Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: an hour-long event, searched from where two lengths back is the year 1",
+            "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z", "UTC", "0001-01-01T02:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: an hour-long event, searched from a second later than that",
+            "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z", "UTC", "0001-01-01T01:59:59Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: a zero-length event searched from the year 1",
+            "0001-01-01T10:00:00Z", "0001-01-01T10:00:00Z", "UTC", "0001-01-01T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: an all-day event, searched from where the search start less its length is the year 1",
+            "0001-01-05", "0001-01-06", null, "0001-01-04T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: an all-day event, searched from a day later than that",
+            "0001-01-05", "0001-01-06", null, "0001-01-03T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: a three-day event, searched from where the search start less its length is the year 1",
+            "0001-01-05", "0001-01-08", null, "0001-01-08T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: a three-day event, searched from two days later than that",
+            "0001-01-05", "0001-01-08", null, "0001-01-06T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: a zero-day all-day event searched near the year 1",
+            "0001-01-05", "0001-01-05", null, "0001-01-03T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
         Add("limit: an empty range", "2026-11-02T10:00:00Z", "2026-11-02T11:00:00Z", "UTC", "2026-11-05T00:00:00Z", "2026-11-05T00:00:00Z", "RRULE:FREQ=DAILY");
 
         // Occurrences across a clock change: how long an occurrence lasts when the clocks move during it.

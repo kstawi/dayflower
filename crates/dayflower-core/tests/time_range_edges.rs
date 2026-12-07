@@ -23,7 +23,7 @@ fn whole_days_at_the_ends_of_the_range_are_widened_as_far_as_jiff_goes() {
 }
 
 #[test]
-fn a_series_reaching_the_last_day_stops_before_it() {
+fn a_series_near_the_last_day_expands_until_dotnet_would_throw() {
     let series = all_day(
         "new-years-eve",
         date(9990, 12, 31),
@@ -31,7 +31,7 @@ fn a_series_reaching_the_last_day_stops_before_it() {
         &["RRULE:FREQ=YEARLY"],
     );
 
-    let occurrences = expand(&series, utc(9995, 6, 1, 0), Timestamp::MAX).unwrap();
+    let occurrences = expand(&series, utc(9995, 6, 1, 0), utc(9999, 12, 29, 0)).unwrap();
 
     let days: Vec<_> = occurrences
         .iter()
@@ -46,6 +46,8 @@ fn a_series_reaching_the_last_day_stops_before_it() {
             date(9998, 12, 31)
         ]
     );
+    // C# looks two days past the range's last day, past 31 December 9999, and throws.
+    assert!(expand(&series, utc(9995, 6, 1, 0), Timestamp::MAX).is_err());
 }
 
 /// C# writes a series' start and end into the iCalendar text Ical.Net reads in whole seconds, so fractions of a
