@@ -103,6 +103,16 @@ internal static partial class Corpus
         Add("zone data: daily in Vancouver across 1 November 2026",
             "2026-10-29T09:00:00-07:00", "2026-10-29T09:30:00-07:00", "America/Vancouver", "2026-10-28T00:00:00Z", "2026-11-04T00:00:00Z",
             "RRULE:FREQ=DAILY;COUNT=6");
+        // Ical.Net is given the search range cut to whole seconds (RecurrenceExpander.cs, CalDateTime).
+        Add("range: an end half a second after an occurrence starts",
+            "2026-11-02T09:00:00Z", "2026-11-02T10:00:00Z", "UTC", "2026-11-01T00:00:00Z", "2026-11-04T09:00:00.5Z",
+            "RRULE:FREQ=DAILY");
+        Add("range: a start half a second after an occurrence ends",
+            "2026-11-02T09:00:00Z", "2026-11-02T10:00:00Z", "UTC", "2026-11-03T10:00:00.5Z", "2026-11-06T00:00:00Z",
+            "RRULE:FREQ=DAILY");
+        Add("range: a series starting at a fraction of a second",
+            "2026-11-02T09:00:00.25Z", "2026-11-02T10:00:00.75Z", "UTC", "2026-11-01T00:00:00Z", "2026-11-05T00:00:00Z",
+            "RRULE:FREQ=DAILY");
         Add("limit: an empty range", "2026-11-02T10:00:00Z", "2026-11-02T11:00:00Z", "UTC", "2026-11-05T00:00:00Z", "2026-11-05T00:00:00Z", "RRULE:FREQ=DAILY");
 
         // Occurrences across a clock change: how long an occurrence lasts when the clocks move during it.
