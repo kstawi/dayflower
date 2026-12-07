@@ -220,7 +220,7 @@ fn every_recorded_case_expands_as_in_csharp() {
             .expect("the golden file is JSON");
     let cases = corpus["cases"].as_array().expect("a list of cases");
     assert!(
-        cases.len() >= 98,
+        cases.len() >= 102,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );

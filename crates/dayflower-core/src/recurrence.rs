@@ -68,20 +68,29 @@ pub fn expand(
         event_id: series.key.event_id.clone(),
         reason,
     };
+    // Outside .NET's dates C# throws: where its own search start falls before the year 1, and, for a series with a
+    // rule, where Ical.Net takes the event's length off the search start once more (tests/corpus/recurrence.json,
+    // "range: ...").
+    let has_rule = series.recurrence.iter().any(|line| {
+        line.trim()
+            .split([':', ';'])
+            .next()
+            .is_some_and(|name| name.eq_ignore_ascii_case("RRULE"))
+    });
     match (&series.start, &series.end) {
         (EventTime::Day(start), EventTime::Day(end)) => {
             let length = (*end - *start).get_days();
             // Start looking one event length plus a day before the range, so occurrences that began earlier but are
             // still going are included.
-            // Outside .NET's dates C# throws, here and where Ical.Net takes the length off the search start once more.
             let search_from = utc_date(from)
                 .checked_sub((length.max(1) + 1).days())
                 .ok()
                 .filter(|day| {
                     *day >= DOTNET_FIRST_DAY
-                        && day
-                            .checked_sub(length.days())
-                            .is_ok_and(|day| day >= DOTNET_FIRST_DAY)
+                        && (!has_rule
+                            || day
+                                .checked_sub(length.days())
+                                .is_ok_and(|day| day >= DOTNET_FIRST_DAY))
                 })
                 .ok_or_else(|| error(OUTSIDE_DOTNET.to_owned()))?;
             let search_to = utc_date(to)
@@ -119,22 +128,26 @@ pub fn expand(
                 whole_seconds(end.timestamp()),
             );
             let length = last.duration_since(first);
-            // Outside .NET's dates C# throws, here and where Ical.Net takes the length off the search start once more.
+            // An unknown or missing zone repeats in UTC, keeping its name, as Ical.Net does.
+            let known = zone.as_deref().and_then(|name| TimeZone::get(name).ok());
             let dotnet_first = midnight_utc(DOTNET_FIRST_DAY);
+            // Ical.Net's second look back is read as a wall-clock time in the series' zone.
+            let after_dotnet_first = |moment: Timestamp| {
+                moment >= dotnet_first
+                    && known.as_ref().is_none_or(|zone| {
+                        zone.to_datetime(moment) >= DOTNET_FIRST_DAY.to_datetime(Time::midnight())
+                    })
+            };
             let search_from = from
                 .checked_sub(end.timestamp().duration_since(start.timestamp()))
                 .ok()
                 .filter(|moment| *moment >= dotnet_first)
                 .map(whole_seconds)
                 .filter(|moment| {
-                    moment
-                        .checked_sub(length)
-                        .is_ok_and(|moment| moment >= dotnet_first)
+                    !has_rule || moment.checked_sub(length).is_ok_and(after_dotnet_first)
                 })
                 .ok_or_else(|| error(OUTSIDE_DOTNET.to_owned()))?;
             let search_to = whole_seconds(to);
-            // An unknown or missing zone repeats in UTC, keeping its name, as Ical.Net does.
-            let known = zone.as_deref().and_then(|name| TimeZone::get(name).ok());
             let layout_zone = known.clone().unwrap_or(TimeZone::UTC);
             let layout = Layout {
                 first,
