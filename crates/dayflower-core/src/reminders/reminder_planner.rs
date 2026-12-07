@@ -50,8 +50,8 @@ pub struct PlannedReminder<'a> {
 ///
 /// # Errors
 ///
-/// [`OutOfRange`] when a reminder would fire before the year 1, as C# throws, or when its time or its event's end is
-/// past jiff's last moment (decided 2026-12-07). Nothing is planned then, as in C#.
+/// [`OutOfRange`] when a reminder would fire before the year 1, as C# throws, or when its time, its event's end or its
+/// event's all-day start is past jiff's last moment (decided 2026-12-07). Nothing is planned then, as in C#.
 pub fn plan<'a, 'd>(
     occurrences: impl IntoIterator<Item = &'a MergedOccurrence<'a>>,
     calendar_defaults: impl Fn(&str, &str) -> &'d [Reminder],

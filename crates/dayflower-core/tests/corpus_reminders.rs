@@ -197,6 +197,27 @@ fn zone_data_differs(case: &Value) -> bool {
     differs
 }
 
+/// Whether C#'s output, or an instant C# placed in a zone, is after jiff's last moment (22:00 UTC on 30 December
+/// 9999), so jiff can't read it.
+fn past_jiff(case: &Value, want: &Value) -> bool {
+    fn times(value: &Value, found: &mut Vec<String>) {
+        match value {
+            Value::String(s) => found.push(s.clone()),
+            Value::Array(items) => items.iter().for_each(|v| times(v, found)),
+            Value::Object(fields) => fields.values().for_each(|v| times(v, found)),
+            _ => {}
+        }
+    }
+    let mut found = Vec::new();
+    times(want, &mut found);
+    for entry in list(&case["offsets"]) {
+        found.extend(entry.as_str().unwrap().split(' ').nth(1).map(str::to_owned));
+    }
+    found
+        .iter()
+        .any(|t| t.starts_with("9999-12-3") && t.len() > 10 && t.parse::<Timestamp>().is_err())
+}
+
 /// Compares every case's C# output with Rust's, letting only `decided` cases differ, and checks that the file has
 /// at least `minimum` cases and there were `expected_decided` decided ones, figures written by hand at each call.
 fn compare(
@@ -231,8 +252,8 @@ fn compare(
                     "{name}: decided as zone data, but jiff gives everything the offset C# used"
                 ),
                 Why::PastJiff => assert!(
-                    case.to_string().contains("9999-12-3"),
-                    "{name}: decided as past jiff's last moment, but the case has no time near it"
+                    past_jiff(case, &want),
+                    "{name}: decided as past jiff's last moment, but C# gives no time after it"
                 ),
             }
             want = serde_json::from_str(decision.rust).unwrap();
