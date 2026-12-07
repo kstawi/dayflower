@@ -175,6 +175,15 @@ internal static partial class Corpus
             Found("decided: IPv6 parser overrun after a compressor, in conference data",
                   conference: Conf(null, ("video", "https://[::1:2:3:4:5:6:7:/64]/x"))),
             Found("decided: IPv6 parser overrun in a description", description: "Join https://[1:2:3:4:5:6:7:8:/64]/x"),
+            // With other links about: C# still throws; the port reads on as past any address it can't read.
+            Found("decided: IPv6 parser overrun in conference data, with a Zoom link in the location", location: "https://zoom.us/j/1",
+                  conference: Conf(null, ("video", "https://[1:2:3:4:5:6:7:8:/64]/x"))),
+            Found("decided: IPv6 parser overrun in a description, before a Zoom link",
+                  description: "Join https://[1:2:3:4:5:6:7:8:/64]/x or https://zoom.us/j/1"),
+            Found("decided: IPv6 parser overrun wrapped by safe links, in conference data", conference: Conf(null, ("video",
+                "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2F%5B1%3A2%3A3%3A4%3A5%3A6%3A7%3A8%3A%2F64%5D%2Fx"))),
+            Found("decided: IPv6 parser overrun wrapped by a Google redirect in a description, before a Zoom link", description:
+                "Join https://www.google.com/url?q=https%3A%2F%2F%5B1%3A2%3A3%3A4%3A5%3A6%3A7%3A8%3A%2F64%5D%2Fx or https://zoom.us/j/1"),
 
             Found("conference: no solution name, unknown service", conference: Conf(null, ("video", "https://video.example.com/r/1"))),
             Found("conference: empty solution name", conference: Conf("", ("video", "https://video.example.com/r/1"))),
