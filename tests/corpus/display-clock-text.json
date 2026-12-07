@@ -1,0 +1,195 @@
+{
+  "cases": [
+    {
+      "difference_ticks": 0,
+      "text": "Same time"
+    },
+    {
+      "difference_ticks": 1,
+      "text": "+0h"
+    },
+    {
+      "difference_ticks": -1,
+      "text": "−0h"
+    },
+    {
+      "difference_ticks": 10000000,
+      "text": "+0h"
+    },
+    {
+      "difference_ticks": -10000000,
+      "text": "−0h"
+    },
+    {
+      "difference_ticks": 300000000,
+      "text": "+0h"
+    },
+    {
+      "difference_ticks": -300000000,
+      "text": "−0h"
+    },
+    {
+      "difference_ticks": 590000000,
+      "text": "+0h"
+    },
+    {
+      "difference_ticks": -590000000,
+      "text": "−0h"
+    },
+    {
+      "difference_ticks": 600000000,
+      "text": "+0:01"
+    },
+    {
+      "difference_ticks": -600000000,
+      "text": "−0:01"
+    },
+    {
+      "difference_ticks": 9000000000,
+      "text": "+0:15"
+    },
+    {
+      "difference_ticks": -9000000000,
+      "text": "−0:15"
+    },
+    {
+      "difference_ticks": 18000000000,
+      "text": "+0:30"
+    },
+    {
+      "difference_ticks": -18000000000,
+      "text": "−0:30"
+    },
+    {
+      "difference_ticks": 36000000000,
+      "text": "+1h"
+    },
+    {
+      "difference_ticks": -36000000000,
+      "text": "−1h"
+    },
+    {
+      "difference_ticks": 198000000000,
+      "text": "+5:30"
+    },
+    {
+      "difference_ticks": -198000000000,
+      "text": "−5:30"
+    },
+    {
+      "difference_ticks": 207000000000,
+      "text": "+5:45"
+    },
+    {
+      "difference_ticks": -207000000000,
+      "text": "−5:45"
+    },
+    {
+      "difference_ticks": 177620000000,
+      "text": "+4:56"
+    },
+    {
+      "difference_ticks": -177620000000,
+      "text": "−4:56"
+    },
+    {
+      "difference_ticks": 324590000000,
+      "text": "+9h"
+    },
+    {
+      "difference_ticks": -324590000000,
+      "text": "−9h"
+    },
+    {
+      "difference_ticks": 216000000000,
+      "text": "+6h"
+    },
+    {
+      "difference_ticks": -216000000000,
+      "text": "−6h"
+    },
+    {
+      "difference_ticks": 288000000000,
+      "text": "+8h"
+    },
+    {
+      "difference_ticks": -288000000000,
+      "text": "−8h"
+    },
+    {
+      "difference_ticks": 432000000000,
+      "text": "+12h"
+    },
+    {
+      "difference_ticks": -432000000000,
+      "text": "−12h"
+    },
+    {
+      "difference_ticks": 468000000000,
+      "text": "+13h"
+    },
+    {
+      "difference_ticks": -468000000000,
+      "text": "−13h"
+    },
+    {
+      "difference_ticks": 828000000000,
+      "text": "+23h"
+    },
+    {
+      "difference_ticks": -828000000000,
+      "text": "−23h"
+    },
+    {
+      "difference_ticks": 936000000000,
+      "text": "+26h"
+    },
+    {
+      "difference_ticks": -936000000000,
+      "text": "−26h"
+    },
+    {
+      "difference_ticks": 937800000000,
+      "text": "+26:03"
+    },
+    {
+      "difference_ticks": -937800000000,
+      "text": "−26:03"
+    },
+    {
+      "difference_ticks": 3600000000000,
+      "text": "+100h"
+    },
+    {
+      "difference_ticks": -3600000000000,
+      "text": "−100h"
+    },
+    {
+      "day_offset": -2147483648,
+      "text": "yesterday"
+    },
+    {
+      "day_offset": -2,
+      "text": "yesterday"
+    },
+    {
+      "day_offset": -1,
+      "text": "yesterday"
+    },
+    {
+      "day_offset": 0
+    },
+    {
+      "day_offset": 1,
+      "text": "tomorrow"
+    },
+    {
+      "day_offset": 2,
+      "text": "tomorrow"
+    },
+    {
+      "day_offset": 2147483647,
+      "text": "tomorrow"
+    }
+  ]
+}
