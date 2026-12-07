@@ -105,6 +105,11 @@
       "text": "᠎x᠎"
     },
     {
+      "name": "information separators: control characters, not white space",
+      "html": "\u001Cx\u001F",
+      "text": "\u001Cx\u001F"
+    },
+    {
       "name": "trimmed after decoding: em space entity",
       "html": "&emsp;x&#x3000;",
       "text": "x"

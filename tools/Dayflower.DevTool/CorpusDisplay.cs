@@ -306,6 +306,7 @@ internal static partial class Corpus
         Add("not trimmed: zero-width space", "\u200Bx\u200B");
         Add("not trimmed: byte order mark", "\uFEFFx\uFEFF");
         Add("not trimmed: Mongolian vowel separator", "\u180Ex\u180E");
+        Add("information separators: control characters, not white space", "\u001Cx\u001F");
         Add("trimmed after decoding: em space entity", "&emsp;x&#x3000;");
 
         // Line breaks.
