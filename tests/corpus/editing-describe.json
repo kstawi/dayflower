@@ -1,0 +1,2073 @@
+{
+  "cases": [
+    {
+      "name": "test: RRULE:FREQ=DAILY",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Monday and Wednesday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=MONTHLY",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=YEARLY",
+      "names": "en-US",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 November",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Friday, until 18 Dec",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;WKST=SU;BYDAY=FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;WKST=SU;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=DAILY",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=WEEKLY",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Monday and Wednesday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Monday, Wednesday and Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=MONTHLY",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=YEARLY",
+      "names": "en-US",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 November",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Friday, until 18 Dec",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "en-US",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 November, until 5 May 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-US: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first Friday, until 30 Jun 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=DAILY",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=WEEKLY",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on piątek",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on poniedziałek and środa",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on poniedziałek, środa and piątek",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on poniedziałek, wtorek, środa, czwartek, piątek, sobota and niedziela",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on piątek",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=MONTHLY",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first piątek",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last piątek",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=YEARLY",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 listopada",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on piątek, until 18 gru",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 listopada, until 5 maj 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "pl-PL: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first piątek, until 30 cze 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=DAILY",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=WEEKLY",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Freitag",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Montag and Mittwoch",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Montag, Mittwoch and Freitag",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag and Sonntag",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on Freitag",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=MONTHLY",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first Freitag",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last Freitag",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=YEARLY",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 November",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Freitag, until 18 Dez.",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 November, until 5 Mai 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "de-DE: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first Freitag, until 30 Juni 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=DAILY",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=WEEKLY",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on пятница",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on понедельник and среда",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on понедельник, среда and пятница",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on понедельник, вторник, среда, четверг, пятница, суббота and воскресенье",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on пятница",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=MONTHLY",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first пятница",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last пятница",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=YEARLY",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 ноября",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on пятница, until 18 дек.",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 ноября, until 5 мая 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ru-RU: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first пятница, until 30 июн. 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=DAILY",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=WEEKLY",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 金曜日",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 月曜日 and 水曜日",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 月曜日, 水曜日 and 金曜日",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 月曜日, 火曜日, 水曜日, 木曜日, 金曜日, 土曜日 and 日曜日",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on 金曜日",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=MONTHLY",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first 金曜日",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last 金曜日",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=YEARLY",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11月",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 金曜日, until 18 12月",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11月, until 5 5月 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "ja-JP",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first 金曜日, until 30 6月 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=DAILY",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=WEEKLY",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on วันศุกร์",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on วันจันทร์ and วันพุธ",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on วันจันทร์, วันพุธ and วันศุกร์",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on วันจันทร์, วันอังคาร, วันพุธ, วันพฤหัสบดี, วันศุกร์, วันเสาร์ and วันอาทิตย์",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on วันศุกร์",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=MONTHLY",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first วันศุกร์",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last วันศุกร์",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=YEARLY",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 พฤศจิกายน",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on วันศุกร์, until 18 ธ.ค.",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 พฤศจิกายน, until 5 พ.ค. 2570",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "th-TH: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first วันศุกร์, until 30 มิ.ย. 2570",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=DAILY",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=WEEKLY",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الجمعة",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الاثنين and الأربعاء",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الاثنين, الأربعاء and الجمعة",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الاثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت and الأحد",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on الجمعة",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=MONTHLY",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first الجمعة",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last الجمعة",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=YEARLY",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 26 جمادى الأولى",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الجمعة, until 9 رجب",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 26 جمادى الأولى, until 28 ذو القعدة 1448",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first الجمعة, until 25 محرم 1449",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=DAILY",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=WEEKLY",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on جمعه",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on دوشنبه and چهارشنبه",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on دوشنبه, چهارشنبه and جمعه",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on دوشنبه, سه‌شنبه, چهارشنبه, پنجشنبه, جمعه, شنبه and یکشنبه",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 weeks on جمعه",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=MONTHLY",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the first جمعه",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the last جمعه",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=YEARLY",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 15 آبان",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=DAILY;COUNT=1",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, once",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=DAILY;COUNT=10",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 10 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on جمعه, until 27 آذر",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 15 آبان, until 15 اردیبهشت 1406",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "fa-IR: RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3;BYDAY=1FR;UNTIL=20270630T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on the first جمعه, until 9 تیر 1406",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: every 2 days",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=2",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 days",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: every 3 months",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;INTERVAL=3",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 3 months on day 6",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: every 2 years",
+      "names": "en-US",
+      "line": "RRULE:FREQ=YEARLY;INTERVAL=2",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Every 2 years on 6 November",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: Monday to Saturday",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: five days, Saturday among them",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,SA",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Monday, Tuesday, Wednesday, Thursday and Saturday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: weekdays with Friday twice",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on weekdays",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: the second Friday",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=2FR",
+      "start": "2026-11-13T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the second Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-13T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: the third Friday",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=3FR",
+      "start": "2026-11-20T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the third Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-20T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: the fourth Friday",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=4FR",
+      "start": "2026-11-27T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on the fourth Friday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-27T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: daily, 3 times, with an until too",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;COUNT=3;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, 3 times",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "wording: until next year",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20270105",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, until 5 Jan 2027",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "month end: on day 31",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2027-01-31",
+      "description": "Monthly on day 31"
+    },
+    {
+      "name": "month end: 29 February",
+      "names": "en-US",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2028-02-29",
+      "description": "Annually on 29 February"
+    },
+    {
+      "name": "start: all day, as the app passes it",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06",
+      "description": "Weekly on Monday and Wednesday"
+    },
+    {
+      "name": "start: Saturday in Warsaw, weekly",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T23:30:00Z",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Saturday",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T23:30:00Z +01:00"
+      ]
+    },
+    {
+      "name": "start: Saturday in Warsaw, monthly",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T23:30:00Z",
+      "time_zone": "Europe/Warsaw",
+      "description": "Monthly on day 7",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T23:30:00Z +01:00"
+      ]
+    },
+    {
+      "name": "start: the same instant without a zone",
+      "names": "en-US",
+      "line": "RRULE:FREQ=WEEKLY",
+      "start": "2026-11-06T23:30:00Z",
+      "description": "Weekly on Friday"
+    },
+    {
+      "name": "start: the same instant with an unknown zone",
+      "names": "en-US",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T23:30:00Z",
+      "time_zone": "Mars/Olympus",
+      "description": "Monthly on day 6"
+    },
+    {
+      "name": "start: an until time that is the next day in Warsaw",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261218T233000Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Daily, until 19 Dec",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "month: pl-PL 2027-01-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270115",
+      "start": "2027-01-01",
+      "description": "Annually on 1 stycznia, until 15 sty"
+    },
+    {
+      "name": "month: pl-PL 2027-02-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270215",
+      "start": "2027-02-01",
+      "description": "Annually on 1 lutego, until 15 lut"
+    },
+    {
+      "name": "month: pl-PL 2027-03-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270315",
+      "start": "2027-03-01",
+      "description": "Annually on 1 marca, until 15 mar"
+    },
+    {
+      "name": "month: pl-PL 2027-04-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270415",
+      "start": "2027-04-01",
+      "description": "Annually on 1 kwietnia, until 15 kwi"
+    },
+    {
+      "name": "month: pl-PL 2027-05-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270515",
+      "start": "2027-05-01",
+      "description": "Annually on 1 maja, until 15 maj"
+    },
+    {
+      "name": "month: pl-PL 2027-06-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270615",
+      "start": "2027-06-01",
+      "description": "Annually on 1 czerwca, until 15 cze"
+    },
+    {
+      "name": "month: pl-PL 2027-07-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270715",
+      "start": "2027-07-01",
+      "description": "Annually on 1 lipca, until 15 lip"
+    },
+    {
+      "name": "month: pl-PL 2027-08-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270815",
+      "start": "2027-08-01",
+      "description": "Annually on 1 sierpnia, until 15 sie"
+    },
+    {
+      "name": "month: pl-PL 2027-09-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270915",
+      "start": "2027-09-01",
+      "description": "Annually on 1 września, until 15 wrz"
+    },
+    {
+      "name": "month: pl-PL 2027-10-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271015",
+      "start": "2027-10-01",
+      "description": "Annually on 1 października, until 15 paź"
+    },
+    {
+      "name": "month: pl-PL 2027-11-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271115",
+      "start": "2027-11-01",
+      "description": "Annually on 1 listopada, until 15 lis"
+    },
+    {
+      "name": "month: pl-PL 2027-12-01",
+      "names": "pl-PL",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271215",
+      "start": "2027-12-01",
+      "description": "Annually on 1 grudnia, until 15 gru"
+    },
+    {
+      "name": "month: ru-RU 2027-01-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270115",
+      "start": "2027-01-01",
+      "description": "Annually on 1 января, until 15 янв."
+    },
+    {
+      "name": "month: ru-RU 2027-02-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270215",
+      "start": "2027-02-01",
+      "description": "Annually on 1 февраля, until 15 февр."
+    },
+    {
+      "name": "month: ru-RU 2027-03-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270315",
+      "start": "2027-03-01",
+      "description": "Annually on 1 марта, until 15 мар."
+    },
+    {
+      "name": "month: ru-RU 2027-04-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270415",
+      "start": "2027-04-01",
+      "description": "Annually on 1 апреля, until 15 апр."
+    },
+    {
+      "name": "month: ru-RU 2027-05-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270515",
+      "start": "2027-05-01",
+      "description": "Annually on 1 мая, until 15 мая"
+    },
+    {
+      "name": "month: ru-RU 2027-06-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270615",
+      "start": "2027-06-01",
+      "description": "Annually on 1 июня, until 15 июн."
+    },
+    {
+      "name": "month: ru-RU 2027-07-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270715",
+      "start": "2027-07-01",
+      "description": "Annually on 1 июля, until 15 июл."
+    },
+    {
+      "name": "month: ru-RU 2027-08-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270815",
+      "start": "2027-08-01",
+      "description": "Annually on 1 августа, until 15 авг."
+    },
+    {
+      "name": "month: ru-RU 2027-09-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270915",
+      "start": "2027-09-01",
+      "description": "Annually on 1 сентября, until 15 сент."
+    },
+    {
+      "name": "month: ru-RU 2027-10-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271015",
+      "start": "2027-10-01",
+      "description": "Annually on 1 октября, until 15 окт."
+    },
+    {
+      "name": "month: ru-RU 2027-11-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271115",
+      "start": "2027-11-01",
+      "description": "Annually on 1 ноября, until 15 нояб."
+    },
+    {
+      "name": "month: ru-RU 2027-12-01",
+      "names": "ru-RU",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271215",
+      "start": "2027-12-01",
+      "description": "Annually on 1 декабря, until 15 дек."
+    },
+    {
+      "name": "month: de-DE 2027-01-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270115",
+      "start": "2027-01-01",
+      "description": "Annually on 1 Januar, until 15 Jan."
+    },
+    {
+      "name": "month: de-DE 2027-02-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270215",
+      "start": "2027-02-01",
+      "description": "Annually on 1 Februar, until 15 Feb."
+    },
+    {
+      "name": "month: de-DE 2027-03-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270315",
+      "start": "2027-03-01",
+      "description": "Annually on 1 März, until 15 März"
+    },
+    {
+      "name": "month: de-DE 2027-04-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270415",
+      "start": "2027-04-01",
+      "description": "Annually on 1 April, until 15 Apr."
+    },
+    {
+      "name": "month: de-DE 2027-05-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270515",
+      "start": "2027-05-01",
+      "description": "Annually on 1 Mai, until 15 Mai"
+    },
+    {
+      "name": "month: de-DE 2027-06-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270615",
+      "start": "2027-06-01",
+      "description": "Annually on 1 Juni, until 15 Juni"
+    },
+    {
+      "name": "month: de-DE 2027-07-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270715",
+      "start": "2027-07-01",
+      "description": "Annually on 1 Juli, until 15 Juli"
+    },
+    {
+      "name": "month: de-DE 2027-08-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270815",
+      "start": "2027-08-01",
+      "description": "Annually on 1 August, until 15 Aug."
+    },
+    {
+      "name": "month: de-DE 2027-09-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270915",
+      "start": "2027-09-01",
+      "description": "Annually on 1 September, until 15 Sept."
+    },
+    {
+      "name": "month: de-DE 2027-10-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271015",
+      "start": "2027-10-01",
+      "description": "Annually on 1 Oktober, until 15 Okt."
+    },
+    {
+      "name": "month: de-DE 2027-11-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271115",
+      "start": "2027-11-01",
+      "description": "Annually on 1 November, until 15 Nov."
+    },
+    {
+      "name": "month: de-DE 2027-12-01",
+      "names": "de-DE",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20271215",
+      "start": "2027-12-01",
+      "description": "Annually on 1 Dezember, until 15 Dez."
+    },
+    {
+      "name": "year: en-US, into the next Gregorian year",
+      "names": "en-US",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20270105",
+      "start": "2026-12-20",
+      "description": "Daily, until 5 Jan 2027"
+    },
+    {
+      "name": "year: th-TH, into the next Gregorian year",
+      "names": "th-TH",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20270105",
+      "start": "2026-12-20",
+      "description": "Daily, until 5 ม.ค. 2570"
+    },
+    {
+      "name": "year: ar-SA, into the next Gregorian year",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20270105",
+      "start": "2026-12-20",
+      "description": "Daily, until 27 رجب 1448"
+    },
+    {
+      "name": "year: fa-IR, into the next Gregorian year",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20270105",
+      "start": "2026-12-20",
+      "description": "Daily, until 15 دی 1405"
+    },
+    {
+      "name": "year: fa-IR, into a new Persian year in the same Gregorian one",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20260325",
+      "start": "2026-03-10",
+      "description": "Daily, until 5 فروردین"
+    },
+    {
+      "name": "year: ar-SA, into a new Hijri year in the same Gregorian one",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20260630",
+      "start": "2026-06-01",
+      "description": "Daily, until 15 محرم"
+    },
+    {
+      "name": "calendar: ar-SA on the last day Umm al-Qura can write",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2077-11-16",
+      "description": "Annually on 30 ذو الحجة"
+    },
+    {
+      "name": "calendar: ar-SA on the day after",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "calendar: ar-SA until the day after",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20771117",
+      "start": "2077-01-01",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "calendar: ar-SA on the first day",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "1900-04-30",
+      "description": "Monthly on day 30"
+    },
+    {
+      "name": "calendar: ar-SA on the day before",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "1900-04-29",
+      "description": "Monthly on day 29"
+    },
+    {
+      "name": "calendar: ar-SA weekly, which writes no date",
+      "names": "ar-SA",
+      "line": "RRULE:FREQ=WEEKLY;COUNT=3",
+      "start": "2080-01-05",
+      "description": "Weekly on الجمعة, 3 times"
+    },
+    {
+      "name": "calendar: fa-IR on the first day",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-03-22",
+      "description": "Annually on 1 فروردین"
+    },
+    {
+      "name": "calendar: fa-IR on the day before",
+      "names": "fa-IR",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    }
+  ]
+}
