@@ -568,6 +568,7 @@ internal static partial class Corpus
         AddIn(null, "range: an all-day series on .NET's first day, counted", "0001-01-01", "0001-01-02", "0001-01-05", "RRULE:FREQ=DAILY");
         AddIn(null, "range: an all-day series on .NET's second day, counted", "0001-01-02", "0001-01-03", "0001-01-05", "RRULE:FREQ=DAILY");
         AddIn(null, "range: an all-day series on .NET's third day, counted", "0001-01-03", "0001-01-04", "0001-01-05", "RRULE:FREQ=DAILY");
+        AddIn(null, "range: an all-day series on .NET's fourth day, counted", "0001-01-04", "0001-01-05", "0001-01-06", "RRULE:FREQ=DAILY");
         AddIn(null, "range: an all-day occurrence on .NET's first day, before its series", "0001-01-05", "0001-01-06", "0001-01-01",
               "RRULE:FREQ=DAILY", "RDATE;VALUE=DATE:00010101");
         AddIn(null, "range: an event without recurrence on .NET's first day, counted", "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z",
@@ -729,6 +730,10 @@ internal static partial class Corpus
         Add("jiff range: a timed move past jiff's last instant", "9999-12-30T10:00:00Z", "9999-12-30T11:00:00Z", null, "9999-12-01T10:00:00Z",
             "9999-12-02T10:00:00Z", "9999-12-02T11:00:00Z", null);
 
+        Add("jiff range: a move in New York past jiff's last instant", "9999-12-30T15:00:00Z", "9999-12-30T16:00:00Z", NewYork,
+            "9999-12-01T15:00:00Z", "9999-12-02T04:30:00Z", "9999-12-02T05:00:00Z", NewYork);
+        Add("zone data: Volgograd's first day, the night its clocks went back", "2020-12-27T10:00:00+03:00", "2020-12-27T11:00:00+03:00",
+            "Europe/Volgograd", "2021-01-03T10:00:00+03:00", "2021-01-03T01:30:00+03:00", "2021-01-03T02:30:00+03:00", "Europe/Volgograd");
         Add("zone data: Troll, a zone .NET doesn't know, skips two hours", "2026-03-29T10:00:00+02:00", "2026-03-29T11:00:00+02:00",
             "Antarctica/Troll", "2026-04-05T10:00:00+02:00", "2026-04-05T01:30:00+02:00", "2026-04-05T02:00:00+02:00", "Antarctica/Troll");
         Add("zone data: a series that started in Warsaw in summer 1975", "1975-06-02T09:00:00+01:00", "1975-06-02T09:30:00+01:00", Warsaw,

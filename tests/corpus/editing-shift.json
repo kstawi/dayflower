@@ -424,6 +424,42 @@
       "end": "9999-12-31T11:00:00+00:00"
     },
     {
+      "name": "jiff range: a move in New York past jiff's last instant",
+      "series_start": "9999-12-30T15:00:00Z",
+      "series_end": "9999-12-30T16:00:00Z",
+      "series_time_zone": "America/New_York",
+      "occurrence_start": "9999-12-01T15:00:00Z",
+      "new_start": "9999-12-02T04:30:00Z",
+      "new_end": "9999-12-02T05:00:00Z",
+      "new_time_zone": "America/New_York",
+      "start": "9999-12-30T23:30:00-05:00 [America/New_York]",
+      "end": "9999-12-31T00:00:00-05:00 [America/New_York]",
+      "offsets": [
+        "America/New_York 9999-12-30T15:00:00Z -05:00",
+        "America/New_York 9999-12-01T15:00:00Z -05:00",
+        "America/New_York 9999-12-02T04:30:00Z -05:00",
+        "America/New_York 9999-12-30T23:30:00 -05:00"
+      ]
+    },
+    {
+      "name": "zone data: Volgograd's first day, the night its clocks went back",
+      "series_start": "2020-12-27T10:00:00+03:00",
+      "series_end": "2020-12-27T11:00:00+03:00",
+      "series_time_zone": "Europe/Volgograd",
+      "occurrence_start": "2021-01-03T10:00:00+03:00",
+      "new_start": "2021-01-03T01:30:00+03:00",
+      "new_end": "2021-01-03T02:30:00+03:00",
+      "new_time_zone": "Europe/Volgograd",
+      "start": "2020-12-27T01:30:00+04:00 [Europe/Volgograd]",
+      "end": "2020-12-27T02:30:00+04:00 [Europe/Volgograd]",
+      "offsets": [
+        "Europe/Volgograd 2020-12-27T07:00:00Z +04:00",
+        "Europe/Volgograd 2021-01-03T07:00:00Z +03:00",
+        "Europe/Volgograd 2021-01-02T22:30:00Z +03:00",
+        "Europe/Volgograd 2020-12-27T01:30:00 +04:00"
+      ]
+    },
+    {
       "name": "zone data: Troll, a zone .NET doesn't know, skips two hours",
       "series_start": "2026-03-29T10:00:00+02:00",
       "series_end": "2026-03-29T11:00:00+02:00",

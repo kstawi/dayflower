@@ -846,6 +846,16 @@
       "error": "OccurrencesBefore: ArgumentOutOfRangeException"
     },
     {
+      "name": "range: an all-day series on .NET's fourth day, counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "0001-01-06",
+      "start": "0001-01-04",
+      "end": "0001-01-05",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
       "name": "range: an all-day occurrence on .NET's first day, before its series",
       "recurrence": [
         "RRULE:FREQ=DAILY",
