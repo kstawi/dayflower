@@ -74,6 +74,7 @@ pub fn expand(
             let search_to = utc_date(to).checked_add(2.days()).unwrap_or(Date::MAX);
             // All-day series are laid out in UTC, so a day is the same day everywhere.
             let layout = Layout {
+                first: midnight_utc(*start),
                 start: start.to_datetime(Time::midnight()),
                 zone: TimeZone::UTC,
                 all_day: true,
@@ -102,6 +103,7 @@ pub fn expand(
             let known = zone.as_deref().and_then(|name| TimeZone::get(name).ok());
             let layout_zone = known.clone().unwrap_or(TimeZone::UTC);
             let layout = Layout {
+                first: start.timestamp(),
                 start: start
                     .timestamp()
                     .to_zoned_datetime(layout_zone.clone())
@@ -209,8 +211,9 @@ fn expand_moments(
     found
 }
 
-/// Where a series' rules are laid out: its first occurrence as a wall-clock time in `zone`.
+/// Where a series' rules are laid out: its first occurrence, and that as a wall-clock time in `zone`.
 struct Layout {
+    first: Timestamp,
     start: DateTime,
     zone: TimeZone,
     all_day: bool,
@@ -264,20 +267,28 @@ fn occurrence_starts(
             "EXRULE" => exclusion_rules.push(read_rule(values, layout)?),
             "EXDATE" => excluded.extend(read_dates(&params, values)?),
             "RDATE" => added.extend(read_dates(&params, values)?),
-            _ => return Err(format!("{name} lines aren't supported")),
+            // Ignored, as Ical.Net does ("rule: a line that isn't a rule or a date, beside a rule").
+            _ => {}
         }
     }
 
     // What the exclusion rules take out first, so the limit below can allow for it.
+    // shortcut: EXRULE starts are kept up to the end of the range, so a SECONDLY one over a long range is slow; cap it
+    // if a real calendar has one.
     for rule in &exclusion_rules {
         excluded.extend(rule_starts(rule, layout, window, usize::MAX)?);
     }
+    excluded.sort();
     let limit = MAX_OCCURRENCES + excluded.len() + 1;
     let mut starts = added;
+    // With no rule, the series' own start is an occurrence too, as Ical.Net has it ("rdate: added dates and no rule").
+    if rules.is_empty() {
+        starts.push(layout.first);
+    }
     for rule in &rules {
         starts.extend(rule_starts(rule, layout, window, limit)?);
     }
-    starts.retain(|start| !excluded.contains(start));
+    starts.retain(|start| excluded.binary_search(start).is_err());
     starts.sort();
     starts.dedup();
     Ok(starts)
@@ -415,7 +426,8 @@ fn read_until(value: &str, layout: &Layout) -> Option<Timestamp> {
 }
 
 /// EXDATE or RDATE values as instants, as Ical.Net reads them: with TZID, wall clock in that zone; a date, midnight
-/// UTC (where all-day series are laid out); a zoneless time, UTC.
+/// UTC (where all-day series are laid out); a zoneless time, UTC. A value that can't be read is left out, and an
+/// unknown zone makes the line unreadable (tests/corpus/recurrence.json, "exdate: ...").
 fn read_dates(params: &[&str], values: &str) -> Result<Vec<Timestamp>, String> {
     let mut zone = None;
     let mut dates_only = false;
@@ -431,21 +443,21 @@ fn read_dates(params: &[&str], values: &str) -> Result<Vec<Timestamp>, String> {
             _ => {}
         }
     }
-    values
+    let dates = values
         .to_ascii_uppercase()
         .split(',')
-        .map(|value| {
-            let wall =
-                read_wall_clock(value.trim()).ok_or_else(|| format!("{value:?} isn't a date"))?;
-            let instant = match &zone {
+        .filter_map(|value| {
+            let value = value.trim();
+            let wall = read_wall_clock(value)?;
+            match &zone {
                 Some(zone) if !dates_only && value.contains('T') && !value.ends_with('Z') => {
-                    zone.to_ambiguous_timestamp(wall).compatible()
+                    zone.to_ambiguous_timestamp(wall).compatible().ok()
                 }
-                _ => TimeZone::UTC.to_timestamp(wall),
-            };
-            instant.map_err(|e| e.to_string())
+                _ => TimeZone::UTC.to_timestamp(wall).ok(),
+            }
         })
-        .collect()
+        .collect();
+    Ok(dates)
 }
 
 /// "20261102" or "20261102T090000", with or without a trailing Z, as a wall-clock time.

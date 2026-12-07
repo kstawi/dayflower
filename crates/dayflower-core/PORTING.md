@@ -37,7 +37,7 @@ code as built, with made-up events only. Recording twice gives the same files.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 73 | `tests/corpus_recurrence.rs` | 73 / 0 (7 decided, below) |
+| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 79 | `tests/corpus_recurrence.rs` | 79 / 0 (7 decided, below) |
 | `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 11 | `tests/corpus_resolve.rs` | 11 / 0 |
 | `tests/corpus/casing.json` | `string.Equals(..., OrdinalIgnoreCase)` | 21 | `tests/corpus_casing.rs` | 21 / 0 |
 
@@ -78,14 +78,18 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
 - An unknown or missing time zone repeats in UTC and keeps its name on every occurrence.
 - A first occurrence on a day the rule doesn't pick isn't shown or counted.
 - An occurrence lasts as long as the series' first one, so occurrences keep their length across clock changes.
+- A recurrence line other than RRULE, EXRULE, EXDATE and RDATE is ignored, and so is an EXDATE or RDATE value that
+  can't be read. An EXDATE or RDATE in an unknown zone, or a rule with both COUNT and UNTIL, makes the series
+  unreadable, so it is skipped and reported.
+- With RDATE lines and no rule, the series' own start is an occurrence too.
 
 ## Follow-ups
 
 - Shortcut: a rule repeating hourly or more often with a BY part and an INTERVAL above 1 steps a clock interval after a
   clock change, not a real one (plan, section 7).
-- A recurrence line other than RRULE, EXRULE, EXDATE and RDATE makes the series unreadable, so it is skipped and
-  reported. What Ical.Net does with one wasn't recorded; Google only writes those four.
-- `tests/corpus_recurrence.rs` takes about 7 seconds in a debug build, almost all of it the "every minute since years
+- Shortcut: EXRULE starts are kept up to the end of the range with no cap, so a SECONDLY EXRULE over a long range is
+  slow.
+- `tests/corpus_recurrence.rs` takes about 9 seconds in a debug build, almost all of it the "every minute since years
   before the range" case.
 
 ## Verification
@@ -93,9 +97,9 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
 Run on 2026-12-07, Windows x64:
 
 - The Windows job's commands from `.github/workflows/rust.yml`: `cargo fmt --all --check`, `cargo clippy --workspace
-  --all-targets --locked -- -D warnings` and `cargo test --workspace --locked` all pass. In `dayflower-core`, 25 tests
+  --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In `dayflower-core`, 25 tests
   pass (20 ported, 3 golden-file tests, 2 Rust only); the golden-file tests report the counts in the table above.
-- Each golden-file test was seen failing on deliberate breaks. Recurrence: five, of `recurrence.rs` and of the
+- Each golden-file test was seen failing on deliberate breaks. Recurrence: nine, of `recurrence.rs` and of the
   hand-written `DECIDED` lists, each caught by the cases it should be. Resolve: without the final sort, 4 of 11
   differ. Casing: without the rule that a non-ASCII letter never matches an ASCII one, 2 of 21 differ.
 - `cargo deny check advisories`: ok.
