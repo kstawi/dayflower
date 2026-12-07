@@ -10,10 +10,10 @@ mod common;
 use common::{WARSAW, at, override_of, timed};
 use dayflower_core::model::{Attendee, AttendeeResponse, CalendarEvent, EventStatus};
 use dayflower_core::search::{DEFAULT_LIMIT, EventSearchIndex};
-use jiff::Timestamp;
+use jiff::ZonedDateTime;
 
-fn now() -> Timestamp {
-    at("2026-11-06T12:00:00+01:00").timestamp()
+fn now() -> ZonedDateTime {
+    at("2026-11-06T12:00:00+01:00")
 }
 
 fn named(id: &str, summary: &str, start: &str, end: &str, recurrence: &[&str]) -> CalendarEvent {
@@ -26,7 +26,7 @@ fn named(id: &str, summary: &str, start: &str, end: &str, recurrence: &[&str]) -
 /// The IDs of what `query` finds, in order.
 fn found(index: &EventSearchIndex, query: &str) -> Vec<String> {
     index
-        .find(query, now(), DEFAULT_LIMIT)
+        .find(query, &now(), DEFAULT_LIMIT)
         .unwrap()
         .iter()
         .map(|o| o.event.key.event_id.clone())
@@ -165,7 +165,7 @@ fn a_repeating_event_shows_once_at_its_next_occurrence() {
     let index = EventSearchIndex::new(&[weekly.clone(), moved.clone()]).unwrap();
 
     let alone = EventSearchIndex::new(std::slice::from_ref(&weekly)).unwrap();
-    let [next] = &alone.find("standup", now(), DEFAULT_LIMIT).unwrap()[..] else {
+    let [next] = &alone.find("standup", &now(), DEFAULT_LIMIT).unwrap()[..] else {
         panic!("one result");
     };
     assert_eq!(
@@ -174,7 +174,7 @@ fn a_repeating_event_shows_once_at_its_next_occurrence() {
     );
 
     // The next occurrence was moved, so that's the one shown; the changed occurrence isn't listed twice.
-    let [result] = &index.find("standup", now(), DEFAULT_LIMIT).unwrap()[..] else {
+    let [result] = &index.find("standup", &now(), DEFAULT_LIMIT).unwrap()[..] else {
         panic!("one result");
     };
     assert_eq!(result.event, &moved);
@@ -182,7 +182,7 @@ fn a_repeating_event_shows_once_at_its_next_occurrence() {
         result.start.earliest_utc(),
         at("2026-11-12T14:00:00+01:00").timestamp()
     );
-    let [changed] = &index.find("changed", now(), DEFAULT_LIMIT).unwrap()[..] else {
+    let [changed] = &index.find("changed", &now(), DEFAULT_LIMIT).unwrap()[..] else {
         panic!("one result");
     };
     assert_eq!(changed.event, &moved);
@@ -199,7 +199,7 @@ fn a_repeating_event_that_ended_shows_its_last_occurrence() {
     );
 
     let index = EventSearchIndex::new(&[ended]).unwrap();
-    let [result] = &index.find("course", now(), DEFAULT_LIMIT).unwrap()[..] else {
+    let [result] = &index.find("course", &now(), DEFAULT_LIMIT).unwrap()[..] else {
         panic!("one result");
     };
 

@@ -383,11 +383,7 @@ fn rust_find(case: &Value) -> String {
     let limit = case["limit"]
         .as_u64()
         .map_or(DEFAULT_LIMIT, |l| usize::try_from(l).unwrap());
-    let found = match index.find(
-        text(case, "query"),
-        at(text(case, "now")).timestamp(),
-        limit,
-    ) {
+    let found = match index.find(text(case, "query"), &at(text(case, "now")), limit) {
         Ok(found) => found,
         Err(FindError::InvalidUnicode) => {
             return format!("count {}\nfind: ArgumentException", index.len());
@@ -446,7 +442,7 @@ fn zone_data_differs(case: &Value) -> bool {
 fn every_recorded_search_finds_the_same_as_in_csharp() {
     let cases = corpus("search-find");
     assert!(
-        cases.len() >= 78,
+        cases.len() >= 84,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );

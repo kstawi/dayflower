@@ -15,7 +15,7 @@ use std::fmt;
 use icu_normalizer::DecomposingNormalizerBorrowed;
 use jiff::civil::DateTime;
 use jiff::tz::TimeZone;
-use jiff::{SignedDuration, Timestamp};
+use jiff::{SignedDuration, Timestamp, ZonedDateTime};
 
 use crate::display::html_text::to_plain_text;
 use crate::model::{CalendarEvent, EventStatus};
@@ -47,8 +47,8 @@ impl std::error::Error for InvalidUnicode {}
 pub enum FindError {
     /// The query holds U+FFFE (C#'s `ArgumentException`).
     InvalidUnicode,
-    /// A repeating event's next or last occurrence is looked for past the years 1 to 9999, with `now` within 730 days
-    /// of either end (C#'s `ArgumentOutOfRangeException`).
+    /// A repeating event's next or last occurrence is looked for past the years 1 to 9999, on `now`'s clock or in UTC,
+    /// with `now` within 730 days of either end (C#'s `ArgumentOutOfRangeException`).
     OutOfRange,
 }
 
@@ -137,11 +137,11 @@ impl EventSearchIndex {
 
     /// What to show for `query`, at most `limit` of them: one-off events and changed occurrences as they are, and for
     /// a repeating event its next occurrence (or its last, once it has ended). Upcoming ones come first, soonest
-    /// first, then past ones, most recent first.
+    /// first, then past ones, most recent first. `now` is read as C#'s `DateTimeOffset`, in its own offset.
     pub fn find(
         &self,
         query: &str,
-        now: Timestamp,
+        now: &ZonedDateTime,
         limit: usize,
     ) -> Result<Vec<EventOccurrence<'_>>, FindError> {
         let words = words(query)?;
@@ -183,8 +183,9 @@ impl EventSearchIndex {
             }
         }
 
-        let (mut upcoming, mut past): (Vec<_>, Vec<_>) =
-            results.into_iter().partition(|o| o.end.latest_utc() > now);
+        let (mut upcoming, mut past): (Vec<_>, Vec<_>) = results
+            .into_iter()
+            .partition(|o| o.end.latest_utc() > now.timestamp());
         // Both stable, as LINQ's OrderBy and OrderByDescending are: ties keep the order above.
         upcoming.sort_by_key(|o| o.start.earliest_utc());
         past.sort_by_key(|o| Reverse(o.start.earliest_utc()));
@@ -293,21 +294,22 @@ fn text(event: &CalendarEvent) -> String {
 /// A repeating event's next occurrence from `now` (one under way counts), or its last one if it has ended; `group` is
 /// the series and its changed and cancelled occurrences. C#'s check that an occurrence belongs to the series is left
 /// out: every event in the group does.
-fn representative(
-    group: &[CalendarEvent],
-    now: Timestamp,
-) -> Result<Option<EventOccurrence<'_>>, FindError> {
+fn representative<'a>(
+    group: &'a [CalendarEvent],
+    now: &ZonedDateTime,
+) -> Result<Option<EventOccurrence<'a>>, FindError> {
+    let instant = now.timestamp();
     for window in [NEAR_WINDOW, FAR_WINDOW] {
-        let next = resolve(group, now, shifted(now, window)?, |_, _| {})
+        let next = resolve(group, instant, shifted(now, window)?, |_, _| {})
             .into_iter()
-            .find(|o| o.end.latest_utc() > now);
+            .find(|o| o.end.latest_utc() > instant);
         if next.is_some() {
             return Ok(next);
         }
     }
 
     for window in [NEAR_WINDOW, FAR_WINDOW] {
-        let last = resolve(group, shifted(now, -window)?, now, |_, _| {}).pop();
+        let last = resolve(group, shifted(now, -window)?, instant, |_, _| {}).pop();
         if last.is_some() {
             return Ok(last);
         }
@@ -316,17 +318,17 @@ fn representative(
     Ok(None)
 }
 
-/// `now` moved by `by` as C#'s `DateTimeOffset` arithmetic does in UTC: an error before the year 1 or after 9999, and
-/// jiff's last instant where .NET's dates go on past it, late on 30 December 9999.
-///
-/// shortcut: C# also checks the wall-clock time in `now`'s own offset, so with an offset it throws a few hours sooner
-/// at either end; take a zoned `now` if that is ever within reach.
-fn shifted(now: Timestamp, by: SignedDuration) -> Result<Timestamp, FindError> {
-    let moved = TimeZone::UTC
-        .to_datetime(now)
-        .checked_add(by)
-        .ok()
-        .filter(|t: &DateTime| t.year() >= 1)
-        .ok_or(FindError::OutOfRange)?;
-    Ok(TimeZone::UTC.to_timestamp(moved).unwrap_or(Timestamp::MAX))
+/// `now` moved by `by` as C#'s `DateTimeOffset` arithmetic does: an error unless both the time on `now`'s own clock and
+/// the moment in UTC stay within the years 1 to 9999, and jiff's last instant where .NET's dates go on past it, late on
+/// 30 December 9999.
+fn shifted(now: &ZonedDateTime, by: SignedDuration) -> Result<Timestamp, FindError> {
+    let moved = |time: DateTime| time.checked_add(by).ok().filter(|t| t.year() >= 1);
+    // `now`'s clock is the one a DateTimeOffset in its fixed offset has, whatever zone `now` is in.
+    match (
+        moved(now.datetime()),
+        moved(TimeZone::UTC.to_datetime(now.timestamp())),
+    ) {
+        (Some(_), Some(utc)) => Ok(TimeZone::UTC.to_timestamp(utc).unwrap_or(Timestamp::MAX)),
+        _ => Err(FindError::OutOfRange),
+    }
 }
