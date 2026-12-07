@@ -2119,6 +2119,79 @@
       ]
     },
     {
+      "name": "year: a year from now past jiff's last moment, whole days",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01",
+          "end": "9998-12-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ended days",
+          "uid": "ended days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01",
+          "end": "9998-12-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;UNTIL=99981215"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|days",
+        "google:1|me@example.com|ended days"
+      ],
+      "open": [
+        "false",
+        "false"
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
       "name": "year: a year from now in 9999 on the clock, past it in UTC",
       "now": "9998-12-31T23:00:00-05:00",
       "events": [

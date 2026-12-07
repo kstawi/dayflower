@@ -662,6 +662,10 @@ internal static partial class Corpus
             [Weekly("ended", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99981215T000000Z") with { Zone = "Etc/UTC" },
              Weekly("never", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=20261001T000000Z") with { Zone = "Etc/UTC" }],
             [], one, ([0, 1], one));
+        Add("year: a year from now past jiff's last moment, whole days", "9998-12-31T12:00:00Z",
+            [Weekly("days", "9998-12-01", "9998-12-02"),
+             Weekly("ended days", "9998-12-01", "9998-12-02", "RRULE:FREQ=WEEKLY;UNTIL=99981215")],
+            [], one, ([0, 1], one));
         Add("year: a year from now in 9999 on the clock, past it in UTC", "9998-12-31T23:00:00-05:00",
             [Weekly("weekly", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z") with { Zone = "Etc/UTC" },
              Invite("once", "9999-01-04T10:00:00Z", "9999-01-04T11:00:00Z") with { Zone = "Etc/UTC" }],
