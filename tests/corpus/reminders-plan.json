@@ -4630,6 +4630,110 @@
       ]
     },
     {
+      "name": "range: the last day in Warsaw, starting past jiff's last moment, its reminder and end before it",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-31",
+          "end": "9999-12-30",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-31",
+          "end": "9999-12-30"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 9999-12-31T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-30T23:00:00Z +01:00:00",
+        "Europe/Warsaw 9999-12-30T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-29T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "9999-12-30T22:00:00+00:00",
+          "event_end": "9999-12-29T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|9999-12-31",
+          "key": "google:1|primary|day|9999-12-31@60"
+        }
+      ]
+    },
+    {
+      "name": "range: the last day in Warsaw, starting past jiff's last moment, with a timed end before it",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-31",
+          "end": "9999-12-30T12:00:00Z",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 120"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "9999-12-31",
+          "end": "9999-12-30T12:00:00Z"
+        }
+      ],
+      "merged": [
+        "0"
+      ],
+      "offsets": [
+        "Europe/Warsaw 9999-12-31T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-30T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 120,
+          "fire_at": "9999-12-30T21:00:00+00:00",
+          "event_end": "9999-12-30T12:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|9999-12-31",
+          "key": "google:1|primary|day|9999-12-31@120"
+        }
+      ]
+    },
+    {
       "name": "range: the days before in Warsaw",
       "zone": "Europe/Warsaw",
       "starting_now": false,

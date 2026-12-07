@@ -387,6 +387,10 @@ internal static partial class Corpus
         Add("range: the last days in Warsaw, ending past jiff's last moment", [Day("9999-12-30", "9999-12-31", "Popup 60")]);
         Add("range: the last day 12 hours behind UTC, starting past jiff's last moment",
             [Day("9999-12-31", "9999-12-31", "Popup 60")], zone: "Etc/GMT+12");
+        Add("range: the last day in Warsaw, starting past jiff's last moment, its reminder and end before it",
+            [Day("9999-12-31", "9999-12-30", "Popup 60")]);
+        Add("range: the last day in Warsaw, starting past jiff's last moment, with a timed end before it",
+            [Day("9999-12-31", "9999-12-30T12:00:00Z", "Popup 120")]);
         Add("range: the days before in Warsaw", [Day("9999-12-29", "9999-12-30", "Popup 60")]);
         Add("range: the last days 14 hours ahead of UTC", [Day("9999-12-30", "9999-12-31", "Popup 60")], zone: "Etc/GMT-14");
         Add("range: a meeting just before jiff's last moment",
