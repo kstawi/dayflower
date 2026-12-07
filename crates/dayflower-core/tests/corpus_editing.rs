@@ -389,7 +389,7 @@ fn every_recorded_rule_reads_as_in_csharp() {
 fn every_built_rule_is_written_as_in_csharp() {
     compare(
         "editing-build",
-        46,
+        47,
         DECIDED_BUILD,
         4,
         |case| match (case.get("error"), case.get("read_back")) {
