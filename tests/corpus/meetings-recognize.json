@@ -1,0 +1,1327 @@
+{
+  "cases": [
+    {
+      "name": "test: Meet_opens_as_the_given_account",
+      "url": "https://meet.google.com/abc-defg-hij?hs=122&authuser=0",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?hs=122&authuser=0",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?hs=122&authuser=0",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=someone%40example.com"
+      },
+      "accounts": [
+        {
+          "uri": "https://meet.google.com/abc-defg-hij?hs=122&authuser=0"
+        },
+        {
+          "email": "",
+          "uri": "https://meet.google.com/abc-defg-hij?hs=122&authuser=0"
+        },
+        {
+          "email": " \t",
+          "uri": "https://meet.google.com/abc-defg-hij?hs=122&authuser=0"
+        },
+        {
+          "email": "kacper@example.com",
+          "uri": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=kacper%40example.com"
+        },
+        {
+          "email": " team.lead+cal@example.com ",
+          "uri": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=team.lead%2Bcal%40example.com"
+        },
+        {
+          "email": "zażółć@example.com",
+          "uri": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=za%C5%BC%C3%B3%C5%82%C4%87%40example.com"
+        },
+        {
+          "email": "a&authuser=1@example.com",
+          "uri": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=a%26authuser%3D1%40example.com"
+        },
+        {
+          "email": "ä b@example.com",
+          "uri": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=%C3%A4%20b%40example.com"
+        }
+      ]
+    },
+    {
+      "name": "test: Other_services_ignore_the_account",
+      "url": "https://zoom.us/j/123?pwd=x",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/123?pwd=x",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/123",
+        "query": "?pwd=x",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "test: Non_web_links_are_never_opened (javascript)",
+      "url": "javascript:alert(1)"
+    },
+    {
+      "name": "test: Non_web_links_are_never_opened (file)",
+      "url": "file:///C:/Windows/notepad.exe"
+    },
+    {
+      "name": "bug: ForAccount throws for a Meet link with a password and no user name",
+      "url": "https://:pw@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://:pw@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": ":pw",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account_error": "Invalid URI: The username:password construct is badly formed."
+      },
+      "accounts": [
+        {
+          "uri": "https://:pw@meet.google.com/abc-defg-hij"
+        },
+        {
+          "email": "",
+          "uri": "https://:pw@meet.google.com/abc-defg-hij"
+        },
+        {
+          "email": " \t",
+          "uri": "https://:pw@meet.google.com/abc-defg-hij"
+        },
+        {
+          "email": "kacper@example.com",
+          "error": "Invalid URI: The username:password construct is badly formed."
+        },
+        {
+          "email": " team.lead+cal@example.com ",
+          "error": "Invalid URI: The username:password construct is badly formed."
+        },
+        {
+          "email": "zażółć@example.com",
+          "error": "Invalid URI: The username:password construct is badly formed."
+        },
+        {
+          "email": "a&authuser=1@example.com",
+          "error": "Invalid URI: The username:password construct is badly formed."
+        },
+        {
+          "email": "ä b@example.com",
+          "error": "Invalid URI: The username:password construct is badly formed."
+        }
+      ]
+    },
+    {
+      "name": "non-ascii host: Kelvin sign makes a Slack huddle",
+      "url": "https://app.slacK.com/huddle/T012AB3C4/C012AB3C4",
+      "link": {
+        "provider": "SlackHuddle",
+        "uri": "https://app.slacK.com/huddle/T012AB3C4/C012AB3C4",
+        "scheme": "https",
+        "host": "app.slack.com",
+        "port": 443,
+        "absolute_path": "/huddle/T012AB3C4/C012AB3C4",
+        "display_text": "app.slack.com"
+      }
+    },
+    {
+      "name": "non-ascii host: dotted capital I is not i",
+      "url": "https://teams.mİcrosoft.com/meet/1"
+    },
+    {
+      "name": "non-ascii host: fullwidth letters are not zoom",
+      "url": "https://ｚｏｏｍ.us/j/1"
+    },
+    {
+      "name": "decided: IPv6 parser overrun",
+      "url": "https://[1:2:3:4:5:6:7:8:/64]/x",
+      "exception": "IndexOutOfRangeException"
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij",
+      "url": "https://meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?",
+      "url": "https://meet.google.com/abc-defg-hij?",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij??hs=1",
+      "url": "https://meet.google.com/abc-defg-hij??hs=1",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij??hs=1",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "??hs=1",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?hs=1&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?&&hs=1&&",
+      "url": "https://meet.google.com/abc-defg-hij?&&hs=1&&",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?&&hs=1&&",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?&&hs=1&&",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?hs=1&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?AUTHUSER=2",
+      "url": "https://meet.google.com/abc-defg-hij?AUTHUSER=2",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?AUTHUSER=2",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?AUTHUSER=2",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?AuthUser=2&hs=1",
+      "url": "https://meet.google.com/abc-defg-hij?AuthUser=2&hs=1",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?AuthUser=2&hs=1",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?AuthUser=2&hs=1",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?hs=1&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?authuser",
+      "url": "https://meet.google.com/abc-defg-hij?authuser",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?authuser",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?authuser",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?authuser=1&authuser=2",
+      "url": "https://meet.google.com/abc-defg-hij?authuser=1&authuser=2",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?authuser=1&authuser=2",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?authuser=1&authuser=2",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?xauthuser=1",
+      "url": "https://meet.google.com/abc-defg-hij?xauthuser=1",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?xauthuser=1",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?xauthuser=1",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?xauthuser=1&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?hs=1#frag",
+      "url": "https://meet.google.com/abc-defg-hij?hs=1#frag",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?hs=1#frag",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?hs=1",
+        "fragment": "#frag",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?hs=1&authuser=someone%40example.com#frag"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij#a b",
+      "url": "https://meet.google.com/abc-defg-hij#a b",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij#a b",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "fragment": "#a%20b",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com#a%20b"
+      }
+    },
+    {
+      "name": "recognize: https://user:pw@meet.google.com/abc-defg-hij",
+      "url": "https://user:pw@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://user:pw@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": "user:pw",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://user:pw@meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://user@meet.google.com/abc-defg-hij",
+      "url": "https://user@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://user@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": "user",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://user@meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://user:@meet.google.com/abc-defg-hij",
+      "url": "https://user:@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://user:@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": "user:",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://user@meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://:@meet.google.com/abc-defg-hij",
+      "url": "https://:@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://:@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": ":",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://us%40er@meet.google.com/abc-defg-hij",
+      "url": "https://us%40er@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://us%40er@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": "us%40er",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://us%40er@meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com:8443/abc-defg-hij",
+      "url": "https://meet.google.com:8443/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com:8443/abc-defg-hij",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 8443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:8443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com:443/abc-defg-hij",
+      "url": "https://meet.google.com:443/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com:443/abc-defg-hij",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: http://meet.google.com/abc-defg-hij",
+      "url": "http://meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "http://meet.google.com/abc-defg-hij",
+        "scheme": "http",
+        "host": "meet.google.com",
+        "port": 80,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "http://meet.google.com:80/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: http://meet.google.com:80/abc-defg-hij",
+      "url": "http://meet.google.com:80/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "http://meet.google.com:80/abc-defg-hij",
+        "scheme": "http",
+        "host": "meet.google.com",
+        "port": 80,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "http://meet.google.com:80/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: HTTPS://MEET.GOOGLE.COM/ABC-DEFG-HIJ",
+      "url": "HTTPS://MEET.GOOGLE.COM/ABC-DEFG-HIJ",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "HTTPS://MEET.GOOGLE.COM/ABC-DEFG-HIJ",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/ABC-DEFG-HIJ",
+        "display_text": "meet.google.com/ABC-DEFG-HIJ",
+        "for_account": "https://meet.google.com:443/ABC-DEFG-HIJ?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/lookup/abcdefghij?authuser=1",
+      "url": "https://meet.google.com/lookup/abcdefghij?authuser=1",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/lookup/abcdefghij?authuser=1",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/lookup/abcdefghij",
+        "query": "?authuser=1",
+        "display_text": "meet.google.com/lookup/abcdefghij",
+        "for_account": "https://meet.google.com:443/lookup/abcdefghij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?pli=1&q=a%20b&r=%C5%82",
+      "url": "https://meet.google.com/abc-defg-hij?pli=1&q=a%20b&r=%C5%82",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?pli=1&q=a%20b&r=%C5%82",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?pli=1&q=a%20b&r=%C5%82",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?pli=1&q=a%20b&r=%C5%82&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?q=a b&r=ł",
+      "url": "https://meet.google.com/abc-defg-hij?q=a b&r=ł",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?q=a b&r=ł",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?q=a%20b&r=%C5%82",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?q=a%20b&r=%C5%82&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/abc-defg-hij?q=%7e%41%e9",
+      "url": "https://meet.google.com/abc-defg-hij?q=%7e%41%e9",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?q=%7e%41%e9",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?q=~A%e9",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?q=~A%e9&authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://meet.google.com/./x/../abc-defg-hij",
+      "url": "https://meet.google.com/./x/../abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/./x/../abc-defg-hij",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize:   https://meet.google.com/abc-defg-hij  ",
+      "url": "  https://meet.google.com/abc-defg-hij  ",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://www.google.com/url?q=https%3A%2F%2Fmeet.google.com%2Fabc-defg-hij%3Fauthuser%3D1",
+      "url": "https://www.google.com/url?q=https%3A%2F%2Fmeet.google.com%2Fabc-defg-hij%3Fauthuser%3D1",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?authuser=1",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?authuser=1",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0?context=%7b%7d",
+      "url": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0?context=%7b%7d",
+      "link": {
+        "provider": "MicrosoftTeams",
+        "uri": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0?context=%7b%7d",
+        "scheme": "https",
+        "host": "teams.microsoft.com",
+        "port": 443,
+        "absolute_path": "/l/meetup-join/19%3ameeting_x%40thread.v2/0",
+        "query": "?context=%7b%7d",
+        "display_text": "teams.microsoft.com"
+      }
+    },
+    {
+      "name": "recognize: https://example.com/x",
+      "url": "https://example.com/x"
+    },
+    {
+      "name": "recognize: ",
+      "url": ""
+    },
+    {
+      "name": "recognize:    ",
+      "url": "   "
+    },
+    {
+      "name": "recognize: not a link",
+      "url": "not a link"
+    },
+    {
+      "name": "recognize: mailto:standup@example.com",
+      "url": "mailto:standup@example.com"
+    },
+    {
+      "name": "recognize: ftp://zoom.us/j/1",
+      "url": "ftp://zoom.us/j/1"
+    },
+    {
+      "name": "recognize: https://zoom.us:65536/j/1",
+      "url": "https://zoom.us:65536/j/1"
+    },
+    {
+      "name": "recognize: https://zoom.us/j/1 2",
+      "url": "https://zoom.us/j/1 2",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1 2",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1%202",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "recognize: Jitsi room with non-ASCII letters",
+      "url": "https://meet.jit.si/Zespół_Ążęć…",
+      "link": {
+        "provider": "Jitsi",
+        "uri": "https://meet.jit.si/Zespół_Ążęć…",
+        "scheme": "https",
+        "host": "meet.jit.si",
+        "port": 443,
+        "absolute_path": "/Zesp%C3%B3%C5%82_%C4%84%C5%BC%C4%99%C4%87%E2%80%A6",
+        "display_text": "meet.jit.si/Zesp%C3%B3%C5%82_%C4%84%C5%BC%C4%99%C4%87%E2%80%A6"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://acme.webex.com/acme/j.php?MTID=m1234abcd5678)",
+      "url": "https://acme.webex.com/acme/j.php?MTID=m1234abcd5678",
+      "link": {
+        "provider": "Webex",
+        "uri": "https://acme.webex.com/acme/j.php?MTID=m1234abcd5678",
+        "scheme": "https",
+        "host": "acme.webex.com",
+        "port": 443,
+        "absolute_path": "/acme/j.php",
+        "query": "?MTID=m1234abcd5678",
+        "display_text": "acme.webex.com"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://acme.webex.com/meet/jdoe)",
+      "url": "https://acme.webex.com/meet/jdoe",
+      "link": {
+        "provider": "Webex",
+        "uri": "https://acme.webex.com/meet/jdoe",
+        "scheme": "https",
+        "host": "acme.webex.com",
+        "port": 443,
+        "absolute_path": "/meet/jdoe",
+        "display_text": "acme.webex.com"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://app.slack.com/huddle/T012AB3C4/C012AB3C4)",
+      "url": "https://app.slack.com/huddle/T012AB3C4/C012AB3C4",
+      "link": {
+        "provider": "SlackHuddle",
+        "uri": "https://app.slack.com/huddle/T012AB3C4/C012AB3C4",
+        "scheme": "https",
+        "host": "app.slack.com",
+        "port": 443,
+        "absolute_path": "/huddle/T012AB3C4/C012AB3C4",
+        "display_text": "app.slack.com"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://whereby.com/team-standup)",
+      "url": "https://whereby.com/team-standup",
+      "link": {
+        "provider": "Whereby",
+        "uri": "https://whereby.com/team-standup",
+        "scheme": "https",
+        "host": "whereby.com",
+        "port": 443,
+        "absolute_path": "/team-standup",
+        "display_text": "whereby.com/team-standup"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://meet.goto.com/123456789)",
+      "url": "https://meet.goto.com/123456789",
+      "link": {
+        "provider": "GoToMeeting",
+        "uri": "https://meet.goto.com/123456789",
+        "scheme": "https",
+        "host": "meet.goto.com",
+        "port": 443,
+        "absolute_path": "/123456789",
+        "display_text": "meet.goto.com"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://global.gotomeeting.com/join/123456789)",
+      "url": "https://global.gotomeeting.com/join/123456789",
+      "link": {
+        "provider": "GoToMeeting",
+        "uri": "https://global.gotomeeting.com/join/123456789",
+        "scheme": "https",
+        "host": "global.gotomeeting.com",
+        "port": 443,
+        "absolute_path": "/join/123456789",
+        "display_text": "global.gotomeeting.com"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://meet.jit.si/DayflowerStandup)",
+      "url": "https://meet.jit.si/DayflowerStandup",
+      "link": {
+        "provider": "Jitsi",
+        "uri": "https://meet.jit.si/DayflowerStandup",
+        "scheme": "https",
+        "host": "meet.jit.si",
+        "port": 443,
+        "absolute_path": "/DayflowerStandup",
+        "display_text": "meet.jit.si/DayflowerStandup"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://chime.aws/1234567890)",
+      "url": "https://chime.aws/1234567890",
+      "link": {
+        "provider": "AmazonChime",
+        "uri": "https://chime.aws/1234567890",
+        "scheme": "https",
+        "host": "chime.aws",
+        "port": 443,
+        "absolute_path": "/1234567890",
+        "display_text": "chime.aws"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://zoom.us/my/jdoe)",
+      "url": "https://zoom.us/my/jdoe",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/my/jdoe",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/my/jdoe",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "test: Other_meeting_services (https://acme.zoomgov.com/j/1612345678)",
+      "url": "https://acme.zoomgov.com/j/1612345678",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://acme.zoomgov.com/j/1612345678",
+        "scheme": "https",
+        "host": "acme.zoomgov.com",
+        "port": 443,
+        "absolute_path": "/j/1612345678",
+        "display_text": "acme.zoomgov.com"
+      }
+    },
+    {
+      "name": "unwrap: upper-case safe links host",
+      "url": "https://NAM12.SAFELINKS.PROTECTION.OUTLOOK.COM/?url=https%3A%2F%2Fzoom.us%2Fj%2F1&data=x",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "unwrap: upper-case parameter name is not url",
+      "url": "https://nam12.safelinks.protection.outlook.com/?URL=https%3A%2F%2Fzoom.us%2Fj%2F1"
+    },
+    {
+      "name": "unwrap: first url parameter wins",
+      "url": "https://nam12.safelinks.protection.outlook.com/?data=x&url=https%3A%2F%2Fzoom.us%2Fj%2F1&url=https%3A%2F%2Fzoom.us%2Fj%2F2",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "unwrap: plus is a space",
+      "url": "https://nam12.safelinks.protection.outlook.com/?url=+https%3A%2F%2Fzoom.us%2Fj%2F1%3Fpwd%3Da+b+&data=x",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1?pwd=a b",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "query": "?pwd=a%20b",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "unwrap: escaped plus stays a plus",
+      "url": "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fzoom.us%2Fj%2F1%3Fpwd%3Da%2Bb",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1?pwd=a+b",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "query": "?pwd=a+b",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "unwrap: invalid escape stays as written",
+      "url": "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fzoom.us%2Fj%2F1%3Fpwd%3D%FF%C3%A9%e2%82",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1?pwd=%FFé%e2%82",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "query": "?pwd=%FF%C3%A9%e2%82",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "unwrap: inner address not a web link keeps the wrapper",
+      "url": "https://nam12.safelinks.protection.outlook.com/?url=javascript%3Aalert(1)"
+    },
+    {
+      "name": "unwrap: Google redirect without www",
+      "url": "https://google.com/url?q=https%3A%2F%2Fzoom.us%2Fj%2F1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "unwrap: Google redirect with an upper-case path is kept",
+      "url": "https://www.google.com/URL?q=https%3A%2F%2Fzoom.us%2Fj%2F1"
+    },
+    {
+      "name": "unwrap: Google redirect with q later",
+      "url": "https://www.google.com/url?sa=D&q=https%3A%2F%2Fzoom.us%2Fj%2F1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "unwrap: other Google host is kept",
+      "url": "https://maps.google.com/url?q=https%3A%2F%2Fzoom.us%2Fj%2F1"
+    },
+    {
+      "name": "unwrap: one level only",
+      "url": "https://www.google.com/url?q=https%3A%2F%2Fnam12.safelinks.protection.outlook.com%2F%3Furl%3Dhttps%253A%252F%252Fzoom.us%252Fj%252F1"
+    },
+    {
+      "name": "unwrap: empty q keeps the wrapper",
+      "url": "https://www.google.com/url?q=&sa=D"
+    },
+    {
+      "name": "unwrap: url without a value",
+      "url": "https://nam12.safelinks.protection.outlook.com/?url&url=https%3A%2F%2Fzoom.us%2Fj%2F1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "non-ascii host: safe links host with Kelvin signs",
+      "url": "https://nam12.safelinKs.protection.outlooK.com/?url=https%3A%2F%2Fzoom.us%2Fj%2F1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://meet.google.com/lookup/abc",
+      "url": "https://meet.google.com/lookup/abc",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/lookup/abc",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/lookup/abc",
+        "display_text": "meet.google.com/lookup/abc",
+        "for_account": "https://meet.google.com:443/lookup/abc?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "service: https://meet.google.com/lookup",
+      "url": "https://meet.google.com/lookup"
+    },
+    {
+      "name": "service: https://meet.google.com/abc-defg-hi",
+      "url": "https://meet.google.com/abc-defg-hi"
+    },
+    {
+      "name": "service: https://meet.google.com/abc-defg-hijk",
+      "url": "https://meet.google.com/abc-defg-hijk"
+    },
+    {
+      "name": "service: https://meet.google.com/abc1-defg-hij",
+      "url": "https://meet.google.com/abc1-defg-hij"
+    },
+    {
+      "name": "service: https://meet.google.com/lookup/abc/",
+      "url": "https://meet.google.com/lookup/abc/",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/lookup/abc/",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/lookup/abc/",
+        "display_text": "meet.google.com/lookup/abc",
+        "for_account": "https://meet.google.com:443/lookup/abc/?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "service: https://zoom.us/j/1",
+      "url": "https://zoom.us/j/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://zoom.us/s/1",
+      "url": "https://zoom.us/s/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/s/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/s/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://zoom.us/w/1",
+      "url": "https://zoom.us/w/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/w/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/w/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://zoom.us/wc/1",
+      "url": "https://zoom.us/wc/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/wc/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/wc/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://zoom.us/wc/join/1",
+      "url": "https://zoom.us/wc/join/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/wc/join/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/wc/join/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://zoom.us/J/1",
+      "url": "https://zoom.us/J/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/J/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/J/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://zoom.us/jx/1",
+      "url": "https://zoom.us/jx/1"
+    },
+    {
+      "name": "service: https://us02web.zoom.us/my/jdoe",
+      "url": "https://us02web.zoom.us/my/jdoe",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://us02web.zoom.us/my/jdoe",
+        "scheme": "https",
+        "host": "us02web.zoom.us",
+        "port": 443,
+        "absolute_path": "/my/jdoe",
+        "display_text": "us02web.zoom.us"
+      }
+    },
+    {
+      "name": "service: https://notzoom.us/j/1",
+      "url": "https://notzoom.us/j/1"
+    },
+    {
+      "name": "service: https://zoom.us.example.com/j/1",
+      "url": "https://zoom.us.example.com/j/1"
+    },
+    {
+      "name": "service: https://zoomgov.com/j/1",
+      "url": "https://zoomgov.com/j/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoomgov.com/j/1",
+        "scheme": "https",
+        "host": "zoomgov.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoomgov.com"
+      }
+    },
+    {
+      "name": "service: https://acme.zoomgov.com/s/1",
+      "url": "https://acme.zoomgov.com/s/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://acme.zoomgov.com/s/1",
+        "scheme": "https",
+        "host": "acme.zoomgov.com",
+        "port": 443,
+        "absolute_path": "/s/1",
+        "display_text": "acme.zoomgov.com"
+      }
+    },
+    {
+      "name": "service: https://zoom.us:8443/j/1",
+      "url": "https://zoom.us:8443/j/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us:8443/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 8443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://zoom.us:443/j/1",
+      "url": "https://zoom.us:443/j/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us:443/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://user@zoom.us/j/1",
+      "url": "https://user@zoom.us/j/1",
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://user@zoom.us/j/1",
+        "scheme": "https",
+        "user_info": "user",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zoom.us"
+      }
+    },
+    {
+      "name": "service: https://teams.microsoft.com/l/meetup-join/x",
+      "url": "https://teams.microsoft.com/l/meetup-join/x",
+      "link": {
+        "provider": "MicrosoftTeams",
+        "uri": "https://teams.microsoft.com/l/meetup-join/x",
+        "scheme": "https",
+        "host": "teams.microsoft.com",
+        "port": 443,
+        "absolute_path": "/l/meetup-join/x",
+        "display_text": "teams.microsoft.com"
+      }
+    },
+    {
+      "name": "service: https://teams.microsoft.com/L/MEETUP-JOIN/x",
+      "url": "https://teams.microsoft.com/L/MEETUP-JOIN/x",
+      "link": {
+        "provider": "MicrosoftTeams",
+        "uri": "https://teams.microsoft.com/L/MEETUP-JOIN/x",
+        "scheme": "https",
+        "host": "teams.microsoft.com",
+        "port": 443,
+        "absolute_path": "/L/MEETUP-JOIN/x",
+        "display_text": "teams.microsoft.com"
+      }
+    },
+    {
+      "name": "service: https://teams.microsoft.com/meet/1",
+      "url": "https://teams.microsoft.com/meet/1",
+      "link": {
+        "provider": "MicrosoftTeams",
+        "uri": "https://teams.microsoft.com/meet/1",
+        "scheme": "https",
+        "host": "teams.microsoft.com",
+        "port": 443,
+        "absolute_path": "/meet/1",
+        "display_text": "teams.microsoft.com"
+      }
+    },
+    {
+      "name": "service: https://teams.microsoft.com/l/channel/x",
+      "url": "https://teams.microsoft.com/l/channel/x"
+    },
+    {
+      "name": "service: https://teams.live.com/meet/1",
+      "url": "https://teams.live.com/meet/1",
+      "link": {
+        "provider": "MicrosoftTeams",
+        "uri": "https://teams.live.com/meet/1",
+        "scheme": "https",
+        "host": "teams.live.com",
+        "port": 443,
+        "absolute_path": "/meet/1",
+        "display_text": "teams.live.com"
+      }
+    },
+    {
+      "name": "service: https://teams.live.com/l/meetup-join/x",
+      "url": "https://teams.live.com/l/meetup-join/x"
+    },
+    {
+      "name": "service: https://webex.com/join/1",
+      "url": "https://webex.com/join/1",
+      "link": {
+        "provider": "Webex",
+        "uri": "https://webex.com/join/1",
+        "scheme": "https",
+        "host": "webex.com",
+        "port": 443,
+        "absolute_path": "/join/1",
+        "display_text": "webex.com"
+      }
+    },
+    {
+      "name": "service: https://acme.webex.com/wbxmjs/joinservice/x",
+      "url": "https://acme.webex.com/wbxmjs/joinservice/x",
+      "link": {
+        "provider": "Webex",
+        "uri": "https://acme.webex.com/wbxmjs/joinservice/x",
+        "scheme": "https",
+        "host": "acme.webex.com",
+        "port": 443,
+        "absolute_path": "/wbxmjs/joinservice/x",
+        "display_text": "acme.webex.com"
+      }
+    },
+    {
+      "name": "service: https://acme.webex.com/x/J.PHP",
+      "url": "https://acme.webex.com/x/J.PHP",
+      "link": {
+        "provider": "Webex",
+        "uri": "https://acme.webex.com/x/J.PHP",
+        "scheme": "https",
+        "host": "acme.webex.com",
+        "port": 443,
+        "absolute_path": "/x/J.PHP",
+        "display_text": "acme.webex.com"
+      }
+    },
+    {
+      "name": "service: https://acme.webex.com/webappng/sites/x",
+      "url": "https://acme.webex.com/webappng/sites/x"
+    },
+    {
+      "name": "service: https://app.slack.com/client/T012AB3C4",
+      "url": "https://app.slack.com/client/T012AB3C4"
+    },
+    {
+      "name": "service: https://slack.com/huddle/T012AB3C4",
+      "url": "https://slack.com/huddle/T012AB3C4"
+    },
+    {
+      "name": "service: https://acme.whereby.com/room/",
+      "url": "https://acme.whereby.com/room/",
+      "link": {
+        "provider": "Whereby",
+        "uri": "https://acme.whereby.com/room/",
+        "scheme": "https",
+        "host": "acme.whereby.com",
+        "port": 443,
+        "absolute_path": "/room/",
+        "display_text": "acme.whereby.com/room"
+      }
+    },
+    {
+      "name": "service: https://whereby.com/",
+      "url": "https://whereby.com/"
+    },
+    {
+      "name": "service: https://meet.goto.com/",
+      "url": "https://meet.goto.com/"
+    },
+    {
+      "name": "service: https://global.gotomeeting.com/install",
+      "url": "https://global.gotomeeting.com/install"
+    },
+    {
+      "name": "service: https://app.goto.com/meeting/1",
+      "url": "https://app.goto.com/meeting/1",
+      "link": {
+        "provider": "GoToMeeting",
+        "uri": "https://app.goto.com/meeting/1",
+        "scheme": "https",
+        "host": "app.goto.com",
+        "port": 443,
+        "absolute_path": "/meeting/1",
+        "display_text": "app.goto.com"
+      }
+    },
+    {
+      "name": "service: https://app.goto.com/x",
+      "url": "https://app.goto.com/x"
+    },
+    {
+      "name": "service: https://meet.jit.si/",
+      "url": "https://meet.jit.si/"
+    },
+    {
+      "name": "service: https://meet.jit.si/x//",
+      "url": "https://meet.jit.si/x//",
+      "link": {
+        "provider": "Jitsi",
+        "uri": "https://meet.jit.si/x//",
+        "scheme": "https",
+        "host": "meet.jit.si",
+        "port": 443,
+        "absolute_path": "/x//",
+        "display_text": "meet.jit.si/x"
+      }
+    },
+    {
+      "name": "service: https://8x8.vc/x",
+      "url": "https://8x8.vc/x"
+    },
+    {
+      "name": "service: https://chime.aws/",
+      "url": "https://chime.aws/"
+    },
+    {
+      "name": "service: https://app.chime.aws/meetings/1",
+      "url": "https://app.chime.aws/meetings/1"
+    },
+    {
+      "name": "service: https://meet.jit.si/x?y=1#z",
+      "url": "https://meet.jit.si/x?y=1#z",
+      "link": {
+        "provider": "Jitsi",
+        "uri": "https://meet.jit.si/x?y=1#z",
+        "scheme": "https",
+        "host": "meet.jit.si",
+        "port": 443,
+        "absolute_path": "/x",
+        "query": "?y=1",
+        "fragment": "#z",
+        "display_text": "meet.jit.si/x"
+      }
+    },
+    {
+      "name": "service: https://whereby.com/a%20b",
+      "url": "https://whereby.com/a%20b",
+      "link": {
+        "provider": "Whereby",
+        "uri": "https://whereby.com/a%20b",
+        "scheme": "https",
+        "host": "whereby.com",
+        "port": 443,
+        "absolute_path": "/a%20b",
+        "display_text": "whereby.com/a%20b"
+      }
+    }
+  ]
+}
