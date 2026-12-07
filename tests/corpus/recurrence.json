@@ -1995,6 +1995,110 @@
       ]
     },
     {
+      "name": "length: a weekly series ending an hour before it starts",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a weekly series ending a second before it starts",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:59:59+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a weekly series ending half a second before it starts, a second in whole seconds",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:59:59.5+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a weekly series ending exactly when it starts",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "length: an all-day series ending the day before it starts",
+      "start": "2026-11-02",
+      "end": "2026-11-01",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-20T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a series ending before it starts, with only an added date",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RDATE:20261105T090000Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a series ending before it starts, searched before its first occurrence",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-10-01T00:00:00Z",
+      "to": "2026-10-05T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a series ending before it starts, in an empty range",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-10T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": []
+    },
+    {
       "name": "limit: an empty range",
       "start": "2026-11-02T10:00:00Z",
       "end": "2026-11-02T11:00:00Z",
