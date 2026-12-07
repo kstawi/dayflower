@@ -8,7 +8,9 @@
 mod common;
 
 use common::date;
-use dayflower_core::calendar::{CalendarPeriod, CalendarViewKind, DateNames, PeriodTitleFormatter};
+use dayflower_core::calendar::{
+    CalendarPeriod, CalendarSystem, CalendarViewKind, DateNames, PeriodTitleFormatter,
+};
 use jiff::civil::{Date, Weekday};
 
 const POLISH: &str = "dd.MM.yyyy";
@@ -17,6 +19,7 @@ const ENGLISH: &str = "M/d/yyyy";
 fn english() -> DateNames {
     let list = |names: &str| names.split(' ').map(str::to_owned).collect::<Vec<_>>();
     DateNames {
+        calendar: CalendarSystem::Gregorian,
         day_names: list("Sunday Monday Tuesday Wednesday Thursday Friday Saturday")
             .try_into()
             .unwrap(),
@@ -37,11 +40,9 @@ fn english() -> DateNames {
 }
 
 fn title(kind: CalendarViewKind, anchor: Date, regional: &str) -> String {
-    PeriodTitleFormatter::new(english(), regional).format(&CalendarPeriod::new(
-        kind,
-        anchor,
-        Weekday::Monday,
-    ))
+    PeriodTitleFormatter::new(english(), regional)
+        .format(&CalendarPeriod::new(kind, anchor, Weekday::Monday))
+        .unwrap()
 }
 
 #[test]

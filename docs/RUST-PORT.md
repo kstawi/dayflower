@@ -5,8 +5,8 @@ same, how that's measured, and the order the work goes in. It changes only on pu
 [Contract changes](#8-contract-changes).
 
 Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day, and step 0 (toolchain, workspace and CI)
-is done. Step 1, the Slint trial, ended the same day with Slint chosen. Step 2 (Core) is under way: the model and
-repeating events are ported (`crates/dayflower-core/PORTING.md`).
+is done. Step 1, the Slint trial, ended the same day with Slint chosen. Step 2 (Core) is under way: the model,
+repeating events, and calendar periods and headings are ported (`crates/dayflower-core/PORTING.md`).
 
 ## 1. Decisions
 
@@ -160,6 +160,13 @@ For the project owner, before the step that needs the answer.
 1. The MSIX build kept "for a possible Microsoft Store listing": port it, or drop it? (Before step 6.)
 2. Clean-ups that only fix early betas, such as the Temp folder of dated icons and shortcuts pointed at them (the code
    already says to drop them once no copy that old is left): port them, or drop them? (Before step 6.)
+3. Where the Rust app reads the display language's day and month names, its calendar, and the regional short date
+   format. The C# app gets them from .NET, which takes them from ICU; Windows' own lists and data bundled with the app
+   can differ from those in visible text, such as abbreviated month names. Core takes them as plain values
+   (`dayflower_core::calendar::DateNames`). (Before step 6.)
+4. What the heading shows where the old app's heading throws: Saudi Arabic display language outside 30 April 1900 to
+   16 November 2077, and Persian before 22 March 622 (section 7). The Rust formatter returns an error there.
+   (Before step 7.)
 
 ## 7. Follow-ups
 
@@ -177,6 +184,12 @@ Bugs and improvements found during the port, fixed after parity.
   - a daily 01:30-03:30 occurrence that runs across the change ends at 02:30+02:00, one real hour long;
   - an hourly series loses the occurrences after the repeated hour: 3 of 5 for `FREQ=HOURLY;COUNT=5` from midnight,
     and 5 of 9 for `FREQ=HOURLY;BYHOUR=1,2,3;COUNT=9`.
+- **C# bug: the heading throws at the edge of a calendar (found in step 2, 2026-12-07).** `PeriodTitleFormatter`
+  writes dates in the display language's calendar, and .NET's `UmAlQuraCalendar` only covers 30 April 1900 to
+  16 November 2077 (and `PersianCalendar` starts on 22 March 622), so with a Saudi Arabic display language the heading
+  throws `ArgumentOutOfRangeException` for a view outside that range, reachable with Next. The app's handler logs it;
+  what the app does next wasn't checked. The Rust formatter returns an error; what the Rust app shows is open question
+  4 in section 6.
 - **Shortcut in the Rust recurrence (step 2, 2026-12-07).** A rule repeating hourly or more often that also has a BY
   part (such as BYHOUR) steps through clock readings, so with an INTERVAL above 1 its steps after a clock change are a
   clock interval apart, not a real one. Ical.Net's own output for that case wasn't recorded. Fix it if a real
@@ -205,3 +218,8 @@ Dated changes to this contract and why.
   - the Rust app's dates end where jiff's do, at 22:00 UTC on 30 December 9999, a day before .NET's ("limit: a rule
     running past the last representable date" gives 6 occurrences instead of 7);
   - the libraries in the "Repeating events" row of section 1.
+- 2026-12-07, decided by the project owner: headings keep writing dates in the display language's own calendar, as the
+  C# app does, even though the grid below is Gregorian: Thai Buddhist years for Thai, Umm al-Qura dates for Saudi
+  Arabic, and Persian dates for Persian, Pashto and a few others (the calendars .NET cultures default to). The Rust
+  port builds the three from tables recorded out of .NET (`tests/corpus/calendars.json`), so it matches it on every
+  date .NET can write in them.

@@ -7,6 +7,10 @@
 use jiff::ToSpan;
 use jiff::civil::{Date, Weekday};
 
+mod systems;
+
+pub use systems::{CalendarDate, CalendarSystem, DateOutsideCalendar};
+
 /// The ways the main window can show the calendar.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum CalendarViewKind {
@@ -141,12 +145,13 @@ pub fn start_of_week(date: Date, first_day_of_week: Weekday) -> Date {
     date - i64::from(date.weekday().since(first_day_of_week)).days()
 }
 
-/// Day and month names in one language, as the system lists them.
+/// Day and month names in one language, as the system lists them, for the calendar that language writes dates in.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DateNames {
+    pub calendar: CalendarSystem,
     /// Sunday first, as .NET and Windows list them.
     pub day_names: [String; 7],
-    /// January first.
+    /// The calendar's first month first.
     pub month_names: [String; 12],
     /// The form a month takes after a day number, such as "listopada" in Polish "6 listopada"; the same as
     /// `month_names` in languages without one.
@@ -159,6 +164,10 @@ pub struct DateNames {
 /// Month and day names come from the app's display language, while the order of day and month follows the Windows
 /// regional format. An English app on a PC with Polish regional settings shows "Friday, 6 November 2026", not
 /// "piątek, 6 listopada 2026" and not "Friday, November 6, 2026".
+///
+/// Dates are written in the display language's calendar, as the C# app does (kept by the project owner's decision of
+/// 2026-12-07): Thai shows Buddhist years. Whether a week spans two months or years is still judged on the Gregorian
+/// dates, so a Saudi Arabic week can read "جمادى الأولى – جمادى الأولى 1448".
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PeriodTitleFormatter {
     names: DateNames,
@@ -181,7 +190,9 @@ impl PeriodTitleFormatter {
         }
     }
 
-    pub fn format(&self, period: &CalendarPeriod) -> String {
+    /// The heading for `period`, or an error when a date it writes is outside what the calendar can write, where C#
+    /// throws.
+    pub fn format(&self, period: &CalendarPeriod) -> Result<String, DateOutsideCalendar> {
         match period.kind() {
             CalendarViewKind::Day => self.day(period.start()),
             CalendarViewKind::Month => self.month_and_year(period.start()),
@@ -191,54 +202,56 @@ impl PeriodTitleFormatter {
         }
     }
 
-    fn day(&self, date: Date) -> String {
+    fn day(&self, date: Date) -> Result<String, DateOutsideCalendar> {
         let weekday = &self.names.day_names
             [usize::from(date.weekday().to_sunday_zero_offset().unsigned_abs())];
-        let month = &self.names.month_genitive_names[month_index(date)];
-        let (day, year) = (date.day(), year(date));
-        if self.day_before_month {
+        let parts = self.names.calendar.date(date)?;
+        let month = &self.names.month_genitive_names[month_index(parts)];
+        let (day, year) = (parts.day, year(parts));
+        Ok(if self.day_before_month {
             format!("{weekday}, {day} {month} {year}")
         } else {
             format!("{weekday}, {month} {day}, {year}")
-        }
+        })
     }
 
-    fn month_and_year(&self, date: Date) -> String {
-        format!(
+    fn month_and_year(&self, date: Date) -> Result<String, DateOutsideCalendar> {
+        let parts = self.names.calendar.date(date)?;
+        Ok(format!(
             "{} {}",
-            self.names.month_names[month_index(date)],
-            year(date)
-        )
+            self.names.month_names[month_index(parts)],
+            year(parts)
+        ))
     }
 
-    fn range(&self, first: Date, last: Date) -> String {
-        let short = |date: Date| &self.names.abbreviated_month_names[month_index(date)];
-        if first.year() != last.year() {
-            format!(
-                "{} {}{RANGE_SEPARATOR}{} {}",
-                short(first),
-                year(first),
-                short(last),
-                year(last)
-            )
-        } else if first.month() != last.month() {
-            format!(
-                "{}{RANGE_SEPARATOR}{} {}",
-                short(first),
-                short(last),
-                year(last)
-            )
-        } else {
-            self.month_and_year(first)
+    /// The abbreviated month of `date`, and its year.
+    fn short(&self, date: Date) -> Result<(&str, String), DateOutsideCalendar> {
+        let parts = self.names.calendar.date(date)?;
+        Ok((
+            &self.names.abbreviated_month_names[month_index(parts)],
+            year(parts),
+        ))
+    }
+
+    fn range(&self, first: Date, last: Date) -> Result<String, DateOutsideCalendar> {
+        if first.year() == last.year() && first.month() == last.month() {
+            return self.month_and_year(first);
         }
+        let ((first_month, first_year), (last_month, last_year)) =
+            (self.short(first)?, self.short(last)?);
+        Ok(if first.year() == last.year() {
+            format!("{first_month}{RANGE_SEPARATOR}{last_month} {last_year}")
+        } else {
+            format!("{first_month} {first_year}{RANGE_SEPARATOR}{last_month} {last_year}")
+        })
     }
 }
 
-fn month_index(date: Date) -> usize {
-    usize::from(date.month().unsigned_abs()) - 1
+fn month_index(date: CalendarDate) -> usize {
+    usize::from(date.month.unsigned_abs()) - 1
 }
 
 /// The year as .NET's "yyyy" writes it: at least four digits.
-fn year(date: Date) -> String {
-    format!("{:04}", date.year())
+fn year(date: CalendarDate) -> String {
+    format!("{:04}", date.year)
 }

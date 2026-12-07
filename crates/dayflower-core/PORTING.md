@@ -4,7 +4,8 @@ Step 2 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md). This file is the ledger 
 which C# items and tests have a Rust counterpart, which golden files check them, and every difference that was decided
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
-Status: the model and repeating events are ported. The other modules follow, each after its golden files.
+Status: the model, repeating events, and calendar periods and headings are ported. The other modules follow, each
+after its golden files.
 
 ## Items
 
@@ -17,6 +18,10 @@ Status: the model and repeating events are ported. The other modules follow, eac
 | `Recurrence/RecurrenceExpander.Expand` | `recurrence::expand` | Returns an error instead of throwing. See "Repeating events" below. |
 | `Recurrence/RecurrenceExpander.Overlaps` | `recurrence::overlaps` | |
 | `Recurrence/OccurrenceResolver.Resolve` and `EventOccurrence` | `recurrence::resolve` and `EventOccurrence` | `skipped` gets the `RecurrenceError`; occurrences borrow their event. |
+| `Calendar/CalendarViewKind` | `calendar::CalendarViewKind` | |
+| `Calendar/CalendarPeriod` | `calendar::CalendarPeriod` and `start_of_week` | Fields are read through methods. Panics past 31 December 9999, where C# throws. |
+| `Calendar/PeriodTitleFormatter` | `calendar::PeriodTitleFormatter` | Takes `DateNames` and the regional short date pattern instead of two `CultureInfo`s. Returns an error where C# throws. See "Calendars and headings" below. |
+| The parts of .NET's `ThaiBuddhistCalendar`, `PersianCalendar` and `UmAlQuraCalendar` the heading uses | `calendar::CalendarSystem::date` | Built from tables recorded out of .NET. |
 
 ### Repeating events
 
@@ -30,30 +35,48 @@ steps become instants in one of three ways, by its shape (the golden files show 
 - hourly and shorter with no BY part: real time, laid out in UTC;
 - hourly and shorter with a BY part: every instant with that clock reading (BY parts are read in the series' zone).
 
+### Calendars and headings
+
+The C# heading formatter takes day and month names from one .NET culture (the display language) and the order of day
+and month from another (the regional format). Rust takes the same data as plain values: `DateNames` (the names and the
+calendar they belong to) and the short date pattern. Where they come from in the Rust app is open question 3 in the
+plan's section 6. The heading writes dates in the language's own calendar, as C# does (decided 2026-12-07): .NET
+cultures default to the Thai Buddhist, Umm al-Qura or Persian calendar for Thai, Saudi Arabic, and Persian with a few
+others. `calendar/systems.rs` holds the Persian leap years and the Umm al-Qura month lengths as .NET has them; no
+arithmetic rule gives .NET's Persian leap years across its whole range.
+
 ## Golden files
 
 Recorded by `dayflower-dev record-corpus` (run it from the repo root; `tools/Dayflower.DevTool/Corpus*.cs`) from the C#
-code as built, with made-up events only. Recording twice gives the same files.
+code as built, with made-up events only. Recording twice on one machine gives the same files; day and month names come
+from its culture data, so `date-names.json` and `titles.json` can differ on another Windows version. The titles test
+reads the names from `date-names.json`, so the two always agree.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
 | `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 79 | `tests/corpus_recurrence.rs` | 79 / 0 (7 decided, below) |
 | `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 11 | `tests/corpus_resolve.rs` | 11 / 0 |
 | `tests/corpus/casing.json` | `string.Equals(..., OrdinalIgnoreCase)` | 21 | `tests/corpus_casing.rs` | 21 / 0 |
+| `tests/corpus/periods.json` | `CalendarPeriod` | 84 | `tests/corpus_periods.rs` | 84 / 0 |
+| `tests/corpus/titles.json`, with the names in `date-names.json` (8 languages) | `PeriodTitleFormatter` | 180 | `tests/corpus_titles.rs` | 180 / 0 |
+| `tests/corpus/calendars.json` | .NET's Thai Buddhist, Persian and Umm al-Qura calendars | 3 | `tests/corpus_calendars.rs` | 229,464 days / 0: every month start in each calendar's range, the day before it, and the days just outside the range |
 
 Each file starts with the C# tests' own cases (names starting `test:`) and adds the risks listed in the plan's
 section 4 for that module.
 
 ## C# tests
 
-167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count. Ported so far: 20, one Rust test each, with the
-C# name in snake case.
+167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count, where each row of a `[Theory]` counts as one.
+Ported so far: 41, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
+table.
 
 | C# (`tests/Dayflower.Core.Tests`) | Rust (`crates/dayflower-core/tests`) |
 |---|---|
 | `RecurrenceExpanderTests`: all 8 | `recurrence_expander.rs` |
 | `OccurrenceResolverTests`: all 6 | `occurrence_resolver.rs` |
 | `EditingTests`: the 6 permission tests, from `Own_events_can_be_edited_with_write_access` to `Organiser_cant_respond_to_their_own_event` | `event_permissions.rs` |
+| `CalendarPeriodTests`: all 15 cases (9 tests, two of them `[Theory]`s of 4 rows) | `calendar_period.rs` (9 tests) |
+| `PeriodTitleFormatterTests`: all 6 | `period_title_formatter.rs`, with the English names written out |
 
 Rust only: `time_range_edges.rs` (2 tests), for the end of jiff's range below.
 
@@ -82,6 +105,13 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
   can't be read. An EXDATE or RDATE in an unknown zone, or a rule with both COUNT and UNTIL, makes the series
   unreadable, so it is skipped and reported.
 - With RDATE lines and no rule, the series' own start is an occurrence too.
+- A heading puts the day before the month when the regional short date pattern's first `d` comes before its first
+  `M`: Swedish "yyyy-MM-dd" gives "Friday, November 6, 2026", and "ddd M/d/yyyy" gives "Friday, 6 November 2026".
+- The month after a day number takes its genitive form in both orders, as .NET has it: Polish names with US order give
+  "piątek, listopada 6, 2026".
+- Whether a week or agenda spans two months or years is judged on the Gregorian dates, then written in the language's
+  calendar, so a Saudi Arabic week can read "جمادى الأولى – جمادى الأولى 1448".
+- Years are written with at least four digits, as .NET's "yyyy": "0001", "10542".
 
 ## Follow-ups
 
@@ -90,18 +120,23 @@ Each one is dated in the plan's section 8, and each recurrence case is written o
 - Shortcut: EXRULE starts are kept up to the end of the range with no cap, so a SECONDLY EXRULE over a long range is
   slow.
 - `tests/corpus_recurrence.rs` takes about 9 seconds in a debug build, almost all of it the "every minute since years
-  before the range" case.
+  before the range" case, and `tests/corpus_calendars.rs` about 8, most of it walking Persian years one by one.
 
 ## Verification
 
 Run on 2026-12-07, Windows x64:
 
 - The Windows job's commands from `.github/workflows/rust.yml`: `cargo fmt --all --check`, `cargo clippy --workspace
-  --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In `dayflower-core`, 25 tests
-  pass (20 ported, 3 golden-file tests, 2 Rust only); the golden-file tests report the counts in the table above.
+  --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In
+  `dayflower-core`, 43 tests pass (35 ported, covering 41 C# cases; 6 golden-file tests; 2 Rust only); the golden-file
+  tests report the counts in the table above.
 - Each golden-file test was seen failing on deliberate breaks. Recurrence: nine, of `recurrence.rs` and of the
   hand-written `DECIDED` lists, each caught by the cases it should be. Resolve: without the final sort, 4 of 11
-  differ. Casing: without the rule that a non-ASCII letter never matches an ASCII one, 2 of 21 differ.
+  differ. Casing: without the rule that a non-ASCII letter never matches an ASCII one, 2 of 21 differ. Periods: a
+  month step of 30 days, and a grid end off by one, both caught. Titles: the plain month name after a day number,
+  judging the same month in the language's calendar, and never failing outside Umm al-Qura's range, each caught.
+  Calendars: one changed byte of the Persian table, one changed Umm al-Qura year, and a Thai offset of 542, each
+  caught.
 - `cargo deny check advisories`: ok.
 
 Not run yet: the Linux job, which runs `cargo test -p dayflower-core` when this work reaches a pull request or the
