@@ -320,6 +320,8 @@ internal static partial class Corpus
         Add("until: New York", Rule(RepeatFrequency.Weekly, until: "2026-12-18"), "2026-11-06T09:00:00-05:00", NewYork);
         Add("until: Kolkata, half-hour offset", Rule(RepeatFrequency.Weekly, until: "2026-12-18"), "2026-11-06T09:00:00+05:30", "Asia/Kolkata");
         Add("until: Santiago, where 23:59:59 happens twice", Rule(RepeatFrequency.Daily, until: "2027-04-03"), "2027-03-05T10:00:00-03:00", "America/Santiago");
+        Add("until: Juba, where 23:59:59 happens twice as the zone moves from +03 to +02", Rule(RepeatFrequency.Daily, until: "2021-01-31"),
+            "2021-01-10T10:00:00+03:00", "Africa/Juba");
         Add("until: a start written in another offset than its zone's", Rule(RepeatFrequency.Weekly, until: "2026-12-18"), "2026-11-06T09:00:00Z");
         Add("until: no zone uses the start's offset", Rule(RepeatFrequency.Weekly, until: "2026-12-18"), "2026-07-03T10:00:00+02:00", null);
         Add("until: an unknown zone uses the start's offset", Rule(RepeatFrequency.Weekly, until: "2026-12-18"), "2026-11-06T10:00:00+05:00", "Mars/Olympus");
