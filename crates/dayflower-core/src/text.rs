@@ -4,6 +4,10 @@
 
 //! Text rules the C# app gets from .NET, written out so the Rust port behaves the same (docs/RUST-PORT.md, risk 4).
 
+mod normaliser;
+
+pub(crate) use normaliser::unknown_to_dotnet_normaliser;
+
 /// .NET's `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)`: equal once each character is upper-cased on its
 /// own. .NET keeps a letter whose capital is longer than one character (ß, ﬀ) as it is, and never matches a non-ASCII
 /// letter with an ASCII one (ı with I, ſ with S); `tests/corpus/casing.json` records its answers.

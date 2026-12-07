@@ -28,6 +28,10 @@ const DOTNET_FIRST_DAY: Date = jiff::civil::date(1, 1, 1);
 
 const OUTSIDE_DOTNET: &str = "the range to look in runs past the years 1 to 9999";
 
+/// Ical.Net won't build an occurrence with a negative length, whatever the range (tests/corpus/recurrence.json,
+/// "length: ...").
+const ENDS_BEFORE_START: &str = "the series ends before it starts";
+
 /// One occurrence of a repeating event, before any per-occurrence changes are applied.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SeriesOccurrence {
@@ -80,6 +84,9 @@ pub fn expand(
     match (&series.start, &series.end) {
         (EventTime::Day(start), EventTime::Day(end)) => {
             let length = (*end - *start).get_days();
+            if length < 0 {
+                return Err(error(ENDS_BEFORE_START.to_owned()));
+            }
             // Start looking one event length plus a day before the range, so occurrences that began earlier but are
             // still going are included.
             let search_from = utc_date(from)
@@ -128,6 +135,9 @@ pub fn expand(
                 whole_seconds(end.timestamp()),
             );
             let length = last.duration_since(first);
+            if length.is_negative() {
+                return Err(error(ENDS_BEFORE_START.to_owned()));
+            }
             // An unknown or missing zone repeats in UTC, keeping its name, as Ical.Net does.
             let known = zone.as_deref().and_then(|name| TimeZone::get(name).ok());
             let dotnet_first = midnight_utc(DOTNET_FIRST_DAY);

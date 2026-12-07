@@ -118,6 +118,66 @@
       ]
     },
     {
+      "name": "length: a series ending before it starts is skipped and reported",
+      "events": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=5"
+          ]
+        },
+        {
+          "id": "backwards",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T09:00:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "id": "daily",
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "id": "daily",
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T09:15:00+01:00 [Europe/Warsaw]",
+          "original_start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]"
+        }
+      ],
+      "skipped": [
+        "backwards"
+      ]
+    },
+    {
       "name": "test: cancelled occurrence disappears",
       "events": [
         {

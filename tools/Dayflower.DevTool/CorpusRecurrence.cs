@@ -154,6 +154,23 @@ internal static partial class Corpus
             "0001-01-03T10:00:00-01:00", "0001-01-04T16:00:00-01:00", null, "0001-01-02T11:00:00Z", "0001-01-06T00:00:00Z", "EXDATE:00010104T100000Z");
         Add("range: a zero-day all-day event searched near the year 1",
             "0001-01-05", "0001-01-05", null, "0001-01-03T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        // A series that ends before it starts: Ical.Net throws building each occurrence's period, whatever the range.
+        Add("length: a weekly series ending an hour before it starts",
+            "2026-11-02T10:00:00+01:00", "2026-11-02T09:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-10T00:00:00Z", "RRULE:FREQ=WEEKLY");
+        Add("length: a weekly series ending a second before it starts",
+            "2026-11-02T10:00:00+01:00", "2026-11-02T09:59:59+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-10T00:00:00Z", "RRULE:FREQ=WEEKLY");
+        Add("length: a weekly series ending half a second before it starts, a second in whole seconds",
+            "2026-11-02T10:00:00+01:00", "2026-11-02T09:59:59.5+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-10T00:00:00Z", "RRULE:FREQ=WEEKLY");
+        Add("length: a weekly series ending exactly when it starts",
+            "2026-11-02T10:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-10T00:00:00Z", "RRULE:FREQ=WEEKLY");
+        Add("length: an all-day series ending the day before it starts",
+            "2026-11-02", "2026-11-01", null, "2026-11-01T00:00:00Z", "2026-11-20T00:00:00Z", "RRULE:FREQ=WEEKLY");
+        Add("length: a series ending before it starts, with only an added date",
+            "2026-11-02T10:00:00+01:00", "2026-11-02T09:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-10T00:00:00Z", "RDATE:20261105T090000Z");
+        Add("length: a series ending before it starts, searched before its first occurrence",
+            "2026-11-02T10:00:00+01:00", "2026-11-02T09:00:00+01:00", Warsaw, "2026-10-01T00:00:00Z", "2026-10-05T00:00:00Z", "RRULE:FREQ=WEEKLY");
+        Add("length: a series ending before it starts, in an empty range",
+            "2026-11-02T10:00:00+01:00", "2026-11-02T09:00:00+01:00", Warsaw, "2026-11-10T00:00:00Z", "2026-11-10T00:00:00Z", "RRULE:FREQ=WEEKLY");
         Add("limit: an empty range", "2026-11-02T10:00:00Z", "2026-11-02T11:00:00Z", "UTC", "2026-11-05T00:00:00Z", "2026-11-05T00:00:00Z", "RRULE:FREQ=DAILY");
 
         // Occurrences across a clock change: how long an occurrence lasts when the clocks move during it.
@@ -316,6 +333,8 @@ internal static partial class Corpus
             daily, Changed("daily_20261104", "2026-11-04T09:00:00+01:00", "2026-11-04T11:00:00+01:00", "2026-11-04T11:30:00+01:00"));
         Add("test: a series whose rule can't be read is skipped and reported", "2026-11-02T00:00:00Z", "2026-11-07T00:00:00Z",
             daily, new ResolveEvent("broken", "2026-11-02T10:00:00+01:00", "2026-11-02T10:30:00+01:00", Recurrence: ["RRULE:FREQ=SOMETIMES"]));
+        Add("length: a series ending before it starts is skipped and reported", "2026-11-02T00:00:00Z", "2026-11-07T00:00:00Z",
+            daily, new ResolveEvent("backwards", "2026-11-02T10:00:00+01:00", "2026-11-02T09:00:00+01:00", Recurrence: ["RRULE:FREQ=WEEKLY"]));
         Add("test: cancelled occurrence disappears", "2026-11-02T00:00:00Z", "2026-11-07T00:00:00Z",
             daily, Changed("daily_20261103", "2026-11-03T09:00:00+01:00", "2026-11-03T09:00:00+01:00", "2026-11-03T09:15:00+01:00", "Cancelled"));
         Add("test: occurrence moved out of the range shows in neither place", "2026-11-02T00:00:00Z", "2026-11-03T00:00:00Z",

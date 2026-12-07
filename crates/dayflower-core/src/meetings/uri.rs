@@ -680,7 +680,7 @@ fn compose_as_dotnet(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut run_start = 0;
     for (at, c) in text.char_indices() {
-        if unicode::unknown_to_dotnet_normaliser(c) {
+        if crate::text::unknown_to_dotnet_normaliser(c) {
             out.push_str(&normaliser.normalize(&text[run_start..at]));
             out.push(c);
             run_start = at + c.len_utf8();
