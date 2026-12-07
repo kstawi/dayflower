@@ -5,8 +5,9 @@
 //! Builders for test events, as `TestEvents` in the C# tests. Each test file uses some of them.
 #![allow(dead_code)]
 
+use dayflower_core::calendar::CalendarViewKind;
 use dayflower_core::model::{CalendarEvent, EventKey, EventStatus, EventTime};
-use jiff::civil::Date;
+use jiff::civil::{Date, Weekday};
 use jiff::fmt::temporal::Pieces;
 use jiff::tz::TimeZone;
 use jiff::{Timestamp, ZonedDateTime};
@@ -30,13 +31,42 @@ pub fn at(iso: &str) -> ZonedDateTime {
         .to_zoned_datetime(TimeZone::fixed(offset))
 }
 
+/// A view kind as the golden files write it: "Day", "Week", "Month" or "Agenda".
+pub fn view_kind(name: &str) -> CalendarViewKind {
+    match name {
+        "Day" => CalendarViewKind::Day,
+        "Week" => CalendarViewKind::Week,
+        "Month" => CalendarViewKind::Month,
+        "Agenda" => CalendarViewKind::Agenda,
+        _ => panic!("{name:?} is a view kind"),
+    }
+}
+
+/// A weekday as .NET's `DayOfWeek` writes it: "Monday" and so on.
+pub fn weekday(name: &str) -> Weekday {
+    let days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+    ];
+    let offset = days
+        .iter()
+        .position(|d| *d == name)
+        .unwrap_or_else(|| panic!("{name:?} is a weekday"));
+    Weekday::from_sunday_zero_offset(i8::try_from(offset).unwrap()).unwrap()
+}
+
 pub fn utc(year: i16, month: i8, day: i8, hour: i8) -> Timestamp {
     TimeZone::UTC
         .to_timestamp(date(year, month, day).at(hour, 0, 0, 0))
         .unwrap()
 }
 
-pub fn date(year: i16, month: i8, day: i8) -> Date {
+pub const fn date(year: i16, month: i8, day: i8) -> Date {
     jiff::civil::date(year, month, day)
 }
 

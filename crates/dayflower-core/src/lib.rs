@@ -6,6 +6,7 @@
 //! Nothing here touches the screen, files or the network. Ported from `Dayflower.Core` in step 2 of
 //! `docs/RUST-PORT.md`.
 
+pub mod calendar;
 pub mod model;
 pub mod recurrence;
 pub mod text;
