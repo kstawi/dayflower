@@ -1,0 +1,3553 @@
+{
+  "cases": [
+    {
+      "provider": "GoogleMeet",
+      "provider_name": "Google Meet",
+      "join_label": "Join Google Meet"
+    },
+    {
+      "provider": "Zoom",
+      "provider_name": "Zoom",
+      "join_label": "Join Zoom"
+    },
+    {
+      "provider": "MicrosoftTeams",
+      "provider_name": "Microsoft Teams",
+      "join_label": "Join Teams"
+    },
+    {
+      "provider": "Webex",
+      "provider_name": "Webex",
+      "join_label": "Join Webex"
+    },
+    {
+      "provider": "SlackHuddle",
+      "provider_name": "Slack huddle",
+      "join_label": "Join huddle"
+    },
+    {
+      "provider": "Whereby",
+      "provider_name": "Whereby",
+      "join_label": "Join Whereby"
+    },
+    {
+      "provider": "GoToMeeting",
+      "provider_name": "GoTo Meeting",
+      "join_label": "Join GoTo Meeting"
+    },
+    {
+      "provider": "Jitsi",
+      "provider_name": "Jitsi Meet",
+      "join_label": "Join Jitsi Meet"
+    },
+    {
+      "provider": "AmazonChime",
+      "provider_name": "Amazon Chime",
+      "join_label": "Join Amazon Chime"
+    },
+    {
+      "provider": "Other",
+      "provider_name": "video call",
+      "join_label": "Join video call"
+    },
+    {
+      "ascii": 0,
+      "path": "|video.example.com|443|/a%00b||",
+      "query": "|video.example.com|443|/|?a%00b|",
+      "fragment": "|video.example.com|443|/||#a%00b",
+      "user_info": "a%00b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0000b|/a%00b"
+    },
+    {
+      "ascii": 1,
+      "path": "|video.example.com|443|/a%01b||",
+      "query": "|video.example.com|443|/|?a%01b|",
+      "fragment": "|video.example.com|443|/||#a%01b",
+      "user_info": "a%01b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0001b|/a%01b"
+    },
+    {
+      "ascii": 2,
+      "path": "|video.example.com|443|/a%02b||",
+      "query": "|video.example.com|443|/|?a%02b|",
+      "fragment": "|video.example.com|443|/||#a%02b",
+      "user_info": "a%02b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0002b|/a%02b"
+    },
+    {
+      "ascii": 3,
+      "path": "|video.example.com|443|/a%03b||",
+      "query": "|video.example.com|443|/|?a%03b|",
+      "fragment": "|video.example.com|443|/||#a%03b",
+      "user_info": "a%03b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0003b|/a%03b"
+    },
+    {
+      "ascii": 4,
+      "path": "|video.example.com|443|/a%04b||",
+      "query": "|video.example.com|443|/|?a%04b|",
+      "fragment": "|video.example.com|443|/||#a%04b",
+      "user_info": "a%04b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0004b|/a%04b"
+    },
+    {
+      "ascii": 5,
+      "path": "|video.example.com|443|/a%05b||",
+      "query": "|video.example.com|443|/|?a%05b|",
+      "fragment": "|video.example.com|443|/||#a%05b",
+      "user_info": "a%05b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0005b|/a%05b"
+    },
+    {
+      "ascii": 6,
+      "path": "|video.example.com|443|/a%06b||",
+      "query": "|video.example.com|443|/|?a%06b|",
+      "fragment": "|video.example.com|443|/||#a%06b",
+      "user_info": "a%06b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0006b|/a%06b"
+    },
+    {
+      "ascii": 7,
+      "path": "|video.example.com|443|/a%07b||",
+      "query": "|video.example.com|443|/|?a%07b|",
+      "fragment": "|video.example.com|443|/||#a%07b",
+      "user_info": "a%07b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0007b|/a%07b"
+    },
+    {
+      "ascii": 8,
+      "path": "|video.example.com|443|/a%08b||",
+      "query": "|video.example.com|443|/|?a%08b|",
+      "fragment": "|video.example.com|443|/||#a%08b",
+      "user_info": "a%08b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\bb|/a%08b"
+    },
+    {
+      "ascii": 9,
+      "path": "|video.example.com|443|/a%09b||",
+      "query": "|video.example.com|443|/|?a%09b|",
+      "fragment": "|video.example.com|443|/||#a%09b",
+      "user_info": "a%09b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 10,
+      "path": "|video.example.com|443|/a%0Ab||",
+      "query": "|video.example.com|443|/|?a%0Ab|",
+      "fragment": "|video.example.com|443|/||#a%0Ab",
+      "user_info": "a%0Ab|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 11,
+      "path": "|video.example.com|443|/a%0Bb||",
+      "query": "|video.example.com|443|/|?a%0Bb|",
+      "fragment": "|video.example.com|443|/||#a%0Bb",
+      "user_info": "a%0Bb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 12,
+      "path": "|video.example.com|443|/a%0Cb||",
+      "query": "|video.example.com|443|/|?a%0Cb|",
+      "fragment": "|video.example.com|443|/||#a%0Cb",
+      "user_info": "a%0Cb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 13,
+      "path": "|video.example.com|443|/a%0Db||",
+      "query": "|video.example.com|443|/|?a%0Db|",
+      "fragment": "|video.example.com|443|/||#a%0Db",
+      "user_info": "a%0Db|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 14,
+      "path": "|video.example.com|443|/a%0Eb||",
+      "query": "|video.example.com|443|/|?a%0Eb|",
+      "fragment": "|video.example.com|443|/||#a%0Eb",
+      "user_info": "a%0Eb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u000Eb|/a%0Eb"
+    },
+    {
+      "ascii": 15,
+      "path": "|video.example.com|443|/a%0Fb||",
+      "query": "|video.example.com|443|/|?a%0Fb|",
+      "fragment": "|video.example.com|443|/||#a%0Fb",
+      "user_info": "a%0Fb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u000Fb|/a%0Fb"
+    },
+    {
+      "ascii": 16,
+      "path": "|video.example.com|443|/a%10b||",
+      "query": "|video.example.com|443|/|?a%10b|",
+      "fragment": "|video.example.com|443|/||#a%10b",
+      "user_info": "a%10b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0010b|/a%10b"
+    },
+    {
+      "ascii": 17,
+      "path": "|video.example.com|443|/a%11b||",
+      "query": "|video.example.com|443|/|?a%11b|",
+      "fragment": "|video.example.com|443|/||#a%11b",
+      "user_info": "a%11b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0011b|/a%11b"
+    },
+    {
+      "ascii": 18,
+      "path": "|video.example.com|443|/a%12b||",
+      "query": "|video.example.com|443|/|?a%12b|",
+      "fragment": "|video.example.com|443|/||#a%12b",
+      "user_info": "a%12b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0012b|/a%12b"
+    },
+    {
+      "ascii": 19,
+      "path": "|video.example.com|443|/a%13b||",
+      "query": "|video.example.com|443|/|?a%13b|",
+      "fragment": "|video.example.com|443|/||#a%13b",
+      "user_info": "a%13b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0013b|/a%13b"
+    },
+    {
+      "ascii": 20,
+      "path": "|video.example.com|443|/a%14b||",
+      "query": "|video.example.com|443|/|?a%14b|",
+      "fragment": "|video.example.com|443|/||#a%14b",
+      "user_info": "a%14b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0014b|/a%14b"
+    },
+    {
+      "ascii": 21,
+      "path": "|video.example.com|443|/a%15b||",
+      "query": "|video.example.com|443|/|?a%15b|",
+      "fragment": "|video.example.com|443|/||#a%15b",
+      "user_info": "a%15b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0015b|/a%15b"
+    },
+    {
+      "ascii": 22,
+      "path": "|video.example.com|443|/a%16b||",
+      "query": "|video.example.com|443|/|?a%16b|",
+      "fragment": "|video.example.com|443|/||#a%16b",
+      "user_info": "a%16b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0016b|/a%16b"
+    },
+    {
+      "ascii": 23,
+      "path": "|video.example.com|443|/a%17b||",
+      "query": "|video.example.com|443|/|?a%17b|",
+      "fragment": "|video.example.com|443|/||#a%17b",
+      "user_info": "a%17b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0017b|/a%17b"
+    },
+    {
+      "ascii": 24,
+      "path": "|video.example.com|443|/a%18b||",
+      "query": "|video.example.com|443|/|?a%18b|",
+      "fragment": "|video.example.com|443|/||#a%18b",
+      "user_info": "a%18b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0018b|/a%18b"
+    },
+    {
+      "ascii": 25,
+      "path": "|video.example.com|443|/a%19b||",
+      "query": "|video.example.com|443|/|?a%19b|",
+      "fragment": "|video.example.com|443|/||#a%19b",
+      "user_info": "a%19b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u0019b|/a%19b"
+    },
+    {
+      "ascii": 26,
+      "path": "|video.example.com|443|/a%1Ab||",
+      "query": "|video.example.com|443|/|?a%1Ab|",
+      "fragment": "|video.example.com|443|/||#a%1Ab",
+      "user_info": "a%1Ab|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u001Ab|/a%1Ab"
+    },
+    {
+      "ascii": 27,
+      "path": "|video.example.com|443|/a%1Bb||",
+      "query": "|video.example.com|443|/|?a%1Bb|",
+      "fragment": "|video.example.com|443|/||#a%1Bb",
+      "user_info": "a%1Bb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u001Bb|/a%1Bb"
+    },
+    {
+      "ascii": 28,
+      "path": "|video.example.com|443|/a%1Cb||",
+      "query": "|video.example.com|443|/|?a%1Cb|",
+      "fragment": "|video.example.com|443|/||#a%1Cb",
+      "user_info": "a%1Cb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u001Cb|/a%1Cb"
+    },
+    {
+      "ascii": 29,
+      "path": "|video.example.com|443|/a%1Db||",
+      "query": "|video.example.com|443|/|?a%1Db|",
+      "fragment": "|video.example.com|443|/||#a%1Db",
+      "user_info": "a%1Db|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u001Db|/a%1Db"
+    },
+    {
+      "ascii": 30,
+      "path": "|video.example.com|443|/a%1Eb||",
+      "query": "|video.example.com|443|/|?a%1Eb|",
+      "fragment": "|video.example.com|443|/||#a%1Eb",
+      "user_info": "a%1Eb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u001Eb|/a%1Eb"
+    },
+    {
+      "ascii": 31,
+      "path": "|video.example.com|443|/a%1Fb||",
+      "query": "|video.example.com|443|/|?a%1Fb|",
+      "fragment": "|video.example.com|443|/||#a%1Fb",
+      "user_info": "a%1Fb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u001Fb|/a%1Fb"
+    },
+    {
+      "ascii": 32,
+      "path": "|video.example.com|443|/a%20b||",
+      "query": "|video.example.com|443|/|?a%20b|",
+      "fragment": "|video.example.com|443|/||#a%20b",
+      "user_info": "a%20b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 33,
+      "path": "|video.example.com|443|/a!b||",
+      "query": "|video.example.com|443|/|?a!b|",
+      "fragment": "|video.example.com|443|/||#a!b",
+      "user_info": "a!b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a!b|/a!b"
+    },
+    {
+      "ascii": 34,
+      "path": "|video.example.com|443|/a%22b||",
+      "query": "|video.example.com|443|/|?a%22b|",
+      "fragment": "|video.example.com|443|/||#a%22b",
+      "user_info": "a%22b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 35,
+      "host": "|a|443|/||#b.example/",
+      "path": "|video.example.com|443|/a||#b",
+      "query": "|video.example.com|443|/|?a|#b",
+      "fragment": "|video.example.com|443|/||#a#b",
+      "user_info": "|a|443|/||#b@video.example.com/",
+      "description": "Jitsi|https://meet.jit.si/a#b|/a"
+    },
+    {
+      "ascii": 36,
+      "path": "|video.example.com|443|/a$b||",
+      "query": "|video.example.com|443|/|?a$b|",
+      "fragment": "|video.example.com|443|/||#a$b",
+      "user_info": "a$b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a$b|/a$b"
+    },
+    {
+      "ascii": 37,
+      "path": "|video.example.com|443|/a%25b||",
+      "query": "|video.example.com|443|/|?a%25b|",
+      "fragment": "|video.example.com|443|/||#a%25b",
+      "user_info": "a%25b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a%b|/a%25b"
+    },
+    {
+      "ascii": 38,
+      "path": "|video.example.com|443|/a&b||",
+      "query": "|video.example.com|443|/|?a&b|",
+      "fragment": "|video.example.com|443|/||#a&b",
+      "user_info": "a&b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a&b|/a&b"
+    },
+    {
+      "ascii": 39,
+      "path": "|video.example.com|443|/a'b||",
+      "query": "|video.example.com|443|/|?a'b|",
+      "fragment": "|video.example.com|443|/||#a'b",
+      "user_info": "a'b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 40,
+      "path": "|video.example.com|443|/a(b||",
+      "query": "|video.example.com|443|/|?a(b|",
+      "fragment": "|video.example.com|443|/||#a(b",
+      "user_info": "a(b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a(b|/a(b"
+    },
+    {
+      "ascii": 41,
+      "path": "|video.example.com|443|/a)b||",
+      "query": "|video.example.com|443|/|?a)b|",
+      "fragment": "|video.example.com|443|/||#a)b",
+      "user_info": "a)b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a)b|/a)b"
+    },
+    {
+      "ascii": 42,
+      "path": "|video.example.com|443|/a*b||",
+      "query": "|video.example.com|443|/|?a*b|",
+      "fragment": "|video.example.com|443|/||#a*b",
+      "user_info": "a*b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a*b|/a*b"
+    },
+    {
+      "ascii": 43,
+      "path": "|video.example.com|443|/a+b||",
+      "query": "|video.example.com|443|/|?a+b|",
+      "fragment": "|video.example.com|443|/||#a+b",
+      "user_info": "a+b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a+b|/a+b"
+    },
+    {
+      "ascii": 44,
+      "path": "|video.example.com|443|/a,b||",
+      "query": "|video.example.com|443|/|?a,b|",
+      "fragment": "|video.example.com|443|/||#a,b",
+      "user_info": "a,b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a,b|/a,b"
+    },
+    {
+      "ascii": 45,
+      "host": "|a-b.example|443|/||",
+      "path": "|video.example.com|443|/a-b||",
+      "query": "|video.example.com|443|/|?a-b|",
+      "fragment": "|video.example.com|443|/||#a-b",
+      "user_info": "a-b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a-b|/a-b"
+    },
+    {
+      "ascii": 46,
+      "host": "|a.b.example|443|/||",
+      "path": "|video.example.com|443|/a.b||",
+      "query": "|video.example.com|443|/|?a.b|",
+      "fragment": "|video.example.com|443|/||#a.b",
+      "user_info": "a.b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a.b|/a.b"
+    },
+    {
+      "ascii": 47,
+      "host": "|a|443|/b.example/||",
+      "path": "|video.example.com|443|/a/b||",
+      "query": "|video.example.com|443|/|?a/b|",
+      "fragment": "|video.example.com|443|/||#a/b",
+      "user_info": "|a|443|/b@video.example.com/||",
+      "description": "Jitsi|https://meet.jit.si/a/b|/a/b"
+    },
+    {
+      "ascii": 48,
+      "host": "|a0b.example|443|/||",
+      "path": "|video.example.com|443|/a0b||",
+      "query": "|video.example.com|443|/|?a0b|",
+      "fragment": "|video.example.com|443|/||#a0b",
+      "user_info": "a0b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a0b|/a0b"
+    },
+    {
+      "ascii": 49,
+      "host": "|a1b.example|443|/||",
+      "path": "|video.example.com|443|/a1b||",
+      "query": "|video.example.com|443|/|?a1b|",
+      "fragment": "|video.example.com|443|/||#a1b",
+      "user_info": "a1b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a1b|/a1b"
+    },
+    {
+      "ascii": 50,
+      "host": "|a2b.example|443|/||",
+      "path": "|video.example.com|443|/a2b||",
+      "query": "|video.example.com|443|/|?a2b|",
+      "fragment": "|video.example.com|443|/||#a2b",
+      "user_info": "a2b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a2b|/a2b"
+    },
+    {
+      "ascii": 51,
+      "host": "|a3b.example|443|/||",
+      "path": "|video.example.com|443|/a3b||",
+      "query": "|video.example.com|443|/|?a3b|",
+      "fragment": "|video.example.com|443|/||#a3b",
+      "user_info": "a3b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a3b|/a3b"
+    },
+    {
+      "ascii": 52,
+      "host": "|a4b.example|443|/||",
+      "path": "|video.example.com|443|/a4b||",
+      "query": "|video.example.com|443|/|?a4b|",
+      "fragment": "|video.example.com|443|/||#a4b",
+      "user_info": "a4b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a4b|/a4b"
+    },
+    {
+      "ascii": 53,
+      "host": "|a5b.example|443|/||",
+      "path": "|video.example.com|443|/a5b||",
+      "query": "|video.example.com|443|/|?a5b|",
+      "fragment": "|video.example.com|443|/||#a5b",
+      "user_info": "a5b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a5b|/a5b"
+    },
+    {
+      "ascii": 54,
+      "host": "|a6b.example|443|/||",
+      "path": "|video.example.com|443|/a6b||",
+      "query": "|video.example.com|443|/|?a6b|",
+      "fragment": "|video.example.com|443|/||#a6b",
+      "user_info": "a6b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a6b|/a6b"
+    },
+    {
+      "ascii": 55,
+      "host": "|a7b.example|443|/||",
+      "path": "|video.example.com|443|/a7b||",
+      "query": "|video.example.com|443|/|?a7b|",
+      "fragment": "|video.example.com|443|/||#a7b",
+      "user_info": "a7b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a7b|/a7b"
+    },
+    {
+      "ascii": 56,
+      "host": "|a8b.example|443|/||",
+      "path": "|video.example.com|443|/a8b||",
+      "query": "|video.example.com|443|/|?a8b|",
+      "fragment": "|video.example.com|443|/||#a8b",
+      "user_info": "a8b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a8b|/a8b"
+    },
+    {
+      "ascii": 57,
+      "host": "|a9b.example|443|/||",
+      "path": "|video.example.com|443|/a9b||",
+      "query": "|video.example.com|443|/|?a9b|",
+      "fragment": "|video.example.com|443|/||#a9b",
+      "user_info": "a9b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a9b|/a9b"
+    },
+    {
+      "ascii": 58,
+      "path": "|video.example.com|443|/a:b||",
+      "query": "|video.example.com|443|/|?a:b|",
+      "fragment": "|video.example.com|443|/||#a:b",
+      "user_info": "a:b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a:b|/a:b"
+    },
+    {
+      "ascii": 59,
+      "path": "|video.example.com|443|/a;b||",
+      "query": "|video.example.com|443|/|?a;b|",
+      "fragment": "|video.example.com|443|/||#a;b",
+      "user_info": "a;b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a;b|/a;b"
+    },
+    {
+      "ascii": 60,
+      "path": "|video.example.com|443|/a%3Cb||",
+      "query": "|video.example.com|443|/|?a%3Cb|",
+      "fragment": "|video.example.com|443|/||#a%3Cb",
+      "user_info": "a%3Cb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 61,
+      "path": "|video.example.com|443|/a=b||",
+      "query": "|video.example.com|443|/|?a=b|",
+      "fragment": "|video.example.com|443|/||#a=b",
+      "user_info": "a=b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a=b|/a=b"
+    },
+    {
+      "ascii": 62,
+      "path": "|video.example.com|443|/a%3Eb||",
+      "query": "|video.example.com|443|/|?a%3Eb|",
+      "fragment": "|video.example.com|443|/||#a%3Eb",
+      "user_info": "a%3Eb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "ascii": 63,
+      "host": "|a|443|/|?b.example/|",
+      "path": "|video.example.com|443|/a|?b|",
+      "query": "|video.example.com|443|/|?a?b|",
+      "fragment": "|video.example.com|443|/||#a?b",
+      "user_info": "|a|443|/|?b@video.example.com/|",
+      "description": "Jitsi|https://meet.jit.si/a?b|/a"
+    },
+    {
+      "ascii": 64,
+      "host": "a|b.example|443|/||",
+      "path": "|video.example.com|443|/a@b||",
+      "query": "|video.example.com|443|/|?a@b|",
+      "fragment": "|video.example.com|443|/||#a@b",
+      "description": "Jitsi|https://meet.jit.si/a@b|/a@b"
+    },
+    {
+      "ascii": 65,
+      "host": "|aab.example|443|/||",
+      "path": "|video.example.com|443|/aAb||",
+      "query": "|video.example.com|443|/|?aAb|",
+      "fragment": "|video.example.com|443|/||#aAb",
+      "user_info": "aAb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "ascii": 66,
+      "host": "|abb.example|443|/||",
+      "path": "|video.example.com|443|/aBb||",
+      "query": "|video.example.com|443|/|?aBb|",
+      "fragment": "|video.example.com|443|/||#aBb",
+      "user_info": "aBb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aBb|/aBb"
+    },
+    {
+      "ascii": 67,
+      "host": "|acb.example|443|/||",
+      "path": "|video.example.com|443|/aCb||",
+      "query": "|video.example.com|443|/|?aCb|",
+      "fragment": "|video.example.com|443|/||#aCb",
+      "user_info": "aCb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aCb|/aCb"
+    },
+    {
+      "ascii": 68,
+      "host": "|adb.example|443|/||",
+      "path": "|video.example.com|443|/aDb||",
+      "query": "|video.example.com|443|/|?aDb|",
+      "fragment": "|video.example.com|443|/||#aDb",
+      "user_info": "aDb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aDb|/aDb"
+    },
+    {
+      "ascii": 69,
+      "host": "|aeb.example|443|/||",
+      "path": "|video.example.com|443|/aEb||",
+      "query": "|video.example.com|443|/|?aEb|",
+      "fragment": "|video.example.com|443|/||#aEb",
+      "user_info": "aEb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aEb|/aEb"
+    },
+    {
+      "ascii": 70,
+      "host": "|afb.example|443|/||",
+      "path": "|video.example.com|443|/aFb||",
+      "query": "|video.example.com|443|/|?aFb|",
+      "fragment": "|video.example.com|443|/||#aFb",
+      "user_info": "aFb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aFb|/aFb"
+    },
+    {
+      "ascii": 71,
+      "host": "|agb.example|443|/||",
+      "path": "|video.example.com|443|/aGb||",
+      "query": "|video.example.com|443|/|?aGb|",
+      "fragment": "|video.example.com|443|/||#aGb",
+      "user_info": "aGb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aGb|/aGb"
+    },
+    {
+      "ascii": 72,
+      "host": "|ahb.example|443|/||",
+      "path": "|video.example.com|443|/aHb||",
+      "query": "|video.example.com|443|/|?aHb|",
+      "fragment": "|video.example.com|443|/||#aHb",
+      "user_info": "aHb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aHb|/aHb"
+    },
+    {
+      "ascii": 73,
+      "host": "|aib.example|443|/||",
+      "path": "|video.example.com|443|/aIb||",
+      "query": "|video.example.com|443|/|?aIb|",
+      "fragment": "|video.example.com|443|/||#aIb",
+      "user_info": "aIb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aIb|/aIb"
+    },
+    {
+      "ascii": 74,
+      "host": "|ajb.example|443|/||",
+      "path": "|video.example.com|443|/aJb||",
+      "query": "|video.example.com|443|/|?aJb|",
+      "fragment": "|video.example.com|443|/||#aJb",
+      "user_info": "aJb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aJb|/aJb"
+    },
+    {
+      "ascii": 75,
+      "host": "|akb.example|443|/||",
+      "path": "|video.example.com|443|/aKb||",
+      "query": "|video.example.com|443|/|?aKb|",
+      "fragment": "|video.example.com|443|/||#aKb",
+      "user_info": "aKb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aKb|/aKb"
+    },
+    {
+      "ascii": 76,
+      "host": "|alb.example|443|/||",
+      "path": "|video.example.com|443|/aLb||",
+      "query": "|video.example.com|443|/|?aLb|",
+      "fragment": "|video.example.com|443|/||#aLb",
+      "user_info": "aLb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aLb|/aLb"
+    },
+    {
+      "ascii": 77,
+      "host": "|amb.example|443|/||",
+      "path": "|video.example.com|443|/aMb||",
+      "query": "|video.example.com|443|/|?aMb|",
+      "fragment": "|video.example.com|443|/||#aMb",
+      "user_info": "aMb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aMb|/aMb"
+    },
+    {
+      "ascii": 78,
+      "host": "|anb.example|443|/||",
+      "path": "|video.example.com|443|/aNb||",
+      "query": "|video.example.com|443|/|?aNb|",
+      "fragment": "|video.example.com|443|/||#aNb",
+      "user_info": "aNb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aNb|/aNb"
+    },
+    {
+      "ascii": 79,
+      "host": "|aob.example|443|/||",
+      "path": "|video.example.com|443|/aOb||",
+      "query": "|video.example.com|443|/|?aOb|",
+      "fragment": "|video.example.com|443|/||#aOb",
+      "user_info": "aOb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aOb|/aOb"
+    },
+    {
+      "ascii": 80,
+      "host": "|apb.example|443|/||",
+      "path": "|video.example.com|443|/aPb||",
+      "query": "|video.example.com|443|/|?aPb|",
+      "fragment": "|video.example.com|443|/||#aPb",
+      "user_info": "aPb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aPb|/aPb"
+    },
+    {
+      "ascii": 81,
+      "host": "|aqb.example|443|/||",
+      "path": "|video.example.com|443|/aQb||",
+      "query": "|video.example.com|443|/|?aQb|",
+      "fragment": "|video.example.com|443|/||#aQb",
+      "user_info": "aQb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aQb|/aQb"
+    },
+    {
+      "ascii": 82,
+      "host": "|arb.example|443|/||",
+      "path": "|video.example.com|443|/aRb||",
+      "query": "|video.example.com|443|/|?aRb|",
+      "fragment": "|video.example.com|443|/||#aRb",
+      "user_info": "aRb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aRb|/aRb"
+    },
+    {
+      "ascii": 83,
+      "host": "|asb.example|443|/||",
+      "path": "|video.example.com|443|/aSb||",
+      "query": "|video.example.com|443|/|?aSb|",
+      "fragment": "|video.example.com|443|/||#aSb",
+      "user_info": "aSb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aSb|/aSb"
+    },
+    {
+      "ascii": 84,
+      "host": "|atb.example|443|/||",
+      "path": "|video.example.com|443|/aTb||",
+      "query": "|video.example.com|443|/|?aTb|",
+      "fragment": "|video.example.com|443|/||#aTb",
+      "user_info": "aTb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aTb|/aTb"
+    },
+    {
+      "ascii": 85,
+      "host": "|aub.example|443|/||",
+      "path": "|video.example.com|443|/aUb||",
+      "query": "|video.example.com|443|/|?aUb|",
+      "fragment": "|video.example.com|443|/||#aUb",
+      "user_info": "aUb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aUb|/aUb"
+    },
+    {
+      "ascii": 86,
+      "host": "|avb.example|443|/||",
+      "path": "|video.example.com|443|/aVb||",
+      "query": "|video.example.com|443|/|?aVb|",
+      "fragment": "|video.example.com|443|/||#aVb",
+      "user_info": "aVb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aVb|/aVb"
+    },
+    {
+      "ascii": 87,
+      "host": "|awb.example|443|/||",
+      "path": "|video.example.com|443|/aWb||",
+      "query": "|video.example.com|443|/|?aWb|",
+      "fragment": "|video.example.com|443|/||#aWb",
+      "user_info": "aWb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aWb|/aWb"
+    },
+    {
+      "ascii": 88,
+      "host": "|axb.example|443|/||",
+      "path": "|video.example.com|443|/aXb||",
+      "query": "|video.example.com|443|/|?aXb|",
+      "fragment": "|video.example.com|443|/||#aXb",
+      "user_info": "aXb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aXb|/aXb"
+    },
+    {
+      "ascii": 89,
+      "host": "|ayb.example|443|/||",
+      "path": "|video.example.com|443|/aYb||",
+      "query": "|video.example.com|443|/|?aYb|",
+      "fragment": "|video.example.com|443|/||#aYb",
+      "user_info": "aYb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aYb|/aYb"
+    },
+    {
+      "ascii": 90,
+      "host": "|azb.example|443|/||",
+      "path": "|video.example.com|443|/aZb||",
+      "query": "|video.example.com|443|/|?aZb|",
+      "fragment": "|video.example.com|443|/||#aZb",
+      "user_info": "aZb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aZb|/aZb"
+    },
+    {
+      "ascii": 91,
+      "path": "|video.example.com|443|/a[b||",
+      "query": "|video.example.com|443|/|?a[b|",
+      "fragment": "|video.example.com|443|/||#a[b",
+      "user_info": "a[b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a[b|/a[b"
+    },
+    {
+      "ascii": 92,
+      "path": "|video.example.com|443|/a/b||",
+      "query": "|video.example.com|443|/|?a%5Cb|",
+      "fragment": "|video.example.com|443|/||#a%5Cb",
+      "description": "Jitsi|https://meet.jit.si/a\\b|/a/b"
+    },
+    {
+      "ascii": 93,
+      "path": "|video.example.com|443|/a]b||",
+      "query": "|video.example.com|443|/|?a]b|",
+      "fragment": "|video.example.com|443|/||#a]b",
+      "user_info": "a]b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a]b|/a]b"
+    },
+    {
+      "ascii": 94,
+      "path": "|video.example.com|443|/a%5Eb||",
+      "query": "|video.example.com|443|/|?a%5Eb|",
+      "fragment": "|video.example.com|443|/||#a%5Eb",
+      "user_info": "a%5Eb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a^b|/a%5Eb"
+    },
+    {
+      "ascii": 95,
+      "host": "|a_b.example|443|/||",
+      "path": "|video.example.com|443|/a_b||",
+      "query": "|video.example.com|443|/|?a_b|",
+      "fragment": "|video.example.com|443|/||#a_b",
+      "user_info": "a_b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a_b|/a_b"
+    },
+    {
+      "ascii": 96,
+      "path": "|video.example.com|443|/a%60b||",
+      "query": "|video.example.com|443|/|?a%60b|",
+      "fragment": "|video.example.com|443|/||#a%60b",
+      "user_info": "a%60b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a`b|/a%60b"
+    },
+    {
+      "ascii": 97,
+      "host": "|aab.example|443|/||",
+      "path": "|video.example.com|443|/aab||",
+      "query": "|video.example.com|443|/|?aab|",
+      "fragment": "|video.example.com|443|/||#aab",
+      "user_info": "aab|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aab|/aab"
+    },
+    {
+      "ascii": 98,
+      "host": "|abb.example|443|/||",
+      "path": "|video.example.com|443|/abb||",
+      "query": "|video.example.com|443|/|?abb|",
+      "fragment": "|video.example.com|443|/||#abb",
+      "user_info": "abb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/abb|/abb"
+    },
+    {
+      "ascii": 99,
+      "host": "|acb.example|443|/||",
+      "path": "|video.example.com|443|/acb||",
+      "query": "|video.example.com|443|/|?acb|",
+      "fragment": "|video.example.com|443|/||#acb",
+      "user_info": "acb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/acb|/acb"
+    },
+    {
+      "ascii": 100,
+      "host": "|adb.example|443|/||",
+      "path": "|video.example.com|443|/adb||",
+      "query": "|video.example.com|443|/|?adb|",
+      "fragment": "|video.example.com|443|/||#adb",
+      "user_info": "adb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/adb|/adb"
+    },
+    {
+      "ascii": 101,
+      "host": "|aeb.example|443|/||",
+      "path": "|video.example.com|443|/aeb||",
+      "query": "|video.example.com|443|/|?aeb|",
+      "fragment": "|video.example.com|443|/||#aeb",
+      "user_info": "aeb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aeb|/aeb"
+    },
+    {
+      "ascii": 102,
+      "host": "|afb.example|443|/||",
+      "path": "|video.example.com|443|/afb||",
+      "query": "|video.example.com|443|/|?afb|",
+      "fragment": "|video.example.com|443|/||#afb",
+      "user_info": "afb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/afb|/afb"
+    },
+    {
+      "ascii": 103,
+      "host": "|agb.example|443|/||",
+      "path": "|video.example.com|443|/agb||",
+      "query": "|video.example.com|443|/|?agb|",
+      "fragment": "|video.example.com|443|/||#agb",
+      "user_info": "agb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/agb|/agb"
+    },
+    {
+      "ascii": 104,
+      "host": "|ahb.example|443|/||",
+      "path": "|video.example.com|443|/ahb||",
+      "query": "|video.example.com|443|/|?ahb|",
+      "fragment": "|video.example.com|443|/||#ahb",
+      "user_info": "ahb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/ahb|/ahb"
+    },
+    {
+      "ascii": 105,
+      "host": "|aib.example|443|/||",
+      "path": "|video.example.com|443|/aib||",
+      "query": "|video.example.com|443|/|?aib|",
+      "fragment": "|video.example.com|443|/||#aib",
+      "user_info": "aib|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aib|/aib"
+    },
+    {
+      "ascii": 106,
+      "host": "|ajb.example|443|/||",
+      "path": "|video.example.com|443|/ajb||",
+      "query": "|video.example.com|443|/|?ajb|",
+      "fragment": "|video.example.com|443|/||#ajb",
+      "user_info": "ajb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/ajb|/ajb"
+    },
+    {
+      "ascii": 107,
+      "host": "|akb.example|443|/||",
+      "path": "|video.example.com|443|/akb||",
+      "query": "|video.example.com|443|/|?akb|",
+      "fragment": "|video.example.com|443|/||#akb",
+      "user_info": "akb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/akb|/akb"
+    },
+    {
+      "ascii": 108,
+      "host": "|alb.example|443|/||",
+      "path": "|video.example.com|443|/alb||",
+      "query": "|video.example.com|443|/|?alb|",
+      "fragment": "|video.example.com|443|/||#alb",
+      "user_info": "alb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/alb|/alb"
+    },
+    {
+      "ascii": 109,
+      "host": "|amb.example|443|/||",
+      "path": "|video.example.com|443|/amb||",
+      "query": "|video.example.com|443|/|?amb|",
+      "fragment": "|video.example.com|443|/||#amb",
+      "user_info": "amb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/amb|/amb"
+    },
+    {
+      "ascii": 110,
+      "host": "|anb.example|443|/||",
+      "path": "|video.example.com|443|/anb||",
+      "query": "|video.example.com|443|/|?anb|",
+      "fragment": "|video.example.com|443|/||#anb",
+      "user_info": "anb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/anb|/anb"
+    },
+    {
+      "ascii": 111,
+      "host": "|aob.example|443|/||",
+      "path": "|video.example.com|443|/aob||",
+      "query": "|video.example.com|443|/|?aob|",
+      "fragment": "|video.example.com|443|/||#aob",
+      "user_info": "aob|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aob|/aob"
+    },
+    {
+      "ascii": 112,
+      "host": "|apb.example|443|/||",
+      "path": "|video.example.com|443|/apb||",
+      "query": "|video.example.com|443|/|?apb|",
+      "fragment": "|video.example.com|443|/||#apb",
+      "user_info": "apb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/apb|/apb"
+    },
+    {
+      "ascii": 113,
+      "host": "|aqb.example|443|/||",
+      "path": "|video.example.com|443|/aqb||",
+      "query": "|video.example.com|443|/|?aqb|",
+      "fragment": "|video.example.com|443|/||#aqb",
+      "user_info": "aqb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aqb|/aqb"
+    },
+    {
+      "ascii": 114,
+      "host": "|arb.example|443|/||",
+      "path": "|video.example.com|443|/arb||",
+      "query": "|video.example.com|443|/|?arb|",
+      "fragment": "|video.example.com|443|/||#arb",
+      "user_info": "arb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/arb|/arb"
+    },
+    {
+      "ascii": 115,
+      "host": "|asb.example|443|/||",
+      "path": "|video.example.com|443|/asb||",
+      "query": "|video.example.com|443|/|?asb|",
+      "fragment": "|video.example.com|443|/||#asb",
+      "user_info": "asb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/asb|/asb"
+    },
+    {
+      "ascii": 116,
+      "host": "|atb.example|443|/||",
+      "path": "|video.example.com|443|/atb||",
+      "query": "|video.example.com|443|/|?atb|",
+      "fragment": "|video.example.com|443|/||#atb",
+      "user_info": "atb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/atb|/atb"
+    },
+    {
+      "ascii": 117,
+      "host": "|aub.example|443|/||",
+      "path": "|video.example.com|443|/aub||",
+      "query": "|video.example.com|443|/|?aub|",
+      "fragment": "|video.example.com|443|/||#aub",
+      "user_info": "aub|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/aub|/aub"
+    },
+    {
+      "ascii": 118,
+      "host": "|avb.example|443|/||",
+      "path": "|video.example.com|443|/avb||",
+      "query": "|video.example.com|443|/|?avb|",
+      "fragment": "|video.example.com|443|/||#avb",
+      "user_info": "avb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/avb|/avb"
+    },
+    {
+      "ascii": 119,
+      "host": "|awb.example|443|/||",
+      "path": "|video.example.com|443|/awb||",
+      "query": "|video.example.com|443|/|?awb|",
+      "fragment": "|video.example.com|443|/||#awb",
+      "user_info": "awb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/awb|/awb"
+    },
+    {
+      "ascii": 120,
+      "host": "|axb.example|443|/||",
+      "path": "|video.example.com|443|/axb||",
+      "query": "|video.example.com|443|/|?axb|",
+      "fragment": "|video.example.com|443|/||#axb",
+      "user_info": "axb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/axb|/axb"
+    },
+    {
+      "ascii": 121,
+      "host": "|ayb.example|443|/||",
+      "path": "|video.example.com|443|/ayb||",
+      "query": "|video.example.com|443|/|?ayb|",
+      "fragment": "|video.example.com|443|/||#ayb",
+      "user_info": "ayb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/ayb|/ayb"
+    },
+    {
+      "ascii": 122,
+      "host": "|azb.example|443|/||",
+      "path": "|video.example.com|443|/azb||",
+      "query": "|video.example.com|443|/|?azb|",
+      "fragment": "|video.example.com|443|/||#azb",
+      "user_info": "azb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/azb|/azb"
+    },
+    {
+      "ascii": 123,
+      "path": "|video.example.com|443|/a%7Bb||",
+      "query": "|video.example.com|443|/|?a%7Bb|",
+      "fragment": "|video.example.com|443|/||#a%7Bb",
+      "user_info": "a%7Bb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a{b|/a%7Bb"
+    },
+    {
+      "ascii": 124,
+      "path": "|video.example.com|443|/a%7Cb||",
+      "query": "|video.example.com|443|/|?a%7Cb|",
+      "fragment": "|video.example.com|443|/||#a%7Cb",
+      "user_info": "a%7Cb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a|b|/a%7Cb"
+    },
+    {
+      "ascii": 125,
+      "path": "|video.example.com|443|/a%7Db||",
+      "query": "|video.example.com|443|/|?a%7Db|",
+      "fragment": "|video.example.com|443|/||#a%7Db",
+      "user_info": "a%7Db|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a}b|/a%7Db"
+    },
+    {
+      "ascii": 126,
+      "path": "|video.example.com|443|/a~b||",
+      "query": "|video.example.com|443|/|?a~b|",
+      "fragment": "|video.example.com|443|/||#a~b",
+      "user_info": "a~b|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a~b|/a~b"
+    },
+    {
+      "ascii": 127,
+      "path": "|video.example.com|443|/a%7Fb||",
+      "query": "|video.example.com|443|/|?a%7Fb|",
+      "fragment": "|video.example.com|443|/||#a%7Fb",
+      "user_info": "a%7Fb|video.example.com|443|/||",
+      "description": "Jitsi|https://meet.jit.si/a\u007Fb|/a%7Fb"
+    },
+    {
+      "escape": "%2D",
+      "path": "/a-b",
+      "query": "?a-b",
+      "fragment": "#a-b",
+      "user_info": "a-b"
+    },
+    {
+      "escape": "%2d",
+      "path": "/a-b",
+      "query": "?a-b",
+      "fragment": "#a-b",
+      "user_info": "a-b"
+    },
+    {
+      "escape": "%2E",
+      "path": "/a.b",
+      "query": "?a.b",
+      "fragment": "#a.b",
+      "user_info": "a.b"
+    },
+    {
+      "escape": "%2e",
+      "path": "/a.b",
+      "query": "?a.b",
+      "fragment": "#a.b",
+      "user_info": "a.b"
+    },
+    {
+      "escape": "%30",
+      "path": "/a0b",
+      "query": "?a0b",
+      "fragment": "#a0b",
+      "user_info": "a0b"
+    },
+    {
+      "escape": "%31",
+      "path": "/a1b",
+      "query": "?a1b",
+      "fragment": "#a1b",
+      "user_info": "a1b"
+    },
+    {
+      "escape": "%32",
+      "path": "/a2b",
+      "query": "?a2b",
+      "fragment": "#a2b",
+      "user_info": "a2b"
+    },
+    {
+      "escape": "%33",
+      "path": "/a3b",
+      "query": "?a3b",
+      "fragment": "#a3b",
+      "user_info": "a3b"
+    },
+    {
+      "escape": "%34",
+      "path": "/a4b",
+      "query": "?a4b",
+      "fragment": "#a4b",
+      "user_info": "a4b"
+    },
+    {
+      "escape": "%35",
+      "path": "/a5b",
+      "query": "?a5b",
+      "fragment": "#a5b",
+      "user_info": "a5b"
+    },
+    {
+      "escape": "%36",
+      "path": "/a6b",
+      "query": "?a6b",
+      "fragment": "#a6b",
+      "user_info": "a6b"
+    },
+    {
+      "escape": "%37",
+      "path": "/a7b",
+      "query": "?a7b",
+      "fragment": "#a7b",
+      "user_info": "a7b"
+    },
+    {
+      "escape": "%38",
+      "path": "/a8b",
+      "query": "?a8b",
+      "fragment": "#a8b",
+      "user_info": "a8b"
+    },
+    {
+      "escape": "%39",
+      "path": "/a9b",
+      "query": "?a9b",
+      "fragment": "#a9b",
+      "user_info": "a9b"
+    },
+    {
+      "escape": "%41",
+      "path": "/aAb",
+      "query": "?aAb",
+      "fragment": "#aAb",
+      "user_info": "aAb"
+    },
+    {
+      "escape": "%42",
+      "path": "/aBb",
+      "query": "?aBb",
+      "fragment": "#aBb",
+      "user_info": "aBb"
+    },
+    {
+      "escape": "%43",
+      "path": "/aCb",
+      "query": "?aCb",
+      "fragment": "#aCb",
+      "user_info": "aCb"
+    },
+    {
+      "escape": "%44",
+      "path": "/aDb",
+      "query": "?aDb",
+      "fragment": "#aDb",
+      "user_info": "aDb"
+    },
+    {
+      "escape": "%45",
+      "path": "/aEb",
+      "query": "?aEb",
+      "fragment": "#aEb",
+      "user_info": "aEb"
+    },
+    {
+      "escape": "%46",
+      "path": "/aFb",
+      "query": "?aFb",
+      "fragment": "#aFb",
+      "user_info": "aFb"
+    },
+    {
+      "escape": "%47",
+      "path": "/aGb",
+      "query": "?aGb",
+      "fragment": "#aGb",
+      "user_info": "aGb"
+    },
+    {
+      "escape": "%48",
+      "path": "/aHb",
+      "query": "?aHb",
+      "fragment": "#aHb",
+      "user_info": "aHb"
+    },
+    {
+      "escape": "%49",
+      "path": "/aIb",
+      "query": "?aIb",
+      "fragment": "#aIb",
+      "user_info": "aIb"
+    },
+    {
+      "escape": "%4A",
+      "path": "/aJb",
+      "query": "?aJb",
+      "fragment": "#aJb",
+      "user_info": "aJb"
+    },
+    {
+      "escape": "%4a",
+      "path": "/aJb",
+      "query": "?aJb",
+      "fragment": "#aJb",
+      "user_info": "aJb"
+    },
+    {
+      "escape": "%4B",
+      "path": "/aKb",
+      "query": "?aKb",
+      "fragment": "#aKb",
+      "user_info": "aKb"
+    },
+    {
+      "escape": "%4b",
+      "path": "/aKb",
+      "query": "?aKb",
+      "fragment": "#aKb",
+      "user_info": "aKb"
+    },
+    {
+      "escape": "%4C",
+      "path": "/aLb",
+      "query": "?aLb",
+      "fragment": "#aLb",
+      "user_info": "aLb"
+    },
+    {
+      "escape": "%4c",
+      "path": "/aLb",
+      "query": "?aLb",
+      "fragment": "#aLb",
+      "user_info": "aLb"
+    },
+    {
+      "escape": "%4D",
+      "path": "/aMb",
+      "query": "?aMb",
+      "fragment": "#aMb",
+      "user_info": "aMb"
+    },
+    {
+      "escape": "%4d",
+      "path": "/aMb",
+      "query": "?aMb",
+      "fragment": "#aMb",
+      "user_info": "aMb"
+    },
+    {
+      "escape": "%4E",
+      "path": "/aNb",
+      "query": "?aNb",
+      "fragment": "#aNb",
+      "user_info": "aNb"
+    },
+    {
+      "escape": "%4e",
+      "path": "/aNb",
+      "query": "?aNb",
+      "fragment": "#aNb",
+      "user_info": "aNb"
+    },
+    {
+      "escape": "%4F",
+      "path": "/aOb",
+      "query": "?aOb",
+      "fragment": "#aOb",
+      "user_info": "aOb"
+    },
+    {
+      "escape": "%4f",
+      "path": "/aOb",
+      "query": "?aOb",
+      "fragment": "#aOb",
+      "user_info": "aOb"
+    },
+    {
+      "escape": "%50",
+      "path": "/aPb",
+      "query": "?aPb",
+      "fragment": "#aPb",
+      "user_info": "aPb"
+    },
+    {
+      "escape": "%51",
+      "path": "/aQb",
+      "query": "?aQb",
+      "fragment": "#aQb",
+      "user_info": "aQb"
+    },
+    {
+      "escape": "%52",
+      "path": "/aRb",
+      "query": "?aRb",
+      "fragment": "#aRb",
+      "user_info": "aRb"
+    },
+    {
+      "escape": "%53",
+      "path": "/aSb",
+      "query": "?aSb",
+      "fragment": "#aSb",
+      "user_info": "aSb"
+    },
+    {
+      "escape": "%54",
+      "path": "/aTb",
+      "query": "?aTb",
+      "fragment": "#aTb",
+      "user_info": "aTb"
+    },
+    {
+      "escape": "%55",
+      "path": "/aUb",
+      "query": "?aUb",
+      "fragment": "#aUb",
+      "user_info": "aUb"
+    },
+    {
+      "escape": "%56",
+      "path": "/aVb",
+      "query": "?aVb",
+      "fragment": "#aVb",
+      "user_info": "aVb"
+    },
+    {
+      "escape": "%57",
+      "path": "/aWb",
+      "query": "?aWb",
+      "fragment": "#aWb",
+      "user_info": "aWb"
+    },
+    {
+      "escape": "%58",
+      "path": "/aXb",
+      "query": "?aXb",
+      "fragment": "#aXb",
+      "user_info": "aXb"
+    },
+    {
+      "escape": "%59",
+      "path": "/aYb",
+      "query": "?aYb",
+      "fragment": "#aYb",
+      "user_info": "aYb"
+    },
+    {
+      "escape": "%5A",
+      "path": "/aZb",
+      "query": "?aZb",
+      "fragment": "#aZb",
+      "user_info": "aZb"
+    },
+    {
+      "escape": "%5a",
+      "path": "/aZb",
+      "query": "?aZb",
+      "fragment": "#aZb",
+      "user_info": "aZb"
+    },
+    {
+      "escape": "%5F",
+      "path": "/a_b",
+      "query": "?a_b",
+      "fragment": "#a_b",
+      "user_info": "a_b"
+    },
+    {
+      "escape": "%5f",
+      "path": "/a_b",
+      "query": "?a_b",
+      "fragment": "#a_b",
+      "user_info": "a_b"
+    },
+    {
+      "escape": "%61",
+      "path": "/aab",
+      "query": "?aab",
+      "fragment": "#aab",
+      "user_info": "aab"
+    },
+    {
+      "escape": "%62",
+      "path": "/abb",
+      "query": "?abb",
+      "fragment": "#abb",
+      "user_info": "abb"
+    },
+    {
+      "escape": "%63",
+      "path": "/acb",
+      "query": "?acb",
+      "fragment": "#acb",
+      "user_info": "acb"
+    },
+    {
+      "escape": "%64",
+      "path": "/adb",
+      "query": "?adb",
+      "fragment": "#adb",
+      "user_info": "adb"
+    },
+    {
+      "escape": "%65",
+      "path": "/aeb",
+      "query": "?aeb",
+      "fragment": "#aeb",
+      "user_info": "aeb"
+    },
+    {
+      "escape": "%66",
+      "path": "/afb",
+      "query": "?afb",
+      "fragment": "#afb",
+      "user_info": "afb"
+    },
+    {
+      "escape": "%67",
+      "path": "/agb",
+      "query": "?agb",
+      "fragment": "#agb",
+      "user_info": "agb"
+    },
+    {
+      "escape": "%68",
+      "path": "/ahb",
+      "query": "?ahb",
+      "fragment": "#ahb",
+      "user_info": "ahb"
+    },
+    {
+      "escape": "%69",
+      "path": "/aib",
+      "query": "?aib",
+      "fragment": "#aib",
+      "user_info": "aib"
+    },
+    {
+      "escape": "%6A",
+      "path": "/ajb",
+      "query": "?ajb",
+      "fragment": "#ajb",
+      "user_info": "ajb"
+    },
+    {
+      "escape": "%6a",
+      "path": "/ajb",
+      "query": "?ajb",
+      "fragment": "#ajb",
+      "user_info": "ajb"
+    },
+    {
+      "escape": "%6B",
+      "path": "/akb",
+      "query": "?akb",
+      "fragment": "#akb",
+      "user_info": "akb"
+    },
+    {
+      "escape": "%6b",
+      "path": "/akb",
+      "query": "?akb",
+      "fragment": "#akb",
+      "user_info": "akb"
+    },
+    {
+      "escape": "%6C",
+      "path": "/alb",
+      "query": "?alb",
+      "fragment": "#alb",
+      "user_info": "alb"
+    },
+    {
+      "escape": "%6c",
+      "path": "/alb",
+      "query": "?alb",
+      "fragment": "#alb",
+      "user_info": "alb"
+    },
+    {
+      "escape": "%6D",
+      "path": "/amb",
+      "query": "?amb",
+      "fragment": "#amb",
+      "user_info": "amb"
+    },
+    {
+      "escape": "%6d",
+      "path": "/amb",
+      "query": "?amb",
+      "fragment": "#amb",
+      "user_info": "amb"
+    },
+    {
+      "escape": "%6E",
+      "path": "/anb",
+      "query": "?anb",
+      "fragment": "#anb",
+      "user_info": "anb"
+    },
+    {
+      "escape": "%6e",
+      "path": "/anb",
+      "query": "?anb",
+      "fragment": "#anb",
+      "user_info": "anb"
+    },
+    {
+      "escape": "%6F",
+      "path": "/aob",
+      "query": "?aob",
+      "fragment": "#aob",
+      "user_info": "aob"
+    },
+    {
+      "escape": "%6f",
+      "path": "/aob",
+      "query": "?aob",
+      "fragment": "#aob",
+      "user_info": "aob"
+    },
+    {
+      "escape": "%70",
+      "path": "/apb",
+      "query": "?apb",
+      "fragment": "#apb",
+      "user_info": "apb"
+    },
+    {
+      "escape": "%71",
+      "path": "/aqb",
+      "query": "?aqb",
+      "fragment": "#aqb",
+      "user_info": "aqb"
+    },
+    {
+      "escape": "%72",
+      "path": "/arb",
+      "query": "?arb",
+      "fragment": "#arb",
+      "user_info": "arb"
+    },
+    {
+      "escape": "%73",
+      "path": "/asb",
+      "query": "?asb",
+      "fragment": "#asb",
+      "user_info": "asb"
+    },
+    {
+      "escape": "%74",
+      "path": "/atb",
+      "query": "?atb",
+      "fragment": "#atb",
+      "user_info": "atb"
+    },
+    {
+      "escape": "%75",
+      "path": "/aub",
+      "query": "?aub",
+      "fragment": "#aub",
+      "user_info": "aub"
+    },
+    {
+      "escape": "%76",
+      "path": "/avb",
+      "query": "?avb",
+      "fragment": "#avb",
+      "user_info": "avb"
+    },
+    {
+      "escape": "%77",
+      "path": "/awb",
+      "query": "?awb",
+      "fragment": "#awb",
+      "user_info": "awb"
+    },
+    {
+      "escape": "%78",
+      "path": "/axb",
+      "query": "?axb",
+      "fragment": "#axb",
+      "user_info": "axb"
+    },
+    {
+      "escape": "%79",
+      "path": "/ayb",
+      "query": "?ayb",
+      "fragment": "#ayb",
+      "user_info": "ayb"
+    },
+    {
+      "escape": "%7A",
+      "path": "/azb",
+      "query": "?azb",
+      "fragment": "#azb",
+      "user_info": "azb"
+    },
+    {
+      "escape": "%7a",
+      "path": "/azb",
+      "query": "?azb",
+      "fragment": "#azb",
+      "user_info": "azb"
+    },
+    {
+      "escape": "%7E",
+      "path": "/a~b",
+      "query": "?a~b",
+      "fragment": "#a~b",
+      "user_info": "a~b"
+    },
+    {
+      "escape": "%7e",
+      "path": "/a~b",
+      "query": "?a~b",
+      "fragment": "#a~b",
+      "user_info": "a~b"
+    },
+    {
+      "sweep": "host",
+      "first": 128,
+      "last": 159,
+      "outcome": "rejected"
+    },
+    {
+      "sweep": "host",
+      "first": 8206,
+      "last": 8207,
+      "outcome": "ab.example"
+    },
+    {
+      "sweep": "host",
+      "first": 8234,
+      "last": 8238,
+      "outcome": "ab.example"
+    },
+    {
+      "sweep": "host",
+      "first": 8490,
+      "last": 8490,
+      "outcome": "akb.example"
+    },
+    {
+      "sweep": "host",
+      "first": 65534,
+      "last": 65534,
+      "outcome": "rejected"
+    },
+    {
+      "sweep": "description",
+      "first": 133,
+      "last": 133,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "description",
+      "first": 160,
+      "last": 160,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "description",
+      "first": 5760,
+      "last": 5760,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "description",
+      "first": 8192,
+      "last": 8202,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "description",
+      "first": 8232,
+      "last": 8233,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "description",
+      "first": 8239,
+      "last": 8239,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "description",
+      "first": 8287,
+      "last": 8287,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "description",
+      "first": 12288,
+      "last": 12288,
+      "outcome": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 128,
+      "last": 159,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 57344,
+      "last": 63743,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 64976,
+      "last": 65007,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 65520,
+      "last": 65535,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 131070,
+      "last": 131071,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 196606,
+      "last": 196607,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 262142,
+      "last": 262143,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 327678,
+      "last": 327679,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 393214,
+      "last": 393215,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 458750,
+      "last": 458751,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 524286,
+      "last": 524287,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 589822,
+      "last": 589823,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 655358,
+      "last": 655359,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 720894,
+      "last": 720895,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 786430,
+      "last": 786431,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 851966,
+      "last": 851967,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 917502,
+      "last": 921599,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped path",
+      "first": 983038,
+      "last": 1114111,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 128,
+      "last": 159,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 64976,
+      "last": 65007,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 65520,
+      "last": 65535,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 131070,
+      "last": 131071,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 196606,
+      "last": 196607,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 262142,
+      "last": 262143,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 327678,
+      "last": 327679,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 393214,
+      "last": 393215,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 458750,
+      "last": 458751,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 524286,
+      "last": 524287,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 589822,
+      "last": 589823,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 655358,
+      "last": 655359,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 720894,
+      "last": 720895,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 786430,
+      "last": 786431,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 851966,
+      "last": 851967,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 917502,
+      "last": 921599,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 983038,
+      "last": 983039,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 1048574,
+      "last": 1048575,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped query",
+      "first": 1114110,
+      "last": 1114111,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 128,
+      "last": 159,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 57344,
+      "last": 63743,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 64976,
+      "last": 65007,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 65520,
+      "last": 65535,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 131070,
+      "last": 131071,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 196606,
+      "last": 196607,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 262142,
+      "last": 262143,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 327678,
+      "last": 327679,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 393214,
+      "last": 393215,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 458750,
+      "last": 458751,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 524286,
+      "last": 524287,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 589822,
+      "last": 589823,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 655358,
+      "last": 655359,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 720894,
+      "last": 720895,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 786430,
+      "last": 786431,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 851966,
+      "last": 851967,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 917502,
+      "last": 921599,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped fragment",
+      "first": 983038,
+      "last": 1114111,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 128,
+      "last": 159,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 57344,
+      "last": 63743,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 64976,
+      "last": 65007,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 65520,
+      "last": 65535,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 131070,
+      "last": 131071,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 196606,
+      "last": 196607,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 262142,
+      "last": 262143,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 327678,
+      "last": 327679,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 393214,
+      "last": 393215,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 458750,
+      "last": 458751,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 524286,
+      "last": 524287,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 589822,
+      "last": 589823,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 655358,
+      "last": 655359,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 720894,
+      "last": 720895,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 786430,
+      "last": 786431,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 851966,
+      "last": 851967,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 917502,
+      "last": 921599,
+      "outcome": "typed"
+    },
+    {
+      "sweep": "escaped user info",
+      "first": 983038,
+      "last": 1114111,
+      "outcome": "typed"
+    },
+    {
+      "text": "&AElig;",
+      "description": "Jitsi|https://meet.jit.si/aÆb|/a%C3%86b"
+    },
+    {
+      "text": "&Aacute;",
+      "description": "Jitsi|https://meet.jit.si/aÁb|/a%C3%81b"
+    },
+    {
+      "text": "&Acirc;",
+      "description": "Jitsi|https://meet.jit.si/aÂb|/a%C3%82b"
+    },
+    {
+      "text": "&Agrave;",
+      "description": "Jitsi|https://meet.jit.si/aÀb|/a%C3%80b"
+    },
+    {
+      "text": "&Alpha;",
+      "description": "Jitsi|https://meet.jit.si/aΑb|/a%CE%91b"
+    },
+    {
+      "text": "&Aring;",
+      "description": "Jitsi|https://meet.jit.si/aÅb|/a%C3%85b"
+    },
+    {
+      "text": "&Atilde;",
+      "description": "Jitsi|https://meet.jit.si/aÃb|/a%C3%83b"
+    },
+    {
+      "text": "&Auml;",
+      "description": "Jitsi|https://meet.jit.si/aÄb|/a%C3%84b"
+    },
+    {
+      "text": "&Beta;",
+      "description": "Jitsi|https://meet.jit.si/aΒb|/a%CE%92b"
+    },
+    {
+      "text": "&Ccedil;",
+      "description": "Jitsi|https://meet.jit.si/aÇb|/a%C3%87b"
+    },
+    {
+      "text": "&Chi;",
+      "description": "Jitsi|https://meet.jit.si/aΧb|/a%CE%A7b"
+    },
+    {
+      "text": "&Dagger;",
+      "description": "Jitsi|https://meet.jit.si/a‡b|/a%E2%80%A1b"
+    },
+    {
+      "text": "&Delta;",
+      "description": "Jitsi|https://meet.jit.si/aΔb|/a%CE%94b"
+    },
+    {
+      "text": "&ETH;",
+      "description": "Jitsi|https://meet.jit.si/aÐb|/a%C3%90b"
+    },
+    {
+      "text": "&Eacute;",
+      "description": "Jitsi|https://meet.jit.si/aÉb|/a%C3%89b"
+    },
+    {
+      "text": "&Ecirc;",
+      "description": "Jitsi|https://meet.jit.si/aÊb|/a%C3%8Ab"
+    },
+    {
+      "text": "&Egrave;",
+      "description": "Jitsi|https://meet.jit.si/aÈb|/a%C3%88b"
+    },
+    {
+      "text": "&Epsilon;",
+      "description": "Jitsi|https://meet.jit.si/aΕb|/a%CE%95b"
+    },
+    {
+      "text": "&Eta;",
+      "description": "Jitsi|https://meet.jit.si/aΗb|/a%CE%97b"
+    },
+    {
+      "text": "&Euml;",
+      "description": "Jitsi|https://meet.jit.si/aËb|/a%C3%8Bb"
+    },
+    {
+      "text": "&Gamma;",
+      "description": "Jitsi|https://meet.jit.si/aΓb|/a%CE%93b"
+    },
+    {
+      "text": "&Iacute;",
+      "description": "Jitsi|https://meet.jit.si/aÍb|/a%C3%8Db"
+    },
+    {
+      "text": "&Icirc;",
+      "description": "Jitsi|https://meet.jit.si/aÎb|/a%C3%8Eb"
+    },
+    {
+      "text": "&Igrave;",
+      "description": "Jitsi|https://meet.jit.si/aÌb|/a%C3%8Cb"
+    },
+    {
+      "text": "&Iota;",
+      "description": "Jitsi|https://meet.jit.si/aΙb|/a%CE%99b"
+    },
+    {
+      "text": "&Iuml;",
+      "description": "Jitsi|https://meet.jit.si/aÏb|/a%C3%8Fb"
+    },
+    {
+      "text": "&Kappa;",
+      "description": "Jitsi|https://meet.jit.si/aΚb|/a%CE%9Ab"
+    },
+    {
+      "text": "&Lambda;",
+      "description": "Jitsi|https://meet.jit.si/aΛb|/a%CE%9Bb"
+    },
+    {
+      "text": "&Mu;",
+      "description": "Jitsi|https://meet.jit.si/aΜb|/a%CE%9Cb"
+    },
+    {
+      "text": "&Ntilde;",
+      "description": "Jitsi|https://meet.jit.si/aÑb|/a%C3%91b"
+    },
+    {
+      "text": "&Nu;",
+      "description": "Jitsi|https://meet.jit.si/aΝb|/a%CE%9Db"
+    },
+    {
+      "text": "&OElig;",
+      "description": "Jitsi|https://meet.jit.si/aŒb|/a%C5%92b"
+    },
+    {
+      "text": "&Oacute;",
+      "description": "Jitsi|https://meet.jit.si/aÓb|/a%C3%93b"
+    },
+    {
+      "text": "&Ocirc;",
+      "description": "Jitsi|https://meet.jit.si/aÔb|/a%C3%94b"
+    },
+    {
+      "text": "&Ograve;",
+      "description": "Jitsi|https://meet.jit.si/aÒb|/a%C3%92b"
+    },
+    {
+      "text": "&Omega;",
+      "description": "Jitsi|https://meet.jit.si/aΩb|/a%CE%A9b"
+    },
+    {
+      "text": "&Omicron;",
+      "description": "Jitsi|https://meet.jit.si/aΟb|/a%CE%9Fb"
+    },
+    {
+      "text": "&Oslash;",
+      "description": "Jitsi|https://meet.jit.si/aØb|/a%C3%98b"
+    },
+    {
+      "text": "&Otilde;",
+      "description": "Jitsi|https://meet.jit.si/aÕb|/a%C3%95b"
+    },
+    {
+      "text": "&Ouml;",
+      "description": "Jitsi|https://meet.jit.si/aÖb|/a%C3%96b"
+    },
+    {
+      "text": "&Phi;",
+      "description": "Jitsi|https://meet.jit.si/aΦb|/a%CE%A6b"
+    },
+    {
+      "text": "&Pi;",
+      "description": "Jitsi|https://meet.jit.si/aΠb|/a%CE%A0b"
+    },
+    {
+      "text": "&Prime;",
+      "description": "Jitsi|https://meet.jit.si/a″b|/a%E2%80%B3b"
+    },
+    {
+      "text": "&Psi;",
+      "description": "Jitsi|https://meet.jit.si/aΨb|/a%CE%A8b"
+    },
+    {
+      "text": "&Rho;",
+      "description": "Jitsi|https://meet.jit.si/aΡb|/a%CE%A1b"
+    },
+    {
+      "text": "&Scaron;",
+      "description": "Jitsi|https://meet.jit.si/aŠb|/a%C5%A0b"
+    },
+    {
+      "text": "&Sigma;",
+      "description": "Jitsi|https://meet.jit.si/aΣb|/a%CE%A3b"
+    },
+    {
+      "text": "&THORN;",
+      "description": "Jitsi|https://meet.jit.si/aÞb|/a%C3%9Eb"
+    },
+    {
+      "text": "&Tau;",
+      "description": "Jitsi|https://meet.jit.si/aΤb|/a%CE%A4b"
+    },
+    {
+      "text": "&Theta;",
+      "description": "Jitsi|https://meet.jit.si/aΘb|/a%CE%98b"
+    },
+    {
+      "text": "&Uacute;",
+      "description": "Jitsi|https://meet.jit.si/aÚb|/a%C3%9Ab"
+    },
+    {
+      "text": "&Ucirc;",
+      "description": "Jitsi|https://meet.jit.si/aÛb|/a%C3%9Bb"
+    },
+    {
+      "text": "&Ugrave;",
+      "description": "Jitsi|https://meet.jit.si/aÙb|/a%C3%99b"
+    },
+    {
+      "text": "&Upsilon;",
+      "description": "Jitsi|https://meet.jit.si/aΥb|/a%CE%A5b"
+    },
+    {
+      "text": "&Uuml;",
+      "description": "Jitsi|https://meet.jit.si/aÜb|/a%C3%9Cb"
+    },
+    {
+      "text": "&Xi;",
+      "description": "Jitsi|https://meet.jit.si/aΞb|/a%CE%9Eb"
+    },
+    {
+      "text": "&Yacute;",
+      "description": "Jitsi|https://meet.jit.si/aÝb|/a%C3%9Db"
+    },
+    {
+      "text": "&Yuml;",
+      "description": "Jitsi|https://meet.jit.si/aŸb|/a%C5%B8b"
+    },
+    {
+      "text": "&Zeta;",
+      "description": "Jitsi|https://meet.jit.si/aΖb|/a%CE%96b"
+    },
+    {
+      "text": "&aacute;",
+      "description": "Jitsi|https://meet.jit.si/aáb|/a%C3%A1b"
+    },
+    {
+      "text": "&acirc;",
+      "description": "Jitsi|https://meet.jit.si/aâb|/a%C3%A2b"
+    },
+    {
+      "text": "&acute;",
+      "description": "Jitsi|https://meet.jit.si/a´b|/a%C2%B4b"
+    },
+    {
+      "text": "&aelig;",
+      "description": "Jitsi|https://meet.jit.si/aæb|/a%C3%A6b"
+    },
+    {
+      "text": "&agrave;",
+      "description": "Jitsi|https://meet.jit.si/aàb|/a%C3%A0b"
+    },
+    {
+      "text": "&alefsym;",
+      "description": "Jitsi|https://meet.jit.si/aℵb|/a%E2%84%B5b"
+    },
+    {
+      "text": "&alpha;",
+      "description": "Jitsi|https://meet.jit.si/aαb|/a%CE%B1b"
+    },
+    {
+      "text": "&amp;",
+      "description": "Jitsi|https://meet.jit.si/a&b|/a&b"
+    },
+    {
+      "text": "&and;",
+      "description": "Jitsi|https://meet.jit.si/a∧b|/a%E2%88%A7b"
+    },
+    {
+      "text": "&ang;",
+      "description": "Jitsi|https://meet.jit.si/a∠b|/a%E2%88%A0b"
+    },
+    {
+      "text": "&apos;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&aring;",
+      "description": "Jitsi|https://meet.jit.si/aåb|/a%C3%A5b"
+    },
+    {
+      "text": "&asymp;",
+      "description": "Jitsi|https://meet.jit.si/a≈b|/a%E2%89%88b"
+    },
+    {
+      "text": "&atilde;",
+      "description": "Jitsi|https://meet.jit.si/aãb|/a%C3%A3b"
+    },
+    {
+      "text": "&auml;",
+      "description": "Jitsi|https://meet.jit.si/aäb|/a%C3%A4b"
+    },
+    {
+      "text": "&bdquo;",
+      "description": "Jitsi|https://meet.jit.si/a„b|/a%E2%80%9Eb"
+    },
+    {
+      "text": "&beta;",
+      "description": "Jitsi|https://meet.jit.si/aβb|/a%CE%B2b"
+    },
+    {
+      "text": "&brvbar;",
+      "description": "Jitsi|https://meet.jit.si/a¦b|/a%C2%A6b"
+    },
+    {
+      "text": "&bull;",
+      "description": "Jitsi|https://meet.jit.si/a•b|/a%E2%80%A2b"
+    },
+    {
+      "text": "&cap;",
+      "description": "Jitsi|https://meet.jit.si/a∩b|/a%E2%88%A9b"
+    },
+    {
+      "text": "&ccedil;",
+      "description": "Jitsi|https://meet.jit.si/açb|/a%C3%A7b"
+    },
+    {
+      "text": "&cedil;",
+      "description": "Jitsi|https://meet.jit.si/a¸b|/a%C2%B8b"
+    },
+    {
+      "text": "&cent;",
+      "description": "Jitsi|https://meet.jit.si/a¢b|/a%C2%A2b"
+    },
+    {
+      "text": "&chi;",
+      "description": "Jitsi|https://meet.jit.si/aχb|/a%CF%87b"
+    },
+    {
+      "text": "&circ;",
+      "description": "Jitsi|https://meet.jit.si/aˆb|/a%CB%86b"
+    },
+    {
+      "text": "&clubs;",
+      "description": "Jitsi|https://meet.jit.si/a♣b|/a%E2%99%A3b"
+    },
+    {
+      "text": "&cong;",
+      "description": "Jitsi|https://meet.jit.si/a≅b|/a%E2%89%85b"
+    },
+    {
+      "text": "&copy;",
+      "description": "Jitsi|https://meet.jit.si/a©b|/a%C2%A9b"
+    },
+    {
+      "text": "&crarr;",
+      "description": "Jitsi|https://meet.jit.si/a↵b|/a%E2%86%B5b"
+    },
+    {
+      "text": "&cup;",
+      "description": "Jitsi|https://meet.jit.si/a∪b|/a%E2%88%AAb"
+    },
+    {
+      "text": "&curren;",
+      "description": "Jitsi|https://meet.jit.si/a¤b|/a%C2%A4b"
+    },
+    {
+      "text": "&dArr;",
+      "description": "Jitsi|https://meet.jit.si/a⇓b|/a%E2%87%93b"
+    },
+    {
+      "text": "&dagger;",
+      "description": "Jitsi|https://meet.jit.si/a†b|/a%E2%80%A0b"
+    },
+    {
+      "text": "&darr;",
+      "description": "Jitsi|https://meet.jit.si/a↓b|/a%E2%86%93b"
+    },
+    {
+      "text": "&deg;",
+      "description": "Jitsi|https://meet.jit.si/a°b|/a%C2%B0b"
+    },
+    {
+      "text": "&delta;",
+      "description": "Jitsi|https://meet.jit.si/aδb|/a%CE%B4b"
+    },
+    {
+      "text": "&diams;",
+      "description": "Jitsi|https://meet.jit.si/a♦b|/a%E2%99%A6b"
+    },
+    {
+      "text": "&divide;",
+      "description": "Jitsi|https://meet.jit.si/a÷b|/a%C3%B7b"
+    },
+    {
+      "text": "&eacute;",
+      "description": "Jitsi|https://meet.jit.si/aéb|/a%C3%A9b"
+    },
+    {
+      "text": "&ecirc;",
+      "description": "Jitsi|https://meet.jit.si/aêb|/a%C3%AAb"
+    },
+    {
+      "text": "&egrave;",
+      "description": "Jitsi|https://meet.jit.si/aèb|/a%C3%A8b"
+    },
+    {
+      "text": "&empty;",
+      "description": "Jitsi|https://meet.jit.si/a∅b|/a%E2%88%85b"
+    },
+    {
+      "text": "&emsp;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&ensp;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&epsilon;",
+      "description": "Jitsi|https://meet.jit.si/aεb|/a%CE%B5b"
+    },
+    {
+      "text": "&equiv;",
+      "description": "Jitsi|https://meet.jit.si/a≡b|/a%E2%89%A1b"
+    },
+    {
+      "text": "&eta;",
+      "description": "Jitsi|https://meet.jit.si/aηb|/a%CE%B7b"
+    },
+    {
+      "text": "&eth;",
+      "description": "Jitsi|https://meet.jit.si/aðb|/a%C3%B0b"
+    },
+    {
+      "text": "&euml;",
+      "description": "Jitsi|https://meet.jit.si/aëb|/a%C3%ABb"
+    },
+    {
+      "text": "&euro;",
+      "description": "Jitsi|https://meet.jit.si/a€b|/a%E2%82%ACb"
+    },
+    {
+      "text": "&exist;",
+      "description": "Jitsi|https://meet.jit.si/a∃b|/a%E2%88%83b"
+    },
+    {
+      "text": "&fnof;",
+      "description": "Jitsi|https://meet.jit.si/aƒb|/a%C6%92b"
+    },
+    {
+      "text": "&forall;",
+      "description": "Jitsi|https://meet.jit.si/a∀b|/a%E2%88%80b"
+    },
+    {
+      "text": "&frac12;",
+      "description": "Jitsi|https://meet.jit.si/a½b|/a%C2%BDb"
+    },
+    {
+      "text": "&frac14;",
+      "description": "Jitsi|https://meet.jit.si/a¼b|/a%C2%BCb"
+    },
+    {
+      "text": "&frac34;",
+      "description": "Jitsi|https://meet.jit.si/a¾b|/a%C2%BEb"
+    },
+    {
+      "text": "&frasl;",
+      "description": "Jitsi|https://meet.jit.si/a⁄b|/a%E2%81%84b"
+    },
+    {
+      "text": "&gamma;",
+      "description": "Jitsi|https://meet.jit.si/aγb|/a%CE%B3b"
+    },
+    {
+      "text": "&ge;",
+      "description": "Jitsi|https://meet.jit.si/a≥b|/a%E2%89%A5b"
+    },
+    {
+      "text": "&gt;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&hArr;",
+      "description": "Jitsi|https://meet.jit.si/a⇔b|/a%E2%87%94b"
+    },
+    {
+      "text": "&harr;",
+      "description": "Jitsi|https://meet.jit.si/a↔b|/a%E2%86%94b"
+    },
+    {
+      "text": "&hearts;",
+      "description": "Jitsi|https://meet.jit.si/a♥b|/a%E2%99%A5b"
+    },
+    {
+      "text": "&hellip;",
+      "description": "Jitsi|https://meet.jit.si/a…b|/a%E2%80%A6b"
+    },
+    {
+      "text": "&iacute;",
+      "description": "Jitsi|https://meet.jit.si/aíb|/a%C3%ADb"
+    },
+    {
+      "text": "&icirc;",
+      "description": "Jitsi|https://meet.jit.si/aîb|/a%C3%AEb"
+    },
+    {
+      "text": "&iexcl;",
+      "description": "Jitsi|https://meet.jit.si/a¡b|/a%C2%A1b"
+    },
+    {
+      "text": "&igrave;",
+      "description": "Jitsi|https://meet.jit.si/aìb|/a%C3%ACb"
+    },
+    {
+      "text": "&image;",
+      "description": "Jitsi|https://meet.jit.si/aℑb|/a%E2%84%91b"
+    },
+    {
+      "text": "&infin;",
+      "description": "Jitsi|https://meet.jit.si/a∞b|/a%E2%88%9Eb"
+    },
+    {
+      "text": "&int;",
+      "description": "Jitsi|https://meet.jit.si/a∫b|/a%E2%88%ABb"
+    },
+    {
+      "text": "&iota;",
+      "description": "Jitsi|https://meet.jit.si/aιb|/a%CE%B9b"
+    },
+    {
+      "text": "&iquest;",
+      "description": "Jitsi|https://meet.jit.si/a¿b|/a%C2%BFb"
+    },
+    {
+      "text": "&isin;",
+      "description": "Jitsi|https://meet.jit.si/a∈b|/a%E2%88%88b"
+    },
+    {
+      "text": "&iuml;",
+      "description": "Jitsi|https://meet.jit.si/aïb|/a%C3%AFb"
+    },
+    {
+      "text": "&kappa;",
+      "description": "Jitsi|https://meet.jit.si/aκb|/a%CE%BAb"
+    },
+    {
+      "text": "&lArr;",
+      "description": "Jitsi|https://meet.jit.si/a⇐b|/a%E2%87%90b"
+    },
+    {
+      "text": "&lambda;",
+      "description": "Jitsi|https://meet.jit.si/aλb|/a%CE%BBb"
+    },
+    {
+      "text": "&lang;",
+      "description": "Jitsi|https://meet.jit.si/a〈b|/a%E2%8C%A9b"
+    },
+    {
+      "text": "&laquo;",
+      "description": "Jitsi|https://meet.jit.si/a«b|/a%C2%ABb"
+    },
+    {
+      "text": "&larr;",
+      "description": "Jitsi|https://meet.jit.si/a←b|/a%E2%86%90b"
+    },
+    {
+      "text": "&lceil;",
+      "description": "Jitsi|https://meet.jit.si/a⌈b|/a%E2%8C%88b"
+    },
+    {
+      "text": "&ldquo;",
+      "description": "Jitsi|https://meet.jit.si/a“b|/a%E2%80%9Cb"
+    },
+    {
+      "text": "&le;",
+      "description": "Jitsi|https://meet.jit.si/a≤b|/a%E2%89%A4b"
+    },
+    {
+      "text": "&lfloor;",
+      "description": "Jitsi|https://meet.jit.si/a⌊b|/a%E2%8C%8Ab"
+    },
+    {
+      "text": "&lowast;",
+      "description": "Jitsi|https://meet.jit.si/a∗b|/a%E2%88%97b"
+    },
+    {
+      "text": "&loz;",
+      "description": "Jitsi|https://meet.jit.si/a◊b|/a%E2%97%8Ab"
+    },
+    {
+      "text": "&lrm;",
+      "description": "Jitsi|https://meet.jit.si/a‎b|/a%E2%80%8Eb"
+    },
+    {
+      "text": "&lsaquo;",
+      "description": "Jitsi|https://meet.jit.si/a‹b|/a%E2%80%B9b"
+    },
+    {
+      "text": "&lsquo;",
+      "description": "Jitsi|https://meet.jit.si/a‘b|/a%E2%80%98b"
+    },
+    {
+      "text": "&lt;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&macr;",
+      "description": "Jitsi|https://meet.jit.si/a¯b|/a%C2%AFb"
+    },
+    {
+      "text": "&mdash;",
+      "description": "Jitsi|https://meet.jit.si/a—b|/a%E2%80%94b"
+    },
+    {
+      "text": "&micro;",
+      "description": "Jitsi|https://meet.jit.si/aµb|/a%C2%B5b"
+    },
+    {
+      "text": "&middot;",
+      "description": "Jitsi|https://meet.jit.si/a·b|/a%C2%B7b"
+    },
+    {
+      "text": "&minus;",
+      "description": "Jitsi|https://meet.jit.si/a−b|/a%E2%88%92b"
+    },
+    {
+      "text": "&mu;",
+      "description": "Jitsi|https://meet.jit.si/aμb|/a%CE%BCb"
+    },
+    {
+      "text": "&nabla;",
+      "description": "Jitsi|https://meet.jit.si/a∇b|/a%E2%88%87b"
+    },
+    {
+      "text": "&nbsp;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&ndash;",
+      "description": "Jitsi|https://meet.jit.si/a–b|/a%E2%80%93b"
+    },
+    {
+      "text": "&ne;",
+      "description": "Jitsi|https://meet.jit.si/a≠b|/a%E2%89%A0b"
+    },
+    {
+      "text": "&ni;",
+      "description": "Jitsi|https://meet.jit.si/a∋b|/a%E2%88%8Bb"
+    },
+    {
+      "text": "&not;",
+      "description": "Jitsi|https://meet.jit.si/a¬b|/a%C2%ACb"
+    },
+    {
+      "text": "&notin;",
+      "description": "Jitsi|https://meet.jit.si/a∉b|/a%E2%88%89b"
+    },
+    {
+      "text": "&nsub;",
+      "description": "Jitsi|https://meet.jit.si/a⊄b|/a%E2%8A%84b"
+    },
+    {
+      "text": "&ntilde;",
+      "description": "Jitsi|https://meet.jit.si/añb|/a%C3%B1b"
+    },
+    {
+      "text": "&nu;",
+      "description": "Jitsi|https://meet.jit.si/aνb|/a%CE%BDb"
+    },
+    {
+      "text": "&oacute;",
+      "description": "Jitsi|https://meet.jit.si/aób|/a%C3%B3b"
+    },
+    {
+      "text": "&ocirc;",
+      "description": "Jitsi|https://meet.jit.si/aôb|/a%C3%B4b"
+    },
+    {
+      "text": "&oelig;",
+      "description": "Jitsi|https://meet.jit.si/aœb|/a%C5%93b"
+    },
+    {
+      "text": "&ograve;",
+      "description": "Jitsi|https://meet.jit.si/aòb|/a%C3%B2b"
+    },
+    {
+      "text": "&oline;",
+      "description": "Jitsi|https://meet.jit.si/a‾b|/a%E2%80%BEb"
+    },
+    {
+      "text": "&omega;",
+      "description": "Jitsi|https://meet.jit.si/aωb|/a%CF%89b"
+    },
+    {
+      "text": "&omicron;",
+      "description": "Jitsi|https://meet.jit.si/aοb|/a%CE%BFb"
+    },
+    {
+      "text": "&oplus;",
+      "description": "Jitsi|https://meet.jit.si/a⊕b|/a%E2%8A%95b"
+    },
+    {
+      "text": "&or;",
+      "description": "Jitsi|https://meet.jit.si/a∨b|/a%E2%88%A8b"
+    },
+    {
+      "text": "&ordf;",
+      "description": "Jitsi|https://meet.jit.si/aªb|/a%C2%AAb"
+    },
+    {
+      "text": "&ordm;",
+      "description": "Jitsi|https://meet.jit.si/aºb|/a%C2%BAb"
+    },
+    {
+      "text": "&oslash;",
+      "description": "Jitsi|https://meet.jit.si/aøb|/a%C3%B8b"
+    },
+    {
+      "text": "&otilde;",
+      "description": "Jitsi|https://meet.jit.si/aõb|/a%C3%B5b"
+    },
+    {
+      "text": "&otimes;",
+      "description": "Jitsi|https://meet.jit.si/a⊗b|/a%E2%8A%97b"
+    },
+    {
+      "text": "&ouml;",
+      "description": "Jitsi|https://meet.jit.si/aöb|/a%C3%B6b"
+    },
+    {
+      "text": "&para;",
+      "description": "Jitsi|https://meet.jit.si/a¶b|/a%C2%B6b"
+    },
+    {
+      "text": "&part;",
+      "description": "Jitsi|https://meet.jit.si/a∂b|/a%E2%88%82b"
+    },
+    {
+      "text": "&permil;",
+      "description": "Jitsi|https://meet.jit.si/a‰b|/a%E2%80%B0b"
+    },
+    {
+      "text": "&perp;",
+      "description": "Jitsi|https://meet.jit.si/a⊥b|/a%E2%8A%A5b"
+    },
+    {
+      "text": "&phi;",
+      "description": "Jitsi|https://meet.jit.si/aφb|/a%CF%86b"
+    },
+    {
+      "text": "&pi;",
+      "description": "Jitsi|https://meet.jit.si/aπb|/a%CF%80b"
+    },
+    {
+      "text": "&piv;",
+      "description": "Jitsi|https://meet.jit.si/aϖb|/a%CF%96b"
+    },
+    {
+      "text": "&plusmn;",
+      "description": "Jitsi|https://meet.jit.si/a±b|/a%C2%B1b"
+    },
+    {
+      "text": "&pound;",
+      "description": "Jitsi|https://meet.jit.si/a£b|/a%C2%A3b"
+    },
+    {
+      "text": "&prime;",
+      "description": "Jitsi|https://meet.jit.si/a′b|/a%E2%80%B2b"
+    },
+    {
+      "text": "&prod;",
+      "description": "Jitsi|https://meet.jit.si/a∏b|/a%E2%88%8Fb"
+    },
+    {
+      "text": "&prop;",
+      "description": "Jitsi|https://meet.jit.si/a∝b|/a%E2%88%9Db"
+    },
+    {
+      "text": "&psi;",
+      "description": "Jitsi|https://meet.jit.si/aψb|/a%CF%88b"
+    },
+    {
+      "text": "&quot;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&rArr;",
+      "description": "Jitsi|https://meet.jit.si/a⇒b|/a%E2%87%92b"
+    },
+    {
+      "text": "&radic;",
+      "description": "Jitsi|https://meet.jit.si/a√b|/a%E2%88%9Ab"
+    },
+    {
+      "text": "&rang;",
+      "description": "Jitsi|https://meet.jit.si/a〉b|/a%E2%8C%AAb"
+    },
+    {
+      "text": "&raquo;",
+      "description": "Jitsi|https://meet.jit.si/a»b|/a%C2%BBb"
+    },
+    {
+      "text": "&rarr;",
+      "description": "Jitsi|https://meet.jit.si/a→b|/a%E2%86%92b"
+    },
+    {
+      "text": "&rceil;",
+      "description": "Jitsi|https://meet.jit.si/a⌉b|/a%E2%8C%89b"
+    },
+    {
+      "text": "&rdquo;",
+      "description": "Jitsi|https://meet.jit.si/a”b|/a%E2%80%9Db"
+    },
+    {
+      "text": "&real;",
+      "description": "Jitsi|https://meet.jit.si/aℜb|/a%E2%84%9Cb"
+    },
+    {
+      "text": "&reg;",
+      "description": "Jitsi|https://meet.jit.si/a®b|/a%C2%AEb"
+    },
+    {
+      "text": "&rfloor;",
+      "description": "Jitsi|https://meet.jit.si/a⌋b|/a%E2%8C%8Bb"
+    },
+    {
+      "text": "&rho;",
+      "description": "Jitsi|https://meet.jit.si/aρb|/a%CF%81b"
+    },
+    {
+      "text": "&rlm;",
+      "description": "Jitsi|https://meet.jit.si/a‏b|/a%E2%80%8Fb"
+    },
+    {
+      "text": "&rsaquo;",
+      "description": "Jitsi|https://meet.jit.si/a›b|/a%E2%80%BAb"
+    },
+    {
+      "text": "&rsquo;",
+      "description": "Jitsi|https://meet.jit.si/a’b|/a%E2%80%99b"
+    },
+    {
+      "text": "&sbquo;",
+      "description": "Jitsi|https://meet.jit.si/a‚b|/a%E2%80%9Ab"
+    },
+    {
+      "text": "&scaron;",
+      "description": "Jitsi|https://meet.jit.si/ašb|/a%C5%A1b"
+    },
+    {
+      "text": "&sdot;",
+      "description": "Jitsi|https://meet.jit.si/a⋅b|/a%E2%8B%85b"
+    },
+    {
+      "text": "&sect;",
+      "description": "Jitsi|https://meet.jit.si/a§b|/a%C2%A7b"
+    },
+    {
+      "text": "&shy;",
+      "description": "Jitsi|https://meet.jit.si/a­b|/a%C2%ADb"
+    },
+    {
+      "text": "&sigma;",
+      "description": "Jitsi|https://meet.jit.si/aσb|/a%CF%83b"
+    },
+    {
+      "text": "&sigmaf;",
+      "description": "Jitsi|https://meet.jit.si/aςb|/a%CF%82b"
+    },
+    {
+      "text": "&sim;",
+      "description": "Jitsi|https://meet.jit.si/a∼b|/a%E2%88%BCb"
+    },
+    {
+      "text": "&spades;",
+      "description": "Jitsi|https://meet.jit.si/a♠b|/a%E2%99%A0b"
+    },
+    {
+      "text": "&sub;",
+      "description": "Jitsi|https://meet.jit.si/a⊂b|/a%E2%8A%82b"
+    },
+    {
+      "text": "&sube;",
+      "description": "Jitsi|https://meet.jit.si/a⊆b|/a%E2%8A%86b"
+    },
+    {
+      "text": "&sum;",
+      "description": "Jitsi|https://meet.jit.si/a∑b|/a%E2%88%91b"
+    },
+    {
+      "text": "&sup;",
+      "description": "Jitsi|https://meet.jit.si/a⊃b|/a%E2%8A%83b"
+    },
+    {
+      "text": "&sup1;",
+      "description": "Jitsi|https://meet.jit.si/a¹b|/a%C2%B9b"
+    },
+    {
+      "text": "&sup2;",
+      "description": "Jitsi|https://meet.jit.si/a²b|/a%C2%B2b"
+    },
+    {
+      "text": "&sup3;",
+      "description": "Jitsi|https://meet.jit.si/a³b|/a%C2%B3b"
+    },
+    {
+      "text": "&supe;",
+      "description": "Jitsi|https://meet.jit.si/a⊇b|/a%E2%8A%87b"
+    },
+    {
+      "text": "&szlig;",
+      "description": "Jitsi|https://meet.jit.si/aßb|/a%C3%9Fb"
+    },
+    {
+      "text": "&tau;",
+      "description": "Jitsi|https://meet.jit.si/aτb|/a%CF%84b"
+    },
+    {
+      "text": "&there4;",
+      "description": "Jitsi|https://meet.jit.si/a∴b|/a%E2%88%B4b"
+    },
+    {
+      "text": "&theta;",
+      "description": "Jitsi|https://meet.jit.si/aθb|/a%CE%B8b"
+    },
+    {
+      "text": "&thetasym;",
+      "description": "Jitsi|https://meet.jit.si/aϑb|/a%CF%91b"
+    },
+    {
+      "text": "&thinsp;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&thorn;",
+      "description": "Jitsi|https://meet.jit.si/aþb|/a%C3%BEb"
+    },
+    {
+      "text": "&tilde;",
+      "description": "Jitsi|https://meet.jit.si/a˜b|/a%CB%9Cb"
+    },
+    {
+      "text": "&times;",
+      "description": "Jitsi|https://meet.jit.si/a×b|/a%C3%97b"
+    },
+    {
+      "text": "&trade;",
+      "description": "Jitsi|https://meet.jit.si/a™b|/a%E2%84%A2b"
+    },
+    {
+      "text": "&uArr;",
+      "description": "Jitsi|https://meet.jit.si/a⇑b|/a%E2%87%91b"
+    },
+    {
+      "text": "&uacute;",
+      "description": "Jitsi|https://meet.jit.si/aúb|/a%C3%BAb"
+    },
+    {
+      "text": "&uarr;",
+      "description": "Jitsi|https://meet.jit.si/a↑b|/a%E2%86%91b"
+    },
+    {
+      "text": "&ucirc;",
+      "description": "Jitsi|https://meet.jit.si/aûb|/a%C3%BBb"
+    },
+    {
+      "text": "&ugrave;",
+      "description": "Jitsi|https://meet.jit.si/aùb|/a%C3%B9b"
+    },
+    {
+      "text": "&uml;",
+      "description": "Jitsi|https://meet.jit.si/a¨b|/a%C2%A8b"
+    },
+    {
+      "text": "&upsih;",
+      "description": "Jitsi|https://meet.jit.si/aϒb|/a%CF%92b"
+    },
+    {
+      "text": "&upsilon;",
+      "description": "Jitsi|https://meet.jit.si/aυb|/a%CF%85b"
+    },
+    {
+      "text": "&uuml;",
+      "description": "Jitsi|https://meet.jit.si/aüb|/a%C3%BCb"
+    },
+    {
+      "text": "&weierp;",
+      "description": "Jitsi|https://meet.jit.si/a℘b|/a%E2%84%98b"
+    },
+    {
+      "text": "&xi;",
+      "description": "Jitsi|https://meet.jit.si/aξb|/a%CE%BEb"
+    },
+    {
+      "text": "&yacute;",
+      "description": "Jitsi|https://meet.jit.si/aýb|/a%C3%BDb"
+    },
+    {
+      "text": "&yen;",
+      "description": "Jitsi|https://meet.jit.si/a¥b|/a%C2%A5b"
+    },
+    {
+      "text": "&yuml;",
+      "description": "Jitsi|https://meet.jit.si/aÿb|/a%C3%BFb"
+    },
+    {
+      "text": "&zeta;",
+      "description": "Jitsi|https://meet.jit.si/aζb|/a%CE%B6b"
+    },
+    {
+      "text": "&zwj;",
+      "description": "Jitsi|https://meet.jit.si/a‍b|/a%E2%80%8Db"
+    },
+    {
+      "text": "&zwnj;",
+      "description": "Jitsi|https://meet.jit.si/a‌b|/a%E2%80%8Cb"
+    },
+    {
+      "text": "&AMP;",
+      "description": "Jitsi|https://meet.jit.si/a&AMP;b|/a&AMP;b"
+    },
+    {
+      "text": "&Amp;",
+      "description": "Jitsi|https://meet.jit.si/a&Amp;b|/a&Amp;b"
+    },
+    {
+      "text": "&nbsp",
+      "description": "Jitsi|https://meet.jit.si/a&nbspb|/a&nbspb"
+    },
+    {
+      "text": "&NewLine;",
+      "description": "Jitsi|https://meet.jit.si/a&NewLine;b|/a&NewLine;b"
+    },
+    {
+      "text": "&hellip",
+      "description": "Jitsi|https://meet.jit.si/a&hellipb|/a&hellipb"
+    },
+    {
+      "text": "&;",
+      "description": "Jitsi|https://meet.jit.si/a&;b|/a&;b"
+    },
+    {
+      "text": "&&amp;",
+      "description": "Jitsi|https://meet.jit.si/a&&b|/a&&b"
+    },
+    {
+      "text": "&a&amp;",
+      "description": "Jitsi|https://meet.jit.si/a&a&b|/a&a&b"
+    },
+    {
+      "text": "&amp",
+      "description": "Jitsi|https://meet.jit.si/a&ampb|/a&ampb"
+    },
+    {
+      "text": "&ampx;",
+      "description": "Jitsi|https://meet.jit.si/a&ampx;b|/a&ampx;b"
+    },
+    {
+      "text": "&verylongname;",
+      "description": "Jitsi|https://meet.jit.si/a&verylongname;b|/a&verylongname;b"
+    },
+    {
+      "text": "&ﬁ;",
+      "description": "Jitsi|https://meet.jit.si/a&ﬁ;b|/a&%EF%AC%81;b"
+    },
+    {
+      "text": "&Ā;",
+      "description": "Jitsi|https://meet.jit.si/a&Ā;b|/a&%C4%80;b"
+    },
+    {
+      "text": "&é;",
+      "description": "Jitsi|https://meet.jit.si/a&é;b|/a&%C3%A9;b"
+    },
+    {
+      "text": "&#65;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#x41;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#X41;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&# 65;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#65 ;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#\t65\n;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#+65;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#-0;",
+      "description": "Jitsi|https://meet.jit.si/a\u0000b|/a%00b"
+    },
+    {
+      "text": "&#-1;",
+      "description": "Jitsi|https://meet.jit.si/a&#-1;b|/a&"
+    },
+    {
+      "text": "&#0;",
+      "description": "Jitsi|https://meet.jit.si/a\u0000b|/a%00b"
+    },
+    {
+      "text": "&#00000000065;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#x0041;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#x 41;",
+      "description": "Jitsi|https://meet.jit.si/a&#x|/a&"
+    },
+    {
+      "text": "&#x+41;",
+      "description": "Jitsi|https://meet.jit.si/a&#x+41;b|/a&"
+    },
+    {
+      "text": "&#65\u0000;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#65\u0000\u0000;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#65 \u0000;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#65\u0000 ;",
+      "description": "Jitsi|https://meet.jit.si/a&#65\u0000|/a&"
+    },
+    {
+      "text": "&#x41\u0000;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#xD800;",
+      "description": "Jitsi|https://meet.jit.si/a&#xD800;b|/a&"
+    },
+    {
+      "text": "&#xDFFF;",
+      "description": "Jitsi|https://meet.jit.si/a&#xDFFF;b|/a&"
+    },
+    {
+      "text": "&#55296;",
+      "description": "Jitsi|https://meet.jit.si/a&#55296;b|/a&"
+    },
+    {
+      "text": "&#xD7FF;",
+      "description": "Jitsi|https://meet.jit.si/a\uD7FFb|/a%ED%9F%BFb"
+    },
+    {
+      "text": "&#xE000;",
+      "description": "Jitsi|https://meet.jit.si/a\uE000b|/a%EE%80%80b"
+    },
+    {
+      "text": "&#xFFFF;",
+      "description": "Jitsi|https://meet.jit.si/a\uFFFFb|/a%EF%BF%BFb"
+    },
+    {
+      "text": "&#x10FFFF;",
+      "description": "Jitsi|https://meet.jit.si/a\uDBFF\uDFFFb|/a%F4%8F%BF%BFb"
+    },
+    {
+      "text": "&#x110000;",
+      "description": "Jitsi|https://meet.jit.si/a&#x110000;b|/a&"
+    },
+    {
+      "text": "&#4294967295;",
+      "description": "Jitsi|https://meet.jit.si/a&#4294967295;b|/a&"
+    },
+    {
+      "text": "&#4294967296;",
+      "description": "Jitsi|https://meet.jit.si/a&#4294967296;b|/a&"
+    },
+    {
+      "text": "&#;",
+      "description": "Jitsi|https://meet.jit.si/a&#;b|/a&"
+    },
+    {
+      "text": "&#x;",
+      "description": "Jitsi|https://meet.jit.si/a&#x;b|/a&"
+    },
+    {
+      "text": "&#X;",
+      "description": "Jitsi|https://meet.jit.si/a&#X;b|/a&"
+    },
+    {
+      "text": "&#xg;",
+      "description": "Jitsi|https://meet.jit.si/a&#xg;b|/a&"
+    },
+    {
+      "text": "&#1e2;",
+      "description": "Jitsi|https://meet.jit.si/a&#1e2;b|/a&"
+    },
+    {
+      "text": "&#٣;",
+      "description": "Jitsi|https://meet.jit.si/a&#٣;b|/a&"
+    },
+    {
+      "text": "&#x1F600;",
+      "description": "Jitsi|https://meet.jit.si/a\uD83D\uDE00b|/a%F0%9F%98%80b"
+    },
+    {
+      "text": "&#128512;",
+      "description": "Jitsi|https://meet.jit.si/a\uD83D\uDE00b|/a%F0%9F%98%80b"
+    },
+    {
+      "text": "&#38;",
+      "description": "Jitsi|https://meet.jit.si/a&b|/a&b"
+    },
+    {
+      "text": "&#38;amp;",
+      "description": "Jitsi|https://meet.jit.si/a&amp;b|/a&amp;b"
+    },
+    {
+      "text": "&amp;amp;",
+      "description": "Jitsi|https://meet.jit.si/a&amp;b|/a&amp;b"
+    },
+    {
+      "text": "&#x2F;",
+      "description": "Jitsi|https://meet.jit.si/a/b|/a/b"
+    },
+    {
+      "text": "&#47;",
+      "description": "Jitsi|https://meet.jit.si/a/b|/a/b"
+    },
+    {
+      "text": "&#32;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&#160;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&#x200B;",
+      "description": "Jitsi|https://meet.jit.si/a​b|/a%E2%80%8Bb"
+    },
+    {
+      "text": "&#12288;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&#x3C;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&#62;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&#34;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&#39;",
+      "description": "Jitsi|https://meet.jit.si/a|/a"
+    },
+    {
+      "text": "&#46;",
+      "description": "Jitsi|https://meet.jit.si/a.b|/a.b"
+    },
+    {
+      "text": "&#x29;",
+      "description": "Jitsi|https://meet.jit.si/a)b|/a)b"
+    },
+    {
+      "text": "&#0000000000000000000000000065;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#x00000000041;",
+      "description": "Jitsi|https://meet.jit.si/aAb|/aAb"
+    },
+    {
+      "text": "&#+-65;",
+      "description": "Jitsi|https://meet.jit.si/a&#+-65;b|/a&"
+    },
+    {
+      "text": "&#++65;",
+      "description": "Jitsi|https://meet.jit.si/a&#++65;b|/a&"
+    },
+    {
+      "text": "&#65+;",
+      "description": "Jitsi|https://meet.jit.si/a&#65+;b|/a&"
+    },
+    {
+      "text": "&#\u00A065;",
+      "description": "Jitsi|https://meet.jit.si/a&#|/a&"
+    },
+    {
+      "text": "&#\u200365;",
+      "description": "Jitsi|https://meet.jit.si/a&#|/a&"
+    }
+  ]
+}

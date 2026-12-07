@@ -1,0 +1,3038 @@
+{
+  "cases": [
+    {
+      "group": "ascii host",
+      "uri": "https://meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "HTTPS://VIDEO.EXAMPLE.COM/ABC?X=Y#Z",
+      "link": {
+        "provider": "Other",
+        "uri": "HTTPS://VIDEO.EXAMPLE.COM/ABC?X=Y#Z",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/ABC",
+        "query": "?X=Y",
+        "fragment": "#Z",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "Http://Video.Example.Com/",
+      "link": {
+        "provider": "Other",
+        "uri": "Http://Video.Example.Com/",
+        "scheme": "http",
+        "host": "video.example.com",
+        "port": 80,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_ZjQ1NmE4%40thread.v2/0?context=%7b%22Tid%22%3a%22a1b2%22%7d",
+      "link": {
+        "provider": "MicrosoftTeams",
+        "uri": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_ZjQ1NmE4%40thread.v2/0?context=%7b%22Tid%22%3a%22a1b2%22%7d",
+        "scheme": "https",
+        "host": "teams.microsoft.com",
+        "port": 443,
+        "absolute_path": "/l/meetup-join/19%3ameeting_ZjQ1NmE4%40thread.v2/0",
+        "query": "?context=%7b%22Tid%22%3a%22a1b2%22%7d",
+        "display_text": "teams.microsoft.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a%20b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%20b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%20b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a%20b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%41%42",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%41%42",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/AB",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%zz",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%zz",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a%25zz",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1%",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1%",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1%25",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1%2",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1%2",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1%252",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/J/%7E%2f",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/J/%7E%2f",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/J/~%2f",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1?%7e%2F",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1?%7e%2F",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "query": "?~%2F",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%4A/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%4A/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/J/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%6a/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%6a/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/x{y}|z^`",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/x{y}|z^`",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x%7By%7D%7Cz%5E%60",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/x?q=a b&r=ł#f g",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/x?q=a b&r=ł#f g",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x",
+        "query": "?q=a%20b&r=%C5%82",
+        "fragment": "#f%20g",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com?x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com?x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com#x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com#x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/?",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/?",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/#",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/#",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1?",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1?",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "query": "?",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1#",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1#",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "fragment": "#",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1\n2",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1\n2",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1%0A2",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1\t2",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1\t2",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1%092",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1\u0001",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1\u0001",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1%01",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/\u0000",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/\u0000",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%00",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/\u0001\u007F",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/\u0001\u007F",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%01%7F",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/j/1\uFEFF",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/j/1\uFEFF",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1%EF%BB%BF",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/\uD83D\uDE00",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/\uD83D\uDE00",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%F0%9F%98%80",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a;b:c@d!$&'()*+,=",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a;b:c@d!$&'()*+,=",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a;b:c@d!$&'()*+,=",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/[x]",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/[x]",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/[x]",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a#b#c",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a#b#c",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "fragment": "#b#c",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a?b?c",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a?b?c",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "query": "?b?c",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com//a//b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com//a//b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "//a//b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com?a=%41&b=%e9&c=%E2%82%AC&d=%zz&e=é&f=[]{}|\\^`\"<>",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com?a=%41&b=%e9&c=%E2%82%AC&d=%zz&e=é&f=[]{}|\\^`\"<>",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?a=A&b=%e9&c=%E2%82%AC&d=%25zz&e=%C3%A9&f=[]%7B%7D%7C%5C%5E%60%22%3C%3E",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/../b/./c",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/../b/./c",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/b/c",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/./",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/./",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/../",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/../",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/..",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/..",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/b/..",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/b/..",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/b/../../../c",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/b/../../../c",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/c",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/./b/.",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/./b/.",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a/b/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/./a",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/./a",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/.a/..b/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/.a/..b/",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/.a/..b/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/%2e%2e/b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/%2e%2e/b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/%2E/b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/%2E/b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a/b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/%2e%2E/b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/%2e%2E/b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/.%2e/b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/.%2e/b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/%2e./b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/%2e./b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/%2e%2e%2fb",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/%2e%2e%2fb",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a/..%2fb",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/..%2fj/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/..%2fj/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/..%2fj/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%2e/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%2e/j/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/./../j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/./../j/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/x\\y",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/x\\y",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x/y",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a\\..\\b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a\\..\\b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a/..\\b",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a/..\\b",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/b",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a\\.\\b\\",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a\\.\\b\\",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a/b/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com?x\\y",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com?x\\y",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?x%5Cy",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com#x\\y",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com#x\\y",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#x%5Cy",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%E2%82%AC",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%E2%82%AC",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%E2%82%AC",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%e2%82%ac",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%e2%82%ac",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%E2%82%AC",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%C3%a9",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%C3%a9",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%C3%A9",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%c3",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%c3",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%c3",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%c3%28",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%c3%28",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%c3%28",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%e2%82",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%e2%82",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%e2%82",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%e2%82%ac%e2",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%e2%82%ac%e2",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%E2%82%AC%e2",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%e2%82%e2%82%ac",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%e2%82%e2%82%ac",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%e2%82%E2%82%AC",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%c0%af",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%c0%af",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%c0%af",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%ed%a0%80",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%ed%a0%80",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%ed%a0%80",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%f0%9f%98%80",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%f0%9f%98%80",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%F0%9F%98%80",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%f4%90%80%80",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%f4%90%80%80",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%f4%90%80%80",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%ef%bf%bf",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%ef%bf%bf",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%ef%bf%bf",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%ef%bb%bf",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%ef%bb%bf",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%EF%BB%BF",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%FF",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%FF",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%FF",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%e9",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%e9",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%e9",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%c2%80",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%c2%80",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%c2%80",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%ee%80%80",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%ee%80%80",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%ee%80%80",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/?%e2%82%ac%c3%e9%ee%80%80%ef%bf%bf",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/?%e2%82%ac%c3%e9%ee%80%80%ef%bf%bf",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?%E2%82%AC%c3%e9%EE%80%80%ef%bf%bf",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/#%e2%82%ac%c3%e9%ee%80%80",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/#%e2%82%ac%c3%e9%ee%80%80",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#%E2%82%AC%c3%e9%ee%80%80",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://%e2%82%ac%c3%e9@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://%e2%82%ac%c3%e9@video.example.com/",
+        "scheme": "https",
+        "user_info": "%E2%82%AC%c3%e9",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:/\\video.example.com/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https:/\\video.example.com/j/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:\\/video.example.com/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https:\\/video.example.com/j/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:\\\\video.example.com/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https:\\\\video.example.com/j/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:\\\\video.example.com\\j\\1"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com\\j/1"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:443\\j"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:///video.example.com/j/1"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:////video.example.com/j/1"
+    },
+    {
+      "group": "ascii host",
+      "uri": "http:/video.example.com/j/1"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:video.example.com/j/1"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https ://video.example.com/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https:///x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "\u0001https://video.example.com/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "\uFEFFhttps://video.example.com/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "javascript:alert(1)"
+    },
+    {
+      "group": "ascii host",
+      "uri": "file:///C:/x.exe"
+    },
+    {
+      "group": "ascii host",
+      "uri": "ftp://video.example.com/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "mailto:standup@example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://exa mple.com/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://exa_mple.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://exa_mple.com/",
+        "scheme": "https",
+        "host": "exa_mple.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "exa_mple.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://-a.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://-a.example/",
+        "scheme": "https",
+        "host": "-a.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "-a.example"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a-.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a-.example/",
+        "scheme": "https",
+        "host": "a-.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a-.example"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a..b/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://.a/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a./",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a./",
+        "scheme": "https",
+        "host": "a.",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a."
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://./"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://VIDEO.example.COM./x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://VIDEO.example.COM./x",
+        "scheme": "https",
+        "host": "video.example.com.",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "video.example.com."
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/",
+        "scheme": "https",
+        "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a%41.example/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com\u0000/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://xn--a.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://xn--a.example/",
+        "scheme": "https",
+        "host": "xn--a.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "xn--a.example"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://4294967296/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://4294967296/",
+        "scheme": "https",
+        "host": "4294967296",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "4294967296"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://256.0.0.1/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://256.0.0.1/",
+        "scheme": "https",
+        "host": "256.0.0.1",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "256.0.0.1"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://1.2.3.4.5/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.2.3.4.5/",
+        "scheme": "https",
+        "host": "1.2.3.4.5",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.2.3.4.5"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://1.2.3.4./",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.2.3.4./",
+        "scheme": "https",
+        "host": "1.2.3.4.",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.2.3.4."
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://1.2.3.08/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.2.3.08/",
+        "scheme": "https",
+        "host": "1.2.3.08",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.2.3.08"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://0x/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://0x/",
+        "scheme": "https",
+        "host": "0x",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "0x"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://1e2/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1e2/",
+        "scheme": "https",
+        "host": "1e2",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1e2"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:443/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:443/x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:8443/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:8443/x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 8443,
+        "absolute_path": "/x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "http://video.example.com:80/x",
+      "link": {
+        "provider": "Other",
+        "uri": "http://video.example.com:80/x",
+        "scheme": "http",
+        "host": "video.example.com",
+        "port": 80,
+        "absolute_path": "/x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "http://video.example.com:443/x",
+      "link": {
+        "provider": "Other",
+        "uri": "http://video.example.com:443/x",
+        "scheme": "http",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:80/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:80/x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 80,
+        "absolute_path": "/x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:0/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:0/",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 0,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:65535/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:65535/",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 65535,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:65536/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:+1/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:0443/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:0443/",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:000000000443/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:000000000443/",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:44a/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com::443/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:/x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "http://video.example.com:80:80/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com:443",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com:443",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://user:pw@video.example.com/x?y#z",
+      "link": {
+        "provider": "Other",
+        "uri": "https://user:pw@video.example.com/x?y#z",
+        "scheme": "https",
+        "user_info": "user:pw",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x",
+        "query": "?y",
+        "fragment": "#z",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://@video.example.com/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://@video.example.com/j/1",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a@b@video.example.com/j/1"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://us er@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://us er@video.example.com/",
+        "scheme": "https",
+        "user_info": "us%20er",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://ü@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://ü@video.example.com/",
+        "scheme": "https",
+        "user_info": "%C3%BC",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a:b:c@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a:b:c@video.example.com/",
+        "scheme": "https",
+        "user_info": "a:b:c",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://:pw@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://:pw@video.example.com/",
+        "scheme": "https",
+        "user_info": ":pw",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://us%40er@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://us%40er@video.example.com/",
+        "scheme": "https",
+        "user_info": "us%40er",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a\\b@video.example.com/"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a#b@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a#b@video.example.com/",
+        "scheme": "https",
+        "host": "a",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#b@video.example.com/",
+        "display_text": "a"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a/b@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a/b@video.example.com/",
+        "scheme": "https",
+        "host": "a",
+        "port": 443,
+        "absolute_path": "/b@video.example.com/",
+        "display_text": "a"
+      }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a?b@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a?b@video.example.com/",
+        "scheme": "https",
+        "host": "a",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?b@video.example.com/",
+        "display_text": "a"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://127.1/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://127.1/x",
+        "scheme": "https",
+        "host": "127.0.0.1",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "127.0.0.1"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://0x7f.0.0.1/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://0x7f.0.0.1/x",
+        "scheme": "https",
+        "host": "127.0.0.1",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "127.0.0.1"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://0127.0.0.1/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://0127.0.0.1/",
+        "scheme": "https",
+        "host": "87.0.0.1",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "87.0.0.1"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://4294967295/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://4294967295/",
+        "scheme": "https",
+        "host": "255.255.255.255",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "255.255.255.255"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.2.3/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.2.3/",
+        "scheme": "https",
+        "host": "1.2.0.3",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.2.0.3"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://0.0.0.0/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://0.0.0.0/",
+        "scheme": "https",
+        "host": "0.0.0.0",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "0.0.0.0"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.2.3.04/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.2.3.04/",
+        "scheme": "https",
+        "host": "1.2.3.4",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.2.3.4"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://0x.1.2.3/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://0x.1.2.3/",
+        "scheme": "https",
+        "host": "0x.1.2.3",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "0x.1.2.3"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.0x100.3/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.0x100.3/",
+        "scheme": "https",
+        "host": "1.0x100.3",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.0x100.3"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.65535/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.65535/",
+        "scheme": "https",
+        "host": "1.0.255.255",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.0.255.255"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.65536/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.65536/",
+        "scheme": "https",
+        "host": "1.1.0.0",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.1.0.0"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.16777215/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.16777215/",
+        "scheme": "https",
+        "host": "1.255.255.255",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.255.255.255"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.16777216/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.16777216/",
+        "scheme": "https",
+        "host": "1.16777216",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.16777216"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://01.02.03.04/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://01.02.03.04/",
+        "scheme": "https",
+        "host": "1.2.3.4",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "1.2.3.4"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://1.2.3.4:80/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1.2.3.4:80/",
+        "scheme": "https",
+        "host": "1.2.3.4",
+        "port": 80,
+        "absolute_path": "/",
+        "display_text": "1.2.3.4"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://0xffffffff/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://0xffffffff/",
+        "scheme": "https",
+        "host": "255.255.255.255",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "255.255.255.255"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://0X7F.1/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://0X7F.1/",
+        "scheme": "https",
+        "host": "127.0.0.1",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "127.0.0.1"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]/x",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[0:0:0:0:0:0:0:1]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[0:0:0:0:0:0:0:1]/",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[2001:DB8::1]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[2001:DB8::1]/",
+        "scheme": "https",
+        "host": "[2001:db8::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[2001:db8::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::ffff:127.0.0.1]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::ffff:127.0.0.1]/",
+        "scheme": "https",
+        "host": "[::ffff:127.0.0.1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::ffff:127.0.0.1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25eth0]/",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[fe80::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%eth0]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%eth0]/",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[fe80::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25]/",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[fe80::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[zz]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::]/",
+        "scheme": "https",
+        "host": "[::]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[0::]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[0::]/",
+        "scheme": "https",
+        "host": "[::]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:0:0:2:0:0:0:3]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:0:0:2:0:0:0:3]/",
+        "scheme": "https",
+        "host": "[1:0:0:2::3]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:0:0:2::3]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:0:2:3:4:5:6:7]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:0:2:3:4:5:6:7]/",
+        "scheme": "https",
+        "host": "[1:0:2:3:4:5:6:7]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:0:2:3:4:5:6:7]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1::2:3:4:5:6:7]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1::2:3:4:5:6:7]/",
+        "scheme": "https",
+        "host": "[1:0:2:3:4:5:6:7]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:0:2:3:4:5:6:7]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1.2.3.4]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1.2.3.4]/",
+        "scheme": "https",
+        "host": "[::1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::1.2.3.4]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::FFFF:1.2.3.4]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::FFFF:1.2.3.4]/",
+        "scheme": "https",
+        "host": "[::ffff:1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::ffff:1.2.3.4]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::ffff:0102:0304]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::ffff:0102:0304]/",
+        "scheme": "https",
+        "host": "[::ffff:1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::ffff:1.2.3.4]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[0001:0002::00a]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[0001:0002::00a]/",
+        "scheme": "https",
+        "host": "[1:2::a]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:2::a]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:5:6:7:8:9]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]:8080/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]:8080/",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 8080,
+        "absolute_path": "/",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]x/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]x/",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/x/",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]x",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://::1/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[v1.x]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://user@[::1]:99/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://user@[::1]:99/",
+        "scheme": "https",
+        "user_info": "user",
+        "host": "[::1]",
+        "port": 99,
+        "absolute_path": "/",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:5:6:7::]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:2:3:4:5:6:7::]/",
+        "scheme": "https",
+        "host": "[1:2:3:4:5:6:7:0]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:2:3:4:5:6:7:0]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::2:3:4:5:6:7:8]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::2:3:4:5:6:7:8]/",
+        "scheme": "https",
+        "host": "[0:2:3:4:5:6:7:8]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[0:2:3:4:5:6:7:8]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[0:0:1:0:0:1:0:0]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[0:0:1:0:0:1:0:0]/",
+        "scheme": "https",
+        "host": "[::1:0:0:1:0:0]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::1:0:0:1:0:0]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:0:0:0:1:0:0:0]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:0:0:0:1:0:0:0]/",
+        "scheme": "https",
+        "host": "[1::1:0:0:0]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1::1:0:0:0]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::ffff:0:1.2.3.4]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::ffff:0:1.2.3.4]/",
+        "scheme": "https",
+        "host": "[::ffff:0:1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::ffff:0:1.2.3.4]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:0:5efe:1.2.3.4]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:2:3:4:0:5efe:1.2.3.4]/",
+        "scheme": "https",
+        "host": "[1:2:3:4:0:5efe:1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:2:3:4:0:5efe:1.2.3.4]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::0:1.2.3.4]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::0:1.2.3.4]/",
+        "scheme": "https",
+        "host": "[::1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::1.2.3.4]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1:2]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1:2]/",
+        "scheme": "https",
+        "host": "[::0.1.0.2]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::0.1.0.2]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1::]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1::]/",
+        "scheme": "https",
+        "host": "[1::]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1::]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[:1]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:::2]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[12345::]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1.2.3]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1.2.3.256]/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:5:6:7:8]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:2:3:4:5:6:7:8]/",
+        "scheme": "https",
+        "host": "[1:2:3:4:5:6:7:8]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:2:3:4:5:6:7:8]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:5:6:1.2.3.4]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:2:3:4:5:6:1.2.3.4]/",
+        "scheme": "https",
+        "host": "[1:2:3:4:5:6:102:304]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[1:2:3:4:5:6:102:304]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]:/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]:/",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]:65536/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]:0x50/"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]?x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]?x",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?x",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]#x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]#x",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#x",
+        "display_text": "[::1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::ABCD:ef01]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::ABCD:ef01]/",
+        "scheme": "https",
+        "host": "[::171.205.239.1]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::171.205.239.1]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[0:0:0:0:0:ffff:0:0]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[0:0:0:0:0:ffff:0:0]/",
+        "scheme": "https",
+        "host": "[::ffff:0:0]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::ffff:0:0]"
+      }
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::5efe:1.2.3.4]/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::5efe:1.2.3.4]/",
+        "scheme": "https",
+        "host": "[::5efe:1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[::5efe:1.2.3.4]"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://BÜCHER.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://BÜCHER.example/x",
+        "scheme": "https",
+        "host": "bücher.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "bücher.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://bücher.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://bücher.example/x",
+        "scheme": "https",
+        "host": "bücher.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "bücher.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://teams.mİcrosoft.com/meet/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://teams.mİcrosoft.com/meet/1",
+        "scheme": "https",
+        "host": "teams.mİcrosoft.com",
+        "port": 443,
+        "absolute_path": "/meet/1",
+        "display_text": "teams.mİcrosoft.com"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://app.slacK.com/huddle/x",
+      "link": {
+        "provider": "SlackHuddle",
+        "uri": "https://app.slacK.com/huddle/x",
+        "scheme": "https",
+        "host": "app.slack.com",
+        "port": 443,
+        "absolute_path": "/huddle/x",
+        "display_text": "app.slack.com"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a☃b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a☃b.example/",
+        "scheme": "https",
+        "host": "a☃b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a☃b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a‍b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a‍b.example/",
+        "scheme": "https",
+        "host": "a‍b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a‍b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://ex­ample.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://ex­ample.com/",
+        "scheme": "https",
+        "host": "ex­ample.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ex­ample.com"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://\uD83D\uDE00.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://\uD83D\uDE00.example/",
+        "scheme": "https",
+        "host": "\uD83D\uDE00.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "\uD83D\uDE00.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a。b/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a。b/",
+        "scheme": "https",
+        "host": "a。b",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a。b"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a．b/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a．b/",
+        "scheme": "https",
+        "host": "a．b",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a．b"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a。。b/"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://ÿ.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://ÿ.example/",
+        "scheme": "https",
+        "host": "ÿ.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ÿ.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://ｚｏｏｍ.us/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://ｚｏｏｍ.us/j/1",
+        "scheme": "https",
+        "host": "ｚｏｏｍ.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "ｚｏｏｍ.us"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Ｚｏｏｍ.us/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Ｚｏｏｍ.us/j/1",
+        "scheme": "https",
+        "host": "Ｚｏｏｍ.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "Ｚｏｏｍ.us"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Zｏｏｍ.us/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Zｏｏｍ.us/j/1",
+        "scheme": "https",
+        "host": "zｏｏｍ.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "display_text": "zｏｏｍ.us"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://é.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://é.example/",
+        "scheme": "https",
+        "host": "é.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "é.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Å.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Å.example/",
+        "scheme": "https",
+        "host": "Å.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "Å.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Å.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Å.example/",
+        "scheme": "https",
+        "host": "Å.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "Å.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Ω.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Ω.example/",
+        "scheme": "https",
+        "host": "Ω.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "Ω.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://가.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://가.example/",
+        "scheme": "https",
+        "host": "가.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "가.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://豈.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://豈.example/",
+        "scheme": "https",
+        "host": "豈.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "豈.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://\uD87E\uDC00.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://\uD87E\uDC00.example/",
+        "scheme": "https",
+        "host": "丽.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "丽.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://X́.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://X́.example/",
+        "scheme": "https",
+        "host": "x́.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "x́.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Ḱ.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Ḱ.example/",
+        "scheme": "https",
+        "host": "Ḱ.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "Ḱ.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a‎b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a‎b.example/",
+        "scheme": "https",
+        "host": "ab.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ab.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a‏b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a‏b.example/",
+        "scheme": "https",
+        "host": "ab.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ab.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a‪b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a‪b.example/",
+        "scheme": "https",
+        "host": "ab.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ab.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a‮b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a‮b.example/",
+        "scheme": "https",
+        "host": "ab.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ab.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a⁦b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a⁦b.example/",
+        "scheme": "https",
+        "host": "a⁦b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a⁦b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a؜b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a؜b.example/",
+        "scheme": "https",
+        "host": "a؜b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a؜b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://‎.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://‎.example/",
+        "scheme": "https",
+        "host": ".example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": ".example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\u0080b.example/"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uFFFEb.example/"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uFFFFb.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uFFFFb.example/",
+        "scheme": "https",
+        "host": "a\uFFFFb.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uFFFFb.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\u3000b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\u3000b.example/",
+        "scheme": "https",
+        "host": "a\u3000b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\u3000b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\u00A0b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\u00A0b.example/",
+        "scheme": "https",
+        "host": "a\u00A0b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\u00A0b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Aİ.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Aİ.example/",
+        "scheme": "https",
+        "host": "aİ.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "aİ.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://ΑΒΓ.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://ΑΒΓ.example/",
+        "scheme": "https",
+        "host": "ΑΒΓ.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ΑΒΓ.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://AΑΒΓ.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://AΑΒΓ.example/",
+        "scheme": "https",
+        "host": "aαβγ.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "aαβγ.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a;b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a;b.example/",
+        "scheme": "https",
+        "host": "a;b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a;b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a`b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a`b.example/",
+        "scheme": "https",
+        "host": "a`b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a`b.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://ﬁ.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://ﬁ.example/",
+        "scheme": "https",
+        "host": "ﬁ.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ﬁ.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://Ká.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://Ká.example/",
+        "scheme": "https",
+        "host": "ká.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "ká.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://\uD834\uDD5E.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://\uD834\uDD5E.example/",
+        "scheme": "https",
+        "host": "\uD834\uDD57\uD834\uDD65.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "\uD834\uDD57\uD834\uDD65.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://vidéo.example:8443/r/1?q=1#f",
+      "link": {
+        "provider": "Other",
+        "uri": "https://vidéo.example:8443/r/1?q=1#f",
+        "scheme": "https",
+        "host": "vidéo.example",
+        "port": 8443,
+        "absolute_path": "/r/1",
+        "query": "?q=1",
+        "fragment": "#f",
+        "display_text": "vidéo.example"
+      }
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://user@BÜCHER.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://user@BÜCHER.example/x",
+        "scheme": "https",
+        "user_info": "user",
+        "host": "bücher.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "bücher.example"
+      }
+    }
+  ]
+}
