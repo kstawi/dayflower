@@ -1603,6 +1603,205 @@
       ]
     },
     {
+      "name": "dst: every two hours in Warsaw across the spring change",
+      "start": "2026-03-29T00:00:00+01:00",
+      "end": "2026-03-29T00:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;INTERVAL=2;COUNT=4"
+      ],
+      "from": "2026-03-28T00:00:00Z",
+      "to": "2026-03-30T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-29T00:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-29T00:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T03:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T05:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T05:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T07:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T07:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: every two hours in Warsaw across the autumn change",
+      "start": "2026-10-25T00:00:00+02:00",
+      "end": "2026-10-25T00:30:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;INTERVAL=2;COUNT=4"
+      ],
+      "from": "2026-10-24T00:00:00Z",
+      "to": "2026-10-26T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-25T00:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T00:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T03:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-25T03:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T05:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-25T05:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "sub-daily: hourly at chosen hours in Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;BYHOUR=9,10,11;COUNT=6"
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-04T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T11:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T11:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T10:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T11:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T11:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "sub-daily: hourly at chosen hours in Warsaw across the autumn change",
+      "start": "2026-10-24T01:00:00+02:00",
+      "end": "2026-10-24T01:30:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;BYHOUR=1,2,3;COUNT=9"
+      ],
+      "from": "2026-10-23T00:00:00Z",
+      "to": "2026-10-27T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-24T01:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T01:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T02:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T03:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T01:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T01:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "sub-daily: hourly on Mondays from local midnight in Warsaw",
+      "start": "2026-11-02T00:00:00+01:00",
+      "end": "2026-11-02T00:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;BYDAY=MO;COUNT=3"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T00:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T00:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T01:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T01:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T02:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T02:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: an exception rule (EXRULE)",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10",
+        "EXRULE:FREQ=WEEKLY;BYDAY=SA,SU"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-16T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-10T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-10T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-11T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-11T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
       "name": "exdate: a UTC time on the first pass of the repeated autumn hour",
       "start": "2026-10-23T02:30:00+02:00",
       "end": "2026-10-23T03:00:00+02:00",

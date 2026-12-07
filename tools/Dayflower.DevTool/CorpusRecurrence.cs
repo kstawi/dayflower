@@ -138,6 +138,24 @@ internal static partial class Corpus
         Add("dst: hourly in Warsaw across the autumn change",
             "2026-10-25T00:00:00+02:00", "2026-10-25T00:30:00+02:00", Warsaw, "2026-10-24T00:00:00Z", "2026-10-26T00:00:00Z",
             "RRULE:FREQ=HOURLY;COUNT=5");
+        Add("dst: every two hours in Warsaw across the spring change",
+            "2026-03-29T00:00:00+01:00", "2026-03-29T00:30:00+01:00", Warsaw, "2026-03-28T00:00:00Z", "2026-03-30T00:00:00Z",
+            "RRULE:FREQ=HOURLY;INTERVAL=2;COUNT=4");
+        Add("dst: every two hours in Warsaw across the autumn change",
+            "2026-10-25T00:00:00+02:00", "2026-10-25T00:30:00+02:00", Warsaw, "2026-10-24T00:00:00Z", "2026-10-26T00:00:00Z",
+            "RRULE:FREQ=HOURLY;INTERVAL=2;COUNT=4");
+        Add("sub-daily: hourly at chosen hours in Warsaw",
+            "2026-11-02T09:00:00+01:00", "2026-11-02T09:30:00+01:00", Warsaw, "2026-11-02T00:00:00Z", "2026-11-04T00:00:00Z",
+            "RRULE:FREQ=HOURLY;BYHOUR=9,10,11;COUNT=6");
+        Add("sub-daily: hourly at chosen hours in Warsaw across the autumn change",
+            "2026-10-24T01:00:00+02:00", "2026-10-24T01:30:00+02:00", Warsaw, "2026-10-23T00:00:00Z", "2026-10-27T00:00:00Z",
+            "RRULE:FREQ=HOURLY;BYHOUR=1,2,3;COUNT=9");
+        Add("sub-daily: hourly on Mondays from local midnight in Warsaw",
+            "2026-11-02T00:00:00+01:00", "2026-11-02T00:30:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-10T00:00:00Z",
+            "RRULE:FREQ=HOURLY;BYDAY=MO;COUNT=3");
+        Add("rule: an exception rule (EXRULE)",
+            "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00", Warsaw, "2026-11-01T00:00:00Z", "2026-11-16T00:00:00Z",
+            "RRULE:FREQ=DAILY;COUNT=10", "EXRULE:FREQ=WEEKLY;BYDAY=SA,SU");
         Add("exdate: a UTC time on the first pass of the repeated autumn hour",
             "2026-10-23T02:30:00+02:00", "2026-10-23T03:00:00+02:00", Warsaw, "2026-10-22T00:00:00Z", "2026-10-29T00:00:00Z",
             "RRULE:FREQ=DAILY;COUNT=5", "EXDATE:20261025T003000Z");
