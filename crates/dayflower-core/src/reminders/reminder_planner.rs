@@ -11,9 +11,11 @@ use std::collections::{HashMap, HashSet};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp, ZonedDateTime};
 
-use super::{DOTNET_FIRST, OutOfRange, dotnet_first_utc};
+use super::OutOfRange;
+use crate::display::DOTNET_FIRST;
 use crate::display::duplicate_merger::MergedOccurrence;
 use crate::display::local_days;
+use crate::display::local_days::dotnet_first_utc;
 use crate::model::{
     AttendeeResponse, CalendarEvent, EventStatus, EventTime, Reminder, ReminderMethod,
 };
@@ -28,12 +30,13 @@ pub enum ReminderKind {
 
 /// A notification due at `fire_at` for one occurrence of an event.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct PlannedReminder<'a> {
+pub struct PlannedReminder {
     /// Unique per occurrence and reminder, so each is shown once. The app saves it, so its text matches C#'s.
     pub key: String,
     /// The same for every reminder of one occurrence.
     pub occurrence_key: String,
-    pub occurrence: &'a MergedOccurrence<'a>,
+    /// The occurrence's index in what [`plan`] was given.
+    pub occurrence: usize,
     /// In the offset C# gives it, which the app saves: the start's own offset, or UTC for an all-day event.
     pub fire_at: ZonedDateTime,
     pub minutes_before: i32,
@@ -53,14 +56,14 @@ pub struct PlannedReminder<'a> {
 /// [`OutOfRange`] when a reminder would fire before the year 1, as C# throws, or when its time, its event's end or its
 /// event's all-day start is past jiff's last moment (decided 2026-12-07). Nothing is planned then, as in C#.
 pub fn plan<'a, 'd>(
-    occurrences: impl IntoIterator<Item = &'a MergedOccurrence<'a>>,
+    occurrences: &[MergedOccurrence<'a>],
     calendar_defaults: impl Fn(&str, &str) -> &'d [Reminder],
     is_meeting: impl Fn(&MergedOccurrence<'a>) -> bool,
     starting_now_alert: bool,
     zone: &TimeZone,
-) -> Result<Vec<PlannedReminder<'a>>, OutOfRange> {
+) -> Result<Vec<PlannedReminder>, OutOfRange> {
     let mut result = Vec::new();
-    for occurrence in occurrences {
+    for (index, occurrence) in occurrences.iter().enumerate() {
         let primary = occurrence.primary();
         if primary.event.status == EventStatus::Cancelled
             || response(primary.event) == Some(AttendeeResponse::Declined)
@@ -68,7 +71,7 @@ pub fn plan<'a, 'd>(
             continue;
         }
 
-        // None past jiff's last moment: an error once the occurrence has a reminder to plan.
+        // None past jiff's last moment: an error once the occurrence has a reminder to plan (decided 2026-12-07).
         let start = starts_at(&primary.start, zone);
         let end = starts_at(&primary.end, zone);
         let occurrence_key = occurrence_key(occurrence);
@@ -102,7 +105,7 @@ pub fn plan<'a, 'd>(
                 result.push(PlannedReminder {
                     key,
                     occurrence_key: occurrence_key.clone(),
-                    occurrence,
+                    occurrence: index,
                     fire_at: start
                         .as_ref()
                         .and_then(|s| minutes_earlier(s, minutes_before))
@@ -134,12 +137,12 @@ pub fn plan<'a, 'd>(
 /// The reminders to show at `now`: due, not in `shown` yet, and for an event that hasn't ended. Reminders missed while
 /// the PC was asleep or the app wasn't running are caught up, but only the latest one per occurrence is shown (the
 /// first given of equal times), in the order they fire.
-pub fn due<'p, 'a: 'p>(
-    plan: impl IntoIterator<Item = &'p PlannedReminder<'a>>,
+pub fn due<'p>(
+    plan: impl IntoIterator<Item = &'p PlannedReminder>,
     shown: &HashSet<String>,
     now: Timestamp,
-) -> Vec<&'p PlannedReminder<'a>> {
-    let mut latest: Vec<&'p PlannedReminder<'a>> = Vec::new();
+) -> Vec<&'p PlannedReminder> {
+    let mut latest: Vec<&'p PlannedReminder> = Vec::new();
     let mut group_of: HashMap<&str, usize> = HashMap::new();
     for reminder in plan.into_iter().filter(|r| {
         r.fire_at.timestamp() <= now && r.event_end.timestamp() > now && !shown.contains(&r.key)
@@ -199,11 +202,14 @@ fn popup_minutes<'d>(
         .collect()
 }
 
-/// When `time` starts: the moment itself, or for a whole day local midnight in `zone`, in UTC as C# has it (a
-/// reminder "15 hours before" is 9:00 the day before). None past jiff's last moment.
+/// When `time` starts: the moment in its own fixed offset (as a `DateTimeOffset`, so a reminder before it keeps that
+/// offset), or for a whole day local midnight in `zone`, in UTC as C# has it (a reminder "15 hours before" is 9:00 the
+/// day before). None past jiff's last moment.
 fn starts_at(time: &EventTime, zone: &TimeZone) -> Option<ZonedDateTime> {
     match time {
-        EventTime::At { moment, .. } => Some(moment.clone()),
+        EventTime::At { moment, .. } => {
+            Some(moment.with_time_zone(TimeZone::fixed(moment.offset())))
+        }
         EventTime::Day(day) => {
             let midnight = local_days::start_utc(*day, zone);
             // start_utc gives jiff's last moment for any midnight past it; a real midnight is never that instant.

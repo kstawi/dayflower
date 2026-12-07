@@ -10,13 +10,9 @@ pub mod reminder_planner;
 
 use std::fmt;
 
-use jiff::Timestamp;
-use jiff::civil::{self, DateTime};
-use jiff::tz::TimeZone;
-
-/// A time outside the dates Dayflower handles: before the year 1, where C# throws `ArgumentOutOfRangeException`, or
-/// past jiff's last moment (late on 30 December 9999), where C# gives a time Rust can't hold (docs/RUST-PORT.md,
-/// section 8, 2026-12-07).
+/// A time outside the dates Dayflower handles: before the year 1 or past 9999, where C# throws
+/// `ArgumentOutOfRangeException`, or past jiff's last moment (late on 30 December 9999), where C# gives a time Rust
+/// can't hold (docs/RUST-PORT.md, section 8, 2026-12-07).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OutOfRange {
     /// The occurrence key of the reminder, or the key of the invitation, that ran out of range.
@@ -30,13 +26,3 @@ impl fmt::Display for OutOfRange {
 }
 
 impl std::error::Error for OutOfRange {}
-
-/// .NET's first wall-clock time, 00:00 on 1 January of year 1.
-const DOTNET_FIRST: DateTime = civil::date(1, 1, 1).at(0, 0, 0, 0);
-
-/// .NET's first moment, 00:00 UTC on 1 January of year 1.
-fn dotnet_first_utc() -> Timestamp {
-    TimeZone::UTC
-        .to_timestamp(DOTNET_FIRST)
-        .expect("year 1 is in jiff's range")
-}

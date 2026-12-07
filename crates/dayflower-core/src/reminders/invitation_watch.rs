@@ -9,9 +9,10 @@
 use std::collections::HashSet;
 
 use jiff::tz::TimeZone;
-use jiff::{ToSpan, ZonedDateTime};
+use jiff::{SignedDuration, Timestamp, ToSpan, ZonedDateTime};
 
-use super::{OutOfRange, dotnet_first_utc};
+use super::OutOfRange;
+use crate::display::local_days::dotnet_first_utc;
 use crate::model::{AttendeeResponse, CalendarEvent, EventKind};
 use crate::recurrence::resolve;
 
@@ -27,8 +28,8 @@ pub fn key(event: &CalendarEvent) -> String {
 ///
 /// # Errors
 ///
-/// [`OutOfRange`] for a series when a year after `now` is past jiff's last moment (decided 2026-12-07) or past the
-/// year 9999, where C# throws.
+/// [`OutOfRange`] for a series when a year after `now` is past the year 9999, on `now`'s clock or in UTC, where C#
+/// throws. Past jiff's last moment, the year ahead ends there instead.
 pub fn is_open(event: &CalendarEvent, now: &ZonedDateTime) -> Result<bool, OutOfRange> {
     let unanswered = event.can_respond()
         && event
@@ -43,16 +44,24 @@ pub fn is_open(event: &CalendarEvent, now: &ZonedDateTime) -> Result<bool, OutOf
         return Ok(event.end.latest_utc() > now.timestamp());
     }
 
-    // As C#'s DateTimeOffset.AddYears: a year on the clock in now's own offset, whatever zone now is in.
-    let year_later = now
-        .with_time_zone(TimeZone::fixed(now.offset()))
+    // As C#'s DateTimeOffset.AddYears: a year on the clock in now's own offset, whatever zone now is in, which like
+    // its UTC reading must stay in the year 9999 (C# throws otherwise).
+    let year_later_utc = now
+        .datetime()
         .checked_add(1.year())
+        .and_then(|clock| {
+            clock.checked_sub(SignedDuration::from_secs(now.offset().seconds().into()))
+        })
         .map_err(|_| OutOfRange { key: key(event) })?;
+    // Past jiff's last moment, the year ahead ends there, as search's ranges do.
+    let year_later = TimeZone::UTC
+        .to_timestamp(year_later_utc)
+        .unwrap_or(Timestamp::MAX);
     // The resolver leaves out a series whose rule can't be read, so it isn't announced.
     let ahead = resolve(
         std::slice::from_ref(event),
         now.timestamp(),
-        year_later.timestamp(),
+        year_later,
         |_, _| {},
     );
     Ok(!ahead.is_empty())

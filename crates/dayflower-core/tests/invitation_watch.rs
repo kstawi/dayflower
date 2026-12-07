@@ -2,14 +2,14 @@
 // Copyright (C) 2026 kstawi
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
-//! `InvitationWatchTests` from the C# tests (in `SearchAndClockTests.cs`), one to one, and one Rust-only test: `now`
-//! in a time zone counts a year as C#'s `DateTimeOffset` does, in its offset.
+//! `InvitationWatchTests` from the C# tests (in `SearchAndClockTests.cs`), one to one, and two Rust-only tests: `now`
+//! in a time zone counts a year as C#'s `DateTimeOffset` does, in its offset, and what an out-of-range error names.
 
 mod common;
 
 use std::collections::HashSet;
 
-use common::{WARSAW, at, timed};
+use common::{WARSAW, at, date, timed};
 use dayflower_core::model::{
     Attendee, AttendeeResponse, CalendarEvent, EventKey, EventPerson, EventTime,
 };
@@ -280,4 +280,39 @@ fn now_in_a_time_zone_counts_a_year_in_its_offset() {
 
     assert_eq!(is_open(&series, &warsaw), Ok(true));
     assert_eq!(is_open(&series, &at("2026-03-28T12:00:00+01:00")), Ok(true));
+}
+
+/// Rust only: where checking fails, the error names the invitation's key, and `find_new` leaves what it knows alone.
+#[test]
+fn an_out_of_range_check_names_the_invitation() {
+    let last_year = at("9999-03-01T00:00:00Z");
+    let weekly = invite(
+        "weekly",
+        "9999-01-04T10:00:00Z",
+        AttendeeResponse::NeedsAction,
+        "google:1",
+        None,
+        &["RRULE:FREQ=WEEKLY"],
+    );
+    let next = unanswered("a", "2026-11-10T10:00:00+01:00");
+    let ancient = CalendarEvent {
+        start: EventTime::all_day(date(1, 1, 1)),
+        end: EventTime::all_day(date(2027, 1, 1)),
+        ..unanswered("ancient", "2026-11-10T10:00:00+01:00")
+    };
+    let mut known = set(&["kept"]);
+    let mut seeded = set(&["google:1"]);
+    let synced = accounts(&["google:2"]);
+
+    assert_eq!(
+        is_open(&weekly, &last_year).unwrap_err().key,
+        "google:1|me@example.com|weekly"
+    );
+    let passed_on = find_new([&weekly], &last_year, &mut known, &mut seeded, &synced);
+    let sorting = find_new([&next, &ancient], &now(), &mut known, &mut seeded, &synced);
+
+    assert_eq!(passed_on.unwrap_err().key, "google:1|me@example.com|weekly");
+    assert_eq!(sorting.unwrap_err().key, "google:1|me@example.com|ancient");
+    assert_eq!(known, set(&["kept"]));
+    assert_eq!(seeded, set(&["google:1"]));
 }

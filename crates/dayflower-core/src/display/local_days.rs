@@ -40,7 +40,7 @@ pub fn start_utc(day: Date, zone: &TimeZone) -> Timestamp {
     }
 }
 
-fn dotnet_first_utc() -> Timestamp {
+pub(crate) fn dotnet_first_utc() -> Timestamp {
     TimeZone::UTC
         .to_timestamp(DOTNET_FIRST)
         .expect("year 1 is in jiff's range")

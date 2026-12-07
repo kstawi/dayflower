@@ -24,7 +24,9 @@ use dayflower_core::model::{
 use dayflower_core::recurrence::EventOccurrence;
 use dayflower_core::reminders::OutOfRange;
 use dayflower_core::reminders::invitation_watch::{find_new, is_open, key};
-use dayflower_core::reminders::reminder_planner::{PlannedReminder, ReminderKind, due, plan};
+use dayflower_core::reminders::reminder_planner::{
+    PlannedReminder, ReminderKind, due, occurrence_key, plan,
+};
 use jiff::civil::DateTime;
 use jiff::tz::{AmbiguousOffset, TimeZone};
 use jiff::{Timestamp, ZonedDateTime};
@@ -72,8 +74,8 @@ const DECIDED_PLAN: &[Decided] = &[
         rust: r#"{"error":"ArgumentOutOfRangeException","merged":["0"],"reminders":null}"#,
     },
     // The day starts at 23:00 UTC on 30 December in Warsaw, past jiff's last moment, though its reminder and its end
-    // (which comes before its start) don't. An all-day event that starts past jiff's last moment is the error, as in
-    // LocalSpan::of (decided 2026-12-07).
+    // (which comes before its start) don't. The Rust app's dates end where jiff's do, so an all-day event that starts
+    // past jiff's last moment is the error (docs/RUST-PORT.md, section 8, 2026-12-07).
     Decided {
         case: "range: the last day in Warsaw, starting past jiff's last moment, its reminder and end before it",
         why: Why::PastJiff,
@@ -92,16 +94,8 @@ const DECIDED_PLAN_COUNT: usize = 5;
 const DECIDED_DUE: &[Decided] = &[];
 const DECIDED_DUE_COUNT: usize = 0;
 
-const DECIDED_INVITATIONS: &[Decided] = &[
-    // A year after noon UTC on 31 December 9998 is noon UTC on 31 December 9999, so the series can't be looked at.
-    Decided {
-        case: "year: a year from now runs past jiff's last moment",
-        why: Why::PastJiff,
-        csharp: r#"{"keys":["google:1|me@example.com|weekly","google:1|me@example.com|once"],"open":["true","true"],"steps":[{"announced":[1],"error":null,"known":["google:1|me@example.com|once"],"seeded":["google:1"]},{"announced":[0],"error":null,"known":["google:1|me@example.com|once","google:1|me@example.com|weekly"],"seeded":["google:1"]}]}"#,
-        rust: r#"{"keys":["google:1|me@example.com|weekly","google:1|me@example.com|once"],"open":["ArgumentOutOfRangeException","true"],"steps":[{"announced":[1],"error":null,"known":["google:1|me@example.com|once"],"seeded":["google:1"]},{"announced":null,"error":"ArgumentOutOfRangeException","known":["google:1|me@example.com|once"],"seeded":["google:1"]}]}"#,
-    },
-];
-const DECIDED_INVITATIONS_COUNT: usize = 1;
+const DECIDED_INVITATIONS: &[Decided] = &[];
+const DECIDED_INVITATIONS_COUNT: usize = 0;
 
 /// Zones whose offsets jiff and Windows' data may give differently from 2020 on (docs/RUST-PORT.md, section 8).
 const BEHIND_IN_WINDOWS: [&str; 9] = [
@@ -442,7 +436,7 @@ fn groups(given: &[EventOccurrence<'_>], merged: &[MergedOccurrence<'_>]) -> Val
 fn planned<'a>(
     case: &Value,
     merged: &'a [MergedOccurrence<'a>],
-) -> Result<Vec<PlannedReminder<'a>>, OutOfRange> {
+) -> Result<Vec<PlannedReminder>, OutOfRange> {
     let defaults: HashMap<(String, String), Vec<Reminder>> = list(&case["defaults"])
         .iter()
         .map(|d| {
@@ -478,9 +472,9 @@ fn moment(time: &ZonedDateTime) -> String {
     time.strftime("%Y-%m-%dT%H:%M:%S%.f%:z").to_string()
 }
 
-fn reminder_json(r: &PlannedReminder<'_>, merged: &[MergedOccurrence<'_>]) -> Value {
+fn reminder_json(r: &PlannedReminder) -> Value {
     json!({
-        "occurrence": merged.iter().position(|m| std::ptr::eq(m, r.occurrence)).unwrap(),
+        "occurrence": r.occurrence,
         "kind": match r.kind {
             ReminderKind::Reminder => "Reminder",
             ReminderKind::StartingNow => "StartingNow",
@@ -493,6 +487,64 @@ fn reminder_json(r: &PlannedReminder<'_>, merged: &[MergedOccurrence<'_>]) -> Va
     })
 }
 
+/// What C# planned for a case, and for a due case what each call gave.
+fn csharp_plan(case: &Value) -> Value {
+    let mut output =
+        json!({"merged": case["merged"], "reminders": case["reminders"], "error": case["error"]});
+    if case["due"].is_array() {
+        output["due"] = json!(
+            list(&case["due"])
+                .iter()
+                .map(|call| call["due"].clone())
+                .collect::<Vec<_>>()
+        );
+    }
+    output
+}
+
+/// What Rust plans for a case, written as `csharp_plan` writes C#'s. An error must name one of the case's occurrences.
+fn rust_plan(case: &Value) -> Value {
+    let events = events(case);
+    let given = occurrences(case, &events);
+    let merged = merged(case, &given);
+    let mut output = json!({"merged": groups(&given, &merged), "reminders": null, "error": null});
+    match planned(case, &merged) {
+        Ok(plan) => {
+            output["reminders"] = json!(plan.iter().map(reminder_json).collect::<Vec<_>>());
+            if case["due"].is_array() {
+                output["due"] = json!(
+                    list(&case["due"])
+                        .iter()
+                        .map(|call| due_json(call, &plan))
+                        .collect::<Vec<_>>()
+                );
+            }
+        }
+        Err(error) => {
+            assert!(
+                merged.iter().any(|m| occurrence_key(m) == error.key),
+                "{}: the error names {:?}, which is no occurrence of the case",
+                text(case, "name"),
+                error.key
+            );
+            output["error"] = json!(THROWN);
+        }
+    }
+    output
+}
+
+/// One due call: the reminders it gave, as indexes into the plan.
+fn due_json(call: &Value, plan: &[PlannedReminder]) -> Value {
+    let shown: HashSet<String> = strings(&call["shown"]).into_iter().collect();
+    let passed = indexes(&call["plan"]).into_iter().map(|i| &plan[i]);
+    let due = due(passed, &shown, at(text(call, "now")).timestamp());
+    json!(
+        due.iter()
+            .map(|r| plan.iter().position(|p| std::ptr::eq(p, *r)).unwrap())
+            .collect::<Vec<_>>()
+    )
+}
+
 // ---- The tests -----------------------------------------------------------------------------------------------
 
 #[test]
@@ -502,24 +554,8 @@ fn every_plan_matches_csharp() {
         80,
         DECIDED_PLAN,
         DECIDED_PLAN_COUNT,
-        |case| json!({"merged": case["merged"], "reminders": case["reminders"], "error": case["error"]}),
-        |case| {
-            let events = events(case);
-            let given = occurrences(case, &events);
-            let merged = merged(case, &given);
-            let (reminders, error) = match planned(case, &merged) {
-                Ok(plan) => (
-                    json!(
-                        plan.iter()
-                            .map(|r| reminder_json(r, &merged))
-                            .collect::<Vec<_>>()
-                    ),
-                    Value::Null,
-                ),
-                Err(_) => (Value::Null, json!(THROWN)),
-            };
-            json!({"merged": groups(&given, &merged), "reminders": reminders, "error": error})
-        },
+        csharp_plan,
+        rust_plan,
     );
 }
 
@@ -530,34 +566,8 @@ fn every_due_matches_csharp() {
         11,
         DECIDED_DUE,
         DECIDED_DUE_COUNT,
-        |case| {
-            json!(
-                list(&case["due"])
-                    .iter()
-                    .map(|call| call["due"].clone())
-                    .collect::<Vec<_>>()
-            )
-        },
-        |case| {
-            let events = events(case);
-            let given = occurrences(case, &events);
-            let merged = merged(case, &given);
-            let plan = planned(case, &merged).expect("a due case plans");
-            let calls: Vec<Value> = list(&case["due"])
-                .iter()
-                .map(|call| {
-                    let shown: HashSet<String> = strings(&call["shown"]).into_iter().collect();
-                    let passed = indexes(&call["plan"]).into_iter().map(|i| &plan[i]);
-                    let due = due(passed, &shown, at(text(call, "now")).timestamp());
-                    json!(
-                        due.iter()
-                            .map(|r| plan.iter().position(|p| std::ptr::eq(p, *r)).unwrap())
-                            .collect::<Vec<_>>()
-                    )
-                })
-                .collect();
-            json!(calls)
-        },
+        csharp_plan,
+        rust_plan,
     );
 }
 
@@ -565,7 +575,7 @@ fn every_due_matches_csharp() {
 fn every_invitation_check_matches_csharp() {
     compare(
         "reminders-invitations",
-        42,
+        44,
         DECIDED_INVITATIONS,
         DECIDED_INVITATIONS_COUNT,
         |case| {
@@ -578,6 +588,7 @@ fn every_invitation_check_matches_csharp() {
             json!({"keys": case["keys"], "open": case["open"], "steps": steps})
         },
         |case| {
+            let name = text(case, "name");
             let events = events(case);
             let now = at(text(case, "now"));
             let open: Vec<&str> = events
@@ -585,7 +596,10 @@ fn every_invitation_check_matches_csharp() {
                 .map(|e| match is_open(e, &now) {
                     Ok(true) => "true",
                     Ok(false) => "false",
-                    Err(_) => THROWN,
+                    Err(error) => {
+                        assert_eq!(error.key, key(e), "{name}: the error names the invitation");
+                        THROWN
+                    }
                 })
                 .collect();
             let mut known: HashSet<String> = strings(&case["known"]).into_iter().collect();
@@ -593,10 +607,11 @@ fn every_invitation_check_matches_csharp() {
             let steps: Vec<Value> = list(&case["steps"])
                 .iter()
                 .map(|step| {
-                    let given = indexes(&step["events"]).into_iter().map(|i| &events[i]);
+                    let given: Vec<&CalendarEvent> =
+                        indexes(&step["events"]).into_iter().map(|i| &events[i]).collect();
                     let synced = strings(&step["synced"]);
                     let (announced, error) =
-                        match find_new(given, &now, &mut known, &mut seeded, &synced) {
+                        match find_new(given.iter().copied(), &now, &mut known, &mut seeded, &synced) {
                             Ok(announced) => (
                                 json!(
                                     announced
@@ -609,7 +624,14 @@ fn every_invitation_check_matches_csharp() {
                                 ),
                                 Value::Null,
                             ),
-                            Err(_) => (Value::Null, json!(THROWN)),
+                            Err(error) => {
+                                assert!(
+                                    given.iter().any(|e| key(e) == error.key),
+                                    "{name}: the error names {:?}, which is no invitation given",
+                                    error.key
+                                );
+                                (Value::Null, json!(THROWN))
+                            }
                         };
                     let mut known_now: Vec<&String> = known.iter().collect();
                     let mut seeded_now: Vec<&String> = seeded.iter().collect();

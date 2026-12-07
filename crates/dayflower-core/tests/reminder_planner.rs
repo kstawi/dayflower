@@ -3,7 +3,8 @@
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
 //! `ReminderPlannerTests` from the C# tests, one to one. The C# tests build a merged occurrence by hand; Rust builds
-//! every one through `merge`, as the app does, with the account order giving the primary the C# test picks.
+//! every one through `merge`, as the app does, with the account order giving the primary the C# test picks. Two
+//! Rust-only tests follow: a start given in a time zone, and what an out-of-range error names.
 
 mod common;
 
@@ -12,8 +13,8 @@ use std::collections::HashSet;
 use common::{WARSAW, all_day, at, date, override_of, timed, utc};
 use dayflower_core::display::duplicate_merger::{MergedOccurrence, merge};
 use dayflower_core::model::{
-    Attendee, AttendeeResponse, CalendarEvent, EventKey, EventStatus, Reminder, ReminderMethod,
-    ReminderSettings,
+    Attendee, AttendeeResponse, CalendarEvent, EventKey, EventStatus, EventTime, Reminder,
+    ReminderMethod, ReminderSettings,
 };
 use dayflower_core::recurrence::{EventOccurrence, resolve};
 use dayflower_core::reminders::reminder_planner::{PlannedReminder, ReminderKind, due, plan};
@@ -97,7 +98,7 @@ fn plan_of<'a>(
     occurrences: &'a [MergedOccurrence<'a>],
     starting_now: bool,
     meetings: bool,
-) -> Vec<PlannedReminder<'a>> {
+) -> Vec<PlannedReminder> {
     plan(
         occurrences,
         |_, _| TEN_MINUTES,
@@ -108,11 +109,11 @@ fn plan_of<'a>(
     .expect("every reminder is in range")
 }
 
-fn minutes(plan: &[PlannedReminder<'_>]) -> Vec<i32> {
+fn minutes(plan: &[PlannedReminder]) -> Vec<i32> {
     plan.iter().map(|r| r.minutes_before).collect()
 }
 
-fn kinds(plan: &[PlannedReminder<'_>]) -> Vec<ReminderKind> {
+fn kinds(plan: &[PlannedReminder]) -> Vec<ReminderKind> {
     plan.iter().map(|r| r.kind).collect()
 }
 
@@ -372,4 +373,66 @@ fn missed_reminders_catch_up_with_only_the_latest_per_occurrence() {
         panic!("one due: {due:?}")
     };
     assert_eq!(only.kind, ReminderKind::StartingNow);
+}
+
+/// Rust only: a start that carries an IANA zone rather than a fixed offset. C# holds it as a `DateTimeOffset`, so a
+/// reminder before it keeps the start's offset, and the app saves that text; jiff would otherwise take the zone's
+/// offset at the reminder's time, an hour earlier here, before the spring change.
+#[test]
+fn a_reminder_keeps_the_offset_of_a_start_given_in_a_time_zone() {
+    let start = at("2026-03-29T03:30:00+02:00").with_time_zone(warsaw());
+    let end = at("2026-03-29T04:00:00+02:00").with_time_zone(warsaw());
+    let e = CalendarEvent {
+        start: EventTime::at(start, Some(WARSAW)),
+        end: EventTime::at(end, Some(WARSAW)),
+        reminders: own(&[popup(60)]),
+        ..meeting("m")
+    };
+    let merged = [single(&e)];
+
+    let plan = plan_of(&merged, false, true);
+
+    let [only] = &plan[..] else {
+        panic!("one reminder: {plan:?}")
+    };
+    let text = |t: &jiff::ZonedDateTime| t.strftime("%Y-%m-%dT%H:%M:%S%:z").to_string();
+    assert_eq!(text(&only.fire_at), "2026-03-29T02:30:00+02:00");
+    assert_eq!(text(&only.event_end), "2026-03-29T04:00:00+02:00");
+}
+
+/// Rust only: where planning fails, the error names the occurrence's key.
+#[test]
+fn an_out_of_range_reminder_names_its_occurrence() {
+    let fine = CalendarEvent {
+        reminders: own(&[popup(10)]),
+        ..meeting("m")
+    };
+    let early = CalendarEvent {
+        reminders: own(&[popup(10)]),
+        ..timed(
+            "early",
+            "0001-01-01T00:05:00Z",
+            "0001-01-01T00:30:00Z",
+            None,
+            &[],
+        )
+    };
+    let last = CalendarEvent {
+        reminders: own(&[popup(60)]),
+        ..all_day("day", date(9999, 12, 31), date(9999, 12, 30), &[])
+    };
+    let before_year_1 = [single(&fine), single(&early)];
+    let past_jiff = [single(&last)];
+
+    let error = |merged| {
+        plan(merged, |_, _| TEN_MINUTES, |_| false, false, &warsaw())
+            .unwrap_err()
+            .key
+    };
+
+    assert_eq!(
+        error(&before_year_1),
+        "google:1|primary|early|0001-01-01T00:05:00Z"
+    );
+    assert_eq!(error(&past_jiff), "google:1|primary|day|9999-12-31");
 }
