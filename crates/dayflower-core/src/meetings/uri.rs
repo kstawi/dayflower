@@ -10,6 +10,7 @@ use std::fmt;
 
 use icu_normalizer::ComposingNormalizerBorrowed;
 
+use super::unicode;
 use crate::text::to_lower_invariant;
 
 /// An absolute http or https address, read as .NET's `Uri` reads it.
@@ -45,8 +46,8 @@ impl WebUri {
         &self.user_info
     }
 
-    /// The host as .NET writes it: a name in lower case (see `host_name` for the non-ASCII rules), an IPv4 address in
-    /// dotted decimal, or an IPv6 address in brackets.
+    /// The host as .NET writes it: a DNS or UNC name (see `host_name` for how each is normalised and lower-cased), an
+    /// IPv4 address in dotted decimal, or an IPv6 address in brackets.
     pub fn host(&self) -> &str {
         &self.host
     }
@@ -77,34 +78,40 @@ impl WebUri {
         let scheme = Scheme::named(scheme)?;
         // Two slashes, either way round.
         let rest = rest.strip_prefix(['/', '\\'])?.strip_prefix(['/', '\\'])?;
-        let (authority, rest) = rest.split_at(rest.find(['/', '?', '#']).unwrap_or(rest.len()));
-        if authority.contains('\\') {
+
+        // User info runs to an "@" that comes before any "/", "\", "?" or "#" and isn't the last character.
+        let (user_info, rest) = match rest.find(['@', '/', '\\', '?', '#']) {
+            Some(at) if rest[at..].starts_with('@') && at + 1 < rest.len() => {
+                (escape(&rest[..at], Part::UserInfo), &rest[at + 1..])
+            }
+            _ => (String::new(), rest),
+        };
+
+        // An IPv6 address runs to its "]", wherever "/", "?" or "#" are; anything else to the next delimiter.
+        let (host, rest) = if let Some(bracketed) = rest.strip_prefix('[') {
+            let end = ipv6_end(bracketed)?;
+            (
+                format!("[{}]", ipv6_text(ipv6(&bracketed[..end])?)),
+                &bracketed[end..],
+            )
+        } else {
+            let end = rest.find(['/', '\\', ':', '?', '#']).unwrap_or(rest.len());
+            (host_name(&rest[..end])?, &rest[end..])
+        };
+
+        // Right after the host, "\" makes the address unreadable and ":" starts the port; anything else, even after
+        // an IPv6 address ("https://[::1]x"), starts the path.
+        if rest.starts_with('\\') {
             return None;
         }
-
-        let (user_info, host_and_port) = match authority.split_once('@') {
-            Some((user_info, host)) => (escape(user_info, Part::UserInfo), host),
-            None => (String::new(), authority),
-        };
-        // After an IPv6 address, anything but a port starts the path: "https://[::1]x" has the path "/x".
-        let (host, port, path_start) = if let Some(bracketed) = host_and_port.strip_prefix('[') {
-            let (address, after) = bracketed.split_once(']')?;
-            let host = format!("[{}]", ipv6_text(ipv6(address)?));
-            match after.strip_prefix(':') {
-                Some(port) => (host, port_number(port, scheme)?, ""),
-                None => (host, scheme.default_port(), after),
+        let (port, rest) = match rest.strip_prefix(':') {
+            Some(after) => {
+                let end = after.find(['/', '?', '#']).unwrap_or(after.len());
+                (port_number(&after[..end], scheme)?, &after[end..])
             }
-        } else {
-            let (host, port) = match host_and_port.split_once(':') {
-                Some((host, port)) => (host, port_number(port, scheme)?),
-                None => (host_and_port, scheme.default_port()),
-            };
-            let host = match ipv4(host) {
-                Some(address) => std::net::Ipv4Addr::from(address).to_string(),
-                None => host_name(host)?,
-            };
-            (host, port, "")
+            None => (scheme.default_port(), rest),
         };
+
         let (rest, fragment) = rest.split_at(rest.find('#').unwrap_or(rest.len()));
         let (path, query) = rest.split_at(rest.find('?').unwrap_or(rest.len()));
         Some(Self {
@@ -113,9 +120,14 @@ impl WebUri {
             user_info,
             host,
             port,
-            path: absolute_path(&format!("{path_start}{path}")),
+            path: absolute_path(path),
             query: escape(query, Part::Query),
-            fragment: escape(fragment, Part::Fragment),
+            fragment: escape(
+                fragment,
+                Part::Fragment {
+                    trimmed: iri_mode(text),
+                },
+            ),
         })
     }
 
@@ -146,7 +158,9 @@ impl WebUri {
             self.path,
             self.fragment
         );
-        Self::parse(&text).ok_or(InvalidUri::Unreadable)
+        // Every other part is written as Uri reads it, so only the host can fail to be read again: "https://\u{200E}/x"
+        // has an empty host, and "https://a\u{37E}b.example/" the host "a;b.example".
+        Self::parse(&text).ok_or(InvalidUri::UnreadableHost)
     }
 }
 
@@ -155,8 +169,8 @@ impl WebUri {
 pub enum InvalidUri {
     /// The address has a password but no user name, which `UriBuilder` won't write.
     PasswordWithoutUserName,
-    /// The rebuilt text isn't an address `Uri` reads.
-    Unreadable,
+    /// The host, as `Uri` gives it, isn't one `Uri` reads.
+    UnreadableHost,
 }
 
 impl fmt::Display for InvalidUri {
@@ -166,7 +180,7 @@ impl fmt::Display for InvalidUri {
             Self::PasswordWithoutUserName => {
                 "Invalid URI: The username:password construct is badly formed."
             }
-            Self::Unreadable => "Invalid URI: The format of the URI could not be determined.",
+            Self::UnreadableHost => "Invalid URI: The hostname could not be parsed.",
         })
     }
 }
@@ -260,66 +274,218 @@ fn ipv4_part(part: &str) -> Option<u32> {
     })
 }
 
-/// An IPv6 address between brackets, as its eight 16-bit groups; a scope ("%eth0") is dropped, as .NET drops it from
-/// the host. The last part may be an IPv4 address in dotted decimal.
-fn ipv6(address: &str) -> Option<[u16; 8]> {
-    let address = address
-        .split_once('%')
-        .map_or(address, |(address, _scope)| address);
-    let (head, tail) = match address.split_once("::") {
-        Some((head, tail)) => (head, Some(tail)),
-        None => (address, None),
-    };
-    let head = ipv6_groups(head, tail.is_none())?;
-    let tail = match tail {
-        Some(tail) => Some(ipv6_groups(tail, true)?),
-        None => None,
-    };
-    let mut groups = [0; 8];
-    match tail {
-        None if head.len() == 8 => groups.copy_from_slice(&head),
-        Some(tail) if head.len() + tail.len() < 8 => {
-            groups[..head.len()].copy_from_slice(&head);
-            groups[8 - tail.len()..].copy_from_slice(&tail);
-        }
-        _ => return None,
+/// .NET's `IPv6AddressHelper.IsValid`, given what follows the "[": where the address ends, just past its "]".
+///
+/// Groups are one to four hex digits, eight of them, or fewer with one "::". A zone ("%eth0") may hold anything up to
+/// the "]" or a "/", "/" starts a prefix of one or two digits, and the last part may be an IPv4 address in dotted
+/// decimal. What follows the "]" isn't looked at here.
+fn ipv6_end(text: &str) -> Option<usize> {
+    let bytes = text.as_bytes();
+    if bytes.first() == Some(&b':') && bytes.get(1) != Some(&b':') {
+        return None;
     }
-    Some(groups)
+
+    let (mut groups, mut digits, mut last_group) = (0, 0, 0);
+    let (mut compressed, mut has_ipv4, mut has_prefix, mut expecting_digits) =
+        (false, false, false, true);
+    let mut at = 0;
+    while at < bytes.len() {
+        let byte = bytes[at];
+        let digit = if has_prefix {
+            byte.is_ascii_digit()
+        } else {
+            byte.is_ascii_hexdigit()
+        };
+        if digit {
+            digits += 1;
+            expecting_digits = false;
+            at += 1;
+            continue;
+        }
+        if digits > 4 {
+            return None;
+        }
+        if digits != 0 {
+            groups += 1;
+            last_group = at - digits;
+        }
+
+        let mut byte = byte;
+        if byte == b'%' {
+            at += bytes[at..].iter().position(|&b| b == b']' || b == b'/')?;
+            byte = bytes[at];
+        }
+        match byte {
+            b']' => {
+                if has_prefix && !(1..=2).contains(&digits) {
+                    return None;
+                }
+                let expected = if has_prefix { 9 } else { 8 };
+                let complete = if compressed {
+                    groups < expected
+                } else {
+                    groups == expected
+                };
+                return (!expecting_digits && digits <= 4 && complete).then_some(at + 1);
+            }
+            b':' if at > 0 && bytes[at - 1] == b':' => {
+                if compressed {
+                    return None;
+                }
+                compressed = true;
+                expecting_digits = false;
+            }
+            b':' => expecting_digits = true,
+            b'/' => {
+                if groups == 0 || has_prefix {
+                    return None;
+                }
+                has_prefix = true;
+                expecting_digits = true;
+            }
+            b'.' => {
+                if has_ipv4 {
+                    return None;
+                }
+                at = dotted_ipv4_end(bytes, last_group)?;
+                groups += 1;
+                has_ipv4 = true;
+                digits = 0;
+                continue;
+            }
+            _ => return None,
+        }
+        digits = 0;
+        at += 1;
+    }
+    None
 }
 
-/// The groups of one side of an IPv6 address's "::": up to four hex digits each, and an IPv4 address (two groups)
-/// allowed at the very end.
-fn ipv6_groups(text: &str, ends_address: bool) -> Option<Vec<u16>> {
-    if text.is_empty() {
-        return Some(Vec::new());
-    }
-
-    let pieces: Vec<&str> = text.split(':').collect();
-    let mut groups = Vec::with_capacity(8);
-    for (at, piece) in pieces.iter().enumerate() {
-        if piece.contains('.') {
-            if !ends_address || at + 1 != pieces.len() {
+/// .NET's `IPv4AddressHelper.IsValidCanonical` inside an IPv6 address: four decimal bytes from `start`, up to a "]",
+/// "/" or "%". A byte may not start "00", and only the last may have a leading "0" before other digits. Returns where
+/// it ends.
+fn dotted_ipv4_end(bytes: &[u8], start: usize) -> Option<usize> {
+    let (mut dots, mut number, mut has_number, mut leading_zero) = (0, 0_u32, false, false);
+    let mut at = start;
+    while let Some(&byte) = bytes.get(at) {
+        if matches!(byte, b']' | b'/' | b'%') {
+            break;
+        }
+        if byte.is_ascii_digit() {
+            if !has_number && byte == b'0' {
+                if bytes.get(at + 1) == Some(&b'0') {
+                    return None;
+                }
+                leading_zero = true;
+            }
+            has_number = true;
+            number = number * 10 + u32::from(byte - b'0');
+            if number > 255 {
                 return None;
             }
-            let bytes: Vec<u8> = piece
-                .split('.')
-                .map(|byte| {
-                    let digits =
-                        (1..=3).contains(&byte.len()) && byte.bytes().all(|b| b.is_ascii_digit());
-                    digits.then(|| byte.parse().ok()).flatten()
-                })
-                .collect::<Option<_>>()?;
-            let [a, b, c, d] = bytes[..] else {
+        } else if byte == b'.' {
+            if !has_number || (number > 0 && leading_zero) {
                 return None;
-            };
-            groups.extend([u16::from_be_bytes([a, b]), u16::from_be_bytes([c, d])]);
-        } else if (1..=4).contains(&piece.len()) && piece.chars().all(|c| c.is_ascii_hexdigit()) {
-            groups.push(u16::from_str_radix(piece, 16).ok()?);
+            }
+            dots += 1;
+            (number, has_number, leading_zero) = (0, false, false);
         } else {
             return None;
         }
+        at += 1;
     }
-    (groups.len() <= 8).then_some(groups)
+    (dots == 3 && has_number).then_some(at)
+}
+
+/// .NET's `IPv6AddressHelper.Parse`: the eight 16-bit groups of an address [`ipv6_end`] accepted, given what follows
+/// the "[". A zone and a prefix are left out, as .NET leaves them out of the host.
+///
+/// Every ":" ends a group, so an empty one is a zero; the groups after "::" move to the end. A dotted IPv4 address is
+/// read only after a "::" or six groups, and only when its first dot is within four characters.
+///
+/// `None` for eight groups and an empty ninth before a prefix ("[1:2:3:4:5:6:7:8:/64]"), which [`ipv6_end`] accepts
+/// and .NET's `Parse` then overruns: `Uri.TryCreate` throws `IndexOutOfRangeException` there, out of the C# detector.
+/// Not a link here, which is a difference from C# awaiting the project owner's decision.
+fn ipv6(address: &str) -> Option<[u16; 8]> {
+    /// Stores the next group, counting those past the eighth.
+    fn push(groups: &mut [u16; 8], count: &mut usize, value: u16) {
+        if let Some(slot) = groups.get_mut(*count) {
+            *slot = value;
+        }
+        *count += 1;
+    }
+
+    let bytes = address.as_bytes();
+    let mut groups = [0_u16; 8];
+    let (mut count, mut number, mut pending, mut compressor) = (0, 0_u16, true, None);
+    let mut at = 0;
+    while let Some(&byte) = bytes.get(at) {
+        match byte {
+            b']' => break,
+            b'%' | b'/' => {
+                if pending {
+                    push(&mut groups, &mut count, number);
+                    pending = false;
+                }
+                at += bytes[at..]
+                    .iter()
+                    .position(|&b| b == b']')
+                    .unwrap_or(bytes.len() - at);
+            }
+            b':' => {
+                push(&mut groups, &mut count, number);
+                number = 0;
+                at += 1;
+                if bytes.get(at) == Some(&b':') {
+                    compressor = Some(count);
+                    at += 1;
+                } else if compressor.is_none() && count < 6 {
+                    continue;
+                }
+                let dot_follows = bytes[at..]
+                    .iter()
+                    .take(4)
+                    .find(|b| matches!(b, b']' | b':' | b'%' | b'/' | b'.'))
+                    == Some(&b'.');
+                if dot_follows {
+                    let end = at
+                        + bytes[at..]
+                            .iter()
+                            .position(|b| matches!(b, b']' | b'/' | b'%'))
+                            .unwrap_or(bytes.len() - at);
+                    let ipv4 = address[at..end].split('.').fold(0_u32, |value, part| {
+                        value << 8 | part.parse::<u32>().unwrap_or(0)
+                    });
+                    let [a, b, c, d] = ipv4.to_be_bytes();
+                    push(&mut groups, &mut count, u16::from_be_bytes([a, b]));
+                    push(&mut groups, &mut count, u16::from_be_bytes([c, d]));
+                    (at, number, pending) = (end, 0, false);
+                }
+            }
+            _ => {
+                number = number
+                    .wrapping_mul(16)
+                    .wrapping_add(u16::from(hex_digit(byte).unwrap_or(0)));
+                at += 1;
+            }
+        }
+    }
+    if pending {
+        push(&mut groups, &mut count, number);
+    }
+    if count > 8 {
+        return None;
+    }
+
+    // The groups after "::" move to the end, and zeros fill the gap.
+    if let Some(compressor) = compressor.filter(|&c| c > 0 && count < 8) {
+        for step in 0..count - compressor {
+            let (from, to) = (count - 1 - step, 7 - step);
+            groups[to] = groups[from];
+            groups[from] = 0;
+        }
+    }
+    Some(groups)
 }
 
 /// An IPv6 address as .NET writes it in a host: lower-case hex, the longest run of two or more zero groups (the first,
@@ -371,42 +537,155 @@ fn longest_zero_run(groups: &[u16; 8]) -> (usize, usize) {
     longest
 }
 
-/// A host name as .NET reads it.
+/// A host that isn't an IPv6 address, as .NET reads it: an IPv4 address when it starts with a digit and is one, else a
+/// DNS name, else a UNC name, else nothing.
 ///
-/// It may hold ASCII letters, digits, "-", "_" and dots, and any non-ASCII character but U+0080 to U+009F and U+FFFE,
-/// with no empty label but the one after a final dot ("。", "．" and "｡" count as dots here, though they stay as
-/// written). Then .NET takes out bidi controls, puts the name in Unicode normalisation form C, and lower-cases it, all
-/// of it, only when it then has an ASCII capital: "BÜCHER" becomes "bücher", "Ü" stays "Ü", and the Kelvin sign "K"
-/// composes to "K" and so becomes "k".
+/// A DNS name's bidi controls are taken out and it is put in Unicode normalisation form C as .NET's normaliser does; a
+/// UNC name stays as written. Either way the name is then lower-cased, all of it, only when it has an ASCII capital
+/// ("BÜCHER" becomes "bücher", "Ü" stays "Ü", and the Kelvin sign "K" composes to "K" and so becomes "k"), and
+/// "localhost" and "loopback" become "localhost".
 fn host_name(host: &str) -> Option<String> {
+    if host.starts_with(|c: char| c.is_ascii_digit())
+        && let Some(address) = ipv4(host)
+    {
+        return Some(std::net::Ipv4Addr::from(address).to_string());
+    }
+
+    let name = if is_dns_name(host) {
+        if host.is_ascii() {
+            host.to_owned()
+        } else {
+            let without_bidi: String = host
+                .chars()
+                .filter(|c| !matches!(c, '\u{200E}' | '\u{200F}' | '\u{202A}'..='\u{202E}'))
+                .collect();
+            // .NET's normaliser throws on U+FFFE, and Uri then rejects the host.
+            if without_bidi.contains('\u{FFFE}') {
+                return None;
+            }
+            compose_as_dotnet(&without_bidi)
+        }
+    } else if is_unc_name(host) && host.encode_utf16().count() <= 256 {
+        host.to_owned()
+    } else {
+        return None;
+    };
+
+    // DomainNameHelper.ParseCanonicalName.
+    let has_capital = name.bytes().any(|b| b.is_ascii_uppercase());
+    let known = |known: &str| {
+        if has_capital {
+            name.eq_ignore_ascii_case(known)
+        } else {
+            name == known
+        }
+    };
+    Some(if known("localhost") || known("loopback") {
+        "localhost".to_owned()
+    } else if has_capital {
+        to_lower_invariant(&name)
+    } else {
+        name
+    })
+}
+
+/// .NET's `DomainNameHelper.IsValid` for IRI hosts. A name holds ASCII letters, digits, "-", "_" and dots, and any
+/// non-ASCII character but U+0080 to U+009F. Each label (split at ".", "。", "．" or "｡") starts with an ASCII letter
+/// or digit or a character from U+00A0, and is 1 to 63 UTF-16 units long, counting 4 more for a non-ASCII label and 1
+/// more for each unit above U+00FF; only the last label may be empty, after a final dot.
+fn is_dns_name(host: &str) -> bool {
     let valid_characters = host.chars().all(|c| {
         if c.is_ascii() {
             c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.')
         } else {
-            !matches!(c, '\u{80}'..='\u{9F}' | '\u{FFFE}')
+            !matches!(c, '\u{80}'..='\u{9F}')
         }
     });
-    let is_dot = |c: char| matches!(c, '.' | '\u{3002}' | '\u{FF0E}' | '\u{FF61}');
-    let labels = host.strip_suffix(is_dot).unwrap_or(host);
-    if !valid_characters || labels.split(is_dot).any(str::is_empty) {
-        return None;
+    if !valid_characters || host.is_empty() {
+        return false;
     }
 
-    if host.is_ascii() {
-        return Some(host.to_ascii_lowercase());
+    let mut rest = host;
+    while let Some(first) = rest.chars().next() {
+        if u32::from(first) < 0xA0 && !first.is_ascii_alphanumeric() {
+            return false;
+        }
+        let dot = rest.find(['.', '\u{3002}', '\u{FF0E}', '\u{FF61}']);
+        let label = &rest[..dot.unwrap_or(rest.len())];
+        let mut length = label.encode_utf16().count();
+        if !label.is_ascii() {
+            length += 4 + label.encode_utf16().filter(|&unit| unit > 0xFF).count();
+        }
+        if !(1..=63).contains(&length) {
+            return false;
+        }
+        let Some(dot) = dot else {
+            return true;
+        };
+        let dot_length = rest[dot..].chars().next().map_or(1, char::len_utf8);
+        rest = &rest[dot + dot_length..];
     }
-    let without_bidi: String = host
-        .chars()
-        .filter(|c| !matches!(c, '\u{200E}' | '\u{200F}' | '\u{202A}'..='\u{202E}'))
-        .collect();
-    let composed = ComposingNormalizerBorrowed::new_nfc()
-        .normalize(&without_bidi)
-        .into_owned();
-    Some(if composed.bytes().any(|b| b.is_ascii_uppercase()) {
-        to_lower_invariant(&composed)
-    } else {
-        composed
-    })
+    // The name ended with a dot.
+    true
+}
+
+/// .NET's `UncNameHelper.IsValid`: letters (`char.IsLetter`), ASCII digits, "-", "_" and dots. The first segment may
+/// start with anything allowed but may not be all digits; from the third on, a segment starts with a letter or digit;
+/// segments may not be empty, but the name may end with a dot.
+fn is_unc_name(host: &str) -> bool {
+    let chars: Vec<char> = host.chars().collect();
+    let mut segment_valid = false;
+    let mut at = 0;
+    while let Some(&c) = chars.get(at) {
+        at += 1;
+        if c == '.' {
+            break;
+        }
+        if unicode::is_letter(c) || matches!(c, '-' | '_') {
+            segment_valid = true;
+        } else if !c.is_ascii_digit() {
+            return false;
+        }
+    }
+    if !segment_valid {
+        return false;
+    }
+
+    while let Some(&c) = chars.get(at) {
+        if c == '.' {
+            if !segment_valid || chars[at - 1] == '.' {
+                return false;
+            }
+            segment_valid = false;
+        } else if matches!(c, '-' | '_') {
+            if !segment_valid {
+                return false;
+            }
+        } else if unicode::is_letter(c) || c.is_ascii_digit() {
+            segment_valid = true;
+        } else {
+            return false;
+        }
+        at += 1;
+    }
+    segment_valid || chars.last() == Some(&'.')
+}
+
+/// Unicode normalisation form C as .NET's normaliser gives it: characters it doesn't know are left as they are, and
+/// nothing is composed or reordered across them.
+fn compose_as_dotnet(text: &str) -> String {
+    let normaliser = ComposingNormalizerBorrowed::new_nfc();
+    let mut out = String::with_capacity(text.len());
+    let mut run_start = 0;
+    for (at, c) in text.char_indices() {
+        if unicode::unknown_to_dotnet_normaliser(c) {
+            out.push_str(&normaliser.normalize(&text[run_start..at]));
+            out.push(c);
+            run_start = at + c.len_utf8();
+        }
+    }
+    out.push_str(&normaliser.normalize(&text[run_start..]));
+    out
 }
 
 /// The parts of an address that .NET escapes; each escapes the same characters, but a code point's escaped UTF-8 is
@@ -416,7 +695,33 @@ enum Part {
     UserInfo,
     Path,
     Query,
-    Fragment,
+    /// `trimmed`: .NET read the address in its IRI mode ([`iri_mode`]), which drops white space, "%20" included, from
+    /// the fragment's end.
+    Fragment {
+        trimmed: bool,
+    },
+}
+
+/// Whether .NET reads an address in its IRI mode (`Uri.CheckForUnicodeOrEscapedUnreserved`): it holds a non-ASCII
+/// character, or a "%" with two characters after it that aren't the escape of a reserved ASCII character (an escaped
+/// unreserved character, an escaped byte from 0x80, or no escape at all).
+fn iri_mode(text: &str) -> bool {
+    if !text.is_ascii() {
+        return true;
+    }
+    let bytes = text.as_bytes();
+    let mut at = 0;
+    while at < bytes.len() {
+        if bytes[at] == b'%' && at + 2 < bytes.len() {
+            match escaped_byte(&text[at..]) {
+                Some(byte) if byte < 0x80 && !is_unreserved(byte) => {}
+                _ => return true,
+            }
+            at += 2;
+        }
+        at += 1;
+    }
+    false
 }
 
 /// The path with "\" read as "/", escaped, and with "." and ".." segments taken out after unreserved escapes are
@@ -464,39 +769,48 @@ fn remove_dot_segments(path: &str) -> String {
     output.concat()
 }
 
-/// One part of an address as .NET writes it out.
+/// One part of an address as .NET writes it out, in its two passes, on UTF-16 units as .NET has them.
 ///
-/// - An escape of an unreserved ASCII character ("%41", "%7e") is decoded; any other ASCII escape stays as written.
-/// - Escaped UTF-8 that makes a code point .NET allows in an address is written in upper case; anything else (a code
-///   point it doesn't allow there, or bytes that aren't UTF-8) stays as written.
-/// - A "%" that doesn't start an escape becomes "%25".
-/// - Control characters, space, `"<>\^`{|}` and every non-ASCII character are escaped as UTF-8.
+/// First `EscapeUnescapeIri`:
+/// - an escape of an unreserved ASCII character ("%41", "%7e") or of a space is decoded; any other ASCII escape stays
+///   as written;
+/// - escaped UTF-8 that makes a code point .NET allows in an address is written in upper case; anything else (a code
+///   point it doesn't allow there, or bytes that aren't UTF-8) stays as written;
+/// - a "%" with two units after it that aren't hex is copied with those two units, unread, so "%4" before an emoji
+///   splits its surrogate pair.
+///
+/// Then, after a trimmed fragment loses its trailing white space, the escaping: a "%" that doesn't start an escape
+/// becomes "%25", and control characters, space, `"<>\^`{|}`, every non-ASCII character and every lone surrogate (as
+/// U+FFFD) are escaped as UTF-8.
 fn escape(text: &str, part: Part) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(c) = rest.chars().next() {
-        if let Some(byte) = escaped_byte(rest) {
-            if byte >= 0x80 {
-                let run = escaped_run(rest);
-                for_each_escaped_char(run, |c, written| match c {
-                    Some(c) if allowed_unescaped(c, part) => {
-                        out.push_str(&written.to_ascii_uppercase())
-                    }
-                    _ => out.push_str(written),
-                });
-                rest = &rest[run.len()..];
-                continue;
-            }
+    let units: Vec<u16> = text.encode_utf16().collect();
+    let mut decoded = unescape_iri(&units, part);
+    if part == (Part::Fragment { trimmed: true }) {
+        // Not the "#" itself.
+        while decoded.len() > 1
+            && decoded
+                .last()
+                .is_some_and(|&unit| matches!(unit, 0x09 | 0x0A | 0x0D | 0x20))
+        {
+            decoded.pop();
+        }
+    }
 
-            if is_unreserved(byte) {
-                out.push(char::from(byte));
-            } else {
-                out.push_str(&rest[..3]);
-            }
-            rest = &rest[3..];
+    let chars: Vec<char> = char::decode_utf16(decoded)
+        .map(|c| c.unwrap_or(char::REPLACEMENT_CHARACTER))
+        .collect();
+    let mut out = String::with_capacity(chars.len());
+    let mut at = 0;
+    while let Some(&c) = chars.get(at) {
+        let escape_follows = c == '%'
+            && chars
+                .get(at + 1..at + 3)
+                .is_some_and(|hex| hex.iter().all(char::is_ascii_hexdigit));
+        if escape_follows {
+            out.extend(&chars[at..at + 3]);
+            at += 3;
             continue;
         }
-
         if c == '%' {
             out.push_str("%25");
         } else if !c.is_ascii()
@@ -510,7 +824,73 @@ fn escape(text: &str, part: Part) -> String {
         } else {
             out.push(c);
         }
-        rest = &rest[c.len_utf8()..];
+        at += 1;
+    }
+    out
+}
+
+/// The first pass of [`escape`], .NET's `EscapeUnescapeIri`.
+fn unescape_iri(units: &[u16], part: Part) -> Vec<u16> {
+    let mut out = Vec::with_capacity(units.len());
+    let mut at = 0;
+    while let Some(&unit) = units.get(at) {
+        if unit != u16::from(b'%') {
+            // A surrogate pair stays; a lone surrogate (one left by a split pair, too) becomes U+FFFD here.
+            let pair = (0xD800..0xDC00).contains(&unit)
+                && units
+                    .get(at + 1)
+                    .is_some_and(|next| (0xDC00..0xE000).contains(next));
+            if pair {
+                out.extend_from_slice(&units[at..at + 2]);
+                at += 2;
+            } else {
+                out.push(if (0xD800..0xE000).contains(&unit) {
+                    0xFFFD
+                } else {
+                    unit
+                });
+                at += 1;
+            }
+            continue;
+        }
+
+        match escaped_unit(units, at) {
+            Some(byte) if byte >= 0x80 => {
+                let mut end = at;
+                while escaped_unit(units, end).is_some_and(|byte| byte >= 0x80) {
+                    end += 3;
+                }
+                // The run is all "%" and hex digits, ASCII in UTF-16 as in UTF-8.
+                let run: String = char::decode_utf16(units[at..end].iter().copied())
+                    .map(|c| c.unwrap_or(char::REPLACEMENT_CHARACTER))
+                    .collect();
+                for_each_escaped_char(&run, |c, written| {
+                    let written = match c {
+                        Some(c) if allowed_unescaped(c, part) => written.to_ascii_uppercase(),
+                        _ => written.to_owned(),
+                    };
+                    out.extend(written.encode_utf16());
+                });
+                at = end;
+            }
+            Some(byte) if is_unreserved(byte) || byte == b' ' => {
+                out.push(u16::from(byte));
+                at += 3;
+            }
+            Some(_) => {
+                out.extend_from_slice(&units[at..at + 3]);
+                at += 3;
+            }
+            // Not an escape: "%" and the two units after it are copied unread, or "%" alone near the end.
+            None if at + 2 < units.len() => {
+                out.extend_from_slice(&units[at..at + 3]);
+                at += 3;
+            }
+            None => {
+                out.push(unit);
+                at += 1;
+            }
+        }
     }
     out
 }
@@ -586,6 +966,15 @@ fn push_escaped(out: &mut String, c: char) {
 fn escaped_byte(text: &str) -> Option<u8> {
     match text.as_bytes() {
         [b'%', high, low, ..] => Some(hex_digit(*high)? << 4 | hex_digit(*low)?),
+        _ => None,
+    }
+}
+
+/// The byte the UTF-16 `units` have an escape of at `at`, if they do.
+fn escaped_unit(units: &[u16], at: usize) -> Option<u8> {
+    let hex = |unit: u16| u8::try_from(unit).ok().and_then(hex_digit);
+    match units.get(at..at + 3)? {
+        [0x25, high, low] => Some(hex(*high)? << 4 | hex(*low)?),
         _ => None,
     }
 }

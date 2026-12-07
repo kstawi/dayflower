@@ -88,12 +88,16 @@ fn meeting_event(
 
 /// The link `find` gives for `uri` as the only video entry point, with no solution name.
 fn link_in(uri: &str) -> Option<MeetingLink> {
+    link_in_solution(None, uri)
+}
+
+fn link_in_solution(solution: Option<&str>, uri: &str) -> Option<MeetingLink> {
     meetings::find(&meeting_event(
         None,
         None,
         None,
         Some(ConferenceInfo {
-            solution_name: None,
+            solution_name: solution.map(str::to_owned),
             entry_points: vec![ConferenceEntryPoint {
                 kind: "video".to_owned(),
                 uri: uri.to_owned(),
@@ -244,7 +248,7 @@ fn recognized_links_and_their_accounts_match_csharp() {
 fn addresses_read_as_dotnet_reads_them() {
     let cases = read(ADDRESSES);
     assert!(
-        cases.len() >= 261,
+        cases.len() >= 413,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -256,8 +260,30 @@ fn addresses_read_as_dotnet_reads_them() {
         if rust != case["link"] {
             differences.push(format!("{uri:?}\n  C#:   {}\n  Rust: {rust}", case["link"]));
         }
+
+        // With a solution name that contains "Meet", an unknown address is a Google Meet link, written out again.
+        let meeting = link_in_solution(Some("Team Meeting"), uri);
+        let rust = match meeting
+            .as_ref()
+            .map(|link| (link, link.for_account(Some(SOMEONE))))
+        {
+            Some((link, Ok(opened))) if opened.as_str() != link.uri.as_str() => {
+                (Some(opened.as_str().to_owned()), None)
+            }
+            Some((_, Err(error))) => (None, Some(error.to_string())),
+            _ => (None, None),
+        };
+        let csharp = (
+            text(case, "meeting_named").map(str::to_owned),
+            text(case, "meeting_named_error").map(str::to_owned),
+        );
+        if rust != csharp {
+            differences.push(format!(
+                "{uri:?} named Team Meeting, opened for an account\n  C#:   {csharp:?}\n  Rust: {rust:?}"
+            ));
+        }
     }
-    report("meetings-uri", cases.len(), &differences);
+    report("meetings-uri", cases.len() * 2, &differences);
 }
 
 /// The provider names, the ASCII and percent-escape rows, the escaped-UTF-8 sweeps and the HTML entities.
@@ -452,6 +478,210 @@ fn hosts_read_as_dotnet_reads_them() {
         }
     }
     report("meetings-chars hosts", code_points.len(), &differences);
+}
+
+/// Every host up to four characters from the alphabet "1a-_.é☃": given back as written, rejected, or the host listed.
+#[test]
+fn hosts_of_every_short_shape_read_as_dotnet_reads_them() {
+    let rows = read(CHARACTERS);
+    let shapes: Vec<&Value> = rows
+        .iter()
+        .filter(|row| row.get("alphabet").is_some())
+        .collect();
+    assert_eq!(shapes.len(), 4, "was the golden file recorded in full?");
+
+    let (mut compared, mut differences) = (0, Vec::new());
+    for row in shapes {
+        let alphabet: Vec<char> = text(row, "alphabet")
+            .expect("an alphabet")
+            .chars()
+            .collect();
+        let length = row["length"].as_u64().expect("a length");
+        for (index, outcome) in text(row, "outcomes").expect("outcomes").chars().enumerate() {
+            let mut host = String::new();
+            let mut rest = index;
+            for _ in 0..length {
+                host.insert(0, alphabet[rest % alphabet.len()]);
+                rest /= alphabet.len();
+            }
+            let csharp = match outcome {
+                '=' => Some(host.clone()),
+                '-' => None,
+                _ => text(&row["hosts"], &host).map(str::to_owned),
+            };
+            let rust = link_in(&format!("https://{host}/x")).map(|link| link.uri.host().to_owned());
+            compared += 1;
+            if rust != csharp {
+                differences.push(format!("{host:?}\n  C#:   {csharp:?}\n  Rust: {rust:?}"));
+            }
+        }
+    }
+    report("meetings-chars host shapes", compared, &differences);
+}
+
+/// `https://-c.example/` is a UNC name, which takes only letters (as .NET's `char.IsLetter` has them): every code point
+/// from U+0080 is rejected where the "dash host rejected" sweep lists it, and otherwise gives the host as written.
+#[test]
+fn unc_hosts_take_letters_as_dotnet_has_them() {
+    let rows = read(CHARACTERS);
+    let rejected = code_point_set(&rows, "dash host rejected");
+    let ends = rejected
+        .iter()
+        .flat_map(|&(first, last)| [first.saturating_sub(1), first, last, last + 1])
+        .filter(|&code| code >= 0x80);
+    let code_points: Vec<char> = (0x80..0x1_0000)
+        .chain((0x1_0000..=0x10_FFFF).step_by(4_099))
+        .chain(ends)
+        .filter_map(char::from_u32)
+        .collect();
+
+    let mut differences = Vec::new();
+    for &c in &code_points {
+        let code = u32::from(c);
+        let csharp = (!in_runs(&rejected, code)).then(|| format!("-{c}.example"));
+        let rust =
+            link_in(&format!("https://-{c}.example/")).map(|link| link.uri.host().to_owned());
+        if rust != csharp {
+            differences.push(format!(
+                "U+{code:04X}\n  C#:   {csharp:?}\n  Rust: {rust:?}"
+            ));
+        }
+    }
+    report("meetings-chars UNC hosts", code_points.len(), &differences);
+}
+
+/// A "%" followed by two characters, in each part of an address.
+#[test]
+fn a_percent_that_starts_no_escape_reads_as_in_dotnet() {
+    let rows = read(CHARACTERS);
+    let bodies: Vec<&Value> = rows
+        .iter()
+        .filter(|row| row.get("body").is_some())
+        .collect();
+    assert_eq!(bodies.len(), 144, "was the golden file recorded in full?");
+
+    let (mut compared, mut differences) = (0, Vec::new());
+    for row in bodies {
+        let body = text(row, "body").expect("a body");
+        let parts = [
+            ("path", format!("https://video.example.com/a{body}b")),
+            ("query", format!("https://video.example.com/?a{body}b")),
+            ("fragment", format!("https://video.example.com/#a{body}b")),
+            ("user_info", format!("https://a{body}b@video.example.com/")),
+        ];
+        for (part, uri) in parts {
+            let rust = link_in(&uri).map(|link| {
+                match part {
+                    "path" => link.uri.absolute_path(),
+                    "query" => link.uri.query(),
+                    "fragment" => link.uri.fragment(),
+                    _ => link.uri.user_info(),
+                }
+                .to_owned()
+            });
+            compared += 1;
+            if rust.as_deref() != text(row, part) {
+                differences.push(format!(
+                    "{uri:?}\n  C#:   {:?}\n  Rust: {rust:?}",
+                    text(row, part)
+                ));
+            }
+        }
+    }
+    report("meetings-chars lone percent", compared, &differences);
+}
+
+/// Rust's normaliser knows characters .NET's didn't when recording (Unicode 16 and 17). For every code point where the
+/// two differ (in whether NFD decomposes it, or moves it before U+0301 or after U+0316), .NET must not know it at all,
+/// and a host must keep it as .NET does: as a plain character that nothing composes or reorders across.
+#[test]
+fn hosts_are_normalised_as_dotnets_normaliser_does() {
+    let rows = read(CHARACTERS);
+    let dotnet = [
+        code_point_set(&rows, "dotnet nfd decomposes"),
+        code_point_set(&rows, "dotnet nfd moves before U+0301"),
+        code_point_set(&rows, "dotnet nfd moves after U+0316"),
+    ];
+    let nfd = icu_normalizer::DecomposingNormalizerBorrowed::new_nfd();
+    let changes = |text: &str| nfd.normalize(text) != text;
+    let host = |text: &str| {
+        link_in(&format!("https://{text}.example/")).map(|link| link.uri.host().to_owned())
+    };
+
+    let (mut compared, mut differences) = (0, Vec::new());
+    // Planes 4 to 13 have no characters, and 15 and 16 are private use.
+    for code in (0x80..0x4_0000).chain(0xE_0000..0xF_0000) {
+        let Some(c) = char::from_u32(code).filter(|&c| c != '\u{FFFE}') else {
+            continue;
+        };
+        let rust = [
+            changes(&c.to_string()),
+            changes(&format!("\u{301}{c}")),
+            changes(&format!("{c}\u{316}")),
+        ];
+        let csharp = dotnet.each_ref().map(|runs| in_runs(runs, code));
+        if rust == csharp {
+            continue;
+        }
+
+        compared += 1;
+        if csharp != [false; 3] {
+            differences.push(format!(
+                "U+{code:04X}: .NET's normaliser knows it, differently: {csharp:?}, Rust {rust:?}"
+            ));
+            continue;
+        }
+        let decomposed = nfd.normalize(&c.to_string()).into_owned();
+        let checks = [
+            (format!("a{c}\u{316}b"), format!("a{c}\u{316}b")),
+            (format!("a\u{301}{c}b"), format!("\u{E1}{c}b")),
+            (format!("a{decomposed}b"), format!("a{decomposed}b")),
+        ];
+        for (typed, csharp) in checks {
+            let rust = host(&typed);
+            if rust.as_deref() != Some(format!("{csharp}.example").as_str()) {
+                differences.push(format!(
+                    "U+{code:04X} in {typed:?}\n  C#:   {csharp:?}.example\n  Rust: {rust:?}"
+                ));
+            }
+        }
+    }
+    assert!(
+        compared > 0,
+        "Rust's normaliser should know characters .NET's doesn't"
+    );
+    report("meetings-chars normaliser", compared, &differences);
+}
+
+/// A "code points" sweep row's runs, from hex "first-last" or "single".
+fn code_point_set(rows: &[Value], sweep: &str) -> Vec<(u32, u32)> {
+    let runs = rows
+        .iter()
+        .find(|row| text(row, "sweep") == Some(sweep) && row.get("code_points").is_some())
+        .and_then(|row| text(row, "code_points"))
+        .unwrap_or_else(|| panic!("{sweep:?} is in the golden file"));
+    runs.split(' ')
+        .map(|run| {
+            let (first, last) = run.split_once('-').unwrap_or((run, run));
+            let hex = |text: &str| {
+                u32::from_str_radix(text, 16).unwrap_or_else(|e| panic!("{text:?}: {e}"))
+            };
+            (hex(first), hex(last))
+        })
+        .collect()
+}
+
+fn in_runs(runs: &[(u32, u32)], code: u32) -> bool {
+    runs.binary_search_by(|&(first, last)| {
+        if last < code {
+            std::cmp::Ordering::Less
+        } else if first > code {
+            std::cmp::Ordering::Greater
+        } else {
+            std::cmp::Ordering::Equal
+        }
+    })
+    .is_ok()
 }
 
 /// Every code point in "Join https://meet.jit.si/a?b now" gives that link with its path escaped as UTF-8 (the sweep's

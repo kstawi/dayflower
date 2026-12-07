@@ -9,6 +9,7 @@
 //! documents, maps and other links in an invite are ignored. Addresses are read as .NET's `Uri` reads them
 //! ([`WebUri`]); `tests/corpus/meetings-*.json` record what the C# code found.
 
+mod unicode;
 mod uri;
 
 use std::sync::LazyLock;
