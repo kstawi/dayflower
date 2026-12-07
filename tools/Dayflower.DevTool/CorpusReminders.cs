@@ -66,9 +66,9 @@ internal static partial class Corpus
     /// <summary>
     /// InvitationWatch at <c>Now</c>: each event's Key, and IsOpen as "true", "false" or the exception thrown, then the
     /// FindNew calls in order, starting from <c>Known</c> and <c>Seeded</c>. <c>Offsets</c> has each series' zone
-    /// offsets at its start, at Now and a year later. <c>Ahead</c> has, for each event, the start of the first
-    /// occurrence the resolver finds in the year from Now, as IsOpen looks for one: null for a one-off event, a series
-    /// with none, or where .NET throws.
+    /// offsets at its start, at Now and a year later. <c>Ahead</c> has, for each event, the start and end of the first
+    /// occurrence the resolver finds in the year from Now, as IsOpen looks for one ("start end"): null for a one-off
+    /// event, a series with none, or where .NET throws.
     /// </summary>
     private sealed record InvitationCase(
         string Name, string Now, IReadOnlyList<ReminderEvent> Events, IReadOnlyList<string> Known,
@@ -520,7 +520,7 @@ internal static partial class Corpus
             var ahead = built
                 .Select(e => e.IsSeries && ReminderYearLater(at) is { } later
                     && OccurrenceResolver.Resolve([e], at, later) is [var first, ..]
-                    ? ReminderText(first.Start)
+                    ? $"{ReminderText(first.Start)} {ReminderText(first.End)}"
                     : null)
                 .ToList();
             var open = built.Select(e =>
@@ -676,6 +676,9 @@ internal static partial class Corpus
             [], one, ([0, 1], one));
         Add("year: the only occurrence ahead is past jiff's last moment", "9998-12-31T12:00:00Z",
             [Weekly("yearly", "9998-12-30T23:00:00Z", "9998-12-30T23:30:00Z", "RRULE:FREQ=YEARLY") with { Zone = "Etc/UTC" }],
+            [], one, ([0], one));
+        Add("year: the only occurrence ahead ends past jiff's last moment", "9998-12-31T12:00:00Z",
+            [Weekly("yearly", "9998-12-30T21:30:00Z", "9998-12-30T22:30:00Z", "RRULE:FREQ=YEARLY") with { Zone = "Etc/UTC" }],
             [], one, ([0], one));
         Add("year: a year from now in 9999 on the clock, past it in UTC", "9998-12-31T23:00:00-05:00",
             [Weekly("weekly", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z") with { Zone = "Etc/UTC" },
