@@ -1,0 +1,3564 @@
+{
+  "cases": [
+    {
+      "name": "test: every word must match ignoring case and accents (swieta polsce)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "swieta polsce",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-12-24T10:00:00+01:00",
+          "end": "2026-12-24T11:00:00+01:00",
+          "summary": "Święta w Polsce",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "b",
+          "start": "2026-11-20T10:00:00+01:00",
+          "end": "2026-11-20T11:00:00+01:00",
+          "summary": "Łódź office visit",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "c",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Polish lessons",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 3,
+      "results": [
+        "google:1/primary/a | 2026-12-24T10:00:00+01:00 [Europe/Warsaw] | 2026-12-24T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "test: every word must match ignoring case and accents (LODZ)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "LODZ",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-12-24T10:00:00+01:00",
+          "end": "2026-12-24T11:00:00+01:00",
+          "summary": "Święta w Polsce",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "b",
+          "start": "2026-11-20T10:00:00+01:00",
+          "end": "2026-11-20T11:00:00+01:00",
+          "summary": "Łódź office visit",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "c",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Polish lessons",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 3,
+      "results": [
+        "google:1/primary/b | 2026-11-20T10:00:00+01:00 [Europe/Warsaw] | 2026-11-20T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "test: every word must match ignoring case and accents (swieta lessons)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "swieta lessons",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-12-24T10:00:00+01:00",
+          "end": "2026-12-24T11:00:00+01:00",
+          "summary": "Święta w Polsce",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "b",
+          "start": "2026-11-20T10:00:00+01:00",
+          "end": "2026-11-20T11:00:00+01:00",
+          "summary": "Łódź office visit",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "c",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Polish lessons",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 3,
+      "results": []
+    },
+    {
+      "name": "test: every word must match ignoring case and accents (spaces)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "   ",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-12-24T10:00:00+01:00",
+          "end": "2026-12-24T11:00:00+01:00",
+          "summary": "Święta w Polsce",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "b",
+          "start": "2026-11-20T10:00:00+01:00",
+          "end": "2026-11-20T11:00:00+01:00",
+          "summary": "Łódź office visit",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "c",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Polish lessons",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 3,
+      "results": []
+    },
+    {
+      "name": "test: location, description and guests are searched (orion)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "orion",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Sync",
+          "time_zone": "Europe/Warsaw",
+          "location": "Room Orion",
+          "description": "<p>Agenda: <b>budget</b></p>",
+          "guests": [
+            {
+              "name": "Anna Nowak",
+              "email": "anna.nowak@example.com"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "test: location, description and guests are searched (budget)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "budget",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Sync",
+          "time_zone": "Europe/Warsaw",
+          "location": "Room Orion",
+          "description": "<p>Agenda: <b>budget</b></p>",
+          "guests": [
+            {
+              "name": "Anna Nowak",
+              "email": "anna.nowak@example.com"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "test: location, description and guests are searched (nowak)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "nowak",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Sync",
+          "time_zone": "Europe/Warsaw",
+          "location": "Room Orion",
+          "description": "<p>Agenda: <b>budget</b></p>",
+          "guests": [
+            {
+              "name": "Anna Nowak",
+              "email": "anna.nowak@example.com"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "test: location, description and guests are searched (anna.nowak@example)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "anna.nowak@example",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Sync",
+          "time_zone": "Europe/Warsaw",
+          "location": "Room Orion",
+          "description": "<p>Agenda: <b>budget</b></p>",
+          "guests": [
+            {
+              "name": "Anna Nowak",
+              "email": "anna.nowak@example.com"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "test: location, description and guests are searched (agenda budget orion zebra)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "agenda budget orion zebra",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Sync",
+          "time_zone": "Europe/Warsaw",
+          "location": "Room Orion",
+          "description": "<p>Agenda: <b>budget</b></p>",
+          "guests": [
+            {
+              "name": "Anna Nowak",
+              "email": "anna.nowak@example.com"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "test: upcoming results come first, soonest first, then past ones, latest first",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "old",
+          "start": "2026-10-01T10:00:00+02:00",
+          "end": "2026-10-01T11:00:00+02:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "later",
+          "start": "2026-12-01T10:00:00+01:00",
+          "end": "2026-12-01T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "recent",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "soon",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "now",
+          "start": "2026-11-06T11:30:00+01:00",
+          "end": "2026-11-06T12:30:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 5,
+      "results": [
+        "google:1/primary/now | 2026-11-06T11:30:00+01:00 [Europe/Warsaw] | 2026-11-06T12:30:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/soon | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/later | 2026-12-01T10:00:00+01:00 [Europe/Warsaw] | 2026-12-01T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/recent | 2026-11-02T10:00:00+01:00 [Europe/Warsaw] | 2026-11-02T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/old | 2026-10-01T10:00:00+02:00 [Europe/Warsaw] | 2026-10-01T11:00:00+02:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "test: a repeating event shows once at its next occurrence",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly | 2026-11-12T09:00:00+01:00 [Europe/Warsaw] | 2026-11-12T09:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-12T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-12T08:15:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "test: a repeating event shows once at its next occurrence (moved)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_x",
+          "start": "2026-11-12T14:00:00+01:00",
+          "end": "2026-11-12T14:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/weekly_x | 2026-11-12T14:00:00+01:00 [Europe/Warsaw] | 2026-11-12T14:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]"
+      ]
+    },
+    {
+      "name": "test: a repeating event shows once at its next occurrence (changed)",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "changed",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_x",
+          "start": "2026-11-12T14:00:00+01:00",
+          "end": "2026-11-12T14:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/weekly_x | 2026-11-12T14:00:00+01:00 [Europe/Warsaw] | 2026-11-12T14:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]"
+      ]
+    },
+    {
+      "name": "test: a repeating event that ended shows its last occurrence",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "course",
+      "events": [
+        {
+          "id": "ended",
+          "start": "2026-09-01T18:00:00+02:00",
+          "end": "2026-09-01T19:00:00+02:00",
+          "summary": "Course",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=4"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/ended | 2026-09-22T18:00:00+02:00 [Europe/Warsaw] | 2026-09-22T19:00:00+02:00 [Europe/Warsaw] | 2026-09-22T18:00:00+02:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-09-22T16:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-09-22T17:00:00Z +02:00:00"
+      ]
+    },
+    {
+      "name": "test: cancelled events are not found",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "offsite",
+      "events": [
+        {
+          "id": "x",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Offsite",
+          "time_zone": "Europe/Warsaw",
+          "status": "Cancelled"
+        }
+      ],
+      "count": 0,
+      "results": []
+    },
+    {
+      "name": "text: no title, found by its location",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "orion",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "time_zone": "Europe/Warsaw",
+          "location": "Room Orion"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "text: a guest with no name, found by email",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "ola@example.com",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw",
+          "guests": [
+            {
+              "email": "ola@example.com"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "text: a guest with no email, found by name",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "kowalska",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw",
+          "guests": [
+            {
+              "name": "Ola Kowalska"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "text: the organiser's name and email",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "boss@example person",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw",
+          "organizer": {
+            "name": "Boss Person",
+            "email": "boss@example.com"
+          }
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "text: no organiser",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "boss",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "text: entities and tags in the description",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "café budget tom &",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw",
+          "description": "Tom &amp; Jerry<br>caf&eacute; <b>bud</b>get"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "text: a link's address in the description",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "zoom.us/j/123",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw",
+          "description": "<a href=\"https://zoom.us/j/123\">Join</a>"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "text: a word doesn't run from the title into the location",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "budget",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Bud",
+          "time_zone": "Europe/Warsaw",
+          "location": "get"
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "text: a word doesn't run from a guest's name into their email",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "annanowak",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw",
+          "guests": [
+            {
+              "name": "Anna",
+              "email": "nowak@example.com"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "text: words match inside words, in any order, repeated",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "view arter udg arter",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Quarterly budget review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: strasse finds Straße",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "strasse",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Straßenfest",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: ß in the query",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "ß",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Boss meeting",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: capital I finds İ",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "ISTANBUL",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "İstanbul trip",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: a Hangul syllable finds longer ones",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "가",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "각",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: kana without voicing marks find them",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "か",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "が",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: Cyrillic й is found as и",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "иошкар",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Йошкар-Ола",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: Ð isn't found as d",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "dakovo",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Ðakovo",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "fold: a query split by tab and no-break space",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "team\treview\u00A0budget",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Team budget review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "fold: an empty query",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "error: U+FFFE in the query",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "plan\uFFFE",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentException"
+    },
+    {
+      "name": "error: U+FFFE in a title",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "plan",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan\uFFFE",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "error": "new: ArgumentException"
+    },
+    {
+      "name": "error: &#xFFFE; in a description",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "plan",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan",
+          "time_zone": "Europe/Warsaw",
+          "description": "Notes &#xFFFE; here"
+        },
+        {
+          "id": "b",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Other plan",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "error": "new: ArgumentException"
+    },
+    {
+      "name": "error: U+FFFE in a cancelled event isn't read",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "plan",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Plan\uFFFE",
+          "time_zone": "Europe/Warsaw",
+          "status": "Cancelled"
+        },
+        {
+          "id": "b",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Other plan",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/b | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "rank: equal starts keep their order, upcoming",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "b",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "a",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T10:30:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "c",
+          "start": "2026-11-10T09:00:00Z",
+          "end": "2026-11-10T12:00:00Z",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 3,
+      "results": [
+        "google:1/primary/b | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/a | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T10:30:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/c | 2026-11-10T09:00:00+00:00 [Europe/Warsaw] | 2026-11-10T12:00:00+00:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "rank: equal starts keep their order, past",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "b",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "a",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T10:30:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "c",
+          "start": "2026-11-02T09:00:00Z",
+          "end": "2026-11-02T12:00:00Z",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 3,
+      "results": [
+        "google:1/primary/b | 2026-11-02T10:00:00+01:00 [Europe/Warsaw] | 2026-11-02T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/a | 2026-11-02T10:00:00+01:00 [Europe/Warsaw] | 2026-11-02T10:30:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/c | 2026-11-02T09:00:00+00:00 [Europe/Warsaw] | 2026-11-02T12:00:00+00:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "rank: an event ending now is past, one starting now upcoming",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "ending",
+          "start": "2026-11-06T11:00:00+01:00",
+          "end": "2026-11-06T12:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "starting",
+          "start": "2026-11-06T12:00:00+01:00",
+          "end": "2026-11-06T13:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "earlier",
+          "start": "2026-11-06T09:00:00+01:00",
+          "end": "2026-11-06T10:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 3,
+      "results": [
+        "google:1/primary/starting | 2026-11-06T12:00:00+01:00 [Europe/Warsaw] | 2026-11-06T13:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/ending | 2026-11-06T11:00:00+01:00 [Europe/Warsaw] | 2026-11-06T12:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/earlier | 2026-11-06T09:00:00+01:00 [Europe/Warsaw] | 2026-11-06T10:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "rank: yesterday's all-day event counts as upcoming",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "later",
+          "start": "2026-11-06T15:00:00+01:00",
+          "end": "2026-11-06T16:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "yesterday",
+          "start": "2026-11-05",
+          "end": "2026-11-06",
+          "summary": "Review"
+        },
+        {
+          "id": "two days ago",
+          "start": "2026-11-04",
+          "end": "2026-11-05",
+          "summary": "Review"
+        },
+        {
+          "id": "today",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "summary": "Review"
+        },
+        {
+          "id": "this morning",
+          "start": "2026-11-06T08:00:00+01:00",
+          "end": "2026-11-06T09:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 5,
+      "results": [
+        "google:1/primary/yesterday | 2026-11-05 | 2026-11-06 | -",
+        "google:1/primary/today | 2026-11-06 | 2026-11-07 | -",
+        "google:1/primary/later | 2026-11-06T15:00:00+01:00 [Europe/Warsaw] | 2026-11-06T16:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/this morning | 2026-11-06T08:00:00+01:00 [Europe/Warsaw] | 2026-11-06T09:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/two days ago | 2026-11-04 | 2026-11-05 | -"
+      ]
+    },
+    {
+      "name": "limit: none",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "limit": 0,
+      "events": [
+        {
+          "id": "past 1",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "soon 1",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "past 2",
+          "start": "2026-11-03T10:00:00+01:00",
+          "end": "2026-11-03T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "soon 2",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 4,
+      "results": []
+    },
+    {
+      "name": "limit: one",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "limit": 1,
+      "events": [
+        {
+          "id": "past 1",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "soon 1",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "past 2",
+          "start": "2026-11-03T10:00:00+01:00",
+          "end": "2026-11-03T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "soon 2",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 4,
+      "results": [
+        "google:1/primary/soon 1 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "limit: across upcoming and past",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "limit": 3,
+      "events": [
+        {
+          "id": "past 1",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "soon 1",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "past 2",
+          "start": "2026-11-03T10:00:00+01:00",
+          "end": "2026-11-03T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "soon 2",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 4,
+      "results": [
+        "google:1/primary/soon 1 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/soon 2 | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/past 2 | 2026-11-03T10:00:00+01:00 [Europe/Warsaw] | 2026-11-03T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "limit: the default stops at 200",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "r000",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r001",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r002",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r003",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r004",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r005",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r006",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r007",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r008",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r009",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r010",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r011",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r012",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r013",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r014",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r015",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r016",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r017",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r018",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r019",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r020",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r021",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r022",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r023",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r024",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r025",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r026",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r027",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r028",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r029",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r030",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r031",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r032",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r033",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r034",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r035",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r036",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r037",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r038",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r039",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r040",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r041",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r042",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r043",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r044",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r045",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r046",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r047",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r048",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r049",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r050",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r051",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r052",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r053",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r054",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r055",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r056",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r057",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r058",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r059",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r060",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r061",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r062",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r063",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r064",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r065",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r066",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r067",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r068",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r069",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r070",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r071",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r072",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r073",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r074",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r075",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r076",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r077",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r078",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r079",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r080",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r081",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r082",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r083",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r084",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r085",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r086",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r087",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r088",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r089",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r090",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r091",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r092",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r093",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r094",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r095",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r096",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r097",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r098",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r099",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r100",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r101",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r102",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r103",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r104",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r105",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r106",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r107",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r108",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r109",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r110",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r111",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r112",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r113",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r114",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r115",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r116",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r117",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r118",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r119",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r120",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r121",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r122",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r123",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r124",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r125",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r126",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r127",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r128",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r129",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r130",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r131",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r132",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r133",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r134",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r135",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r136",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r137",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r138",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r139",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r140",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r141",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r142",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r143",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r144",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r145",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r146",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r147",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r148",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r149",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r150",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r151",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r152",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r153",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r154",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r155",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r156",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r157",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r158",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r159",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r160",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r161",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r162",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r163",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r164",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r165",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r166",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r167",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r168",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r169",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r170",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r171",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r172",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r173",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r174",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r175",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r176",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r177",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r178",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r179",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r180",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r181",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r182",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r183",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r184",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r185",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r186",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r187",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r188",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r189",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r190",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r191",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r192",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r193",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r194",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r195",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r196",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r197",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r198",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r199",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "r200",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 201,
+      "results": [
+        "google:1/primary/r000 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r001 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r002 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r003 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r004 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r005 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r006 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r007 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r008 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r009 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r010 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r011 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r012 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r013 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r014 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r015 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r016 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r017 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r018 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r019 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r020 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r021 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r022 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r023 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r024 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r025 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r026 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r027 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r028 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r029 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r030 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r031 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r032 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r033 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r034 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r035 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r036 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r037 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r038 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r039 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r040 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r041 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r042 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r043 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r044 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r045 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r046 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r047 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r048 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r049 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r050 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r051 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r052 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r053 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r054 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r055 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r056 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r057 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r058 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r059 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r060 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r061 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r062 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r063 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r064 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r065 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r066 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r067 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r068 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r069 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r070 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r071 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r072 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r073 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r074 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r075 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r076 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r077 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r078 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r079 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r080 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r081 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r082 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r083 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r084 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r085 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r086 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r087 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r088 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r089 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r090 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r091 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r092 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r093 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r094 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r095 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r096 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r097 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r098 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r099 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r100 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r101 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r102 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r103 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r104 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r105 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r106 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r107 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r108 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r109 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r110 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r111 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r112 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r113 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r114 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r115 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r116 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r117 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r118 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r119 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r120 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r121 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r122 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r123 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r124 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r125 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r126 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r127 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r128 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r129 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r130 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r131 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r132 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r133 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r134 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r135 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r136 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r137 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r138 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r139 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r140 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r141 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r142 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r143 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r144 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r145 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r146 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r147 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r148 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r149 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r150 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r151 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r152 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r153 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r154 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r155 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r156 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r157 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r158 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r159 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r160 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r161 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r162 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r163 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r164 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r165 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r166 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r167 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r168 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r169 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r170 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r171 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r172 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r173 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r174 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r175 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r176 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r177 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r178 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r179 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r180 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r181 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r182 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r183 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r184 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r185 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r186 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r187 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r188 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r189 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r190 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r191 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r192 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r193 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r194 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r195 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r196 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r197 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r198 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/r199 | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "series: an occurrence under way is the next one",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-02T11:30:00+02:00",
+          "end": "2026-10-02T12:30:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly | 2026-11-06T11:30:00+01:00 [Europe/Warsaw] | 2026-11-06T12:30:00+01:00 [Europe/Warsaw] | 2026-11-06T11:30:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T10:30:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T11:30:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "series: yearly, next in about 200 days",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "anniversary",
+      "events": [
+        {
+          "id": "yearly",
+          "start": "2025-05-25T18:00:00+02:00",
+          "end": "2025-05-25T20:00:00+02:00",
+          "summary": "Anniversary",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/yearly | 2027-05-25T18:00:00+02:00 [Europe/Warsaw] | 2027-05-25T20:00:00+02:00 [Europe/Warsaw] | 2027-05-25T18:00:00+02:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2027-05-25T16:00:00Z +02:00:00",
+        "Europe/Warsaw 2027-05-25T18:00:00Z +02:00:00"
+      ]
+    },
+    {
+      "name": "series: every 3 years, next too far ahead, shows its last",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "tri",
+      "events": [
+        {
+          "id": "tri",
+          "start": "2026-01-10T10:00:00+01:00",
+          "end": "2026-01-10T11:00:00+01:00",
+          "summary": "Tri",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY;INTERVAL=3"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/tri | 2026-01-10T10:00:00+01:00 [Europe/Warsaw] | 2026-01-10T11:00:00+01:00 [Europe/Warsaw] | 2026-01-10T10:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-01-10T09:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-01-10T10:00:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "series: every 10 years, none within two years either side, isn't shown",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "decade",
+      "events": [
+        {
+          "id": "decade",
+          "start": "2020-01-10T10:00:00+01:00",
+          "end": "2020-01-10T11:00:00+01:00",
+          "summary": "Decade",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY;INTERVAL=10"
+          ]
+        },
+        {
+          "id": "one-off",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "summary": "Decade party",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/one-off | 2026-11-10T10:00:00+01:00 [Europe/Warsaw] | 2026-11-10T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "series: ended within 60 days",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "course",
+      "events": [
+        {
+          "id": "ended",
+          "start": "2026-09-25T18:00:00+02:00",
+          "end": "2026-09-25T19:00:00+02:00",
+          "summary": "Course",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=4"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/ended | 2026-10-16T18:00:00+02:00 [Europe/Warsaw] | 2026-10-16T19:00:00+02:00 [Europe/Warsaw] | 2026-10-16T18:00:00+02:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-10-16T16:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-10-16T17:00:00Z +02:00:00"
+      ]
+    },
+    {
+      "name": "series: ended 60 to 730 days ago",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "course",
+      "events": [
+        {
+          "id": "ended",
+          "start": "2025-06-02T18:00:00+02:00",
+          "end": "2025-06-02T19:00:00+02:00",
+          "summary": "Course",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=3"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/ended | 2025-06-16T18:00:00+02:00 [Europe/Warsaw] | 2025-06-16T19:00:00+02:00 [Europe/Warsaw] | 2025-06-16T18:00:00+02:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2025-06-16T16:00:00Z +02:00:00",
+        "Europe/Warsaw 2025-06-16T17:00:00Z +02:00:00"
+      ]
+    },
+    {
+      "name": "series: ended more than 730 days ago, isn't shown",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "course",
+      "events": [
+        {
+          "id": "ended",
+          "start": "2023-06-05T18:00:00+02:00",
+          "end": "2023-06-05T19:00:00+02:00",
+          "summary": "Course",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=3"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "series: the next occurrence cancelled",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_c",
+          "start": "2026-11-12T09:00:00+01:00",
+          "end": "2026-11-12T09:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "status": "Cancelled",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly | 2026-11-19T09:00:00+01:00 [Europe/Warsaw] | 2026-11-19T09:15:00+01:00 [Europe/Warsaw] | 2026-11-19T09:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-19T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-19T08:15:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "series: the next occurrence moved after the one after it",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_m",
+          "start": "2026-11-20T09:00:00+01:00",
+          "end": "2026-11-20T09:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/weekly | 2026-11-19T09:00:00+01:00 [Europe/Warsaw] | 2026-11-19T09:15:00+01:00 [Europe/Warsaw] | 2026-11-19T09:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-19T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-19T08:15:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "series: the next occurrence moved into the past",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_p",
+          "start": "2026-11-05T09:00:00+01:00",
+          "end": "2026-11-05T09:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/weekly | 2026-11-19T09:00:00+01:00 [Europe/Warsaw] | 2026-11-19T09:15:00+01:00 [Europe/Warsaw] | 2026-11-19T09:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-19T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-19T08:15:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "series: a changed occurrence on another calendar is listed on its own",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_t",
+          "start": "2026-11-12T14:00:00+01:00",
+          "end": "2026-11-12T14:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00",
+          "calendar": "team"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/weekly | 2026-11-12T09:00:00+01:00 [Europe/Warsaw] | 2026-11-12T09:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]",
+        "google:1/team/weekly_t | 2026-11-12T14:00:00+01:00 [Europe/Warsaw] | 2026-11-12T14:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-12T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-12T08:15:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "series: a changed occurrence of a cancelled series is listed on its own",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "status": "Cancelled"
+        },
+        {
+          "id": "weekly_x",
+          "start": "2026-11-12T14:00:00+01:00",
+          "end": "2026-11-12T14:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly_x | 2026-11-12T14:00:00+01:00 [Europe/Warsaw] | 2026-11-12T14:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]"
+      ]
+    },
+    {
+      "name": "series: a cancelled changed occurrence isn't listed",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "changed",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_c",
+          "start": "2026-11-12T09:00:00+01:00",
+          "end": "2026-11-12T09:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "status": "Cancelled",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00"
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "series: a rule that can't be read shows its next changed occurrence",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "broken",
+      "events": [
+        {
+          "id": "broken",
+          "start": "2026-10-01T10:00:00+02:00",
+          "end": "2026-10-01T11:00:00+02:00",
+          "summary": "Broken",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=SOMETIMES"
+          ]
+        },
+        {
+          "id": "broken_1",
+          "start": "2026-11-12T12:00:00+01:00",
+          "end": "2026-11-12T13:00:00+01:00",
+          "summary": "Broken (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "broken",
+          "original_start": "2026-11-12T10:00:00+01:00"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/broken_1 | 2026-11-12T12:00:00+01:00 [Europe/Warsaw] | 2026-11-12T13:00:00+01:00 [Europe/Warsaw] | 2026-11-12T10:00:00+01:00 [Europe/Warsaw]"
+      ]
+    },
+    {
+      "name": "series: a rule that can't be read, with no changes, isn't shown",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "broken",
+      "events": [
+        {
+          "id": "broken",
+          "start": "2026-10-01T10:00:00+02:00",
+          "end": "2026-10-01T11:00:00+02:00",
+          "summary": "Broken",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=SOMETIMES"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": []
+    },
+    {
+      "name": "series: all-day, weekly",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "trip",
+      "events": [
+        {
+          "id": "trip",
+          "start": "2026-10-05",
+          "end": "2026-10-06",
+          "summary": "Trip",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/trip | 2026-11-09 | 2026-11-10 | 2026-11-09"
+      ]
+    },
+    {
+      "name": "series: all-day, the occurrence today",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "trip",
+      "events": [
+        {
+          "id": "trip",
+          "start": "2026-10-09",
+          "end": "2026-10-10",
+          "summary": "Trip",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/trip | 2026-11-06 | 2026-11-07 | 2026-11-06"
+      ]
+    },
+    {
+      "name": "series: in New York",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "call",
+      "events": [
+        {
+          "id": "ny",
+          "start": "2026-10-05T09:00:00-04:00",
+          "end": "2026-10-05T09:30:00-04:00",
+          "summary": "Call",
+          "time_zone": "America/New_York",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/ny | 2026-11-09T09:00:00-05:00 [America/New_York] | 2026-11-09T09:30:00-05:00 [America/New_York] | 2026-11-09T09:00:00-05:00 [America/New_York]"
+      ],
+      "offsets": [
+        "America/New_York 2026-11-09T14:00:00Z -05:00:00",
+        "America/New_York 2026-11-09T14:30:00Z -05:00:00"
+      ]
+    },
+    {
+      "name": "series: two series and one-off events, ranked together",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "ended",
+          "start": "2026-09-01T18:00:00+02:00",
+          "end": "2026-09-01T19:00:00+02:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=4"
+          ]
+        },
+        {
+          "id": "soon",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "recent",
+          "start": "2026-11-02T10:00:00+01:00",
+          "end": "2026-11-02T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 4,
+      "results": [
+        "google:1/primary/soon | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/weekly | 2026-11-12T09:00:00+01:00 [Europe/Warsaw] | 2026-11-12T09:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]",
+        "google:1/primary/recent | 2026-11-02T10:00:00+01:00 [Europe/Warsaw] | 2026-11-02T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/ended | 2026-09-22T18:00:00+02:00 [Europe/Warsaw] | 2026-09-22T19:00:00+02:00 [Europe/Warsaw] | 2026-09-22T18:00:00+02:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-12T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-12T08:15:00Z +01:00:00",
+        "Europe/Warsaw 2026-09-22T16:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-09-22T17:00:00Z +02:00:00"
+      ]
+    },
+    {
+      "name": "series: one event on two accounts shows twice",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "a",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        },
+        {
+          "id": "a",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw",
+          "account": "google:2"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/a | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:2/primary/a | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "zone data: a weekly series in Vancouver against an event in Warsaw",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "sync",
+      "events": [
+        {
+          "id": "vancouver",
+          "start": "2026-10-02T09:00:00-07:00",
+          "end": "2026-10-02T09:30:00-07:00",
+          "summary": "Sync",
+          "time_zone": "America/Vancouver",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "warsaw",
+          "start": "2026-11-06T17:30:00+01:00",
+          "end": "2026-11-06T18:00:00+01:00",
+          "summary": "Sync",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/warsaw | 2026-11-06T17:30:00+01:00 [Europe/Warsaw] | 2026-11-06T18:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/vancouver | 2026-11-06T09:00:00-08:00 [America/Vancouver] | 2026-11-06T09:30:00-08:00 [America/Vancouver] | 2026-11-06T09:00:00-08:00 [America/Vancouver]"
+      ],
+      "offsets": [
+        "America/Vancouver 2026-11-06T17:00:00Z -08:00:00",
+        "America/Vancouver 2026-11-06T17:30:00Z -08:00:00"
+      ]
+    },
+    {
+      "name": "range: near the end of 9999, events that don't repeat",
+      "now": "9999-12-30T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "earlier",
+          "start": "9999-12-30T10:00:00+00:00",
+          "end": "9999-12-30T11:00:00+00:00",
+          "summary": "Review"
+        },
+        {
+          "id": "later",
+          "start": "9999-12-30T20:00:00+00:00",
+          "end": "9999-12-30T21:00:00+00:00",
+          "summary": "Review"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/later | 9999-12-30T20:00:00+00:00 | 9999-12-30T21:00:00+00:00 | -",
+        "google:1/primary/earlier | 9999-12-30T10:00:00+00:00 | 9999-12-30T11:00:00+00:00 | -"
+      ]
+    },
+    {
+      "name": "range: a weekly series, 60 days ahead runs past 9999",
+      "now": "9999-12-01T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "9999-10-04T10:00:00+00:00",
+          "end": "9999-10-04T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a weekly series 60 days before the end of 9999",
+      "now": "9999-10-15T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "9999-10-04T10:00:00+00:00",
+          "end": "9999-10-04T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly | 9999-10-18T10:00:00+00:00 | 9999-10-18T11:00:00+00:00 | 9999-10-18T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: a weekly series, 60 days ahead ends between jiff's end and .NET's",
+      "now": "9999-11-01T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "9999-10-04T10:00:00+00:00",
+          "end": "9999-10-04T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly | 9999-11-08T10:00:00+00:00 | 9999-11-08T11:00:00+00:00 | 9999-11-08T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: a yearly series whose next occurrence is past jiff's end",
+      "now": "9999-11-01T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "yearly",
+          "start": "9990-12-31T10:00:00+00:00",
+          "end": "9990-12-31T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a yearly series needs 730 days ahead in 9999",
+      "now": "9999-06-01T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "yearly",
+          "start": "9990-01-10T10:00:00+00:00",
+          "end": "9990-01-10T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an ended series, 60 days back runs before the year 1",
+      "now": "0001-03-01T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "ended",
+          "start": "0001-01-05T10:00:00+00:00",
+          "end": "0001-01-05T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an ended series found 60 days back in the year 2",
+      "now": "0002-06-01T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "ended",
+          "start": "0002-05-01T10:00:00+00:00",
+          "end": "0002-05-01T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/ended | 0002-05-08T10:00:00+00:00 | 0002-05-08T11:00:00+00:00 | 0002-05-08T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: an ended series, 730 days back runs before the year 1",
+      "now": "0002-06-01T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "ended",
+          "start": "0001-06-01T10:00:00+00:00",
+          "end": "0001-06-01T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=1"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a weekly series from the first day of the year 1",
+      "now": "0001-01-03T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "0001-01-01T10:00:00+00:00",
+          "end": "0001-01-01T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/weekly | 0001-01-08T10:00:00+00:00 | 0001-01-08T11:00:00+00:00 | 0001-01-08T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: an event in the year 1",
+      "now": "0001-01-02T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "first",
+          "start": "0001-01-01T10:00:00+00:00",
+          "end": "0001-01-01T11:00:00+00:00",
+          "summary": "Review"
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/first | 0001-01-01T10:00:00+00:00 | 0001-01-01T11:00:00+00:00 | -"
+      ]
+    }
+  ]
+}
