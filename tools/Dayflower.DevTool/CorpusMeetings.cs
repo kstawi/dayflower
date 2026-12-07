@@ -52,7 +52,12 @@ internal static partial class Corpus
     private sealed record RecognizeCase(string Name, string Url, LinkCase? Link, IReadOnlyList<AccountCase>? Accounts);
 
     /// <summary>An address as the only video entry point of an event's conference data, with no solution name.</summary>
-    private sealed record AddressCase(string Group, string Uri, LinkCase? Link);
+    /// <remarks>
+    /// MeetingNamed is what ForAccount opens for <see cref="Someone"/> when the solution name is "Team Meeting" instead,
+    /// which makes an unknown address a Google Meet link that is written out again; MeetingNamedError is the message when
+    /// it throws. Both are left out when there is no link or it opens the address as it is.
+    /// </remarks>
+    private sealed record AddressCase(string Group, string Uri, LinkCase? Link, string? MeetingNamed, string? MeetingNamedError);
 
     /// <summary>
     /// One ASCII character in each part of an address (<see cref="AddressOutcome"/>), and in a meet.jit.si link in a
@@ -76,6 +81,19 @@ internal static partial class Corpus
 
     /// <summary>An HTML entity (or something like one) inside a meet.jit.si link in a description.</summary>
     private sealed record EntityRow(string Text, string? Description);
+
+    /// <summary>
+    /// Every host of <see cref="Length"/> characters from <see cref="Alphabet"/> (its first character varying slowest), as
+    /// https://host/x: per host, "=" when Uri gives the host back as written, "-" when it rejects the address, and "*"
+    /// when the host is <see cref="Hosts"/>[host].
+    /// </summary>
+    private sealed record HostRunRow(string Alphabet, int Length, string Outcomes, IReadOnlyDictionary<string, string>? Hosts);
+
+    /// <summary>The code points (runs of hex "first-last") a sweep lists, all of them, as <see cref="Sweep"/> says.</summary>
+    private sealed record CodePointsRow(string Sweep, string CodePoints);
+
+    /// <summary>"%" followed by two characters in each part of an address: the part as Uri gives it, missing for no link.</summary>
+    private sealed record PercentRow(string Body, string? Path, string? Query, string? Fragment, string? UserInfo);
 
     private static void RecordMeetings(string folder)
     {
@@ -394,6 +412,22 @@ internal static partial class Corpus
             "https://us er@video.example.com/", "https://ü@video.example.com/", "https://a:b:c@video.example.com/",
             "https://:pw@video.example.com/", "https://us%40er@video.example.com/", "https://a\\b@video.example.com/",
             "https://a#b@video.example.com/", "https://a/b@video.example.com/", "https://a?b@video.example.com/",
+            "https://a@", "https://video.example.com/x@", "https://a@video.example.com@",
+            // A "%" that doesn't start an escape, and the escapes after it.
+            "https://zoom.us/%/%2e%2e/j/1", "https://video.example.com/%/../x", "https://video.example.com/a%2e%/x", "https://video.example.com/%%41",
+            "https://video.example.com/%4%41", "https://video.example.com/%x%2e%2e/", "https://video.example.com/%%c3%a9", "https://video.example.com/?%%41",
+            "https://meet.google.com/abc-defg-hij?x=%%41", "https://video.example.com/#%%41", "https://%%41@video.example.com/",
+            "https://video.example.com/Team%4\U0001F389", "https://video.example.com/%\U0001F389x", "https://video.example.com/%4\U0001F389?%4\U0001F389#%4\U0001F389",
+            "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fmeet.jit.si%2FTeam%4\U0001F389",
+            // What switches on .NET's IRI mode, seen through the fragment's trailing white space.
+            "https://meet.google.com/abc-defg-hij#x%C3%A9%20", "https://video.example.com/a#x%20", "https://video.example.com/a#x%C3%A9%20%20",
+            "https://video.example.com/a#x%C3%A9%09%0A%0D%20", "https://video.example.com/a#x%C3%A9%0B", "https://video.example.com/a#x%C3%A9%20y",
+            "https://video.example.com/é#x%20", "https://video.example.com/?é#x%20", "https://video.example.com/%80#x%20",
+            "https://video.example.com/%E2%82#x%20", "https://video.example.com/a%2Fb#x%20", "https://video.example.com/a%41#x%20",
+            "https://video.example.com/a%zz#x%20", "https://video.example.com/a%z#x%20", "https://video.example.com/a%3A#x%20",
+            "https://video.example.com/#x%20%", "https://video.example.com/#x%20%2", "https://us%41er@video.example.com/#x%20",
+            "https://video.example.com/é#x\n%20", "https://video.example.com/é#x\u000b%20", "https://video.example.com/é#x%20#y%20",
+            "https://video.example.com/é#%20", "https://video.example.com/é%20", "https://video.example.com/?qé%20",
         ];
         string[] ip =
         [
@@ -411,6 +445,16 @@ internal static partial class Corpus
             "https://[::1.2.3]/", "https://[::1.2.3.256]/", "https://[1:2:3:4:5:6:7:8]/", "https://[1:2:3:4:5:6:1.2.3.4]/",
             "https://[::1]:/", "https://[::1]:65536/", "https://[::1]:0x50/", "https://[::1]?x", "https://[::1]#x",
             "https://[::ABCD:ef01]/", "https://[0:0:0:0:0:ffff:0:0]/", "https://[::5efe:1.2.3.4]/",
+            // Zones holding delimiters, prefixes, and what may follow the "]".
+            "https://[fe80::1%25eth0?x]/r/1", "https://[fe80::1%25eth0#x]/r/1", "https://[fe80::1%25eth0:x]/r/1", "https://[fe80::1%25eth0\\x]/r/1",
+            "https://[fe80::1%25eth0 x]/r/1", "https://[fe80::1%25eth0é]/r/1", "https://[fe80::1%]/r/1", "https://[fe80::1%25eth0@x]/r/1",
+            "https://user@[fe80::1%25a@b]/r/1", "https://[fe80::1%25a]x/r/1", "https://[fe80::1%eth0/64]/x", "https://[fe80::1/64%eth0]/x",
+            "https://[::1/0]/x", "https://[::1/64]/r/1", "https://[::1/99]/x", "https://[::1/100]/x", "https://[::1/128]/x", "https://[::1/]/x",
+            "https://[::1/6a]/x", "https://[/64]/x", "https://[::/64]/x", "https://[1:2:3:4:5:6:7:8/64]/x", "https://[1:2:3:4:5:6:7/64]/x",
+            "https://[::1/64/64]/x", "https://[ffff:0:FFFF:FFFF::1:ffff:/64]/r/1", "https://[5efe::0000:/99]", "https://[::1:2:3:4:5:6:/64]/x",
+            "https://[::1]\\x", "https://[::1]x\\y", "https://[::1]:443\\x",
+            "https://[::01.2.3.4]/r/1", "https://[::1.02.3.4]/r/1", "https://[::1.2.3.04]/r/1", "https://[::0.2.3.4]/r/1", "https://[::00.2.3.4]/r/1",
+            "https://[::1.2.3.4%25z]/r/1", "https://[::1.2.3.4/64]/r/1", "https://[1:2:3:4:5:6:7:8::]/x", "https://[::1:2:3:4:5:6:7:8]/x",
         ];
         string[] nonAscii =
         [
@@ -426,12 +470,48 @@ internal static partial class Corpus
             "https://A\u0130.example/", "https://\u0391\u0392\u0393.example/", "https://A\u0391\u0392\u0393.example/",
             "https://a\u037Eb.example/", "https://a\u1FEFb.example/", "https://\uFB01.example/", "https://Ka\u0301.example/",
             "https://\uD834\uDD5E.example/", "https://vid\u00E9o.example:8443/r/1?q=1#f", "https://user@BÜCHER.example/x",
+            // Normalisation around what .NET's normaliser doesn't know: Unicode 16 compositions, and marks added since.
+            "https://a\U0001611E\U0001611Fb.example/", "https://a\U00016123b.example/", "https://a\U0001611E\U0001611E\U0001611Fb.example/",
+            "https://a\U000105D2\u0307b.example/", "https://a\U000105C9b.example/", "https://a\U000113C2\U000113C2b.example/",
+            "https://a\U00016D63\U00016D67b.example/", "https://e\u0301\u1AD0.example/", "https://e\u1AD0\u0301.example/",
+            "https://a\u0316\u1AE5\u0301b.example/", "https://a\u0897\u0301b.example/", "https://a\u0301\u05C8b.example/",
+            "https://-\U0001611E\U0001611Fb.example/", "https://A\U0001611E\U0001611Fb.example/",
+            // A rebuilt host .NET can't read again.
+            "https://\u200E/x", "https://a\u037Eb.example/x",
         ];
+        // Which hosts .NET takes as a DNS name, which as a UNC name, and which not at all, at the edges of each rule.
+        var hostRules = new List<string>
+        {
+            "x.y.-z.zoom.us", "1.-2", "-\U00002603.example", "_.\U0000212A", "-\U0000F900B.example", "_.-b", "_.a.-b", "_._b", "_.a._b", "a_.b",
+            "_..a", "_.", "_.a.", "123._a", "1-.x", "-1", "-", "_", "-a.\U00003002b", "_a\U00000301", "_\U00010400", "-\U00002160.example",
+            "localhost", "LocalHost", "loopback", "LOOPBACK", "LOOPBAC\U0000212A", "loopback.", "_loopback", "-LOCALHOST", "l\U000000F6calhost",
+            "loopback:8443", "user@loopback", "\U000000E9.example", "\U000000E9\U00002603",
+        };
+        foreach (int n in new[] { 62, 63, 64 })
+        {
+            hostRules.Add(new string('a', n) + ".example");
+            hostRules.Add(new string('1', n) + ".example");
+            hostRules.Add(new string('\u00E9', n - 4) + ".example");
+            hostRules.Add(string.Concat(Enumerable.Repeat("\u0142", (n - 4) / 2)) + (n % 2 == 1 ? "a" : "") + ".example");
+        }
+
+        foreach (int n in new[] { 14, 15 })
+        {
+            hostRules.Add(string.Concat(Enumerable.Repeat("\U0001F600", n)) + ".example");
+        }
+
+        foreach (int n in new[] { 255, 256, 257 })
+        {
+            hostRules.Add("_" + new string('a', n - 1));
+            hostRules.Add("-" + new string('\u00E9', n - 1));
+        }
+
         return
         [
             .. ascii.Select(uri => Address("ascii host", uri)),
             .. ip.Select(uri => Address("ip host", uri)),
             .. nonAscii.Select(uri => Address("non-ascii host", uri)),
+            .. hostRules.Select(host => Address("host rules", $"https://{host}/x")),
         ];
     }
 
@@ -466,7 +546,144 @@ internal static partial class Corpus
 
         rows.AddRange(SweepRows());
         rows.AddRange(EntityRows());
+        rows.AddRange(HostRunRows());
+        rows.AddRange(CodePointRows());
+        rows.AddRange(PercentRows());
         return rows;
+    }
+
+    /// <summary>Every host up to four characters from the alphabet 1 a - _ . é ☃.</summary>
+    private static IEnumerable<HostRunRow> HostRunRows()
+    {
+        const string alphabet = "1a-_.\u00E9\u2603";
+        for (int length = 1; length <= 4; length++)
+        {
+            var outcomes = new StringBuilder();
+            var hosts = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            int count = (int)Math.Pow(alphabet.Length, length);
+            for (int index = 0; index < count; index++)
+            {
+                var host = new StringBuilder();
+                for (int place = length - 1, rest = index; place >= 0; place--)
+                {
+                    host.Insert(0, alphabet[rest % alphabet.Length]);
+                    rest /= alphabet.Length;
+                }
+
+                string text = host.ToString();
+                string? got = LinkIn($"https://{text}/x")?.Uri.Host;
+                outcomes.Append(got is null ? '-' : got == text ? '=' : '*');
+                if (got is not null && got != text)
+                {
+                    hosts[text] = got;
+                }
+            }
+
+            yield return new HostRunRow(alphabet, length, outcomes.ToString(), hosts.Count == 0 ? null : hosts);
+        }
+    }
+
+    /// <summary>
+    /// Code point sweeps, each as runs of hex "first-last": "dash host rejected", the code points c for which Uri rejects
+    /// https://-c.example/ (a UNC name, which takes only letters), where it otherwise gives the host as written; and
+    /// .NET's normaliser, the code points it decomposes ("dotnet nfd decomposes") and the combining classes it knows,
+    /// as the code points its NFD moves before U+0301 ("dotnet nfd moves before U+0301", classes 1 to 229) or after
+    /// U+0316 ("dotnet nfd moves after U+0316", classes above 220).
+    /// </summary>
+    private static IEnumerable<CodePointsRow> CodePointRows()
+    {
+        var rejected = new List<int>();
+        var decomposes = new List<int>();
+        var before = new List<int>();
+        var after = new List<int>();
+        for (int codePoint = 0x80; codePoint <= 0x10FFFF; codePoint++)
+        {
+            if (codePoint is >= 0xD800 and <= 0xDFFF)
+            {
+                continue;
+            }
+
+            string c = char.ConvertFromUtf32(codePoint);
+            string? host = LinkIn($"https://-{c}.example/")?.Uri.Host;
+            if (host is null)
+            {
+                rejected.Add(codePoint);
+            }
+            else if (host != $"-{c}.example")
+            {
+                throw new InvalidOperationException($"U+{codePoint:X4} in a UNC host changed: {host}");
+            }
+
+            // .NET's normaliser throws on U+FFFE.
+            if (codePoint == 0xFFFE)
+            {
+                continue;
+            }
+
+            if (c.Normalize(NormalizationForm.FormD) != c)
+            {
+                decomposes.Add(codePoint);
+            }
+
+            if (("\u0301" + c).Normalize(NormalizationForm.FormD) != "\u0301" + c)
+            {
+                before.Add(codePoint);
+            }
+
+            if ((c + "\u0316").Normalize(NormalizationForm.FormD) != c + "\u0316")
+            {
+                after.Add(codePoint);
+            }
+        }
+
+        // The ASCII ones too, which the sweep above starts after.
+        for (int codePoint = 0; codePoint < 0x80; codePoint++)
+        {
+            string c = ((char)codePoint).ToString();
+            if (("\u0301" + c).Normalize(NormalizationForm.FormD) != "\u0301" + c || (c + "\u0316").Normalize(NormalizationForm.FormD) != c + "\u0316")
+            {
+                throw new InvalidOperationException($"U+{codePoint:X4} has a combining class");
+            }
+        }
+
+        yield return new CodePointsRow("dash host rejected", Runs(rejected));
+        yield return new CodePointsRow("dotnet nfd decomposes", Runs(decomposes));
+        yield return new CodePointsRow("dotnet nfd moves before U+0301", Runs(before));
+        yield return new CodePointsRow("dotnet nfd moves after U+0316", Runs(after));
+    }
+
+    private static string Runs(List<int> codePoints)
+    {
+        var runs = new List<string>();
+        for (int at = 0; at < codePoints.Count;)
+        {
+            int end = at;
+            while (end + 1 < codePoints.Count && codePoints[end + 1] == codePoints[end] + 1)
+            {
+                end++;
+            }
+
+            runs.Add(end == at ? $"{codePoints[at]:X}" : $"{codePoints[at]:X}-{codePoints[end]:X}");
+            at = end + 1;
+        }
+
+        return string.Join(" ", runs);
+    }
+
+    /// <summary>"%" followed by two of: %, 4, e, x, ., /, é, an emoji (two UTF-16 units), %41, %c3%a9, %2e and a space.</summary>
+    private static IEnumerable<PercentRow> PercentRows()
+    {
+        string[] units = ["%", "4", "e", "x", ".", "/", "\u00E9", "\U0001F389", "%41", "%c3%a9", "%2e", " "];
+        foreach (string first in units)
+        {
+            foreach (string second in units)
+            {
+                string body = "%" + first + second;
+                yield return new PercentRow(
+                    body, LinkIn($"https://video.example.com/a{body}b")?.Uri.AbsolutePath, LinkIn($"https://video.example.com/?a{body}b")?.Uri.Query,
+                    LinkIn($"https://video.example.com/#a{body}b")?.Uri.Fragment, LinkIn($"https://a{body}b@video.example.com/")?.Uri.UserInfo);
+            }
+        }
     }
 
     private static EscapeRow EscapeRowOf(string escape) => new(
@@ -634,7 +851,13 @@ internal static partial class Corpus
                 : null);
     }
 
-    private static AddressCase Address(string group, string uri) => new(group, uri, LinkCaseOf(LinkIn(uri)));
+    private static AddressCase Address(string group, string uri)
+    {
+        var meeting = MeetingLinkDetector.Find(MeetingEvent(
+            null, null, null, new ConferenceInfo("Team Meeting", [new ConferenceEntryPoint("video", uri, null)])));
+        var (rebuilt, error) = meeting is null ? (null, null) : Opened(meeting, Someone);
+        return new(group, uri, LinkCaseOf(LinkIn(uri)), rebuilt == meeting?.Uri.OriginalString ? null : rebuilt, error);
+    }
 
     private static ConferenceCase Conf(string? solution, params (string Type, string Uri)[] entryPoints) =>
         new(solution, entryPoints.Select(p => new EntryPointCase(p.Type, p.Uri)).ToList());

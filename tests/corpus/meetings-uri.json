@@ -12,7 +12,8 @@
         "absolute_path": "/abc-defg-hij",
         "display_text": "meet.google.com/abc-defg-hij",
         "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
-      }
+      },
+      "meeting_named": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -27,7 +28,8 @@
         "query": "?X=Y",
         "fragment": "#Z",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/ABC?X=Y&authuser=someone%40example.com#Z"
     },
     {
       "group": "ascii host",
@@ -40,7 +42,8 @@
         "port": 80,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "http://video.example.com:80/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -67,7 +70,8 @@
         "port": 443,
         "absolute_path": "/a%20b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a%20b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -80,7 +84,8 @@
         "port": 443,
         "absolute_path": "/a%20b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a%20b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -93,7 +98,8 @@
         "port": 443,
         "absolute_path": "/AB",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/AB?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -106,7 +112,8 @@
         "port": 443,
         "absolute_path": "/a%25zz",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a%25zz?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -119,7 +126,8 @@
         "port": 443,
         "absolute_path": "/j/1%25",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1%25?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -132,7 +140,8 @@
         "port": 443,
         "absolute_path": "/j/1%252",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1%252?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -145,7 +154,8 @@
         "port": 443,
         "absolute_path": "/J/~%2f",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/J/~%2f?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -159,7 +169,8 @@
         "absolute_path": "/j/1",
         "query": "?~%2F",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?~%2F&authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -172,7 +183,8 @@
         "port": 443,
         "absolute_path": "/J/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/J/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -185,7 +197,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -198,7 +211,8 @@
         "port": 443,
         "absolute_path": "/x%7By%7D%7Cz%5E%60",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/x%7By%7D%7Cz%5E%60?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -213,7 +227,8 @@
         "query": "?q=a%20b&r=%C5%82",
         "fragment": "#f%20g",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/x?q=a%20b&r=%C5%82&authuser=someone%40example.com#f%20g"
     },
     {
       "group": "ascii host",
@@ -226,7 +241,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -240,7 +256,8 @@
         "absolute_path": "/",
         "query": "?x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?x&authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -254,7 +271,8 @@
         "absolute_path": "/",
         "fragment": "#x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com#x"
     },
     {
       "group": "ascii host",
@@ -268,7 +286,8 @@
         "absolute_path": "/",
         "query": "?",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -282,7 +301,8 @@
         "absolute_path": "/",
         "fragment": "#",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com#"
     },
     {
       "group": "ascii host",
@@ -296,7 +316,8 @@
         "absolute_path": "/j/1",
         "query": "?",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -310,7 +331,8 @@
         "absolute_path": "/j/1",
         "fragment": "#",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com#"
     },
     {
       "group": "ascii host",
@@ -323,7 +345,8 @@
         "port": 443,
         "absolute_path": "/j/1%0A2",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1%0A2?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -336,7 +359,8 @@
         "port": 443,
         "absolute_path": "/j/1%092",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1%092?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -349,7 +373,8 @@
         "port": 443,
         "absolute_path": "/j/1%01",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1%01?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -362,7 +387,8 @@
         "port": 443,
         "absolute_path": "/%00",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%00?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -375,7 +401,8 @@
         "port": 443,
         "absolute_path": "/%01%7F",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%01%7F?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -388,7 +415,8 @@
         "port": 443,
         "absolute_path": "/j/1%EF%BB%BF",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1%EF%BB%BF?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -401,7 +429,8 @@
         "port": 443,
         "absolute_path": "/%F0%9F%98%80",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%F0%9F%98%80?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -414,7 +443,8 @@
         "port": 443,
         "absolute_path": "/a;b:c@d!$&'()*+,=",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a;b:c@d!$&'()*+,=?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -427,7 +457,8 @@
         "port": 443,
         "absolute_path": "/[x]",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/[x]?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -441,7 +472,8 @@
         "absolute_path": "/a",
         "fragment": "#b#c",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a?authuser=someone%40example.com#b#c"
     },
     {
       "group": "ascii host",
@@ -455,7 +487,8 @@
         "absolute_path": "/a",
         "query": "?b?c",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a?b?c&authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -468,7 +501,8 @@
         "port": 443,
         "absolute_path": "//a//b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443//a//b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -482,7 +516,8 @@
         "absolute_path": "/",
         "query": "?a=A&b=%e9&c=%E2%82%AC&d=%25zz&e=%C3%A9&f=[]%7B%7D%7C%5C%5E%60%22%3C%3E",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?a=A&b=%e9&c=%E2%82%AC&d=%25zz&e=%C3%A9&f=[]%7B%7D%7C%5C%5E%60%22%3C%3E&authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -495,7 +530,8 @@
         "port": 443,
         "absolute_path": "/b/c",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/b/c?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -508,7 +544,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -521,7 +558,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -534,7 +572,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -547,7 +586,8 @@
         "port": 443,
         "absolute_path": "/a/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -560,7 +600,8 @@
         "port": 443,
         "absolute_path": "/c",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/c?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -573,7 +614,8 @@
         "port": 443,
         "absolute_path": "/a/b/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a/b/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -586,7 +628,8 @@
         "port": 443,
         "absolute_path": "/a",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -599,7 +642,8 @@
         "port": 443,
         "absolute_path": "/.a/..b/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/.a/..b/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -612,7 +656,8 @@
         "port": 443,
         "absolute_path": "/b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -625,7 +670,8 @@
         "port": 443,
         "absolute_path": "/a/b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a/b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -638,7 +684,8 @@
         "port": 443,
         "absolute_path": "/b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -651,7 +698,8 @@
         "port": 443,
         "absolute_path": "/b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -664,7 +712,8 @@
         "port": 443,
         "absolute_path": "/b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -677,7 +726,8 @@
         "port": 443,
         "absolute_path": "/a/..%2fb",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a/..%2fb?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -690,7 +740,8 @@
         "port": 443,
         "absolute_path": "/..%2fj/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/..%2fj/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -703,7 +754,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -716,7 +768,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -729,7 +782,8 @@
         "port": 443,
         "absolute_path": "/x/y",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/x/y?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -742,7 +796,8 @@
         "port": 443,
         "absolute_path": "/b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -755,7 +810,8 @@
         "port": 443,
         "absolute_path": "/b",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/b?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -768,7 +824,8 @@
         "port": 443,
         "absolute_path": "/a/b/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/a/b/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -782,7 +839,8 @@
         "absolute_path": "/",
         "query": "?x%5Cy",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?x%5Cy&authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -796,7 +854,8 @@
         "absolute_path": "/",
         "fragment": "#x%5Cy",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com#x%5Cy"
     },
     {
       "group": "ascii host",
@@ -809,7 +868,8 @@
         "port": 443,
         "absolute_path": "/%E2%82%AC",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%E2%82%AC?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -822,7 +882,8 @@
         "port": 443,
         "absolute_path": "/%E2%82%AC",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%E2%82%AC?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -835,7 +896,8 @@
         "port": 443,
         "absolute_path": "/%C3%A9",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%C3%A9?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -848,7 +910,8 @@
         "port": 443,
         "absolute_path": "/%c3",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%c3?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -861,7 +924,8 @@
         "port": 443,
         "absolute_path": "/%c3%28",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%c3%28?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -874,7 +938,8 @@
         "port": 443,
         "absolute_path": "/%e2%82",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%e2%82?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -887,7 +952,8 @@
         "port": 443,
         "absolute_path": "/%E2%82%AC%e2",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%E2%82%AC%e2?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -900,7 +966,8 @@
         "port": 443,
         "absolute_path": "/%e2%82%E2%82%AC",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%e2%82%E2%82%AC?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -913,7 +980,8 @@
         "port": 443,
         "absolute_path": "/%c0%af",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%c0%af?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -926,7 +994,8 @@
         "port": 443,
         "absolute_path": "/%ed%a0%80",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%ed%a0%80?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -939,7 +1008,8 @@
         "port": 443,
         "absolute_path": "/%F0%9F%98%80",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%F0%9F%98%80?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -952,7 +1022,8 @@
         "port": 443,
         "absolute_path": "/%f4%90%80%80",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%f4%90%80%80?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -965,7 +1036,8 @@
         "port": 443,
         "absolute_path": "/%ef%bf%bf",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%ef%bf%bf?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -978,7 +1050,8 @@
         "port": 443,
         "absolute_path": "/%EF%BB%BF",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%EF%BB%BF?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -991,7 +1064,8 @@
         "port": 443,
         "absolute_path": "/%FF",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%FF?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1004,7 +1078,8 @@
         "port": 443,
         "absolute_path": "/%e9",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%e9?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1017,7 +1092,8 @@
         "port": 443,
         "absolute_path": "/%c2%80",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%c2%80?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1030,7 +1106,8 @@
         "port": 443,
         "absolute_path": "/%ee%80%80",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/%ee%80%80?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1044,7 +1121,8 @@
         "absolute_path": "/",
         "query": "?%E2%82%AC%c3%e9%EE%80%80%ef%bf%bf",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?%E2%82%AC%c3%e9%EE%80%80%ef%bf%bf&authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1058,7 +1136,8 @@
         "absolute_path": "/",
         "fragment": "#%E2%82%AC%c3%e9%ee%80%80",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com#%E2%82%AC%c3%e9%ee%80%80"
     },
     {
       "group": "ascii host",
@@ -1072,7 +1151,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://%E2%82%AC%c3%e9@video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1085,7 +1165,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1098,7 +1179,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1111,7 +1193,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1192,7 +1275,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "exa_mple.com"
-      }
+      },
+      "meeting_named": "https://exa_mple.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1205,7 +1289,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "-a.example"
-      }
+      },
+      "meeting_named": "https://-a.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1218,7 +1303,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a-.example"
-      }
+      },
+      "meeting_named": "https://a-.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1239,7 +1325,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a."
-      }
+      },
+      "meeting_named": "https://a.:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1256,7 +1343,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "video.example.com."
-      }
+      },
+      "meeting_named": "https://video.example.com.:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1269,7 +1357,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
-      }
+      },
+      "meeting_named": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1290,7 +1379,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "xn--a.example"
-      }
+      },
+      "meeting_named": "https://xn--a.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1303,7 +1393,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "4294967296"
-      }
+      },
+      "meeting_named": "https://4294967296:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1316,7 +1407,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "256.0.0.1"
-      }
+      },
+      "meeting_named": "https://256.0.0.1:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1329,7 +1421,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.2.3.4.5"
-      }
+      },
+      "meeting_named": "https://1.2.3.4.5:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1342,7 +1435,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.2.3.4."
-      }
+      },
+      "meeting_named": "https://1.2.3.4.:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1355,7 +1449,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.2.3.08"
-      }
+      },
+      "meeting_named": "https://1.2.3.08:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1368,7 +1463,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "0x"
-      }
+      },
+      "meeting_named": "https://0x:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1381,7 +1477,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1e2"
-      }
+      },
+      "meeting_named": "https://1e2:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1394,7 +1491,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1407,7 +1505,8 @@
         "port": 8443,
         "absolute_path": "/x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:8443/x?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1420,7 +1519,8 @@
         "port": 80,
         "absolute_path": "/x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "http://video.example.com:80/x?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1433,7 +1533,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "http://video.example.com:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1446,7 +1547,8 @@
         "port": 80,
         "absolute_path": "/x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:80/x?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1459,7 +1561,8 @@
         "port": 0,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:0/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1472,7 +1575,8 @@
         "port": 65535,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:65535/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1493,7 +1597,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1506,7 +1611,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1527,7 +1633,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1540,7 +1647,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1557,7 +1665,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1573,7 +1682,8 @@
         "query": "?y",
         "fragment": "#z",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://user:pw@video.example.com:443/x?y&authuser=someone%40example.com#z"
     },
     {
       "group": "ascii host",
@@ -1586,7 +1696,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://video.example.com:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1604,7 +1715,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://us%20er@video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1618,7 +1730,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://%C3%BC@video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1632,7 +1745,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://a:b:c@video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1646,7 +1760,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named_error": "Invalid URI: The username:password construct is badly formed."
     },
     {
       "group": "ascii host",
@@ -1660,7 +1775,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "video.example.com"
-      }
+      },
+      "meeting_named": "https://us%40er@video.example.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1678,7 +1794,8 @@
         "absolute_path": "/",
         "fragment": "#b@video.example.com/",
         "display_text": "a"
-      }
+      },
+      "meeting_named": "https://a:443/?authuser=someone%40example.com#b@video.example.com/"
     },
     {
       "group": "ascii host",
@@ -1691,7 +1808,8 @@
         "port": 443,
         "absolute_path": "/b@video.example.com/",
         "display_text": "a"
-      }
+      },
+      "meeting_named": "https://a:443/b@video.example.com/?authuser=someone%40example.com"
     },
     {
       "group": "ascii host",
@@ -1705,7 +1823,608 @@
         "absolute_path": "/",
         "query": "?b@video.example.com/",
         "display_text": "a"
+      },
+      "meeting_named": "https://a:443/?b@video.example.com/&authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a@"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/x@",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/x@",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x@",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/x@?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://a@video.example.com@"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://zoom.us/%/%2e%2e/j/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://zoom.us/%/%2e%2e/j/1",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/%25/%2e./j/1",
+        "display_text": "zoom.us"
+      },
+      "meeting_named": "https://zoom.us:443/%25/%2e./j/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%/../x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%/../x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%2e%/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%2e%/x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a.%25/x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a.%25/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%%41",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%%41",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%25%41",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%25%41?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%4%41",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%4%41",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%254%41",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%254%41?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%x%2e%2e/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%x%2e%2e/",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%25x%2e./",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%25x%2e./?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%%c3%a9",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%%c3%a9",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%25%c3%a9",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%25%c3%a9?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/?%%41",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/?%%41",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?%25%41",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/?%25%41&authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://meet.google.com/abc-defg-hij?x=%%41",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij?x=%%41",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "query": "?x=%25%41",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?x=%25%41&authuser=someone%40example.com"
+      },
+      "meeting_named": "https://meet.google.com:443/abc-defg-hij?x=%25%41&authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/#%%41",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/#%%41",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#%25%41",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com#%25%41"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://%%41@video.example.com/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://%%41@video.example.com/",
+        "scheme": "https",
+        "user_info": "%25%41",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://%25%41@video.example.com:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/Team%4\uD83C\uDF89",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/Team%4\uD83C\uDF89",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/Team%254%EF%BF%BD%EF%BF%BD",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/Team%254%EF%BF%BD%EF%BF%BD?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%\uD83C\uDF89x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%\uD83C\uDF89x",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%25%F0%9F%8E%89x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%25%F0%9F%8E%89x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%4\uD83C\uDF89?%4\uD83C\uDF89#%4\uD83C\uDF89",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%4\uD83C\uDF89?%4\uD83C\uDF89#%4\uD83C\uDF89",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%254%EF%BF%BD%EF%BF%BD",
+        "query": "?%254%EF%BF%BD%EF%BF%BD",
+        "fragment": "#%254%EF%BF%BD%EF%BF%BD",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%254%EF%BF%BD%EF%BF%BD?%254%EF%BF%BD%EF%BF%BD&authuser=someone%40example.com#%254%EF%BF%BD%EF%BF%BD"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fmeet.jit.si%2FTeam%4\uD83C\uDF89",
+      "link": {
+        "provider": "Jitsi",
+        "uri": "https://meet.jit.si/Team%4��",
+        "scheme": "https",
+        "host": "meet.jit.si",
+        "port": 443,
+        "absolute_path": "/Team%254%EF%BF%BD%EF%BF%BD",
+        "display_text": "meet.jit.si/Team%254%EF%BF%BD%EF%BF%BD"
       }
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://meet.google.com/abc-defg-hij#x%C3%A9%20",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://meet.google.com/abc-defg-hij#x%C3%A9%20",
+        "scheme": "https",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "fragment": "#x%C3%A9",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com#x%C3%A9"
+      },
+      "meeting_named": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com#x%C3%A9"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "fragment": "#x%20",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a?authuser=someone%40example.com#x%20"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a#x%C3%A9%20%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a#x%C3%A9%20%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "fragment": "#x%C3%A9",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a?authuser=someone%40example.com#x%C3%A9"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a#x%C3%A9%09%0A%0D%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a#x%C3%A9%09%0A%0D%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "fragment": "#x%C3%A9%09%0A%0D",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a?authuser=someone%40example.com#x%C3%A9%09%0A%0D"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a#x%C3%A9%0B",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a#x%C3%A9%0B",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "fragment": "#x%C3%A9%0B",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a?authuser=someone%40example.com#x%C3%A9%0B"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a#x%C3%A9%20y",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a#x%C3%A9%20y",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a",
+        "fragment": "#x%C3%A9%20y",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a?authuser=someone%40example.com#x%C3%A9%20y"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/é#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/é#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%C3%A9",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%C3%A9?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/?é#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/?é#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?%C3%A9",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/?%C3%A9&authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%80#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%80#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%80",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%80?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/%E2%82#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/%E2%82#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%E2%82",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%E2%82?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%2Fb#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%2Fb#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a%2Fb",
+        "fragment": "#x%20",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a%2Fb?authuser=someone%40example.com#x%20"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%41#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%41#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/aA",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/aA?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%zz#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%zz#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a%25zz",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a%25zz?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%z#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%z#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a%25z",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a%25z?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/a%3A#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/a%3A#x%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/a%3A",
+        "fragment": "#x%20",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/a%3A?authuser=someone%40example.com#x%20"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/#x%20%",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/#x%20%",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#x%20%25",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com#x%20%25"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/#x%20%2",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/#x%20%2",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#x%20%252",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/?authuser=someone%40example.com#x%20%252"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://us%41er@video.example.com/#x%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://us%41er@video.example.com/#x%20",
+        "scheme": "https",
+        "user_info": "usAer",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://usAer@video.example.com:443/?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/é#x\n%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/é#x\n%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%C3%A9",
+        "fragment": "#x",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%C3%A9?authuser=someone%40example.com#x"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/é#x\u000B%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/é#x\u000B%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%C3%A9",
+        "fragment": "#x%0B",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%C3%A9?authuser=someone%40example.com#x%0B"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/é#x%20#y%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/é#x%20#y%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%C3%A9",
+        "fragment": "#x%20#y",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%C3%A9?authuser=someone%40example.com#x%20#y"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/é#%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/é#%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%C3%A9",
+        "fragment": "#",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%C3%A9?authuser=someone%40example.com#"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/é%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/é%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/%C3%A9%20",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/%C3%A9%20?authuser=someone%40example.com"
+    },
+    {
+      "group": "ascii host",
+      "uri": "https://video.example.com/?qé%20",
+      "link": {
+        "provider": "Other",
+        "uri": "https://video.example.com/?qé%20",
+        "scheme": "https",
+        "host": "video.example.com",
+        "port": 443,
+        "absolute_path": "/",
+        "query": "?q%C3%A9%20",
+        "display_text": "video.example.com"
+      },
+      "meeting_named": "https://video.example.com:443/?q%C3%A9%20&authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1718,7 +2437,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "127.0.0.1"
-      }
+      },
+      "meeting_named": "https://127.0.0.1:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1731,7 +2451,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "127.0.0.1"
-      }
+      },
+      "meeting_named": "https://127.0.0.1:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1744,7 +2465,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "87.0.0.1"
-      }
+      },
+      "meeting_named": "https://87.0.0.1:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1757,7 +2479,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "255.255.255.255"
-      }
+      },
+      "meeting_named": "https://255.255.255.255:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1770,7 +2493,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.2.0.3"
-      }
+      },
+      "meeting_named": "https://1.2.0.3:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1783,7 +2507,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "0.0.0.0"
-      }
+      },
+      "meeting_named": "https://0.0.0.0:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1796,7 +2521,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.2.3.4"
-      }
+      },
+      "meeting_named": "https://1.2.3.4:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1809,7 +2535,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "0x.1.2.3"
-      }
+      },
+      "meeting_named": "https://0x.1.2.3:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1822,7 +2549,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.0x100.3"
-      }
+      },
+      "meeting_named": "https://1.0x100.3:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1835,7 +2563,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.0.255.255"
-      }
+      },
+      "meeting_named": "https://1.0.255.255:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1848,7 +2577,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.1.0.0"
-      }
+      },
+      "meeting_named": "https://1.1.0.0:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1861,7 +2591,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.255.255.255"
-      }
+      },
+      "meeting_named": "https://1.255.255.255:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1874,7 +2605,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.16777216"
-      }
+      },
+      "meeting_named": "https://1.16777216:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1887,7 +2619,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "1.2.3.4"
-      }
+      },
+      "meeting_named": "https://1.2.3.4:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1900,7 +2633,8 @@
         "port": 80,
         "absolute_path": "/",
         "display_text": "1.2.3.4"
-      }
+      },
+      "meeting_named": "https://1.2.3.4:80/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1913,7 +2647,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "255.255.255.255"
-      }
+      },
+      "meeting_named": "https://255.255.255.255:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1926,7 +2661,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "127.0.0.1"
-      }
+      },
+      "meeting_named": "https://127.0.0.1:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1939,7 +2675,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1952,7 +2689,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1965,7 +2703,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[2001:db8::1]"
-      }
+      },
+      "meeting_named": "https://[2001:db8::1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1978,7 +2717,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::ffff:127.0.0.1]"
-      }
+      },
+      "meeting_named": "https://[::ffff:127.0.0.1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -1991,7 +2731,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[fe80::1]"
-      }
+      },
+      "meeting_named": "https://[fe80::1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2004,7 +2745,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[fe80::1]"
-      }
+      },
+      "meeting_named": "https://[fe80::1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2017,7 +2759,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[fe80::1]"
-      }
+      },
+      "meeting_named": "https://[fe80::1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2038,7 +2781,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::]"
-      }
+      },
+      "meeting_named": "https://[::]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2051,7 +2795,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::]"
-      }
+      },
+      "meeting_named": "https://[::]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2064,7 +2809,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:0:0:2::3]"
-      }
+      },
+      "meeting_named": "https://[1:0:0:2::3]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2077,7 +2823,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:0:2:3:4:5:6:7]"
-      }
+      },
+      "meeting_named": "https://[1:0:2:3:4:5:6:7]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2090,7 +2837,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:0:2:3:4:5:6:7]"
-      }
+      },
+      "meeting_named": "https://[1:0:2:3:4:5:6:7]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2103,7 +2851,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::1.2.3.4]"
-      }
+      },
+      "meeting_named": "https://[::1.2.3.4]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2116,7 +2865,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::ffff:1.2.3.4]"
-      }
+      },
+      "meeting_named": "https://[::ffff:1.2.3.4]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2129,7 +2879,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::ffff:1.2.3.4]"
-      }
+      },
+      "meeting_named": "https://[::ffff:1.2.3.4]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2142,7 +2893,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:2::a]"
-      }
+      },
+      "meeting_named": "https://[1:2::a]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2159,7 +2911,8 @@
         "port": 8080,
         "absolute_path": "/",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:8080/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2172,7 +2925,8 @@
         "port": 443,
         "absolute_path": "/x/",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:443/x/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2185,7 +2939,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:443/x?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2207,7 +2962,8 @@
         "port": 99,
         "absolute_path": "/",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://user@[::1]:99/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2220,7 +2976,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:2:3:4:5:6:7:0]"
-      }
+      },
+      "meeting_named": "https://[1:2:3:4:5:6:7:0]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2233,7 +2990,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[0:2:3:4:5:6:7:8]"
-      }
+      },
+      "meeting_named": "https://[0:2:3:4:5:6:7:8]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2246,7 +3004,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::1:0:0:1:0:0]"
-      }
+      },
+      "meeting_named": "https://[::1:0:0:1:0:0]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2259,7 +3018,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1::1:0:0:0]"
-      }
+      },
+      "meeting_named": "https://[1::1:0:0:0]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2272,7 +3032,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::ffff:0:1.2.3.4]"
-      }
+      },
+      "meeting_named": "https://[::ffff:0:1.2.3.4]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2285,7 +3046,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:2:3:4:0:5efe:1.2.3.4]"
-      }
+      },
+      "meeting_named": "https://[1:2:3:4:0:5efe:1.2.3.4]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2298,7 +3060,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::1.2.3.4]"
-      }
+      },
+      "meeting_named": "https://[::1.2.3.4]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2311,7 +3074,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::0.1.0.2]"
-      }
+      },
+      "meeting_named": "https://[::0.1.0.2]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2324,7 +3088,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1::]"
-      }
+      },
+      "meeting_named": "https://[1::]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2357,7 +3122,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:2:3:4:5:6:7:8]"
-      }
+      },
+      "meeting_named": "https://[1:2:3:4:5:6:7:8]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2370,7 +3136,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[1:2:3:4:5:6:102:304]"
-      }
+      },
+      "meeting_named": "https://[1:2:3:4:5:6:102:304]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2383,7 +3150,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2405,7 +3173,8 @@
         "absolute_path": "/",
         "query": "?x",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:443/?x&authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2419,7 +3188,8 @@
         "absolute_path": "/",
         "fragment": "#x",
         "display_text": "[::1]"
-      }
+      },
+      "meeting_named": "https://[::1]:443/?authuser=someone%40example.com#x"
     },
     {
       "group": "ip host",
@@ -2432,7 +3202,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::171.205.239.1]"
-      }
+      },
+      "meeting_named": "https://[::171.205.239.1]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2445,7 +3216,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::ffff:0:0]"
-      }
+      },
+      "meeting_named": "https://[::ffff:0:0]:443/?authuser=someone%40example.com"
     },
     {
       "group": "ip host",
@@ -2458,7 +3230,395 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "[::5efe:1.2.3.4]"
-      }
+      },
+      "meeting_named": "https://[::5efe:1.2.3.4]:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0?x]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25eth0?x]/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0#x]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25eth0#x]/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0:x]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25eth0:x]/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0\\x]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25eth0\\x]/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0 x]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25eth0 x]/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0é]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25eth0é]/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%]/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25eth0@x]/r/1"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://user@[fe80::1%25a@b]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://user@[fe80::1%25a@b]/r/1",
+        "scheme": "https",
+        "user_info": "user",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://user@[fe80::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%25a]x/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%25a]x/r/1",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/x/r/1",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/x/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1%eth0/64]/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1%eth0/64]/x",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[fe80::1/64%eth0]/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[fe80::1/64%eth0]/x",
+        "scheme": "https",
+        "host": "[fe80::1]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[fe80::1]"
+      },
+      "meeting_named": "https://[fe80::1]:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/0]/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1/0]/x",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[::1]"
+      },
+      "meeting_named": "https://[::1]:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/64]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1/64]/r/1",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[::1]"
+      },
+      "meeting_named": "https://[::1]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/99]/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1/99]/x",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[::1]"
+      },
+      "meeting_named": "https://[::1]:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/100]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/128]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/6a]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[/64]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::/64]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:5:6:7:8/64]/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[1:2:3:4:5:6:7:8/64]/x",
+        "scheme": "https",
+        "host": "[1:2:3:4:5:6:7:8]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[1:2:3:4:5:6:7:8]"
+      },
+      "meeting_named": "https://[1:2:3:4:5:6:7:8]:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:5:6:7/64]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1/64/64]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[ffff:0:FFFF:FFFF::1:ffff:/64]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[ffff:0:FFFF:FFFF::1:ffff:/64]/r/1",
+        "scheme": "https",
+        "host": "[ffff:0:ffff:ffff:0:1:ffff:0]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[ffff:0:ffff:ffff:0:1:ffff:0]"
+      },
+      "meeting_named": "https://[ffff:0:ffff:ffff:0:1:ffff:0]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[5efe::0000:/99]",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[5efe::0000:/99]",
+        "scheme": "https",
+        "host": "[5efe::]",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "[5efe::]"
+      },
+      "meeting_named": "https://[5efe::]:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1:2:3:4:5:6:/64]/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1:2:3:4:5:6:/64]/x",
+        "scheme": "https",
+        "host": "[0:1:2:3:4:5:6:0]",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "[0:1:2:3:4:5:6:0]"
+      },
+      "meeting_named": "https://[0:1:2:3:4:5:6:0]:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]\\x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]x\\y",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1]x\\y",
+        "scheme": "https",
+        "host": "[::1]",
+        "port": 443,
+        "absolute_path": "/x/y",
+        "display_text": "[::1]"
+      },
+      "meeting_named": "https://[::1]:443/x/y?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1]:443\\x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::01.2.3.4]/r/1"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1.02.3.4]/r/1"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1.2.3.04]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1.2.3.04]/r/1",
+        "scheme": "https",
+        "host": "[::1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[::1.2.3.4]"
+      },
+      "meeting_named": "https://[::1.2.3.4]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::0.2.3.4]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::0.2.3.4]/r/1",
+        "scheme": "https",
+        "host": "[::0.2.3.4]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[::0.2.3.4]"
+      },
+      "meeting_named": "https://[::0.2.3.4]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::00.2.3.4]/r/1"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1.2.3.4%25z]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1.2.3.4%25z]/r/1",
+        "scheme": "https",
+        "host": "[::1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[::1.2.3.4]"
+      },
+      "meeting_named": "https://[::1.2.3.4]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1.2.3.4/64]/r/1",
+      "link": {
+        "provider": "Other",
+        "uri": "https://[::1.2.3.4/64]/r/1",
+        "scheme": "https",
+        "host": "[::1.2.3.4]",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "display_text": "[::1.2.3.4]"
+      },
+      "meeting_named": "https://[::1.2.3.4]:443/r/1?authuser=someone%40example.com"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[1:2:3:4:5:6:7:8::]/x"
+    },
+    {
+      "group": "ip host",
+      "uri": "https://[::1:2:3:4:5:6:7:8]/x"
     },
     {
       "group": "non-ascii host",
@@ -2471,7 +3631,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "bücher.example"
-      }
+      },
+      "meeting_named": "https://bücher.example:443/x?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2484,7 +3645,8 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "bücher.example"
-      }
+      },
+      "meeting_named": "https://bücher.example:443/x?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2497,7 +3659,8 @@
         "port": 443,
         "absolute_path": "/meet/1",
         "display_text": "teams.mİcrosoft.com"
-      }
+      },
+      "meeting_named": "https://teams.mİcrosoft.com:443/meet/1?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2523,7 +3686,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a☃b.example"
-      }
+      },
+      "meeting_named": "https://a☃b.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2536,7 +3700,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a‍b.example"
-      }
+      },
+      "meeting_named": "https://a‍b.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2549,7 +3714,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ex­ample.com"
-      }
+      },
+      "meeting_named": "https://ex­ample.com:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2562,7 +3728,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "\uD83D\uDE00.example"
-      }
+      },
+      "meeting_named": "https://\uD83D\uDE00.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2575,7 +3742,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a。b"
-      }
+      },
+      "meeting_named": "https://a。b:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2588,7 +3756,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a．b"
-      }
+      },
+      "meeting_named": "https://a．b:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2605,7 +3774,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ÿ.example"
-      }
+      },
+      "meeting_named": "https://ÿ.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2618,7 +3788,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "ｚｏｏｍ.us"
-      }
+      },
+      "meeting_named": "https://ｚｏｏｍ.us:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2631,7 +3802,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "Ｚｏｏｍ.us"
-      }
+      },
+      "meeting_named": "https://Ｚｏｏｍ.us:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2644,7 +3816,8 @@
         "port": 443,
         "absolute_path": "/j/1",
         "display_text": "zｏｏｍ.us"
-      }
+      },
+      "meeting_named": "https://zｏｏｍ.us:443/j/1?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2657,7 +3830,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "é.example"
-      }
+      },
+      "meeting_named": "https://é.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2670,7 +3844,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "Å.example"
-      }
+      },
+      "meeting_named": "https://Å.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2683,7 +3858,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "Å.example"
-      }
+      },
+      "meeting_named": "https://Å.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2696,7 +3872,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "Ω.example"
-      }
+      },
+      "meeting_named": "https://Ω.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2709,7 +3886,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "가.example"
-      }
+      },
+      "meeting_named": "https://가.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2722,7 +3900,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "豈.example"
-      }
+      },
+      "meeting_named": "https://豈.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2735,7 +3914,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "丽.example"
-      }
+      },
+      "meeting_named": "https://丽.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2748,7 +3928,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "x́.example"
-      }
+      },
+      "meeting_named": "https://x́.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2761,7 +3942,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "Ḱ.example"
-      }
+      },
+      "meeting_named": "https://Ḱ.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2774,7 +3956,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ab.example"
-      }
+      },
+      "meeting_named": "https://ab.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2787,7 +3970,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ab.example"
-      }
+      },
+      "meeting_named": "https://ab.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2800,7 +3984,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ab.example"
-      }
+      },
+      "meeting_named": "https://ab.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2813,7 +3998,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ab.example"
-      }
+      },
+      "meeting_named": "https://ab.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2826,7 +4012,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a⁦b.example"
-      }
+      },
+      "meeting_named": "https://a⁦b.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2839,7 +4026,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a؜b.example"
-      }
+      },
+      "meeting_named": "https://a؜b.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2852,7 +4040,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": ".example"
-      }
+      },
+      "meeting_named_error": "Invalid URI: The hostname could not be parsed."
     },
     {
       "group": "non-ascii host",
@@ -2873,7 +4062,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a\uFFFFb.example"
-      }
+      },
+      "meeting_named": "https://a\uFFFFb.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2886,7 +4076,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a\u3000b.example"
-      }
+      },
+      "meeting_named": "https://a\u3000b.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2899,7 +4090,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a\u00A0b.example"
-      }
+      },
+      "meeting_named": "https://a\u00A0b.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2912,7 +4104,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "aİ.example"
-      }
+      },
+      "meeting_named": "https://aİ.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2925,7 +4118,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ΑΒΓ.example"
-      }
+      },
+      "meeting_named": "https://ΑΒΓ.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2938,7 +4132,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "aαβγ.example"
-      }
+      },
+      "meeting_named": "https://aαβγ.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2951,7 +4146,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a;b.example"
-      }
+      },
+      "meeting_named_error": "Invalid URI: The hostname could not be parsed."
     },
     {
       "group": "non-ascii host",
@@ -2964,7 +4160,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "a`b.example"
-      }
+      },
+      "meeting_named_error": "Invalid URI: The hostname could not be parsed."
     },
     {
       "group": "non-ascii host",
@@ -2977,7 +4174,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ﬁ.example"
-      }
+      },
+      "meeting_named": "https://ﬁ.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -2990,7 +4188,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "ká.example"
-      }
+      },
+      "meeting_named": "https://ká.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -3003,7 +4202,8 @@
         "port": 443,
         "absolute_path": "/",
         "display_text": "\uD834\uDD57\uD834\uDD65.example"
-      }
+      },
+      "meeting_named": "https://\uD834\uDD57\uD834\uDD65.example:443/?authuser=someone%40example.com"
     },
     {
       "group": "non-ascii host",
@@ -3018,7 +4218,8 @@
         "query": "?q=1",
         "fragment": "#f",
         "display_text": "vidéo.example"
-      }
+      },
+      "meeting_named": "https://vidéo.example:8443/r/1?q=1&authuser=someone%40example.com#f"
     },
     {
       "group": "non-ascii host",
@@ -3032,7 +4233,843 @@
         "port": 443,
         "absolute_path": "/x",
         "display_text": "bücher.example"
-      }
+      },
+      "meeting_named": "https://user@bücher.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uD818\uDD1E\uD818\uDD1Fb.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uD818\uDD1E\uD818\uDD1Fb.example/",
+        "scheme": "https",
+        "host": "a\uD818\uDD1E\uD818\uDD1Fb.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD818\uDD1E\uD818\uDD1Fb.example"
+      },
+      "meeting_named": "https://a\uD818\uDD1E\uD818\uDD1Fb.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uD818\uDD23b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uD818\uDD23b.example/",
+        "scheme": "https",
+        "host": "a\uD818\uDD23b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD818\uDD23b.example"
+      },
+      "meeting_named": "https://a\uD818\uDD23b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uD818\uDD1E\uD818\uDD1E\uD818\uDD1Fb.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uD818\uDD1E\uD818\uDD1E\uD818\uDD1Fb.example/",
+        "scheme": "https",
+        "host": "a\uD818\uDD1E\uD818\uDD1E\uD818\uDD1Fb.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD818\uDD1E\uD818\uDD1E\uD818\uDD1Fb.example"
+      },
+      "meeting_named": "https://a\uD818\uDD1E\uD818\uDD1E\uD818\uDD1Fb.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uD801\uDDD2̇b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uD801\uDDD2̇b.example/",
+        "scheme": "https",
+        "host": "a\uD801\uDDD2̇b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD801\uDDD2̇b.example"
+      },
+      "meeting_named": "https://a\uD801\uDDD2̇b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uD801\uDDC9b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uD801\uDDC9b.example/",
+        "scheme": "https",
+        "host": "a\uD801\uDDC9b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD801\uDDC9b.example"
+      },
+      "meeting_named": "https://a\uD801\uDDC9b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uD804\uDFC2\uD804\uDFC2b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uD804\uDFC2\uD804\uDFC2b.example/",
+        "scheme": "https",
+        "host": "a\uD804\uDFC2\uD804\uDFC2b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD804\uDFC2\uD804\uDFC2b.example"
+      },
+      "meeting_named": "https://a\uD804\uDFC2\uD804\uDFC2b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a\uD81B\uDD63\uD81B\uDD67b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a\uD81B\uDD63\uD81B\uDD67b.example/",
+        "scheme": "https",
+        "host": "a\uD81B\uDD63\uD81B\uDD67b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD81B\uDD63\uD81B\uDD67b.example"
+      },
+      "meeting_named": "https://a\uD81B\uDD63\uD81B\uDD67b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://é\u1AD0.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://é\u1AD0.example/",
+        "scheme": "https",
+        "host": "é\u1AD0.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "é\u1AD0.example"
+      },
+      "meeting_named": "https://é\u1AD0.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://e\u1AD0́.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://e\u1AD0́.example/",
+        "scheme": "https",
+        "host": "e\u1AD0́.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "e\u1AD0́.example"
+      },
+      "meeting_named": "https://e\u1AD0́.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a̖\u1AE5́b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a̖\u1AE5́b.example/",
+        "scheme": "https",
+        "host": "a̖\u1AE5́b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a̖\u1AE5́b.example"
+      },
+      "meeting_named": "https://a̖\u1AE5́b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://aࢗ́b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://aࢗ́b.example/",
+        "scheme": "https",
+        "host": "aࢗ́b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "aࢗ́b.example"
+      },
+      "meeting_named": "https://aࢗ́b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://á\u05C8b.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://á\u05C8b.example/",
+        "scheme": "https",
+        "host": "á\u05C8b.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "á\u05C8b.example"
+      },
+      "meeting_named": "https://á\u05C8b.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://-\uD818\uDD1E\uD818\uDD1Fb.example/"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://A\uD818\uDD1E\uD818\uDD1Fb.example/",
+      "link": {
+        "provider": "Other",
+        "uri": "https://A\uD818\uDD1E\uD818\uDD1Fb.example/",
+        "scheme": "https",
+        "host": "a\uD818\uDD1E\uD818\uDD1Fb.example",
+        "port": 443,
+        "absolute_path": "/",
+        "display_text": "a\uD818\uDD1E\uD818\uDD1Fb.example"
+      },
+      "meeting_named": "https://a\uD818\uDD1E\uD818\uDD1Fb.example:443/?authuser=someone%40example.com"
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://‎/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://‎/x",
+        "scheme": "https",
+        "host": "",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": ""
+      },
+      "meeting_named_error": "Invalid URI: The hostname could not be parsed."
+    },
+    {
+      "group": "non-ascii host",
+      "uri": "https://a;b.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a;b.example/x",
+        "scheme": "https",
+        "host": "a;b.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "a;b.example"
+      },
+      "meeting_named_error": "Invalid URI: The hostname could not be parsed."
+    },
+    {
+      "group": "host rules",
+      "uri": "https://x.y.-z.zoom.us/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://1.-2/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-☃.example/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_.K/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_.K/x",
+        "scheme": "https",
+        "host": "_.K",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_.K"
+      },
+      "meeting_named": "https://_.K:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-豈B.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://-豈B.example/x",
+        "scheme": "https",
+        "host": "-豈b.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "-豈b.example"
+      },
+      "meeting_named": "https://-豈b.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_.-b/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_.-b/x",
+        "scheme": "https",
+        "host": "_.-b",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_.-b"
+      },
+      "meeting_named": "https://_.-b:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_.a.-b/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_._b/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_._b/x",
+        "scheme": "https",
+        "host": "_._b",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_._b"
+      },
+      "meeting_named": "https://_._b:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_.a._b/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://a_.b/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://a_.b/x",
+        "scheme": "https",
+        "host": "a_.b",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "a_.b"
+      },
+      "meeting_named": "https://a_.b:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_..a/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_./x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_./x",
+        "scheme": "https",
+        "host": "_.",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_."
+      },
+      "meeting_named": "https://_.:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_.a./x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_.a./x",
+        "scheme": "https",
+        "host": "_.a.",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_.a."
+      },
+      "meeting_named": "https://_.a.:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://123._a/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://1-.x/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://1-.x/x",
+        "scheme": "https",
+        "host": "1-.x",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "1-.x"
+      },
+      "meeting_named": "https://1-.x:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-1/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://-1/x",
+        "scheme": "https",
+        "host": "-1",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "-1"
+      },
+      "meeting_named": "https://-1:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://-/x",
+        "scheme": "https",
+        "host": "-",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "-"
+      },
+      "meeting_named": "https://-:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_/x",
+        "scheme": "https",
+        "host": "_",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_"
+      },
+      "meeting_named": "https://_:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-a.。b/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_á/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_\uD801\uDC00/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-Ⅰ.example/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://localhost/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://localhost/x",
+        "scheme": "https",
+        "host": "localhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "localhost"
+      },
+      "meeting_named": "https://localhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://LocalHost/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://LocalHost/x",
+        "scheme": "https",
+        "host": "localhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "localhost"
+      },
+      "meeting_named": "https://localhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://loopback/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://loopback/x",
+        "scheme": "https",
+        "host": "localhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "localhost"
+      },
+      "meeting_named": "https://localhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://LOOPBACK/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://LOOPBACK/x",
+        "scheme": "https",
+        "host": "localhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "localhost"
+      },
+      "meeting_named": "https://localhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://LOOPBACK/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://LOOPBACK/x",
+        "scheme": "https",
+        "host": "localhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "localhost"
+      },
+      "meeting_named": "https://localhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://loopback./x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://loopback./x",
+        "scheme": "https",
+        "host": "loopback.",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "loopback."
+      },
+      "meeting_named": "https://loopback.:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_loopback/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_loopback/x",
+        "scheme": "https",
+        "host": "_loopback",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_loopback"
+      },
+      "meeting_named": "https://_loopback:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-LOCALHOST/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://-LOCALHOST/x",
+        "scheme": "https",
+        "host": "-localhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "-localhost"
+      },
+      "meeting_named": "https://-localhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://löcalhost/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://löcalhost/x",
+        "scheme": "https",
+        "host": "löcalhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "löcalhost"
+      },
+      "meeting_named": "https://löcalhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://loopback:8443/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://loopback:8443/x",
+        "scheme": "https",
+        "host": "localhost",
+        "port": 8443,
+        "absolute_path": "/x",
+        "display_text": "localhost"
+      },
+      "meeting_named": "https://localhost:8443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://user@loopback/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://user@loopback/x",
+        "scheme": "https",
+        "user_info": "user",
+        "host": "localhost",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "localhost"
+      },
+      "meeting_named": "https://user@localhost:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://é.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://é.example/x",
+        "scheme": "https",
+        "host": "é.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "é.example"
+      },
+      "meeting_named": "https://é.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://é☃/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://é☃/x",
+        "scheme": "https",
+        "host": "é☃",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "é☃"
+      },
+      "meeting_named": "https://é☃:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/x",
+        "scheme": "https",
+        "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+      },
+      "meeting_named": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://11111111111111111111111111111111111111111111111111111111111111.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://11111111111111111111111111111111111111111111111111111111111111.example/x",
+        "scheme": "https",
+        "host": "11111111111111111111111111111111111111111111111111111111111111.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "11111111111111111111111111111111111111111111111111111111111111.example"
+      },
+      "meeting_named": "https://11111111111111111111111111111111111111111111111111111111111111.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://éééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://éééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example/x",
+        "scheme": "https",
+        "host": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example"
+      },
+      "meeting_named": "https://éééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example/x",
+        "scheme": "https",
+        "host": "łłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "łłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example"
+      },
+      "meeting_named": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/x",
+        "scheme": "https",
+        "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+      },
+      "meeting_named": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://111111111111111111111111111111111111111111111111111111111111111.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://111111111111111111111111111111111111111111111111111111111111111.example/x",
+        "scheme": "https",
+        "host": "111111111111111111111111111111111111111111111111111111111111111.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "111111111111111111111111111111111111111111111111111111111111111.example"
+      },
+      "meeting_named": "https://111111111111111111111111111111111111111111111111111111111111111.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example/x",
+        "scheme": "https",
+        "host": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example"
+      },
+      "meeting_named": "https://ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłła.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłła.example/x",
+        "scheme": "https",
+        "host": "łłłłłłłłłłłłłłłłłłłłłłłłłłłłła.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "łłłłłłłłłłłłłłłłłłłłłłłłłłłłła.example"
+      },
+      "meeting_named": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłła.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/x",
+        "scheme": "https",
+        "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+      },
+      "meeting_named": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://1111111111111111111111111111111111111111111111111111111111111111.example/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example/x",
+        "scheme": "https",
+        "host": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example"
+      },
+      "meeting_named": "https://éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example/x",
+        "scheme": "https",
+        "host": "łłłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "łłłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example"
+      },
+      "meeting_named": "https://łłłłłłłłłłłłłłłłłłłłłłłłłłłłłł.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00.example/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00.example/x",
+        "scheme": "https",
+        "host": "\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00.example",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00.example"
+      },
+      "meeting_named": "https://\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00.example:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00\uD83D\uDE00.example/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+        "scheme": "https",
+        "host": "_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "meeting_named": "https://_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://-éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé/x",
+        "scheme": "https",
+        "host": "-éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "-éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      "meeting_named": "https://-éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+        "scheme": "https",
+        "host": "_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "meeting_named": "https://_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé/x",
+      "link": {
+        "provider": "Other",
+        "uri": "https://-ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé/x",
+        "scheme": "https",
+        "host": "-ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "port": 443,
+        "absolute_path": "/x",
+        "display_text": "-ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      "meeting_named": "https://-ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé:443/x?authuser=someone%40example.com"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x"
+    },
+    {
+      "group": "host rules",
+      "uri": "https://-éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé/x"
     }
   ]
 }

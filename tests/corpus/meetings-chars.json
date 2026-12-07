@@ -3548,6 +3548,1042 @@
     {
       "text": "&#\u200365;",
       "description": "Jitsi|https://meet.jit.si/a&#|/a&"
+    },
+    {
+      "alphabet": "1a-_.é☃",
+      "length": 1,
+      "outcomes": "*===-==",
+      "hosts": {
+        "1": "0.0.0.1"
+      }
+    },
+    {
+      "alphabet": "1a-_.é☃",
+      "length": 2,
+      "outcomes": "*===================-======--------==============",
+      "hosts": {
+        "11": "0.0.0.11"
+      }
+    },
+    {
+      "alphabet": "1a-_.é☃",
+      "length": 3,
+      "outcomes": "*===========================*=---================================================-======================-======-======-======-====-=-======--------======-======-======-======-====-=-======---------------------------------------------------------================================-==============================================---================",
+      "hosts": {
+        "1.1": "1.0.0.1",
+        "111": "0.0.0.111"
+      }
+    },
+    {
+      "alphabet": "1a-_.é☃",
+      "length": 4,
+      "outcomes": "*===========================*=---================================================-================================================-================================================-================*=============---------------------==============================================-==============================================---================================================-================================================-================================================-================================================-====================================-======--------==============================================-==============================================---======================-======-======-======-====-=-======--------======-======-======-======-====-=-======--------======-======-======-======-====-=-======--------======-======-======-======-====-=-======--------======-======-======-======--------======--------======-======-======-======-====-=-======---------------------------------------------------------======-======-======-======-====-=-======--------======-======-======-======-====-=-======--------======-======-======-======-====-=-======--------======-======-======-======-====-=-======--------======-======-======-======--------======--------======-======-======-======-====-=-======----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------================================-================================================-================================================-================================================-====================================-======--------==============================================-==============================================---==============================================---==============================================---==============================================---==============================================---==============================---------------------============================================---==============================================---================",
+      "hosts": {
+        "1.11": "1.0.0.11",
+        "11.1": "11.0.0.1",
+        "1111": "0.0.4.87"
+      }
+    },
+    {
+      "sweep": "dash host rejected",
+      "code_points": "80-A9 AB-B4 B6-B9 BB-BF D7 F7 2C2-2C5 2D2-2DF 2E5-2EB 2ED 2EF-36F 375 378-379 37E 380-385 387 38B 38D 3A2 3F6 482-489 530 557-558 55A-55F 589-5CF 5EB-5EE 5F3-61F 64B-66D 670 6D4 6D6-6E4 6E7-6ED 6F0-6F9 6FD-6FE 700-70F 711 730-74C 7A6-7B0 7B2-7C9 7EB-7F3 7F6-7F9 7FB-7FF 816-819 81B-823 825-827 829-83F 859-85F 86B-86F 888 88F-89F 8CA-903 93A-93C 93E-94F 951-957 962-970 981-984 98D-98E 991-992 9A9 9B1 9B3-9B5 9BA-9BC 9BE-9CD 9CF-9DB 9DE 9E2-9EF 9F2-9FB 9FD-A04 A0B-A0E A11-A12 A29 A31 A34 A37 A3A-A58 A5D A5F-A71 A75-A84 A8E A92 AA9 AB1 AB4 ABA-ABC ABE-ACF AD1-ADF AE2-AF8 AFA-B04 B0D-B0E B11-B12 B29 B31 B34 B3A-B3C B3E-B5B B5E B62-B70 B72-B82 B84 B8B-B8D B91 B96-B98 B9B B9D BA0-BA2 BA5-BA7 BAB-BAD BBA-BCF BD1-C04 C0D C11 C29 C3A-C3C C3E-C57 C5B-C5C C5E-C5F C62-C7F C81-C84 C8D C91 CA9 CB4 CBA-CBC CBE-CDC CDF CE2-CF0 CF3-D03 D0D D11 D3B-D3C D3E-D4D D4F-D53 D57-D5E D62-D79 D80-D84 D97-D99 DB2 DBC DBE-DBF DC7-E00 E31 E34-E3F E47-E80 E83 E85 E8B EA4 EA6 EB1 EB4-EBC EBE-EBF EC5 EC7-EDB EE0-EFF F01-F3F F48 F6D-F87 F8D-FFF 102B-103E 1040-104F 1056-1059 105E-1060 1062-1064 1067-106D 1071-1074 1082-108D 108F-109F 10C6 10C8-10CC 10CE-10CF 10FB 1249 124E-124F 1257 1259 125E-125F 1289 128E-128F 12B1 12B6-12B7 12BF 12C1 12C6-12C7 12D7 1311 1316-1317 135B-137F 1390-139F 13F6-13F7 13FE-1400 166D-166E 1680 169B-169F 16EB-16F0 16F9-16FF 1712-171E 1732-173F 1752-175F 176D 1771-177F 17B4-17D6 17D8-17DB 17DD-181F 1879-187F 1885-1886 18A9 18AB-18AF 18F6-18FF 191F-194F 196E-196F 1975-197F 19AC-19AF 19CA-19FF 1A17-1A1F 1A55-1AA6 1AA8-1B04 1B34-1B44 1B4D-1B82 1BA1-1BAD 1BB0-1BB9 1BE6-1BFF 1C24-1C4C 1C50-1C59 1C7E-1C7F 1C8B-1C8F 1CBB-1CBC 1CC0-1CE8 1CED 1CF4 1CF7-1CF9 1CFB-1CFF 1DC0-1DFF 1F16-1F17 1F1E-1F1F 1F46-1F47 1F4E-1F4F 1F58 1F5A 1F5C 1F5E 1F7E-1F7F 1FB5 1FBD 1FBF-1FC1 1FC5 1FCD-1FCF 1FD4-1FD5 1FDC-1FDF 1FED-1FF1 1FF5 1FFD-2070 2072-207E 2080-208F 209D-2101 2103-2106 2108-2109 2114 2116-2118 211E-2123 2125 2127 2129 212E 213A-213B 2140-2144 214A-214D 214F-2182 2185-2BFF 2CE5-2CEA 2CEF-2CF1 2CF4-2CFF 2D26 2D28-2D2C 2D2E-2D2F 2D68-2D6E 2D70-2D7F 2D97-2D9F 2DA7 2DAF 2DB7 2DBF 2DC7 2DCF 2DD7 2DDF-2E2E 2E30-3004 3007-3030 3036-303A 303D-3040 3097-309C 30A0 30FB 3100-3104 3130 318F-319F 31C0-31EF 3200-33FF 4DC0-4DFF A48D-A4CF A4FE-A4FF A60D-A60F A620-A629 A62C-A63F A66F-A67E A69E-A69F A6E6-A716 A720-A721 A789-A78A A7CE-A7CF A7D2 A7D4 A7DD-A7F1 A802 A806 A80B A823-A83F A874-A881 A8B4-A8F1 A8F8-A8FA A8FC A8FF-A909 A926-A92F A947-A95F A97D-A983 A9B3-A9CE A9D0-A9DF A9E5 A9F0-A9F9 A9FF AA29-AA3F AA43 AA4C-AA5F AA77-AA79 AA7B-AA7D AAB0 AAB2-AAB4 AAB7-AAB8 AABE-AABF AAC1 AAC3-AADA AADE-AADF AAEB-AAF1 AAF5-AB00 AB07-AB08 AB0F-AB10 AB17-AB1F AB27 AB2F AB5B AB6A-AB6F ABE3-ABFF D7A4-D7AF D7C7-D7CA D7FC-D7FF E000-F8FF FA6E-FA6F FADA-FAFF FB07-FB12 FB18-FB1C FB1E FB29 FB37 FB3D FB3F FB42 FB45 FBB2-FBD2 FD3E-FD4F FD90-FD91 FDC8-FDEF FDFC-FE6F FE75 FEFD-FF20 FF3B-FF40 FF5B-FF65 FFBF-FFC1 FFC8-FFC9 FFD0-FFD1 FFD8-FFD9 FFDD-10FFFF"
+    },
+    {
+      "sweep": "dotnet nfd decomposes",
+      "code_points": "C0-C5 C7-CF D1-D6 D9-DD E0-E5 E7-EF F1-F6 F9-FD FF-10F 112-125 128-130 134-137 139-13E 143-148 14C-151 154-165 168-17E 1A0-1A1 1AF-1B0 1CD-1DC 1DE-1E3 1E6-1F0 1F4-1F5 1F8-21B 21E-21F 226-233 340-341 343-344 374 37E 385-38A 38C 38E-390 3AA-3B0 3CA-3CE 3D3-3D4 400-401 403 407 40C-40E 419 439 450-451 453 457 45C-45E 476-477 4C1-4C2 4D0-4D3 4D6-4D7 4DA-4DF 4E2-4E7 4EA-4F5 4F8-4F9 622-626 6C0 6C2 6D3 929 931 934 958-95F 9CB-9CC 9DC-9DD 9DF A33 A36 A59-A5B A5E B48 B4B-B4C B5C-B5D B94 BCA-BCC C48 CC0 CC7-CC8 CCA-CCB D4A-D4C DDA DDC-DDE F43 F4D F52 F57 F5C F69 F73 F75-F76 F78 F81 F93 F9D FA2 FA7 FAC FB9 1026 1B06 1B08 1B0A 1B0C 1B0E 1B12 1B3B 1B3D 1B40-1B41 1B43 1E00-1E99 1E9B 1EA0-1EF9 1F00-1F15 1F18-1F1D 1F20-1F45 1F48-1F4D 1F50-1F57 1F59 1F5B 1F5D 1F5F-1F7D 1F80-1FB4 1FB6-1FBC 1FBE 1FC1-1FC4 1FC6-1FD3 1FD6-1FDB 1FDD-1FEF 1FF2-1FF4 1FF6-1FFD 2000-2001 2126 212A-212B 219A-219B 21AE 21CD-21CF 2204 2209 220C 2224 2226 2241 2244 2247 2249 2260 2262 226D-2271 2274-2275 2278-2279 2280-2281 2284-2285 2288-2289 22AC-22AF 22E0-22E3 22EA-22ED 2329-232A 2ADC 304C 304E 3050 3052 3054 3056 3058 305A 305C 305E 3060 3062 3065 3067 3069 3070-3071 3073-3074 3076-3077 3079-307A 307C-307D 3094 309E 30AC 30AE 30B0 30B2 30B4 30B6 30B8 30BA 30BC 30BE 30C0 30C2 30C5 30C7 30C9 30D0-30D1 30D3-30D4 30D6-30D7 30D9-30DA 30DC-30DD 30F4 30F7-30FA 30FE AC00-D7A3 F900-FA0D FA10 FA12 FA15-FA1E FA20 FA22 FA25-FA26 FA2A-FA6D FA70-FAD9 FB1D FB1F FB2A-FB36 FB38-FB3C FB3E FB40-FB41 FB43-FB44 FB46-FB4E 1109A 1109C 110AB 1112E-1112F 1134B-1134C 114BB-114BC 114BE 115BA-115BB 11938 1D15E-1D164 1D1BB-1D1C0 2F800-2FA1D"
+    },
+    {
+      "sweep": "dotnet nfd moves before U+0301",
+      "code_points": "C0-C5 C7-CF D1-D6 D9-DD E0-E5 E7-EF F1-F6 F9-FD FF-10F 112-125 128-130 134-137 139-13E 143-148 14C-151 154-165 168-17E 1A0-1A1 1AF-1B0 1CD-1DC 1DE-1E3 1E6-1F0 1F4-1F5 1F8-21B 21E-21F 226-233 316-319 31B-33C 340-341 343-344 347-349 34D-34E 353-356 359-35A 374 37E 385-38A 38C 38E-390 3AA-3B0 3CA-3CE 3D3-3D4 400-401 403 407 40C-40E 419 439 450-451 453 457 45C-45E 476-477 4C1-4C2 4D0-4D3 4D6-4D7 4DA-4DF 4E2-4E7 4EA-4F5 4F8-4F9 591 596 59A-59B 5A2-5A7 5AA 5AD-5AE 5B0-5BD 5BF 5C1-5C2 5C5 5C7 618-61A 622-626 64B-652 655-656 65C 65F 670 6C0 6C2 6D3 6E3 6EA 6ED 711 731 734 737-739 73B-73C 73E 742 744 746 748 7F2 7FD 859-85B 899-89B 8CF-8D3 8E3 8E6 8E9 8ED-8F2 8F6 8F9-8FA 929 931 934 93C 94D 952 958-95F 9BC 9CB-9CD 9DC-9DD 9DF A33 A36 A3C A4D A59-A5B A5E ABC ACD B3C B48 B4B-B4D B5C-B5D B94 BCA-BCD C3C C48 C4D C55-C56 CBC CC0 CC7-CC8 CCA-CCB CCD D3B-D3C D4A-D4D DCA DDA DDC-DDE E38-E3A E48-E4B EB8-EBA EC8-ECB F18-F19 F35 F37 F39 F43 F4D F52 F57 F5C F69 F71-F76 F78 F7A-F7D F80-F81 F84 F93 F9D FA2 FA7 FAC FB9 FC6 1026 1037 1039-103A 108D 1714-1715 1734 17D2 18A9 1939 193B 1A18 1A60 1A7F 1AB5-1ABA 1ABD 1ABF-1AC0 1AC3-1AC4 1ACA 1B06 1B08 1B0A 1B0C 1B0E 1B12 1B34 1B3B 1B3D 1B40-1B41 1B43-1B44 1B6C 1BAA-1BAB 1BE6 1BF2-1BF3 1C37 1CD4-1CD9 1CDC-1CDF 1CE2-1CE8 1CED 1DC2 1DCA 1DCE-1DD0 1DF7-1DFA 1DFD 1DFF-1E99 1E9B 1EA0-1EF9 1F00-1F15 1F18-1F1D 1F20-1F45 1F48-1F4D 1F50-1F57 1F59 1F5B 1F5D 1F5F-1F7D 1F80-1FB4 1FB6-1FBC 1FBE 1FC1-1FC4 1FC6-1FD3 1FD6-1FDB 1FDD-1FEF 1FF2-1FF4 1FF6-1FFD 2000-2001 20D2-20D3 20D8-20DA 20E5-20E6 20E8 20EA-20EF 2126 212A-212B 219A-219B 21AE 21CD-21CF 2204 2209 220C 2224 2226 2241 2244 2247 2249 2260 2262 226D-2271 2274-2275 2278-2279 2280-2281 2284-2285 2288-2289 22AC-22AF 22E0-22E3 22EA-22ED 2329-232A 2ADC 2D7F 302A-302B 302D-302F 304C 304E 3050 3052 3054 3056 3058 305A 305C 305E 3060 3062 3065 3067 3069 3070-3071 3073-3074 3076-3077 3079-307A 307C-307D 3094 3099-309A 309E 30AC 30AE 30B0 30B2 30B4 30B6 30B8 30BA 30BC 30BE 30C0 30C2 30C5 30C7 30C9 30D0-30D1 30D3-30D4 30D6-30D7 30D9-30DA 30DC-30DD 30F4 30F7-30FA 30FE A806 A82C A8C4 A92B-A92D A953 A9B3 A9C0 AAB4 AAF6 ABED AC00-D7A3 F900-FA0D FA10 FA12 FA15-FA1E FA20 FA22 FA25-FA26 FA2A-FA6D FA70-FAD9 FB1D-FB1F FB2A-FB36 FB38-FB3C FB3E FB40-FB41 FB43-FB44 FB46-FB4E FE27-FE2D 101FD 102E0 10A0D 10A39-10A3A 10A3F 10AE6 10EFD-10EFF 10F46-10F47 10F4B 10F4D-10F50 10F83 10F85 11046 11070 1107F 1109A 1109C 110AB 110B9-110BA 1112E-1112F 11133-11134 11173 111C0 111CA 11235-11236 112E9-112EA 1133B-1133C 1134B-1134D 11442 11446 114BB-114BC 114BE 114C2-114C3 115BA-115BB 115BF-115C0 1163F 116B6-116B7 1172B 11839-1183A 11938 1193D-1193E 11943 119E0 11A34 11A47 11A99 11C3F 11D42 11D44-11D45 11D97 11F41-11F42 16AF0-16AF4 16FF0-16FF1 1BC9E 1D15E-1D169 1D16D-1D172 1D17B-1D182 1D18A-1D18B 1D1BB-1D1C0 1E4EE 1E8D0-1E8D6 1E94A 2F800-2FA1D"
+    },
+    {
+      "sweep": "dotnet nfd moves after U+0316",
+      "code_points": "C0-C5 C7-CF D1-D6 D9-DD E0-E5 E7-EF F1-F6 F9-FD FF-10F 112-125 128-130 134-137 139-13E 143-148 14C-151 154-165 168-17E 1A0-1A1 1AF-1B0 1CD-1DC 1DE-1E3 1E6-1F0 1F4-1F5 1F8-21B 21E-21F 226-233 300-315 31A 33D-346 34A-34C 350-352 357-358 35B-36F 374 37E 385-38A 38C 38E-390 3AA-3B0 3CA-3CE 3D3-3D4 400-401 403 407 40C-40E 419 439 450-451 453 457 45C-45E 476-477 483-487 4C1-4C2 4D0-4D3 4D6-4D7 4DA-4DF 4E2-4E7 4EA-4F5 4F8-4F9 592-595 597-59A 59C-5A1 5A8-5A9 5AB-5AF 5C4 610-617 622-626 653-654 657-65B 65D-65E 6C0 6C2 6D3 6D6-6DC 6DF-6E2 6E4 6E7-6E8 6EB-6EC 730 732-733 735-736 73A 73D 73F-741 743 745 747 749-74A 7EB-7F1 7F3 816-819 81B-823 825-827 829-82D 898 89C-89F 8CA-8CE 8D4-8E1 8E4-8E5 8E7-8E8 8EA-8EC 8F3-8F5 8F7-8F8 8FB-8FF 929 931 934 951 953-954 958-95F 9CB-9CC 9DC-9DD 9DF 9FE A33 A36 A59-A5B A5E B48 B4B-B4C B5C-B5D B94 BCA-BCC C48 CC0 CC7-CC8 CCA-CCB D4A-D4C DDA DDC-DDE F43 F4D F52 F57 F5C F69 F73 F75-F76 F78 F81-F83 F86-F87 F93 F9D FA2 FA7 FAC FB9 1026 135D-135F 17DD 18A9 1939-193A 1A17 1A75-1A7C 1AB0-1AB4 1ABB-1ABC 1AC1-1AC2 1AC5-1AC9 1ACB-1ACE 1B06 1B08 1B0A 1B0C 1B0E 1B12 1B3B 1B3D 1B40-1B41 1B43 1B6B 1B6D-1B73 1CD0-1CD2 1CDA-1CDB 1CE0 1CF4 1CF8-1CF9 1DC0-1DC1 1DC3-1DC9 1DCB-1DCD 1DD1-1DF8 1DFB-1DFC 1DFE 1E00-1E99 1E9B 1EA0-1EF9 1F00-1F15 1F18-1F1D 1F20-1F45 1F48-1F4D 1F50-1F57 1F59 1F5B 1F5D 1F5F-1F7D 1F80-1FB4 1FB6-1FBC 1FBE 1FC1-1FC4 1FC6-1FD3 1FD6-1FDB 1FDD-1FEF 1FF2-1FF4 1FF6-1FFD 2000-2001 20D0-20D1 20D4-20D7 20DB-20DC 20E1 20E7 20E9 20F0 2126 212A-212B 219A-219B 21AE 21CD-21CF 2204 2209 220C 2224 2226 2241 2244 2247 2249 2260 2262 226D-2271 2274-2275 2278-2279 2280-2281 2284-2285 2288-2289 22AC-22AF 22E0-22E3 22EA-22ED 2329-232A 2ADC 2CEF-2CF1 2DE0-2DFF 302B-302F 304C 304E 3050 3052 3054 3056 3058 305A 305C 305E 3060 3062 3065 3067 3069 3070-3071 3073-3074 3076-3077 3079-307A 307C-307D 3094 309E 30AC 30AE 30B0 30B2 30B4 30B6 30B8 30BA 30BC 30BE 30C0 30C2 30C5 30C7 30C9 30D0-30D1 30D3-30D4 30D6-30D7 30D9-30DA 30DC-30DD 30F4 30F7-30FA 30FE A66F A674-A67D A69E-A69F A6F0-A6F1 A8E0-A8F1 AAB0 AAB2-AAB3 AAB7-AAB8 AABE-AABF AAC1 AC00-D7A3 F900-FA0D FA10 FA12 FA15-FA1E FA20 FA22 FA25-FA26 FA2A-FA6D FA70-FAD9 FB1D FB1F FB2A-FB36 FB38-FB3C FB3E FB40-FB41 FB43-FB44 FB46-FB4E FE20-FE26 FE2E-FE2F 10376-1037A 10A0F 10A38 10AE5 10D24-10D27 10EAB-10EAC 10F48-10F4A 10F4C 10F82 10F84 1109A 1109C 110AB 11100-11102 1112E-1112F 1134B-1134C 11366-1136C 11370-11374 1145E 114BB-114BC 114BE 115BA-115BB 11938 16B30-16B36 1D15E-1D164 1D16D 1D185-1D189 1D1AA-1D1AD 1D1BB-1D1C0 1D242-1D244 1E000-1E006 1E008-1E018 1E01B-1E021 1E023-1E024 1E026-1E02A 1E08F 1E130-1E136 1E2AE 1E2EC-1E2EF 1E4EC-1E4ED 1E4EF 1E944-1E949 2F800-2FA1D"
+    },
+    {
+      "body": "%%%",
+      "path": "/a%25%25%25b",
+      "query": "?a%25%25%25b",
+      "fragment": "#a%25%25%25b",
+      "user_info": "a%25%25%25b"
+    },
+    {
+      "body": "%%4",
+      "path": "/a%25%4b",
+      "query": "?a%25%4b",
+      "fragment": "#a%25%4b",
+      "user_info": "a%25%4b"
+    },
+    {
+      "body": "%%e",
+      "path": "/a%25%eb",
+      "query": "?a%25%eb",
+      "fragment": "#a%25%eb",
+      "user_info": "a%25%eb"
+    },
+    {
+      "body": "%%x",
+      "path": "/a%25%25xb",
+      "query": "?a%25%25xb",
+      "fragment": "#a%25%25xb",
+      "user_info": "a%25%25xb"
+    },
+    {
+      "body": "%%.",
+      "path": "/a%25%25.b",
+      "query": "?a%25%25.b",
+      "fragment": "#a%25%25.b",
+      "user_info": "a%25%25.b"
+    },
+    {
+      "body": "%%/",
+      "path": "/a%25%25/b",
+      "query": "?a%25%25/b",
+      "fragment": "#a%25%25/b"
+    },
+    {
+      "body": "%%é",
+      "path": "/a%25%25%C3%A9b",
+      "query": "?a%25%25%C3%A9b",
+      "fragment": "#a%25%25%C3%A9b",
+      "user_info": "a%25%25%C3%A9b"
+    },
+    {
+      "body": "%%\uD83C\uDF89",
+      "path": "/a%25%25%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%25%25%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%25%25%EF%BF%BD%EF%BF%BDb",
+      "user_info": "a%25%25%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "%%%41",
+      "path": "/a%25%25%41b",
+      "query": "?a%25%25%41b",
+      "fragment": "#a%25%25%41b",
+      "user_info": "a%25%25%41b"
+    },
+    {
+      "body": "%%%c3%a9",
+      "path": "/a%25%25%c3%a9b",
+      "query": "?a%25%25%c3%a9b",
+      "fragment": "#a%25%25%c3%a9b",
+      "user_info": "a%25%25%c3%a9b"
+    },
+    {
+      "body": "%%%2e",
+      "path": "/a%25%25%2eb",
+      "query": "?a%25%25%2eb",
+      "fragment": "#a%25%25%2eb",
+      "user_info": "a%25%25%2eb"
+    },
+    {
+      "body": "%% ",
+      "path": "/a%25%25%20b",
+      "query": "?a%25%25%20b",
+      "fragment": "#a%25%25%20b",
+      "user_info": "a%25%25%20b"
+    },
+    {
+      "body": "%4%",
+      "path": "/a%254%25b",
+      "query": "?a%254%25b",
+      "fragment": "#a%254%25b",
+      "user_info": "a%254%25b"
+    },
+    {
+      "body": "%44",
+      "path": "/aDb",
+      "query": "?aDb",
+      "fragment": "#aDb",
+      "user_info": "aDb"
+    },
+    {
+      "body": "%4e",
+      "path": "/aNb",
+      "query": "?aNb",
+      "fragment": "#aNb",
+      "user_info": "aNb"
+    },
+    {
+      "body": "%4x",
+      "path": "/a%254xb",
+      "query": "?a%254xb",
+      "fragment": "#a%254xb",
+      "user_info": "a%254xb"
+    },
+    {
+      "body": "%4.",
+      "path": "/a%254.b",
+      "query": "?a%254.b",
+      "fragment": "#a%254.b",
+      "user_info": "a%254.b"
+    },
+    {
+      "body": "%4/",
+      "path": "/a%254/b",
+      "query": "?a%254/b",
+      "fragment": "#a%254/b"
+    },
+    {
+      "body": "%4é",
+      "path": "/a%254%C3%A9b",
+      "query": "?a%254%C3%A9b",
+      "fragment": "#a%254%C3%A9b",
+      "user_info": "a%254%C3%A9b"
+    },
+    {
+      "body": "%4\uD83C\uDF89",
+      "path": "/a%254%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%254%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%254%EF%BF%BD%EF%BF%BDb",
+      "user_info": "a%254%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "%4%41",
+      "path": "/a%254%41b",
+      "query": "?a%254%41b",
+      "fragment": "#a%254%41b",
+      "user_info": "a%254%41b"
+    },
+    {
+      "body": "%4%c3%a9",
+      "path": "/a%254%c3%a9b",
+      "query": "?a%254%c3%a9b",
+      "fragment": "#a%254%c3%a9b",
+      "user_info": "a%254%c3%a9b"
+    },
+    {
+      "body": "%4%2e",
+      "path": "/a%254%2eb",
+      "query": "?a%254%2eb",
+      "fragment": "#a%254%2eb",
+      "user_info": "a%254%2eb"
+    },
+    {
+      "body": "%4 ",
+      "path": "/a%254%20b",
+      "query": "?a%254%20b",
+      "fragment": "#a%254%20b",
+      "user_info": "a%254%20b"
+    },
+    {
+      "body": "%e%",
+      "path": "/a%25e%25b",
+      "query": "?a%25e%25b",
+      "fragment": "#a%25e%25b",
+      "user_info": "a%25e%25b"
+    },
+    {
+      "body": "%e4",
+      "path": "/a%e4b",
+      "query": "?a%e4b",
+      "fragment": "#a%e4b",
+      "user_info": "a%e4b"
+    },
+    {
+      "body": "%ee",
+      "path": "/a%eeb",
+      "query": "?a%eeb",
+      "fragment": "#a%eeb",
+      "user_info": "a%eeb"
+    },
+    {
+      "body": "%ex",
+      "path": "/a%25exb",
+      "query": "?a%25exb",
+      "fragment": "#a%25exb",
+      "user_info": "a%25exb"
+    },
+    {
+      "body": "%e.",
+      "path": "/a%25e.b",
+      "query": "?a%25e.b",
+      "fragment": "#a%25e.b",
+      "user_info": "a%25e.b"
+    },
+    {
+      "body": "%e/",
+      "path": "/a%25e/b",
+      "query": "?a%25e/b",
+      "fragment": "#a%25e/b"
+    },
+    {
+      "body": "%eé",
+      "path": "/a%25e%C3%A9b",
+      "query": "?a%25e%C3%A9b",
+      "fragment": "#a%25e%C3%A9b",
+      "user_info": "a%25e%C3%A9b"
+    },
+    {
+      "body": "%e\uD83C\uDF89",
+      "path": "/a%25e%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%25e%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%25e%EF%BF%BD%EF%BF%BDb",
+      "user_info": "a%25e%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "%e%41",
+      "path": "/a%25e%41b",
+      "query": "?a%25e%41b",
+      "fragment": "#a%25e%41b",
+      "user_info": "a%25e%41b"
+    },
+    {
+      "body": "%e%c3%a9",
+      "path": "/a%25e%c3%a9b",
+      "query": "?a%25e%c3%a9b",
+      "fragment": "#a%25e%c3%a9b",
+      "user_info": "a%25e%c3%a9b"
+    },
+    {
+      "body": "%e%2e",
+      "path": "/a%25e%2eb",
+      "query": "?a%25e%2eb",
+      "fragment": "#a%25e%2eb",
+      "user_info": "a%25e%2eb"
+    },
+    {
+      "body": "%e ",
+      "path": "/a%25e%20b",
+      "query": "?a%25e%20b",
+      "fragment": "#a%25e%20b",
+      "user_info": "a%25e%20b"
+    },
+    {
+      "body": "%x%",
+      "path": "/a%25x%25b",
+      "query": "?a%25x%25b",
+      "fragment": "#a%25x%25b",
+      "user_info": "a%25x%25b"
+    },
+    {
+      "body": "%x4",
+      "path": "/a%25x4b",
+      "query": "?a%25x4b",
+      "fragment": "#a%25x4b",
+      "user_info": "a%25x4b"
+    },
+    {
+      "body": "%xe",
+      "path": "/a%25xeb",
+      "query": "?a%25xeb",
+      "fragment": "#a%25xeb",
+      "user_info": "a%25xeb"
+    },
+    {
+      "body": "%xx",
+      "path": "/a%25xxb",
+      "query": "?a%25xxb",
+      "fragment": "#a%25xxb",
+      "user_info": "a%25xxb"
+    },
+    {
+      "body": "%x.",
+      "path": "/a%25x.b",
+      "query": "?a%25x.b",
+      "fragment": "#a%25x.b",
+      "user_info": "a%25x.b"
+    },
+    {
+      "body": "%x/",
+      "path": "/a%25x/b",
+      "query": "?a%25x/b",
+      "fragment": "#a%25x/b"
+    },
+    {
+      "body": "%xé",
+      "path": "/a%25x%C3%A9b",
+      "query": "?a%25x%C3%A9b",
+      "fragment": "#a%25x%C3%A9b",
+      "user_info": "a%25x%C3%A9b"
+    },
+    {
+      "body": "%x\uD83C\uDF89",
+      "path": "/a%25x%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%25x%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%25x%EF%BF%BD%EF%BF%BDb",
+      "user_info": "a%25x%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "%x%41",
+      "path": "/a%25x%41b",
+      "query": "?a%25x%41b",
+      "fragment": "#a%25x%41b",
+      "user_info": "a%25x%41b"
+    },
+    {
+      "body": "%x%c3%a9",
+      "path": "/a%25x%c3%a9b",
+      "query": "?a%25x%c3%a9b",
+      "fragment": "#a%25x%c3%a9b",
+      "user_info": "a%25x%c3%a9b"
+    },
+    {
+      "body": "%x%2e",
+      "path": "/a%25x%2eb",
+      "query": "?a%25x%2eb",
+      "fragment": "#a%25x%2eb",
+      "user_info": "a%25x%2eb"
+    },
+    {
+      "body": "%x ",
+      "path": "/a%25x%20b",
+      "query": "?a%25x%20b",
+      "fragment": "#a%25x%20b",
+      "user_info": "a%25x%20b"
+    },
+    {
+      "body": "%.%",
+      "path": "/a%25.%25b",
+      "query": "?a%25.%25b",
+      "fragment": "#a%25.%25b",
+      "user_info": "a%25.%25b"
+    },
+    {
+      "body": "%.4",
+      "path": "/a%25.4b",
+      "query": "?a%25.4b",
+      "fragment": "#a%25.4b",
+      "user_info": "a%25.4b"
+    },
+    {
+      "body": "%.e",
+      "path": "/a%25.eb",
+      "query": "?a%25.eb",
+      "fragment": "#a%25.eb",
+      "user_info": "a%25.eb"
+    },
+    {
+      "body": "%.x",
+      "path": "/a%25.xb",
+      "query": "?a%25.xb",
+      "fragment": "#a%25.xb",
+      "user_info": "a%25.xb"
+    },
+    {
+      "body": "%..",
+      "path": "/a%25..b",
+      "query": "?a%25..b",
+      "fragment": "#a%25..b",
+      "user_info": "a%25..b"
+    },
+    {
+      "body": "%./",
+      "path": "/a%25./b",
+      "query": "?a%25./b",
+      "fragment": "#a%25./b"
+    },
+    {
+      "body": "%.é",
+      "path": "/a%25.%C3%A9b",
+      "query": "?a%25.%C3%A9b",
+      "fragment": "#a%25.%C3%A9b",
+      "user_info": "a%25.%C3%A9b"
+    },
+    {
+      "body": "%.\uD83C\uDF89",
+      "path": "/a%25.%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%25.%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%25.%EF%BF%BD%EF%BF%BDb",
+      "user_info": "a%25.%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "%.%41",
+      "path": "/a%25.%41b",
+      "query": "?a%25.%41b",
+      "fragment": "#a%25.%41b",
+      "user_info": "a%25.%41b"
+    },
+    {
+      "body": "%.%c3%a9",
+      "path": "/a%25.%c3%a9b",
+      "query": "?a%25.%c3%a9b",
+      "fragment": "#a%25.%c3%a9b",
+      "user_info": "a%25.%c3%a9b"
+    },
+    {
+      "body": "%.%2e",
+      "path": "/a%25.%2eb",
+      "query": "?a%25.%2eb",
+      "fragment": "#a%25.%2eb",
+      "user_info": "a%25.%2eb"
+    },
+    {
+      "body": "%. ",
+      "path": "/a%25.%20b",
+      "query": "?a%25.%20b",
+      "fragment": "#a%25.%20b",
+      "user_info": "a%25.%20b"
+    },
+    {
+      "body": "%/%",
+      "path": "/a%25/%25b",
+      "query": "?a%25/%25b",
+      "fragment": "#a%25/%25b"
+    },
+    {
+      "body": "%/4",
+      "path": "/a%25/4b",
+      "query": "?a%25/4b",
+      "fragment": "#a%25/4b"
+    },
+    {
+      "body": "%/e",
+      "path": "/a%25/eb",
+      "query": "?a%25/eb",
+      "fragment": "#a%25/eb"
+    },
+    {
+      "body": "%/x",
+      "path": "/a%25/xb",
+      "query": "?a%25/xb",
+      "fragment": "#a%25/xb"
+    },
+    {
+      "body": "%/.",
+      "path": "/a%25/.b",
+      "query": "?a%25/.b",
+      "fragment": "#a%25/.b"
+    },
+    {
+      "body": "%//",
+      "path": "/a%25//b",
+      "query": "?a%25//b",
+      "fragment": "#a%25//b"
+    },
+    {
+      "body": "%/é",
+      "path": "/a%25/%C3%A9b",
+      "query": "?a%25/%C3%A9b",
+      "fragment": "#a%25/%C3%A9b"
+    },
+    {
+      "body": "%/\uD83C\uDF89",
+      "path": "/a%25/%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%25/%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%25/%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "%/%41",
+      "path": "/a%25/%41b",
+      "query": "?a%25/%41b",
+      "fragment": "#a%25/%41b"
+    },
+    {
+      "body": "%/%c3%a9",
+      "path": "/a%25/%c3%a9b",
+      "query": "?a%25/%c3%a9b",
+      "fragment": "#a%25/%c3%a9b"
+    },
+    {
+      "body": "%/%2e",
+      "path": "/a%25/%2eb",
+      "query": "?a%25/%2eb",
+      "fragment": "#a%25/%2eb"
+    },
+    {
+      "body": "%/ ",
+      "path": "/a%25/%20b",
+      "query": "?a%25/%20b",
+      "fragment": "#a%25/%20b"
+    },
+    {
+      "body": "%é%",
+      "path": "/a%25%C3%A9%25b",
+      "query": "?a%25%C3%A9%25b",
+      "fragment": "#a%25%C3%A9%25b",
+      "user_info": "a%25%C3%A9%25b"
+    },
+    {
+      "body": "%é4",
+      "path": "/a%25%C3%A94b",
+      "query": "?a%25%C3%A94b",
+      "fragment": "#a%25%C3%A94b",
+      "user_info": "a%25%C3%A94b"
+    },
+    {
+      "body": "%ée",
+      "path": "/a%25%C3%A9eb",
+      "query": "?a%25%C3%A9eb",
+      "fragment": "#a%25%C3%A9eb",
+      "user_info": "a%25%C3%A9eb"
+    },
+    {
+      "body": "%éx",
+      "path": "/a%25%C3%A9xb",
+      "query": "?a%25%C3%A9xb",
+      "fragment": "#a%25%C3%A9xb",
+      "user_info": "a%25%C3%A9xb"
+    },
+    {
+      "body": "%é.",
+      "path": "/a%25%C3%A9.b",
+      "query": "?a%25%C3%A9.b",
+      "fragment": "#a%25%C3%A9.b",
+      "user_info": "a%25%C3%A9.b"
+    },
+    {
+      "body": "%é/",
+      "path": "/a%25%C3%A9/b",
+      "query": "?a%25%C3%A9/b",
+      "fragment": "#a%25%C3%A9/b"
+    },
+    {
+      "body": "%éé",
+      "path": "/a%25%C3%A9%C3%A9b",
+      "query": "?a%25%C3%A9%C3%A9b",
+      "fragment": "#a%25%C3%A9%C3%A9b",
+      "user_info": "a%25%C3%A9%C3%A9b"
+    },
+    {
+      "body": "%é\uD83C\uDF89",
+      "path": "/a%25%C3%A9%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%25%C3%A9%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%25%C3%A9%EF%BF%BD%EF%BF%BDb",
+      "user_info": "a%25%C3%A9%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "%é%41",
+      "path": "/a%25%C3%A9%41b",
+      "query": "?a%25%C3%A9%41b",
+      "fragment": "#a%25%C3%A9%41b",
+      "user_info": "a%25%C3%A9%41b"
+    },
+    {
+      "body": "%é%c3%a9",
+      "path": "/a%25%C3%A9%c3%a9b",
+      "query": "?a%25%C3%A9%c3%a9b",
+      "fragment": "#a%25%C3%A9%c3%a9b",
+      "user_info": "a%25%C3%A9%c3%a9b"
+    },
+    {
+      "body": "%é%2e",
+      "path": "/a%25%C3%A9%2eb",
+      "query": "?a%25%C3%A9%2eb",
+      "fragment": "#a%25%C3%A9%2eb",
+      "user_info": "a%25%C3%A9%2eb"
+    },
+    {
+      "body": "%é ",
+      "path": "/a%25%C3%A9%20b",
+      "query": "?a%25%C3%A9%20b",
+      "fragment": "#a%25%C3%A9%20b",
+      "user_info": "a%25%C3%A9%20b"
+    },
+    {
+      "body": "%\uD83C\uDF89%",
+      "path": "/a%25%F0%9F%8E%89%25b",
+      "query": "?a%25%F0%9F%8E%89%25b",
+      "fragment": "#a%25%F0%9F%8E%89%25b",
+      "user_info": "a%25%F0%9F%8E%89%25b"
+    },
+    {
+      "body": "%\uD83C\uDF894",
+      "path": "/a%25%F0%9F%8E%894b",
+      "query": "?a%25%F0%9F%8E%894b",
+      "fragment": "#a%25%F0%9F%8E%894b",
+      "user_info": "a%25%F0%9F%8E%894b"
+    },
+    {
+      "body": "%\uD83C\uDF89e",
+      "path": "/a%25%F0%9F%8E%89eb",
+      "query": "?a%25%F0%9F%8E%89eb",
+      "fragment": "#a%25%F0%9F%8E%89eb",
+      "user_info": "a%25%F0%9F%8E%89eb"
+    },
+    {
+      "body": "%\uD83C\uDF89x",
+      "path": "/a%25%F0%9F%8E%89xb",
+      "query": "?a%25%F0%9F%8E%89xb",
+      "fragment": "#a%25%F0%9F%8E%89xb",
+      "user_info": "a%25%F0%9F%8E%89xb"
+    },
+    {
+      "body": "%\uD83C\uDF89.",
+      "path": "/a%25%F0%9F%8E%89.b",
+      "query": "?a%25%F0%9F%8E%89.b",
+      "fragment": "#a%25%F0%9F%8E%89.b",
+      "user_info": "a%25%F0%9F%8E%89.b"
+    },
+    {
+      "body": "%\uD83C\uDF89/",
+      "path": "/a%25%F0%9F%8E%89/b",
+      "query": "?a%25%F0%9F%8E%89/b",
+      "fragment": "#a%25%F0%9F%8E%89/b"
+    },
+    {
+      "body": "%\uD83C\uDF89é",
+      "path": "/a%25%F0%9F%8E%89%C3%A9b",
+      "query": "?a%25%F0%9F%8E%89%C3%A9b",
+      "fragment": "#a%25%F0%9F%8E%89%C3%A9b",
+      "user_info": "a%25%F0%9F%8E%89%C3%A9b"
+    },
+    {
+      "body": "%\uD83C\uDF89\uD83C\uDF89",
+      "path": "/a%25%F0%9F%8E%89%F0%9F%8E%89b",
+      "query": "?a%25%F0%9F%8E%89%F0%9F%8E%89b",
+      "fragment": "#a%25%F0%9F%8E%89%F0%9F%8E%89b",
+      "user_info": "a%25%F0%9F%8E%89%F0%9F%8E%89b"
+    },
+    {
+      "body": "%\uD83C\uDF89%41",
+      "path": "/a%25%F0%9F%8E%89Ab",
+      "query": "?a%25%F0%9F%8E%89Ab",
+      "fragment": "#a%25%F0%9F%8E%89Ab",
+      "user_info": "a%25%F0%9F%8E%89Ab"
+    },
+    {
+      "body": "%\uD83C\uDF89%c3%a9",
+      "path": "/a%25%F0%9F%8E%89%C3%A9b",
+      "query": "?a%25%F0%9F%8E%89%C3%A9b",
+      "fragment": "#a%25%F0%9F%8E%89%C3%A9b",
+      "user_info": "a%25%F0%9F%8E%89%C3%A9b"
+    },
+    {
+      "body": "%\uD83C\uDF89%2e",
+      "path": "/a%25%F0%9F%8E%89.b",
+      "query": "?a%25%F0%9F%8E%89.b",
+      "fragment": "#a%25%F0%9F%8E%89.b",
+      "user_info": "a%25%F0%9F%8E%89.b"
+    },
+    {
+      "body": "%\uD83C\uDF89 ",
+      "path": "/a%25%F0%9F%8E%89%20b",
+      "query": "?a%25%F0%9F%8E%89%20b",
+      "fragment": "#a%25%F0%9F%8E%89%20b",
+      "user_info": "a%25%F0%9F%8E%89%20b"
+    },
+    {
+      "body": "%%41%",
+      "path": "/a%25%41%25b",
+      "query": "?a%25%41%25b",
+      "fragment": "#a%25%41%25b",
+      "user_info": "a%25%41%25b"
+    },
+    {
+      "body": "%%414",
+      "path": "/a%25%414b",
+      "query": "?a%25%414b",
+      "fragment": "#a%25%414b",
+      "user_info": "a%25%414b"
+    },
+    {
+      "body": "%%41e",
+      "path": "/a%25%41eb",
+      "query": "?a%25%41eb",
+      "fragment": "#a%25%41eb",
+      "user_info": "a%25%41eb"
+    },
+    {
+      "body": "%%41x",
+      "path": "/a%25%41xb",
+      "query": "?a%25%41xb",
+      "fragment": "#a%25%41xb",
+      "user_info": "a%25%41xb"
+    },
+    {
+      "body": "%%41.",
+      "path": "/a%25%41.b",
+      "query": "?a%25%41.b",
+      "fragment": "#a%25%41.b",
+      "user_info": "a%25%41.b"
+    },
+    {
+      "body": "%%41/",
+      "path": "/a%25%41/b",
+      "query": "?a%25%41/b",
+      "fragment": "#a%25%41/b"
+    },
+    {
+      "body": "%%41é",
+      "path": "/a%25%41%C3%A9b",
+      "query": "?a%25%41%C3%A9b",
+      "fragment": "#a%25%41%C3%A9b",
+      "user_info": "a%25%41%C3%A9b"
+    },
+    {
+      "body": "%%41\uD83C\uDF89",
+      "path": "/a%25%41%F0%9F%8E%89b",
+      "query": "?a%25%41%F0%9F%8E%89b",
+      "fragment": "#a%25%41%F0%9F%8E%89b",
+      "user_info": "a%25%41%F0%9F%8E%89b"
+    },
+    {
+      "body": "%%41%41",
+      "path": "/a%25%41Ab",
+      "query": "?a%25%41Ab",
+      "fragment": "#a%25%41Ab",
+      "user_info": "a%25%41Ab"
+    },
+    {
+      "body": "%%41%c3%a9",
+      "path": "/a%25%41%C3%A9b",
+      "query": "?a%25%41%C3%A9b",
+      "fragment": "#a%25%41%C3%A9b",
+      "user_info": "a%25%41%C3%A9b"
+    },
+    {
+      "body": "%%41%2e",
+      "path": "/a%25%41.b",
+      "query": "?a%25%41.b",
+      "fragment": "#a%25%41.b",
+      "user_info": "a%25%41.b"
+    },
+    {
+      "body": "%%41 ",
+      "path": "/a%25%41%20b",
+      "query": "?a%25%41%20b",
+      "fragment": "#a%25%41%20b",
+      "user_info": "a%25%41%20b"
+    },
+    {
+      "body": "%%c3%a9%",
+      "path": "/a%25%c3%a9%25b",
+      "query": "?a%25%c3%a9%25b",
+      "fragment": "#a%25%c3%a9%25b",
+      "user_info": "a%25%c3%a9%25b"
+    },
+    {
+      "body": "%%c3%a94",
+      "path": "/a%25%c3%a94b",
+      "query": "?a%25%c3%a94b",
+      "fragment": "#a%25%c3%a94b",
+      "user_info": "a%25%c3%a94b"
+    },
+    {
+      "body": "%%c3%a9e",
+      "path": "/a%25%c3%a9eb",
+      "query": "?a%25%c3%a9eb",
+      "fragment": "#a%25%c3%a9eb",
+      "user_info": "a%25%c3%a9eb"
+    },
+    {
+      "body": "%%c3%a9x",
+      "path": "/a%25%c3%a9xb",
+      "query": "?a%25%c3%a9xb",
+      "fragment": "#a%25%c3%a9xb",
+      "user_info": "a%25%c3%a9xb"
+    },
+    {
+      "body": "%%c3%a9.",
+      "path": "/a%25%c3%a9.b",
+      "query": "?a%25%c3%a9.b",
+      "fragment": "#a%25%c3%a9.b",
+      "user_info": "a%25%c3%a9.b"
+    },
+    {
+      "body": "%%c3%a9/",
+      "path": "/a%25%c3%a9/b",
+      "query": "?a%25%c3%a9/b",
+      "fragment": "#a%25%c3%a9/b"
+    },
+    {
+      "body": "%%c3%a9é",
+      "path": "/a%25%c3%a9%C3%A9b",
+      "query": "?a%25%c3%a9%C3%A9b",
+      "fragment": "#a%25%c3%a9%C3%A9b",
+      "user_info": "a%25%c3%a9%C3%A9b"
+    },
+    {
+      "body": "%%c3%a9\uD83C\uDF89",
+      "path": "/a%25%c3%a9%F0%9F%8E%89b",
+      "query": "?a%25%c3%a9%F0%9F%8E%89b",
+      "fragment": "#a%25%c3%a9%F0%9F%8E%89b",
+      "user_info": "a%25%c3%a9%F0%9F%8E%89b"
+    },
+    {
+      "body": "%%c3%a9%41",
+      "path": "/a%25%c3%a9Ab",
+      "query": "?a%25%c3%a9Ab",
+      "fragment": "#a%25%c3%a9Ab",
+      "user_info": "a%25%c3%a9Ab"
+    },
+    {
+      "body": "%%c3%a9%c3%a9",
+      "path": "/a%25%c3%a9%C3%A9b",
+      "query": "?a%25%c3%a9%C3%A9b",
+      "fragment": "#a%25%c3%a9%C3%A9b",
+      "user_info": "a%25%c3%a9%C3%A9b"
+    },
+    {
+      "body": "%%c3%a9%2e",
+      "path": "/a%25%c3%a9.b",
+      "query": "?a%25%c3%a9.b",
+      "fragment": "#a%25%c3%a9.b",
+      "user_info": "a%25%c3%a9.b"
+    },
+    {
+      "body": "%%c3%a9 ",
+      "path": "/a%25%c3%a9%20b",
+      "query": "?a%25%c3%a9%20b",
+      "fragment": "#a%25%c3%a9%20b",
+      "user_info": "a%25%c3%a9%20b"
+    },
+    {
+      "body": "%%2e%",
+      "path": "/a%25%2e%25b",
+      "query": "?a%25%2e%25b",
+      "fragment": "#a%25%2e%25b",
+      "user_info": "a%25%2e%25b"
+    },
+    {
+      "body": "%%2e4",
+      "path": "/a%25%2e4b",
+      "query": "?a%25%2e4b",
+      "fragment": "#a%25%2e4b",
+      "user_info": "a%25%2e4b"
+    },
+    {
+      "body": "%%2ee",
+      "path": "/a%25%2eeb",
+      "query": "?a%25%2eeb",
+      "fragment": "#a%25%2eeb",
+      "user_info": "a%25%2eeb"
+    },
+    {
+      "body": "%%2ex",
+      "path": "/a%25%2exb",
+      "query": "?a%25%2exb",
+      "fragment": "#a%25%2exb",
+      "user_info": "a%25%2exb"
+    },
+    {
+      "body": "%%2e.",
+      "path": "/a%25%2e.b",
+      "query": "?a%25%2e.b",
+      "fragment": "#a%25%2e.b",
+      "user_info": "a%25%2e.b"
+    },
+    {
+      "body": "%%2e/",
+      "path": "/a%25%2e/b",
+      "query": "?a%25%2e/b",
+      "fragment": "#a%25%2e/b"
+    },
+    {
+      "body": "%%2eé",
+      "path": "/a%25%2e%C3%A9b",
+      "query": "?a%25%2e%C3%A9b",
+      "fragment": "#a%25%2e%C3%A9b",
+      "user_info": "a%25%2e%C3%A9b"
+    },
+    {
+      "body": "%%2e\uD83C\uDF89",
+      "path": "/a%25%2e%F0%9F%8E%89b",
+      "query": "?a%25%2e%F0%9F%8E%89b",
+      "fragment": "#a%25%2e%F0%9F%8E%89b",
+      "user_info": "a%25%2e%F0%9F%8E%89b"
+    },
+    {
+      "body": "%%2e%41",
+      "path": "/a%25%2eAb",
+      "query": "?a%25%2eAb",
+      "fragment": "#a%25%2eAb",
+      "user_info": "a%25%2eAb"
+    },
+    {
+      "body": "%%2e%c3%a9",
+      "path": "/a%25%2e%C3%A9b",
+      "query": "?a%25%2e%C3%A9b",
+      "fragment": "#a%25%2e%C3%A9b",
+      "user_info": "a%25%2e%C3%A9b"
+    },
+    {
+      "body": "%%2e%2e",
+      "path": "/a%25%2e.b",
+      "query": "?a%25%2e.b",
+      "fragment": "#a%25%2e.b",
+      "user_info": "a%25%2e.b"
+    },
+    {
+      "body": "%%2e ",
+      "path": "/a%25%2e%20b",
+      "query": "?a%25%2e%20b",
+      "fragment": "#a%25%2e%20b",
+      "user_info": "a%25%2e%20b"
+    },
+    {
+      "body": "% %",
+      "path": "/a%25%20%25b",
+      "query": "?a%25%20%25b",
+      "fragment": "#a%25%20%25b",
+      "user_info": "a%25%20%25b"
+    },
+    {
+      "body": "% 4",
+      "path": "/a%25%204b",
+      "query": "?a%25%204b",
+      "fragment": "#a%25%204b",
+      "user_info": "a%25%204b"
+    },
+    {
+      "body": "% e",
+      "path": "/a%25%20eb",
+      "query": "?a%25%20eb",
+      "fragment": "#a%25%20eb",
+      "user_info": "a%25%20eb"
+    },
+    {
+      "body": "% x",
+      "path": "/a%25%20xb",
+      "query": "?a%25%20xb",
+      "fragment": "#a%25%20xb",
+      "user_info": "a%25%20xb"
+    },
+    {
+      "body": "% .",
+      "path": "/a%25%20.b",
+      "query": "?a%25%20.b",
+      "fragment": "#a%25%20.b",
+      "user_info": "a%25%20.b"
+    },
+    {
+      "body": "% /",
+      "path": "/a%25%20/b",
+      "query": "?a%25%20/b",
+      "fragment": "#a%25%20/b"
+    },
+    {
+      "body": "% é",
+      "path": "/a%25%20%C3%A9b",
+      "query": "?a%25%20%C3%A9b",
+      "fragment": "#a%25%20%C3%A9b",
+      "user_info": "a%25%20%C3%A9b"
+    },
+    {
+      "body": "% \uD83C\uDF89",
+      "path": "/a%25%20%EF%BF%BD%EF%BF%BDb",
+      "query": "?a%25%20%EF%BF%BD%EF%BF%BDb",
+      "fragment": "#a%25%20%EF%BF%BD%EF%BF%BDb",
+      "user_info": "a%25%20%EF%BF%BD%EF%BF%BDb"
+    },
+    {
+      "body": "% %41",
+      "path": "/a%25%20%41b",
+      "query": "?a%25%20%41b",
+      "fragment": "#a%25%20%41b",
+      "user_info": "a%25%20%41b"
+    },
+    {
+      "body": "% %c3%a9",
+      "path": "/a%25%20%c3%a9b",
+      "query": "?a%25%20%c3%a9b",
+      "fragment": "#a%25%20%c3%a9b",
+      "user_info": "a%25%20%c3%a9b"
+    },
+    {
+      "body": "% %2e",
+      "path": "/a%25%20%2eb",
+      "query": "?a%25%20%2eb",
+      "fragment": "#a%25%20%2eb",
+      "user_info": "a%25%20%2eb"
+    },
+    {
+      "body": "%  ",
+      "path": "/a%25%20%20b",
+      "query": "?a%25%20%20b",
+      "fragment": "#a%25%20%20b",
+      "user_info": "a%25%20%20b"
     }
   ]
 }
