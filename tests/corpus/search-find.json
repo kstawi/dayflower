@@ -3667,9 +3667,17 @@
           "recurrence": [
             "RRULE:FREQ=WEEKLY;COUNT=2"
           ]
+        },
+        {
+          "id": "ended_1",
+          "start": "0001-01-20T10:00:00+00:00",
+          "end": "0001-01-20T11:00:00+00:00",
+          "summary": "Review (changed)",
+          "recurring_event_id": "ended",
+          "original_start": "0001-01-12T10:00:00+00:00"
         }
       ],
-      "count": 1,
+      "count": 2,
       "error": "find: ArgumentOutOfRangeException"
     }
   ]

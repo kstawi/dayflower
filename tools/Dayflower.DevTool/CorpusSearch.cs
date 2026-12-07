@@ -436,8 +436,11 @@ internal static partial class Corpus
             Utc("ended", "0001-01-05T10:00:00+00:00", "0001-01-05T11:00:00+00:00", "RRULE:FREQ=WEEKLY;COUNT=2"));
         AddAt("range: now 5 hours behind UTC, 60 days ahead runs past 9999 in UTC", "9999-11-01T22:00:00-05:00", "review",
             Utc("weekly", "9999-10-04T10:00:00+00:00", "9999-10-04T11:00:00+00:00", "RRULE:FREQ=WEEKLY"));
+        // With a changed occurrence, which a search from before the year 1 would still find without the series.
+        var endedInYear1 = Utc("ended", "0001-01-05T10:00:00+00:00", "0001-01-05T11:00:00+00:00", "RRULE:FREQ=WEEKLY;COUNT=2");
         AddAt("range: now 5 hours ahead of UTC, 60 days back runs before the year 1 in UTC", "0001-03-02T02:00:00+05:00", "review",
-            Utc("ended", "0001-01-05T10:00:00+00:00", "0001-01-05T11:00:00+00:00", "RRULE:FREQ=WEEKLY;COUNT=2"));
+            endedInYear1,
+            Changed(endedInYear1, "ended_1", "0001-01-12T10:00:00+00:00", "0001-01-20T10:00:00+00:00", "0001-01-20T11:00:00+00:00"));
 
         return cases;
     }
