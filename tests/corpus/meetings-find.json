@@ -802,6 +802,27 @@
       }
     },
     {
+      "name": "conference: safe links value with code points Uri keeps escaped elsewhere",
+      "conference": {
+        "entry_points": [
+          {
+            "type": "video",
+            "uri": "https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fzoom.us%2Fj%2F1%3Fq%3D%EE%80%80%EF%BF%BF%C2%80%F3%B0%80%80%00%25"
+          }
+        ]
+      },
+      "link": {
+        "provider": "Zoom",
+        "uri": "https://zoom.us/j/1?q=\uE000\uFFFF\u0080\uDB80\uDC00\u0000%",
+        "scheme": "https",
+        "host": "zoom.us",
+        "port": 443,
+        "absolute_path": "/j/1",
+        "query": "?q=%EE%80%80%EF%BF%BF%C2%80%F3%B0%80%80%00%25",
+        "display_text": "zoom.us"
+      }
+    },
+    {
       "name": "conference: javascript address falls back to the Meet link",
       "hangout_link": "https://meet.google.com/abc-defg-hij",
       "conference": {
@@ -958,6 +979,29 @@
         "port": 443,
         "absolute_path": "/r/1",
         "display_text": "127.0.0.1"
+      }
+    },
+    {
+      "name": "non-ascii host: Meeting-named conference address with a decomposed accent, opened for an account",
+      "conference": {
+        "solution_name": "Team Meeting",
+        "entry_points": [
+          {
+            "type": "video",
+            "uri": "https://Vidéo.example/r/1?x=1"
+          }
+        ]
+      },
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://Vidéo.example/r/1?x=1",
+        "scheme": "https",
+        "host": "vidéo.example",
+        "port": 443,
+        "absolute_path": "/r/1",
+        "query": "?x=1",
+        "display_text": "vidéo.example/r/1",
+        "for_account": "https://vidéo.example:443/r/1?x=1&authuser=someone%40example.com"
       }
     },
     {

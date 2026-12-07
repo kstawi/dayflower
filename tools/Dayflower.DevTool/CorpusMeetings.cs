@@ -162,6 +162,8 @@ internal static partial class Corpus
             Found("conference: address wrapped by safe links", conference: Conf(null, ("video",
                 "https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fmeet.jit.si%2FTeam&data=x"))),
             Found("conference: http address", conference: Conf(null, ("video", "http://zoom.us/j/1"))),
+            Found("conference: safe links value with code points Uri keeps escaped elsewhere", conference: Conf(null, ("video",
+                "https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fzoom.us%2Fj%2F1%3Fq%3D%EE%80%80%EF%BF%BF%C2%80%F3%B0%80%80%00%25"))),
             Found("conference: javascript address falls back to the Meet link", hangout: "https://meet.google.com/abc-defg-hij",
                   conference: Conf("Zoom", ("video", "javascript:alert(1)"))),
             Found("conference: empty address", conference: Conf("Zoom", ("video", ""))),
@@ -173,6 +175,8 @@ internal static partial class Corpus
             Found("ip host: Meeting-named conference address with an IPv6 host, opened for an account",
                   conference: Conf("Team Meeting", ("video", "https://user@[::1]:8443/r/1?authuser=1#f"))),
             Found("ip host: conference address with a short IPv4 host", conference: Conf(null, ("video", "https://127.1/r/1"))),
+            Found("non-ascii host: Meeting-named conference address with a decomposed accent, opened for an account",
+                  conference: Conf("Team Meeting", ("video", "https://Vide\u0301o.example/r/1?x=1"))),
 
             // Google's Meet link.
             Found("hangout: Meet lookup link", hangout: "https://meet.google.com/lookup/abcdefghij"),
@@ -311,6 +315,7 @@ internal static partial class Corpus
             "https://meet.google.com/abc-defg-hij?authuser=1&authuser=2", "https://meet.google.com/abc-defg-hij?xauthuser=1",
             "https://meet.google.com/abc-defg-hij?hs=1#frag", "https://meet.google.com/abc-defg-hij#a b",
             "https://user:pw@meet.google.com/abc-defg-hij", "https://user@meet.google.com/abc-defg-hij",
+            "https://user:@meet.google.com/abc-defg-hij", "https://:@meet.google.com/abc-defg-hij",
             "https://us%40er@meet.google.com/abc-defg-hij", "https://meet.google.com:8443/abc-defg-hij",
             "https://meet.google.com:443/abc-defg-hij", "http://meet.google.com/abc-defg-hij", "http://meet.google.com:80/abc-defg-hij",
             "HTTPS://MEET.GOOGLE.COM/ABC-DEFG-HIJ", "https://meet.google.com/lookup/abcdefghij?authuser=1",

@@ -335,6 +335,36 @@
       }
     },
     {
+      "name": "recognize: https://user:@meet.google.com/abc-defg-hij",
+      "url": "https://user:@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://user:@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": "user:",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://user@meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
+      "name": "recognize: https://:@meet.google.com/abc-defg-hij",
+      "url": "https://:@meet.google.com/abc-defg-hij",
+      "link": {
+        "provider": "GoogleMeet",
+        "uri": "https://:@meet.google.com/abc-defg-hij",
+        "scheme": "https",
+        "user_info": ":",
+        "host": "meet.google.com",
+        "port": 443,
+        "absolute_path": "/abc-defg-hij",
+        "display_text": "meet.google.com/abc-defg-hij",
+        "for_account": "https://meet.google.com:443/abc-defg-hij?authuser=someone%40example.com"
+      }
+    },
+    {
       "name": "recognize: https://us%40er@meet.google.com/abc-defg-hij",
       "url": "https://us%40er@meet.google.com/abc-defg-hij",
       "link": {
