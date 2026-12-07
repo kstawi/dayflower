@@ -1232,7 +1232,10 @@
         "days": [],
         "until": "2026-12-18"
       },
-      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z"
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
     },
     {
       "name": "range: the last second .NET has, read in Warsaw",
@@ -1382,7 +1385,10 @@
         "days": [],
         "week_of_month": 1
       },
-      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR"
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
     },
     {
       "name": "start: New York evening, already Saturday in UTC",

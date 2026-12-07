@@ -734,6 +734,9 @@
       "occurrences_before": 4,
       "continue_after": [
         "RRULE:FREQ=DAILY;COUNT=6"
+      ],
+      "offsets": [
+        "Mars/Olympus unknown"
       ]
     },
     {
@@ -851,6 +854,30 @@
       "occurrence_start": "0001-01-01",
       "start": "0001-01-05",
       "end": "0001-01-06",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an event without recurrence on .NET's first day, counted",
+      "recurrence": [],
+      "occurrence_start": "0001-01-05T10:00:00Z",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-01T11:00:00Z",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day event without recurrence on .NET's first day, counted",
+      "recurrence": [],
+      "occurrence_start": "0001-01-05",
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day event without recurrence on .NET's second day, counted",
+      "recurrence": [],
+      "occurrence_start": "0001-01-05",
+      "start": "0001-01-02",
+      "end": "0001-01-03",
       "error": "OccurrencesBefore: ArgumentOutOfRangeException"
     }
   ]

@@ -240,7 +240,10 @@
       "new_end": "2026-11-16T11:15:00Z",
       "new_time_zone": "Mars/Olympus",
       "start": "2026-11-02T10:30:00+00:00 [Mars/Olympus]",
-      "end": "2026-11-02T11:15:00+00:00 [Mars/Olympus]"
+      "end": "2026-11-02T11:15:00+00:00 [Mars/Olympus]",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
     },
     {
       "name": "zone: a new start written in UTC",
@@ -393,6 +396,24 @@
       ]
     },
     {
+      "name": "range: a timed move whose end is before the year 1",
+      "series_start": "0001-01-01T10:00:00Z",
+      "series_end": "0001-01-01T11:00:00Z",
+      "occurrence_start": "0001-01-08T10:00:00Z",
+      "new_start": "0001-01-08T10:00:00Z",
+      "new_end": "0001-01-07T10:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a timed move whose end's wall-clock time is before the year 1",
+      "series_start": "0001-01-02T10:00:00-05:00",
+      "series_end": "0001-01-02T11:00:00-05:00",
+      "occurrence_start": "0001-01-09T10:00:00-05:00",
+      "new_start": "0001-01-09T10:00:00-05:00",
+      "new_end": "0001-01-07T23:00:00-05:00",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
       "name": "jiff range: a timed move past jiff's last instant",
       "series_start": "9999-12-30T10:00:00Z",
       "series_end": "9999-12-30T11:00:00Z",
@@ -401,6 +422,21 @@
       "new_end": "9999-12-02T11:00:00Z",
       "start": "9999-12-31T10:00:00+00:00",
       "end": "9999-12-31T11:00:00+00:00"
+    },
+    {
+      "name": "zone data: Troll, a zone .NET doesn't know, skips two hours",
+      "series_start": "2026-03-29T10:00:00+02:00",
+      "series_end": "2026-03-29T11:00:00+02:00",
+      "series_time_zone": "Antarctica/Troll",
+      "occurrence_start": "2026-04-05T10:00:00+02:00",
+      "new_start": "2026-04-05T01:30:00+02:00",
+      "new_end": "2026-04-05T02:00:00+02:00",
+      "new_time_zone": "Antarctica/Troll",
+      "start": "2026-03-29T01:30:00+02:00 [Antarctica/Troll]",
+      "end": "2026-03-29T02:00:00+02:00 [Antarctica/Troll]",
+      "offsets": [
+        "Antarctica/Troll unknown"
+      ]
     },
     {
       "name": "zone data: a series that started in Warsaw in summer 1975",

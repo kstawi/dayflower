@@ -1715,7 +1715,10 @@
       "line": "RRULE:FREQ=MONTHLY",
       "start": "2026-11-06T23:30:00Z",
       "time_zone": "Mars/Olympus",
-      "description": "Monthly on day 6"
+      "description": "Monthly on day 6",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
     },
     {
       "name": "start: an until time that is the next day in Warsaw",

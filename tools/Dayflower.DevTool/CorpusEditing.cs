@@ -17,8 +17,8 @@ using Dayflower.Core.Model;
 /// .NET's zone data (Windows') gave it: "zone instant offset" for an instant it read in the zone (the instant ends in
 /// Z), "zone local-time offset" for a wall-clock time it placed in the zone. The Rust port takes zone rules from IANA's
 /// data instead (decided by the project owner on 2026-12-07), so its test lets a case differ only where jiff gives one
-/// of those another offset. Descriptions use the display languages of date-names.json, whose names the Rust test
-/// reads.
+/// of those another offset. A zone .NET doesn't know is listed as "zone unknown": C# treats it as no zone. Descriptions
+/// use the display languages of date-names.json, whose names the Rust test reads.
 /// </remarks>
 internal static partial class Corpus
 {
@@ -346,6 +346,12 @@ internal static partial class Corpus
         Add("zone data: Apia's skipped 30 December 2011", Rule(RepeatFrequency.Daily, until: "2011-12-30"), "2011-12-01T10:00:00-10:00", "Pacific/Apia");
         Add("zone data: Almaty until 2024-02-29", Rule(RepeatFrequency.Daily, until: "2024-02-29"), "2024-02-01T10:00:00+06:00", "Asia/Almaty");
         Add("zone data: Almaty until 2024-03-01", Rule(RepeatFrequency.Daily, until: "2024-03-01"), "2024-02-01T10:00:00+06:00", "Asia/Almaty");
+        Add("zone data: Volgograd until 2020-12-26", Rule(RepeatFrequency.Daily, until: "2020-12-26"), "2020-12-20T10:00:00+04:00", "Europe/Volgograd");
+
+        // A zone name in another case: .NET finds it once the proper name has been looked up in the process, as it has
+        // been here, and not before.
+        Add("zone name: lower case, after the proper name was looked up", Rule(RepeatFrequency.Daily, until: "2026-12-01"), "2026-11-06T23:30:00Z",
+            "europe/warsaw");
 
         // A start whose local time is before .NET's first date: C# keeps it at that date.
         Add("range: weekly on a start whose local day is before .NET's first", Rule(RepeatFrequency.Weekly), "0001-01-01T03:00:00Z", "Etc/GMT+5");
@@ -564,6 +570,10 @@ internal static partial class Corpus
         AddIn(null, "range: an all-day series on .NET's third day, counted", "0001-01-03", "0001-01-04", "0001-01-05", "RRULE:FREQ=DAILY");
         AddIn(null, "range: an all-day occurrence on .NET's first day, before its series", "0001-01-05", "0001-01-06", "0001-01-01",
               "RRULE:FREQ=DAILY", "RDATE;VALUE=DATE:00010101");
+        AddIn(null, "range: an event without recurrence on .NET's first day, counted", "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z",
+              "0001-01-05T10:00:00Z");
+        AddIn(null, "range: an all-day event without recurrence on .NET's first day, counted", "0001-01-01", "0001-01-02", "0001-01-05");
+        AddIn(null, "range: an all-day event without recurrence on .NET's second day, counted", "0001-01-02", "0001-01-03", "0001-01-05");
         return cases;
     }
 
@@ -712,9 +722,15 @@ internal static partial class Corpus
             "0001-01-09T00:30:00+01:00", "0001-01-08T00:30:00+01:00", "0001-01-08T01:00:00+01:00", null);
         Add("range: a start whose local day is before .NET's first", "0001-01-01T03:00:00Z", "0001-01-01T03:30:00Z", "Etc/GMT+5",
             "0001-01-08T03:00:00Z", "0001-01-08T04:00:00Z", "0001-01-08T04:30:00Z", "Etc/GMT+5");
+        Add("range: a timed move whose end is before the year 1", "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z", null, "0001-01-08T10:00:00Z",
+            "0001-01-08T10:00:00Z", "0001-01-07T10:00:00Z", null);
+        Add("range: a timed move whose end's wall-clock time is before the year 1", "0001-01-02T10:00:00-05:00", "0001-01-02T11:00:00-05:00", null,
+            "0001-01-09T10:00:00-05:00", "0001-01-09T10:00:00-05:00", "0001-01-07T23:00:00-05:00", null);
         Add("jiff range: a timed move past jiff's last instant", "9999-12-30T10:00:00Z", "9999-12-30T11:00:00Z", null, "9999-12-01T10:00:00Z",
             "9999-12-02T10:00:00Z", "9999-12-02T11:00:00Z", null);
 
+        Add("zone data: Troll, a zone .NET doesn't know, skips two hours", "2026-03-29T10:00:00+02:00", "2026-03-29T11:00:00+02:00",
+            "Antarctica/Troll", "2026-04-05T10:00:00+02:00", "2026-04-05T01:30:00+02:00", "2026-04-05T02:00:00+02:00", "Antarctica/Troll");
         Add("zone data: a series that started in Warsaw in summer 1975", "1975-06-02T09:00:00+01:00", "1975-06-02T09:30:00+01:00", Warsaw,
             Monday16, "2026-11-16T10:00:00+01:00", "2026-11-16T10:30:00+01:00", Warsaw);
         return cases;
@@ -813,7 +829,7 @@ internal static partial class Corpus
 
     /// <summary>
     /// "Europe/Warsaw 2026-11-06T09:00:00Z +01:00" for an instant, "Europe/Warsaw 2026-11-06T10:00:00 +01:00" for a
-    /// wall-clock time; null without a zone .NET knows.
+    /// wall-clock time, "Mars/Olympus unknown" for a zone .NET doesn't know; null without a zone.
     /// </summary>
     private static List<string>? EditingOffsetsUsed(string? zoneId, Func<TimeZoneInfo, IEnumerable<(string When, TimeSpan Offset)>> used)
     {
@@ -824,7 +840,7 @@ internal static partial class Corpus
         }
         catch (TimeZoneNotFoundException)
         {
-            return null;
+            return zoneId is null ? null : [$"{zoneId} unknown"];
         }
 
         var list = used(zone)

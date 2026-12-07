@@ -698,7 +698,10 @@
           "Friday"
         ],
         "until": "2026-12-18"
-      }
+      },
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
     },
     {
       "name": "until: a UTC start without a zone",
@@ -845,7 +848,10 @@
       },
       "start": "2026-11-06T09:00:00-05:00",
       "time_zone": "Mars/Olympus",
-      "error": "ArgumentOutOfRangeException"
+      "error": "ArgumentOutOfRangeException",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
     },
     {
       "name": "gap: 23:59:59 skipped in Nuuk in 2027",
@@ -984,6 +990,52 @@
         "Asia/Almaty 2024-02-01T04:00:00Z +06:00",
         "Asia/Almaty 2024-03-01T23:59:59 +06:00",
         "Asia/Almaty 2024-03-01T17:59:59Z +06:00"
+      ]
+    },
+    {
+      "name": "zone data: Volgograd until 2020-12-26",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2020-12-26"
+      },
+      "start": "2020-12-20T10:00:00+04:00",
+      "time_zone": "Europe/Volgograd",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20201226T185959Z",
+      "read_back": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2020-12-26"
+      },
+      "offsets": [
+        "Europe/Volgograd 2020-12-20T06:00:00Z +05:00",
+        "Europe/Volgograd 2020-12-26T23:59:59 +05:00",
+        "Europe/Volgograd 2020-12-26T18:59:59Z +05:00"
+      ]
+    },
+    {
+      "name": "zone name: lower case, after the proper name was looked up",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-01"
+      },
+      "start": "2026-11-06T23:30:00Z",
+      "time_zone": "europe/warsaw",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261201T225959Z",
+      "read_back": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-01"
+      },
+      "offsets": [
+        "europe/warsaw 2026-11-06T23:30:00Z +01:00",
+        "europe/warsaw 2026-12-01T23:59:59 +01:00",
+        "europe/warsaw 2026-12-01T22:59:59Z +01:00"
       ]
     },
     {
