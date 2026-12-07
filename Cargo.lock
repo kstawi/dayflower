@@ -946,6 +946,7 @@ name = "dayflower-core"
 version = "0.7.0"
 dependencies = [
  "jiff",
+ "regex",
  "rrule",
  "serde_json",
 ]

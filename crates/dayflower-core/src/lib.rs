@@ -7,6 +7,11 @@
 //! `docs/RUST-PORT.md`.
 
 pub mod calendar;
+pub mod display;
+pub mod editing;
+pub mod meetings;
 pub mod model;
 pub mod recurrence;
+pub mod reminders;
+pub mod search;
 pub mod text;
