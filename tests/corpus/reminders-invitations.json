@@ -2039,6 +2039,179 @@
       ]
     },
     {
+      "name": "year: a year from now past jiff's last moment, series that have ended",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ended",
+          "uid": "ended@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;UNTIL=99981215T000000Z"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "never",
+          "uid": "never@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;UNTIL=20261001T000000Z"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|ended",
+        "google:1|me@example.com|never"
+      ],
+      "open": [
+        "false",
+        "false"
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: a year from now in 9999 on the clock, past it in UTC",
+      "now": "9998-12-31T23:00:00-05:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly",
+          "uid": "weekly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "once",
+          "uid": "once@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-01-04T10:00:00Z",
+          "end": "9999-01-04T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9999-01-01T04:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|weekly",
+        "google:1|me@example.com|once"
+      ],
+      "open": [
+        "ArgumentOutOfRangeException",
+        "true"
+      ],
+      "steps": [
+        {
+          "events": [
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ],
+          "error": "ArgumentOutOfRangeException"
+        }
+      ]
+    },
+    {
       "name": "year: a year from now within jiff's range, whole days",
       "now": "9998-12-29T00:00:00Z",
       "events": [

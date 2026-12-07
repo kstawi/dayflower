@@ -438,6 +438,19 @@ internal static partial class Corpus
         Add("due: nothing planned", [], calls: [Call("2026-11-06T09:00:00Z", 0, "google:1|primary|m|2026-11-06T09:00:00Z@10")]);
     }
 
+    /// <summary>A year after <paramref name="now"/>, as IsOpen looks ahead, or null where .NET throws.</summary>
+    private static DateTimeOffset? ReminderYearLater(DateTimeOffset now)
+    {
+        try
+        {
+            return now.AddYears(1);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            return null;
+        }
+    }
+
     private static ReminderEvent ReminderMeeting(
         string id, string start, string end, string? zone = Warsaw, string account = "google:1", string calendar = "primary") =>
         new(account, calendar, id, null, "Confirmed", "Default", start, end, zone, [], null, null, null, null, false, true, []);
@@ -496,9 +509,9 @@ internal static partial class Corpus
                 }
 
                 offsets.Add(InstantOffset(e.Start.TimeZone!, tz, at));
-                if (at.Year < 9999)
+                if (ReminderYearLater(at) is { } later)
                 {
-                    offsets.Add(InstantOffset(e.Start.TimeZone!, tz, at.AddYears(1)));
+                    offsets.Add(InstantOffset(e.Start.TimeZone!, tz, later));
                 }
             }
 
@@ -642,6 +655,14 @@ internal static partial class Corpus
              Weekly("inside", "2029-02-28T12:00:00Z", "2029-02-28T13:00:00Z", "RRULE:FREQ=YEARLY") with { Zone = "Etc/UTC" }],
             [], one, ([0, 1], one));
         Add("year: a year from now runs past jiff's last moment", "9998-12-31T12:00:00Z",
+            [Weekly("weekly", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z") with { Zone = "Etc/UTC" },
+             Invite("once", "9999-01-04T10:00:00Z", "9999-01-04T11:00:00Z") with { Zone = "Etc/UTC" }],
+            [], one, ([1], one), ([0, 1], one));
+        Add("year: a year from now past jiff's last moment, series that have ended", "9998-12-31T12:00:00Z",
+            [Weekly("ended", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99981215T000000Z") with { Zone = "Etc/UTC" },
+             Weekly("never", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=20261001T000000Z") with { Zone = "Etc/UTC" }],
+            [], one, ([0, 1], one));
+        Add("year: a year from now in 9999 on the clock, past it in UTC", "9998-12-31T23:00:00-05:00",
             [Weekly("weekly", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z") with { Zone = "Etc/UTC" },
              Invite("once", "9999-01-04T10:00:00Z", "9999-01-04T11:00:00Z") with { Zone = "Etc/UTC" }],
             [], one, ([1], one), ([0, 1], one));
