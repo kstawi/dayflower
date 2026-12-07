@@ -8,11 +8,11 @@
 use std::collections::HashMap;
 use std::fmt::{self, Write as _};
 
-use jiff::civil::{self, Date, DateTime, Time, Weekday};
+use jiff::Timestamp;
+use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::tz::{AmbiguousOffset, Offset, TimeZone};
-use jiff::{SignedDuration, Timestamp};
 
-use super::{find_zone, is_rule, local};
+use super::{duration, find_zone, is_rule, local, shift_within_dotnet};
 use crate::calendar::{CalendarDate, DateNames, DateOutsideCalendar};
 use crate::model::EventTime;
 use crate::text::to_upper_invariant;
@@ -485,21 +485,6 @@ fn format_until(until: Date, start: &EventTime) -> Result<String, UnwritableUnti
     Ok(utc.strftime("%Y%m%dT%H%M%SZ").to_string())
 }
 
-/// .NET's first and last `DateTime`. C# keeps a time it converts between zones within them.
-const DOTNET_MIN: DateTime = civil::datetime(1, 1, 1, 0, 0, 0, 0);
-const DOTNET_MAX: DateTime = civil::datetime(9999, 12, 31, 23, 59, 59, 999_999_900);
-
-/// `time` moved by `by` in civil time, kept within .NET's dates as C# keeps it.
-fn shift_within_dotnet(time: DateTime, by: SignedDuration) -> DateTime {
-    time.checked_add(by)
-        .unwrap_or(if by.is_negative() {
-            DOTNET_MIN
-        } else {
-            DOTNET_MAX
-        })
-        .clamp(DOTNET_MIN, DOTNET_MAX)
-}
-
 /// The offset `zone` has at the UTC time `utc`; past the instants jiff can hold, the one it has at the nearest.
 fn offset_at(zone: &TimeZone, utc: DateTime) -> Offset {
     let instant = TimeZone::UTC
@@ -510,10 +495,6 @@ fn offset_at(zone: &TimeZone, utc: DateTime) -> Offset {
             Timestamp::MIN
         });
     zone.to_offset(instant)
-}
-
-fn duration(offset: Offset) -> SignedDuration {
-    SignedDuration::from_secs(i64::from(offset.seconds()))
 }
 
 /// "a", "a and b", "a, b and c".

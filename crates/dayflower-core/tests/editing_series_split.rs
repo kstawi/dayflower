@@ -37,7 +37,8 @@ fn original_series_ends_just_before_the_split() {
             "EXDATE;TZID=Europe/Warsaw:20261111T090000",
         ]),
         &warsaw("2026-11-16T09:00:00+01:00"),
-    );
+    )
+    .unwrap();
 
     assert_eq!(
         lines,
@@ -53,7 +54,8 @@ fn all_day_series_ends_the_day_before() {
     let lines = end_before(
         &lines(&["RRULE:FREQ=DAILY;UNTIL=20270101"]),
         &EventTime::all_day(date(2026, 11, 20)),
-    );
+    )
+    .unwrap();
 
     assert_eq!(lines, ["RRULE:FREQ=DAILY;UNTIL=20261119"]);
 }
@@ -86,7 +88,7 @@ fn split_series_together_have_the_same_occurrences() {
     let series = daily();
     let split = warsaw("2026-11-06T09:00:00+01:00");
     let before = CalendarEvent {
-        recurrence: end_before(&series.recurrence, &split),
+        recurrence: end_before(&series.recurrence, &split).unwrap(),
         ..series.clone()
     };
     let after = CalendarEvent {

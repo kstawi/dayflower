@@ -35,7 +35,8 @@ fn moving_an_occurrence_later_moves_the_series_by_the_same_local_time() {
         &warsaw("2026-11-16T09:00:00+01:00"),
         &warsaw("2026-11-16T11:30:00+01:00"),
         &warsaw("2026-11-16T12:15:00+01:00"),
-    );
+    )
+    .unwrap();
 
     assert_eq!(instant(&start), at("2026-10-19T11:30:00+02:00").timestamp());
     assert_eq!(instant(&end), at("2026-10-19T12:15:00+02:00").timestamp());
@@ -56,7 +57,8 @@ fn moving_an_occurrence_to_another_day_moves_the_series_start_by_days() {
         &warsaw("2026-11-16T09:00:00+01:00"),
         &warsaw("2026-11-17T09:00:00+01:00"),
         &warsaw("2026-11-17T09:30:00+01:00"),
-    );
+    )
+    .unwrap();
 
     assert_eq!(instant(&start), at("2026-11-03T09:00:00+01:00").timestamp());
 }
@@ -75,7 +77,8 @@ fn all_day_series_moves_by_days() {
         &EventTime::all_day(date(2026, 11, 16)),
         &EventTime::all_day(date(2026, 11, 18)),
         &EventTime::all_day(date(2026, 11, 20)),
-    );
+    )
+    .unwrap();
 
     assert_eq!(start.date(), Some(date(2026, 11, 4)));
     assert_eq!(end.date(), Some(date(2026, 11, 6)));

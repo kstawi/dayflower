@@ -8,10 +8,12 @@
 use std::fmt;
 use std::sync::LazyLock;
 
-use jiff::{SignedDuration, Timestamp, ToSpan};
+use jiff::SignedDuration;
+use jiff::civil::{DateTime, Time};
+use jiff::tz::TimeZone;
 use regex::{NoExpand, Regex};
 
-use super::is_rule;
+use super::{DOTNET_MIN, OutOfRange, is_rule};
 use crate::model::{CalendarEvent, EventTime};
 use crate::recurrence::{RecurrenceError, expand};
 
@@ -39,17 +41,68 @@ impl fmt::Display for UnreadableCount {
 
 impl std::error::Error for UnreadableCount {}
 
+/// Why [`occurrences_before`] can't count, where C# throws.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CountError {
+    /// The series' repeat rule can't be read.
+    Unreadable(RecurrenceError),
+    /// The series or the occurrence is too close to 1 January of the year 1 for C#'s search.
+    OutOfRange,
+}
+
+impl From<RecurrenceError> for CountError {
+    fn from(error: RecurrenceError) -> Self {
+        Self::Unreadable(error)
+    }
+}
+
+impl From<OutOfRange> for CountError {
+    fn from(_: OutOfRange) -> Self {
+        Self::OutOfRange
+    }
+}
+
+impl fmt::Display for CountError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Unreadable(error) => error.fmt(f),
+            Self::OutOfRange => OutOfRange.fmt(f),
+        }
+    }
+}
+
+impl std::error::Error for CountError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Unreadable(error) => Some(error),
+            Self::OutOfRange => None,
+        }
+    }
+}
+
 /// The series' recurrence lines, ending just before `occurrence_start`: each RRULE line loses a COUNT that follows a
 /// semicolon and gets an UNTIL instead, the day before for an all-day occurrence, the second before in UTC for a
-/// timed one.
-pub fn end_before(recurrence: &[String], occurrence_start: &EventTime) -> Vec<String> {
+/// timed one. An error where that day or second is before 1 January of the year 1 (C# throws there).
+pub fn end_before(
+    recurrence: &[String],
+    occurrence_start: &EventTime,
+) -> Result<Vec<String>, OutOfRange> {
     let until = match occurrence_start {
-        EventTime::Day(date) => (*date - 1.day()).strftime("%Y%m%d").to_string(),
-        EventTime::At { moment, .. } => (moment.timestamp() - SignedDuration::from_secs(1))
-            .strftime("%Y%m%dT%H%M%SZ")
-            .to_string(),
+        EventTime::Day(date) => {
+            let day = date.yesterday().ok().filter(|day| day.year() >= 1);
+            day.ok_or(OutOfRange)?.strftime("%Y%m%d").to_string()
+        }
+        EventTime::At { moment, .. } => {
+            let utc = TimeZone::UTC.to_datetime(moment.timestamp());
+            let second_before = utc.checked_sub(SignedDuration::from_secs(1)).ok();
+            second_before
+                .filter(|time| *time >= DOTNET_MIN)
+                .ok_or(OutOfRange)?
+                .strftime("%Y%m%dT%H%M%SZ")
+                .to_string()
+        }
     };
-    recurrence
+    Ok(recurrence
         .iter()
         .map(|line| {
             if !is_rule(line) {
@@ -64,7 +117,7 @@ pub fn end_before(recurrence: &[String], occurrence_start: &EventTime) -> Vec<St
                 format!("{line};UNTIL={until}")
             }
         })
-        .collect()
+        .collect())
 }
 
 /// The recurrence for the new series that starts at the chosen occurrence: the same rule, with any COUNT reduced by
@@ -95,16 +148,28 @@ pub fn continue_after(
 
 /// How many occurrences of `series` come before `occurrence_start`, as [`expand`] finds them: at most
 /// [`MAX_OCCURRENCES`](crate::recurrence::MAX_OCCURRENCES), without the dates EXDATE takes out and with those RDATE
-/// adds. An error is a series whose repeat rule can't be read.
+/// adds. An error where C# throws: a series whose repeat rule can't be read, or one that starts, or an occurrence
+/// that falls, too close to 1 January of the year 1.
 pub fn occurrences_before(
     series: &CalendarEvent,
     occurrence_start: &EventTime,
-) -> Result<usize, RecurrenceError> {
+) -> Result<usize, CountError> {
+    // C# looks from a day before the series' earliest instant, and throws where that or either earliest instant is
+    // before its first date.
+    let earliest = dotnet_earliest_utc(&series.start)?;
+    if !earliest
+        .checked_sub(SignedDuration::from_hours(24))
+        .is_ok_and(|from| from >= DOTNET_MIN)
+    {
+        return Err(CountError::OutOfRange);
+    }
+    dotnet_earliest_utc(occurrence_start)?;
+
     let from = series
         .start
         .earliest_utc()
         .checked_sub(SignedDuration::from_hours(24))
-        .unwrap_or(Timestamp::MIN);
+        .map_err(|_| CountError::OutOfRange)?;
     let to = occurrence_start.earliest_utc();
     if to <= from {
         return Ok(0);
@@ -113,4 +178,21 @@ pub fn occurrences_before(
         .iter()
         .filter(|occurrence| occurrence.start.earliest_utc() < to)
         .count())
+}
+
+/// C#'s `EarliestUtc`, as a time in UTC: an all-day time's midnight 14 hours early, a timed one's instant. An error
+/// before 1 January of the year 1, where C# throws.
+fn dotnet_earliest_utc(time: &EventTime) -> Result<DateTime, OutOfRange> {
+    let utc = match time {
+        EventTime::Day(date) => date
+            .to_datetime(Time::midnight())
+            .checked_sub(SignedDuration::from_hours(14))
+            .map_err(|_| OutOfRange)?,
+        EventTime::At { moment, .. } => TimeZone::UTC.to_datetime(moment.timestamp()),
+    };
+    if utc < DOTNET_MIN {
+        Err(OutOfRange)
+    } else {
+        Ok(utc)
+    }
 }

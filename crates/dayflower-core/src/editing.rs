@@ -8,9 +8,11 @@
 //! Time zones come from IANA's data as jiff bundles it, not from Windows' as in the C# app (docs/RUST-PORT.md,
 //! section 8, 2026-12-07); a zone jiff doesn't know is treated as no zone, as C# treats one Windows doesn't know.
 
-use jiff::ZonedDateTime;
-use jiff::civil::DateTime;
-use jiff::tz::TimeZone;
+use std::fmt;
+
+use jiff::civil::{self, DateTime};
+use jiff::tz::{Offset, TimeZone};
+use jiff::{SignedDuration, ZonedDateTime};
 
 use crate::model::{
     AttendeeResponse, CalendarEvent, EventKind, EventTime, EventVisibility, ReminderSettings,
@@ -126,6 +128,20 @@ pub struct Rsvp {
     pub comment: Option<String>,
 }
 
+/// A date or time C# can't hold, where it throws: before 1 January of the year 1 or after 31 December 9999. Also a
+/// time C# can hold past the last instant jiff can, late on 30 December 9999, which an `EventTime` can't hold (whether
+/// that may differ from C# awaits the project owner's ruling).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct OutOfRange;
+
+impl fmt::Display for OutOfRange {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("The date falls outside the years Dayflower can hold")
+    }
+}
+
+impl std::error::Error for OutOfRange {}
+
 /// Whether `line` is an RRULE line, in any case (.NET's `OrdinalIgnoreCase`, which matches ASCII letters only with
 /// ASCII ones).
 fn is_rule(line: &str) -> bool {
@@ -138,10 +154,34 @@ fn find_zone(name: Option<&str>) -> Option<TimeZone> {
     TimeZone::get(name?).ok()
 }
 
-/// The wall-clock time of `moment` in `zone`, or in the offset it was written with when there's no zone.
+/// The wall-clock time of `moment` in `zone`, kept within .NET's dates as `TimeZoneInfo.ConvertTime` keeps it, or in
+/// the offset it was written with when there's no zone.
 fn local(moment: &ZonedDateTime, zone: Option<&TimeZone>) -> DateTime {
     match zone {
-        Some(zone) => zone.to_datetime(moment.timestamp()),
+        Some(zone) => shift_within_dotnet(
+            TimeZone::UTC.to_datetime(moment.timestamp()),
+            duration(zone.to_offset(moment.timestamp())),
+        ),
         None => moment.datetime(),
     }
+}
+
+/// .NET's first and last `DateTime`. C# keeps a time it converts between zones within them, and throws where other
+/// date arithmetic leaves them.
+const DOTNET_MIN: DateTime = civil::datetime(1, 1, 1, 0, 0, 0, 0);
+const DOTNET_MAX: DateTime = civil::datetime(9999, 12, 31, 23, 59, 59, 999_999_900);
+
+/// `time` moved by `by` in civil time, kept within .NET's dates as C# keeps a time it converts between zones.
+fn shift_within_dotnet(time: DateTime, by: SignedDuration) -> DateTime {
+    time.checked_add(by)
+        .unwrap_or(if by.is_negative() {
+            DOTNET_MIN
+        } else {
+            DOTNET_MAX
+        })
+        .clamp(DOTNET_MIN, DOTNET_MAX)
+}
+
+fn duration(offset: Offset) -> SignedDuration {
+    SignedDuration::from_secs(i64::from(offset.seconds()))
 }
