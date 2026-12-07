@@ -1879,6 +1879,66 @@
       "error": "ArgumentOutOfRangeException"
     },
     {
+      "name": "range: a daily series in a zone 12 hours behind UTC, searched near the year 1",
+      "start": "0001-01-02T09:59:59Z",
+      "end": "0001-01-02T10:59:59Z",
+      "time_zone": "Etc/GMT+12",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T09:59:59Z",
+      "to": "0001-01-05T09:59:59Z",
+      "error": "InvalidOperationException"
+    },
+    {
+      "name": "range: a daily series in a zone 5 hours behind UTC, searched near the year 1",
+      "start": "0001-01-02T04:00:00-01:00",
+      "end": "0001-01-02T05:00:00-01:00",
+      "time_zone": "Etc/GMT+5",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T05:00:00Z",
+      "to": "0001-01-07T05:00:00Z",
+      "error": "InvalidOperationException"
+    },
+    {
+      "name": "range: an all-day series with only an added date, searched near the year 1",
+      "start": "0001-01-07",
+      "end": "0001-01-09",
+      "recurrence": [
+        "RDATE;VALUE=DATE:00010103"
+      ],
+      "from": "0001-01-05T10:00:00Z",
+      "to": "0001-01-12T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-03",
+          "end": "0001-01-05"
+        },
+        {
+          "start": "0001-01-07",
+          "end": "0001-01-09"
+        }
+      ]
+    },
+    {
+      "name": "range: a timed series with only an excluded date, searched near the year 1",
+      "start": "0001-01-03T10:00:00-01:00",
+      "end": "0001-01-04T16:00:00-01:00",
+      "recurrence": [
+        "EXDATE:00010104T100000Z"
+      ],
+      "from": "0001-01-02T11:00:00Z",
+      "to": "0001-01-06T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-03T11:00:00+00:00",
+          "end": "0001-01-04T17:00:00+00:00"
+        }
+      ]
+    },
+    {
       "name": "range: a zero-day all-day event searched near the year 1",
       "start": "0001-01-05",
       "end": "0001-01-05",

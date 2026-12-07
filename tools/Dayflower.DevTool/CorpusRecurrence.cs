@@ -143,6 +143,15 @@ internal static partial class Corpus
             "0001-01-05", "0001-01-08", null, "0001-01-08T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
         Add("range: a three-day event, searched from two days later than that",
             "0001-01-05", "0001-01-08", null, "0001-01-06T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        // Ical.Net takes the length off once more only for a rule, and reads it as local time in the series' zone.
+        Add("range: a daily series in a zone 12 hours behind UTC, searched near the year 1",
+            "0001-01-02T09:59:59Z", "0001-01-02T10:59:59Z", "Etc/GMT+12", "0001-01-01T09:59:59Z", "0001-01-05T09:59:59Z", "RRULE:FREQ=DAILY");
+        Add("range: a daily series in a zone 5 hours behind UTC, searched near the year 1",
+            "0001-01-02T04:00:00-01:00", "0001-01-02T05:00:00-01:00", "Etc/GMT+5", "0001-01-01T05:00:00Z", "0001-01-07T05:00:00Z", "RRULE:FREQ=DAILY");
+        Add("range: an all-day series with only an added date, searched near the year 1",
+            "0001-01-07", "0001-01-09", null, "0001-01-05T10:00:00Z", "0001-01-12T00:00:00Z", "RDATE;VALUE=DATE:00010103");
+        Add("range: a timed series with only an excluded date, searched near the year 1",
+            "0001-01-03T10:00:00-01:00", "0001-01-04T16:00:00-01:00", null, "0001-01-02T11:00:00Z", "0001-01-06T00:00:00Z", "EXDATE:00010104T100000Z");
         Add("range: a zero-day all-day event searched near the year 1",
             "0001-01-05", "0001-01-05", null, "0001-01-03T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
         Add("limit: an empty range", "2026-11-02T10:00:00Z", "2026-11-02T11:00:00Z", "UTC", "2026-11-05T00:00:00Z", "2026-11-05T00:00:00Z", "RRULE:FREQ=DAILY");
