@@ -266,8 +266,10 @@ impl SyncEngine {
             }
         }
 
+        // The time is read before the cache refuses a cancelled sync, as C# does.
+        let synced_at = (self.clock)();
         proceed(cancel)?;
-        self.store.set_account_synced(account_id, (self.clock)())?;
+        self.store.set_account_synced(account_id, synced_at)?;
         info!(
             account = account_id,
             calendars = synced,

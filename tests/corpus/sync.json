@@ -5015,6 +5015,112 @@
       ]
     },
     {
+      "name": "cancel: a calendar failing while quitting stops before the sync time is saved",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "cancelled": true,
+              "throws": "InvalidOperationException",
+              "message": "Not Found"
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "throws": "TaskCanceledException",
+              "message": "A task was canceled."
+            }
+          ],
+          "result": {
+            "throws": "TaskCanceledException",
+            "message": "A task was canceled."
+          }
+        }
+      ]
+    },
+    {
       "name": "cancel: no connection while quitting reports offline",
       "providers": [
         "fake"

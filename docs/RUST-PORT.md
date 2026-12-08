@@ -330,3 +330,6 @@ Dated changes to this contract and why.
     (`tests/corpus/sync.json`): every call to the cache, the connection, the secret protector and the clock, in order,
     with its arguments and the answer or exception, and each step's report or escaping exception. The Rust test
     answers the same calls with the recorded answers. The 8 C# tests are ported too.
+- 2026-12-08, decided by the project owner: once a sync is cancelled (the app quitting), nothing more is read from or
+  saved to the cache, as in C#, whose cache refuses every command then; an answer that arrives after quitting isn't
+  saved. The engine checks the token before each cache call, so the cache trait takes none.

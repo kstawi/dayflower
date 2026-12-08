@@ -152,6 +152,9 @@ internal static partial class Corpus
             w => w.CancelAfter("connection.event_changes google:1 team token=-"), All());
         Add("cancel: a calendar list that arrives after quitting isn't saved",
             w => w.CancelAfter("connection.calendar_changes google:1 token=-"), All());
+        Add("cancel: a calendar failing while quitting stops before the sync time is saved",
+            w => w.Fail("connection.event_changes google:1 team token=-", new InvalidOperationException("Not Found"), cancels: true),
+            All());
         Add("cancel: no connection while quitting reports offline",
             w => w.Fail("connection.calendar_changes google:1 token=-", new HttpRequestException("No route to host"), cancels: true),
             All());

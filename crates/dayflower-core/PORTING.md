@@ -45,7 +45,7 @@ security interfaces the engine uses. Their other parts come in steps 3 and 4 (be
 | `Display/City`, `Cities.All` | `display::cities` | |
 | `Display/Cities.Find` | `display::cities::{find, DEFAULT_LIMIT, invariant_order}` | Uses Search's folding. Takes the order of names from the caller, where C# sorts with the user's culture (decided 2026-12-07); `invariant_order` is .NET's invariant order, the one the app starts with. Returns an error for a query holding U+FFFE, where C# throws. |
 | `Search/EventSearchIndex` | `search::EventSearchIndex::{new, len, is_empty, find}`, `DEFAULT_LIMIT`, `FindError` | `new` returns `InvalidUnicode` and `find` `FindError::InvalidUnicode` for text holding U+FFFE, which .NET's normaliser refuses. `find` returns `FindError::OutOfRange` where a look ahead or back (60 days, then 730) runs past 9999 on now's clock or in UTC, or before the year 1 in UTC, as C# throws; a clock behind UTC at the year 1 gives results (decided 2026-12-08), and a window ends at jiff's last moment (decided 2026-12-07 and 08). |
-| `Sync/SyncEngine`, `SyncOutcome`, `AccountSyncResult`, `SyncReport` | `sync::{SyncEngine, SyncOutcome, AccountSyncResult, SyncReport, SyncError}` | Its calls wait for their answers, so it runs on a background thread (decided 2026-12-08). `sync_all` and `sync_account` take a `CancellationToken` and return `SyncError` where C# throws: the cache failing outside a calendar, a sign-in that can't be decrypted, cancelling, an unknown account. It takes `&mut self`, one owner at a time, where C# keeps its six-hour marks in a concurrent dictionary. `new` panics on two providers with one ID, where `ToDictionary` throws. The clock is a closure (C#'s `TimeProvider`), and log events go through `tracing` (their wording may differ, section 2). |
+| `Sync/SyncEngine`, `SyncOutcome`, `AccountSyncResult`, `SyncReport` | `sync::{SyncEngine, SyncOutcome, AccountSyncResult, SyncReport, SyncError}` | Its calls wait for their answers, so it runs on a background thread (decided 2026-12-08). `sync_all` and `sync_account` take a `CancellationToken`, check it before each cache call (C#'s cache refuses every command once it is cancelled; decided 2026-12-08), and return `SyncError` where C# throws: the cache failing outside a calendar, a sign-in that can't be decrypted, cancelling, an unknown account. It takes `&mut self`, one owner at a time, where C# keeps its six-hour marks in a concurrent dictionary. `new` panics on two providers with one ID, where `ToDictionary` throws. The clock is a closure (C#'s `TimeProvider`), and log events go through `tracing` (their wording may differ, section 2). |
 | `Providers/ICalendarProvider` (`Id`, `Connect`), `ICalendarConnection` (`GetCalendarChangesAsync`, `GetEventChangesAsync`), `CalendarListChanges`, `EventChange`, `EventChangeSet`, `AccountSignInRequiredException`, `SyncTokenExpiredException` | `providers::{CalendarProvider, CalendarConnection, CalendarListChanges, EventChange, EventUpdate, EventChangeSet, ProviderError, CancellationToken}` | Traits whose calls wait for their answers (decided 2026-12-08). The exceptions a connection throws are `ProviderError`'s variants, a time-out (`TaskCanceledException` with nothing cancelled) its own. An `EventChange`'s event and payload are one `Option<EventUpdate>`. `connect` can't fail; C#'s only builds objects. |
 | `Storage/ICalendarStore`, the nine members the sync engine uses | `storage::{CalendarStore, StoreError}` | `calendars` takes one account; the form for every account comes with step 3. |
 | `Security/ISecretProtector.Unprotect` | `security::{SecretProtector, SecretError}` | |
@@ -122,7 +122,7 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/reminders-plan.json` | `ReminderPlanner.Plan`, and `Due` on some of its plans | 87, 6 of them twins | `tests/corpus_reminders.rs` | 87 / 0 (12 decided) |
 | `tests/corpus/reminders-due.json` | `ReminderPlanner.Due` | 11 | `tests/corpus_reminders.rs` | 11 / 0 |
 | `tests/corpus/reminders-invitations.json` | `InvitationWatch.IsOpen` and `FindNew`, step by step | 54, 4 of them twins | `tests/corpus_reminders.rs` | 54 / 0 (4 decided) |
-| `tests/corpus/sync.json` | `SyncEngine` against scripted stand-ins: every call to the cache, the connections, the protector and the clock, with its answer, and each step's report or exception | 42 (60 steps) | `tests/corpus_sync.rs` | 42 / 0 (60 steps, every call compared) |
+| `tests/corpus/sync.json` | `SyncEngine` against scripted stand-ins: every call to the cache, the connections, the protector and the clock, with its answer, and each step's report or exception; the stand-in cache refuses calls once the sync is cancelled, as the real one does | 58 (81 steps) | `tests/corpus_sync.rs` | 58 / 0 (81 steps, every call compared) |
 | `tests/corpus/meetings-find.json` | `MeetingLinkDetector.Find` | 190 | `tests/corpus_meetings.rs` | 182 / 0 (8 decided) |
 | `tests/corpus/meetings-recognize.json` | `Recognize`, and `ForAccount` for 8 e-mails on 2 Meet links | 118 | `tests/corpus_meetings.rs` | 117 / 0 (1 decided) |
 | `tests/corpus/meetings-uri.json` | .NET's `Uri`, through `Find`'s conference data, each also under a solution name with "Meet" in it | 413 | `tests/corpus_meetings.rs` | 826 / 0 |
@@ -263,7 +263,8 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
   though the calendars before it were saved. A calendar whose token expires again on its full sync fails and is tried
   again next time. One whose token keeps expiring is downloaded again at most every six hours and counts as synced in
   between; the six-hour mark is set before its events are saved, so a failed save is skipped for six hours too.
-  `sync_account` syncs an account whatever its state.
+  `sync_account` syncs an account whatever its state. After quitting, nothing more is read or saved: an answer that
+  arrives then isn't saved, and a rejected sign-in isn't marked.
 - Reminders: after `find_new`, the seeded accounts are the accounts synced, replacing the old ones (C#'s comment says
   they are added; its code replaces them). An all-day event using its calendar's defaults gets no reminders, as Google
   doesn't share its all-day defaults.
@@ -322,7 +323,10 @@ Run on 2026-12-08, Windows x64:
   exactly six hours, six-hour marks kept by calendar only, a time-out failing the account, a time-out after cancelling
   not taken as the cancel, a lost connection failing only its calendar, a rejected sign-in not saved, the provider
   checked after the sign-in is read, `sync_account` skipping accounts that need to sign in), and its ported tests on
-  two.
+  two. Its review's fault sweep (524 cases, 1,620 steps: each kind of failure at each call of a two-account sync, with
+  and without quitting, then a clean sync) was rerun on the final engine with 0 different; of the review's 24 broken
+  engines, the committed tests catch 23, and the 24th (a rejected sign-in while quitting stopping before it is
+  marked) is equivalent to the engine now that nothing is saved after quitting.
 - Search passed four reviews (the owner approved the fourth), which fuzzed it against the real C# code (folding over
   800,000 texts, city search over 100,000 queries, and searches at normal dates and at both ends of the dates)
   and injected wrong decisions. The fourth review's attacks on the twin checks (two 9999-end mutants of the look
