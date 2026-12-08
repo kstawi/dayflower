@@ -141,12 +141,17 @@ pub fn expand(
             // An unknown or missing zone repeats in UTC, keeping its name, as Ical.Net does.
             let known = zone.as_deref().and_then(|name| TimeZone::get(name).ok());
             let dotnet_first = midnight_utc(DOTNET_FIRST_DAY);
-            // Ical.Net's second look back is read as a wall-clock time in the series' zone.
+            // Ical.Net's second look back is read as a wall-clock time in the series' zone. Not for a series that
+            // starts before the year 1 on that clock: C# clamps its start there, and Rust gives its real occurrences
+            // (docs/RUST-PORT.md, section 8, 2026-12-08).
+            let wall_clock_from_year_1 = |moment: Timestamp| {
+                known.as_ref().is_none_or(|zone| {
+                    zone.to_datetime(moment) >= DOTNET_FIRST_DAY.to_datetime(Time::midnight())
+                })
+            };
+            let starts_from_year_1 = wall_clock_from_year_1(first);
             let after_dotnet_first = |moment: Timestamp| {
-                moment >= dotnet_first
-                    && known.as_ref().is_none_or(|zone| {
-                        zone.to_datetime(moment) >= DOTNET_FIRST_DAY.to_datetime(Time::midnight())
-                    })
+                moment >= dotnet_first && (!starts_from_year_1 || wall_clock_from_year_1(moment))
             };
             let search_from = from
                 .checked_sub(end.timestamp().duration_since(start.timestamp()))

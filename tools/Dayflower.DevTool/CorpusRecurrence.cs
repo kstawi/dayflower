@@ -148,6 +148,13 @@ internal static partial class Corpus
             "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z", "UTC", "0001-01-01T02:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
         Add("range: an hour-long event, searched from a second later than that",
             "0001-01-01T10:00:00Z", "0001-01-01T11:00:00Z", "UTC", "0001-01-01T01:59:59Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
+        // A series that starts before the year 1 on its own clock (22:30 on 31 December of the year 0 at -05:00): C#
+        // clamps its start to .NET's first moment; the Rust port gives the real occurrences (decided 2026-12-08),
+        // checked against the same series 400 years later.
+        Add("range: a series that starts before the year 1 on its own clock, its look back there before the year 1",
+            "0001-01-01T04:30:00Z", "0001-01-01T06:30:00Z", "Etc/GMT+5", "0001-01-01T08:30:00Z", "0001-03-01T00:00:00Z", "RRULE:FREQ=MONTHLY;BYMONTHDAY=31");
+        Add("range: a series that starts before the year 1 on its own clock, 400 years later",
+            "0401-01-01T04:30:00Z", "0401-01-01T06:30:00Z", "Etc/GMT+5", "0401-01-01T08:30:00Z", "0401-03-01T00:00:00Z", "RRULE:FREQ=MONTHLY;BYMONTHDAY=31");
         Add("range: a zero-length event searched from the year 1",
             "0001-01-01T10:00:00Z", "0001-01-01T10:00:00Z", "UTC", "0001-01-01T00:00:00Z", "0001-01-15T00:00:00Z", "RRULE:FREQ=DAILY");
         Add("range: an all-day event, searched from where the search start less its length is the year 1",

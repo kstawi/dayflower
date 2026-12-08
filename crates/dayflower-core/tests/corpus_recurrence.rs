@@ -179,23 +179,46 @@ const DECIDED: &[Decided] = &[
             ("2026-12-01", "2026-12-02"),
         ],
     },
+    // 2026-12-08: a series that starts before the year 1 on its own clock gets its real occurrences; C# clamps its start
+    // to .NET's first moment (and its look back on that clock throws only from 30 minutes later than Rust's would).
+    Decided {
+        case: "range: a series that starts before the year 1 on its own clock, its look back there before the year 1",
+        csharp_count: 1,
+        zone: "Etc/GMT+5",
+        rust: &[("0001-01-31T23:30:00-05:00", "0001-02-01T01:30:00-05:00")],
+    },
 ];
 
-/// Decided cases whose Rust output must equal C#'s for another recorded case: (decided, twin).
-const TWINS: &[(&str, &str)] = &[
+/// Decided cases whose Rust output must equal C#'s for another recorded case, its dates moved back by whole years:
+/// (decided, twin, years the twin is later).
+const TWINS: &[(&str, &str, i32)] = &[
     (
         "until: the last second of 9999 in UTC",
         "until: the last second of 30 December 9999 in UTC, past jiff's last moment",
+        0,
     ),
     (
         "until: the last second of 9999 as local time",
         "until: local time late on 30 December 9999, past jiff's last moment",
+        0,
     ),
     (
         "until: the last day of 9999 on an all-day series",
         "until: 30 December 9999 on an all-day series",
+        0,
+    ),
+    (
+        "range: a series that starts before the year 1 on its own clock, its look back there before the year 1",
+        "range: a series that starts before the year 1 on its own clock, 400 years later",
+        400,
     ),
 ];
+
+/// A time as the golden file writes it, its year moved back by `years` (a multiple of 400 keeps every weekday).
+fn earlier(time: &str, years: i32) -> String {
+    let year: i32 = time[..4].parse().unwrap();
+    format!("{:04}{}", year - years, &time[4..])
+}
 
 /// What a case expanded to: its occurrences as `EventTime`'s text, or `None` for a rule that can't be read. Long
 /// lists keep only their count, first and last, as the golden file does.
@@ -305,15 +328,55 @@ fn every_recorded_case_expands_as_in_csharp() {
                 &recorded(case),
                 "{name}: Rust is decided to differ from C# here, but the two lists are the same"
             );
-            if let Some((_, twin)) = TWINS.iter().find(|(case, _)| *case == name) {
+            if let Some((_, twin, years)) = TWINS.iter().find(|(case, ..)| *case == name) {
+                assert_eq!(
+                    years % 400,
+                    0,
+                    "{name}: a twin moves by whole 400-year cycles"
+                );
                 let twin = cases
                     .iter()
                     .find(|c| c["name"] == *twin)
                     .unwrap_or_else(|| panic!("{name}: its twin {twin:?} is recorded"));
+                for field in ["start", "end", "from", "to"] {
+                    assert_eq!(
+                        earlier(&text(twin, field), *years),
+                        text(case, field),
+                        "{name}: its twin's {field} isn't its own, {years} years later"
+                    );
+                }
+                // A twin moved by years repeats the same, with no dates in its rule that would need moving too; one in
+                // the same years differs only in its UNTIL.
+                let rule = |c: &Value| -> Vec<String> {
+                    c["recurrence"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|line| {
+                            let line = line.as_str().unwrap();
+                            assert!(
+                                *years == 0 || (line.starts_with("RRULE:") && !line.contains("UNTIL=")),
+                                "{name}: its rule has dates a twin {years} years later would need moved"
+                            );
+                            line.split(';').filter(|part| !part.starts_with("UNTIL=")).collect::<Vec<_>>().join(";")
+                        })
+                        .collect()
+                };
                 assert_eq!(
-                    want,
-                    recorded(twin),
-                    "{name}: the decided output isn't C#'s for its twin"
+                    (&case["time_zone"], rule(case)),
+                    (&twin["time_zone"], rule(twin)),
+                    "{name}: its twin repeats differently"
+                );
+                let moved_back = recorded(twin).map(|(count, list)| {
+                    let back = |t: &String| earlier(t, *years);
+                    (
+                        count,
+                        list.iter().map(|(s, e)| (back(s), back(e))).collect(),
+                    )
+                });
+                assert_eq!(
+                    want, moved_back,
+                    "{name}: the decided output isn't C#'s for its twin, moved back"
                 );
             }
         }

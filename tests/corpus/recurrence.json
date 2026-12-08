@@ -1908,6 +1908,40 @@
       "error": "ArgumentOutOfRangeException"
     },
     {
+      "name": "range: a series that starts before the year 1 on its own clock, its look back there before the year 1",
+      "start": "0001-01-01T04:30:00Z",
+      "end": "0001-01-01T06:30:00Z",
+      "time_zone": "Etc/GMT+5",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+      ],
+      "from": "0001-01-01T08:30:00Z",
+      "to": "0001-03-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-31T00:00:00-05:00 [Etc/GMT+5]",
+          "end": "0001-01-31T01:30:00-05:00 [Etc/GMT+5]"
+        }
+      ]
+    },
+    {
+      "name": "range: a series that starts before the year 1 on its own clock, 400 years later",
+      "start": "0401-01-01T04:30:00Z",
+      "end": "0401-01-01T06:30:00Z",
+      "time_zone": "Etc/GMT+5",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+      ],
+      "from": "0401-01-01T08:30:00Z",
+      "to": "0401-03-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0401-01-31T23:30:00-05:00 [Etc/GMT+5]",
+          "end": "0401-02-01T01:30:00-05:00 [Etc/GMT+5]"
+        }
+      ]
+    },
+    {
       "name": "range: a zero-length event searched from the year 1",
       "start": "0001-01-01T10:00:00Z",
       "end": "0001-01-01T10:00:00Z",
