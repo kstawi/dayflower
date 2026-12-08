@@ -211,7 +211,8 @@ Bugs and improvements found during the port, fixed after parity.
 - **C# bugs at the ends of .NET's dates, not copied (found in step 2, 2026-12-07 and 08).** In the year 9999,
   Ical.Net loses occurrences depending on where a search starts, and a series whose UNTIL is dated 31 December 9999,
   in any zone, shows nothing at all, even in 2026; at the year 1, an all-day event on 1 January or a clock just behind
-  UTC makes search and the resolver throw. The Rust port returns results there (section 8).
+  UTC makes search and the resolver throw, and a series that starts before the year 1 on its own clock is clamped to
+  .NET's first moment, which shortens it. The Rust port returns real results there (section 8).
 - **C# bugs in meeting links, kept for parity except the crash (found in step 2, 2026-12-07).** A conference
   solution named like "Acme Meeting" counts as Google Meet, and opening it for an account adds Google's `authuser` to
   a non-Google address; a Meet link with a password and no user name can't be opened for an account (`UriBuilder`

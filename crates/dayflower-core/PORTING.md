@@ -4,9 +4,9 @@ Step 2 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md). This file is the ledger 
 which C# items and tests have a Rust counterpart, which golden files check them, and every difference that was decided
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
-Status: the model, repeating events, calendar periods and headings, the display maths, meeting links, editing and
-reminders are ported. Search is being ported; the sync engine, with the provider, storage and security interfaces,
-comes last, after its golden files.
+Status: the model, repeating events, calendar periods and headings, the display maths, meeting links, editing,
+reminders and search are ported. The sync engine, with the provider, storage and security interfaces, comes last,
+after its golden files.
 
 ## Items
 
@@ -42,7 +42,10 @@ comes last, after its golden files.
 | .NET's `Uri` for http and https, `UriBuilder`, `Uri.EscapeDataString`/`UnescapeDataString`, as the detector uses them | `meetings::WebUri` (`src/meetings/uri.rs`), with .NET's letter and normaliser data in `src/meetings/unicode.rs` | IPv4 first (when the host starts with a digit), then DNS and UNC names as `DomainNameHelper` and `UncNameHelper` check them; "localhost" and "loopback" become "localhost"; .NET's IPv6 validator and parser ported as they are; escaping in .NET's two passes on UTF-16 units; the fragment trimmed in IRI mode; NFC as .NET's older normaliser does it; the builder always writes the port. |
 | `Reminders/ReminderPlanner.Plan`, `Due`, `OccurrenceKey`, `PlannedReminder`, `ReminderKind` | `reminders::reminder_planner::{plan, due, occurrence_key, PlannedReminder, ReminderKind}` | `plan` takes the calendar defaults and the meeting check as closures, and returns `OutOfRange`, naming the occurrence, where a reminder's time, its event's end or its all-day start is past jiff's last moment (decided 2026-12-07); a reminder before the year 1 is planned as usual (decided 2026-12-08). Sorting is stable, as LINQ's `OrderBy`. |
 | `Reminders/InvitationWatch.Key`, `IsOpen`, `FindNew` | `reminders::invitation_watch::{key, is_open, find_new}` | `is_open` returns `OutOfRange` where a year after now is past 9999, on now's clock or in UTC, as C# throws; past jiff's last moment the year ahead ends there, so an invitation whose only occurrence ahead lies past it isn't open (decided 2026-12-08). `find_new` sorts an all-day invitation on 1 January of the year 1 as usual (decided 2026-12-08), and leaves `known` and `seeded_accounts` as they were when it fails. |
-| `Display/City`, `Cities.All` | `display::cities` | `Cities.Find` moves to the Search module (it uses Search's folding and the user's sort order). |
+| `Display/City`, `Cities.All` | `display::cities` | |
+| `Display/Cities.Find` | `display::cities::{find, DEFAULT_LIMIT, invariant_order}` | Uses Search's folding. Takes the order of names from the caller, where C# sorts with the user's culture (decided 2026-12-07); `invariant_order` is .NET's invariant order, the one the app starts with. Returns an error for a query holding U+FFFE, where C# throws. |
+| `Search/EventSearchIndex` | `search::EventSearchIndex::{new, len, is_empty, find}`, `DEFAULT_LIMIT`, `FindError` | `new` returns `InvalidUnicode` and `find` `FindError::InvalidUnicode` for text holding U+FFFE, which .NET's normaliser refuses. `find` returns `FindError::OutOfRange` where a look ahead or back (60 days, then 730) runs past 9999 on now's clock or in UTC, or before the year 1 in UTC, as C# throws; a clock behind UTC at the year 1 gives results (decided 2026-12-08), and a window ends at jiff's last moment (decided 2026-12-07 and 08). |
+| The folding and word splitting `EventSearchIndex` and `Cities.Find` share | `search::{fold, words}`, with .NET's table of marks in `src/search/unicode.rs` | NFD as .NET's normaliser does it, then .NET's nonspacing marks dropped and lower-cased invariantly; words split on .NET's white space. |
 
 ### Repeating events
 
@@ -79,7 +82,7 @@ reads the names from `date-names.json`, so the two always agree.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 119 | `tests/corpus_recurrence.rs` | 119 / 0 (11 decided, below) |
+| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 121, 2 of them twins | `tests/corpus_recurrence.rs` | 121 / 0 (12 decided, below) |
 | `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 12 | `tests/corpus_resolve.rs` | 12 / 0 |
 | `tests/corpus/casing.json` | `string.Equals(..., OrdinalIgnoreCase)` | 21 | `tests/corpus_casing.rs` | 21 / 0 |
 | `tests/corpus/casing-invariant.json` | `ToUpperInvariant`, `ToLowerInvariant` | 2,877 code points that change | `tests/corpus_casing_invariant.rs` | 1,112,064 code points / 0 |
@@ -94,7 +97,10 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/display-world-clock.json`, `display-clock-text.json` | `WorldClock.Read`, `FormatDifference`, `FormatDay` | 29, 48 | `tests/corpus_display_time.rs` | 29 / 0 (1 decided), 48 / 0 |
 | `tests/corpus/display-zone-sweep.json` | `WorldClock.Read` and the offset changes of every city zone, 2020 to 2030 | 2,682 readings, 88 zones | `tests/corpus_display_time.rs` | 2,682 / 0 (22 decided); changes: 3 zones decided |
 | `tests/corpus/display-cities.json` | `Cities.All` | 131 | `tests/corpus_display_time.rs` | 131 / 0 |
-| `tests/corpus/display-city-search.json` | `Cities.Find` | 37 | none yet: the Search module reads it | – |
+| `tests/corpus/display-city-search.json` | `Cities.Find` | 37 | `tests/corpus_search.rs` | 37 / 0 |
+| `tests/corpus/search-cities.json` | `Cities.Find`, and the order of every city in 8 cultures | 108 (100 searches) | `tests/corpus_search.rs` | 100 / 0; in the invariant order 131 / 0 |
+| `tests/corpus/search-text.json` | .NET's folding and word splitting, as `EventSearchIndex` uses them | 48 | `tests/corpus_search.rs`, and a unit test in `src/search/unicode.rs` | 48 / 0; every code point folded 1,112,064 / 0; marks and white space 1,112,063 / 0 |
+| `tests/corpus/search-find.json` | `EventSearchIndex.Find` | 130, 20 of them twins | `tests/corpus_search.rs` | 130 / 0 (21 decided) |
 | `tests/corpus/editing-parse.json` | `RecurrenceRule.Parse`, with `ToRRule` | 111 | `tests/corpus_editing.rs` | 111 / 0 (1 decided) |
 | `tests/corpus/editing-build.json` | `RecurrenceRule.ToRRule`, with `Parse` | 49 | `tests/corpus_editing.rs` | 49 / 0 (5 decided) |
 | `tests/corpus/editing-describe.json`, with the names in `date-names.json` | `RecurrenceRule.Describe` | 209 | `tests/corpus_editing.rs` | 209 / 0 |
@@ -117,7 +123,7 @@ only in the zones each test names as known to be behind in Windows' data.
 ## C# tests
 
 167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count, where each row of a `[Theory]` counts as one.
-Ported so far: 152, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
+Ported so far: 159, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
 table.
 
 | C# (`tests/Dayflower.Core.Tests`) | Rust (`crates/dayflower-core/tests`) |
@@ -132,7 +138,8 @@ table.
 | `MeetingLinkDetectorTests`: all 36 cases (14 `[Fact]`s and three `[Theory]`s of 2, 10 and 10 rows) | `meeting_link_detector.rs` (17 tests). `Meet_opens_as_the_given_account` expects `https://meet.google.com:443/abc-defg-hij?hs=122&authuser=kacper%40example.com`: the C# test compares `Uri.ToString()`, which drops the port, but the app opens `OriginalString`, which `UriBuilder` writes with it. The other `ToString()` asserts compare `as_str()`, which reads the same for those addresses. |
 | `ReminderPlannerTests`: all 12 | `reminder_planner.rs` |
 | `InvitationWatchTests` (in `SearchAndClockTests.cs`): all 7 | `invitation_watch.rs` |
-| `WorldClockTests` (in `SearchAndClockTests.cs`): 4 of 5; `Every_city_has_a_time_zone_windows_knows` becomes `every_citys_time_zone_is_known_to_jiff` | `display_world_clock.rs`. `Cities_are_found_by_the_start_of_their_name_or_country` moves to the Search module. |
+| `WorldClockTests` (in `SearchAndClockTests.cs`): 4 of 5; `Every_city_has_a_time_zone_windows_knows` becomes `every_citys_time_zone_is_known_to_jiff` | `display_world_clock.rs`. `Cities_are_found_by_the_start_of_their_name_or_country` is in `search_cities.rs`. |
+| `EventSearchTests` (in `SearchAndClockTests.cs`): all 6 | `search_event_search_index.rs` |
 
 Rust only:
 - `time_range_edges.rs` (3 tests): the ends of jiff's range, and fractions of a second in repeating events, which the
@@ -146,8 +153,9 @@ Rust only:
 - `reminder_planner.rs`: `a_reminder_keeps_the_offset_of_a_start_given_in_a_time_zone` and
   `an_out_of_range_reminder_names_its_occurrence`; `invitation_watch.rs`: `now_in_a_time_zone_counts_a_year_in_its_offset`
   and `an_out_of_range_check_names_the_invitation`;
-- `corpus_reminders.rs`: `guards_read_times_in_every_form` and `twins_move_dates_as_jiff_writes_them`, for the
-  golden test's own checks.
+- `corpus_reminders.rs`: `guards_read_times_in_every_form` and `twins_move_dates_as_jiff_writes_them`, and
+  `corpus_search.rs`: `the_cause_checks_read_every_time`, for the golden tests' own checks;
+- `search::unicode::tests::the_mark_table_is_what_the_golden_file_records`, a unit test in `src/search/unicode.rs`.
 
 ## Decided differences
 
@@ -176,6 +184,18 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
   all-day reminders on 2 November 2026.
 - 2026-12-08: a series whose UNTIL is dated 31 December 9999, in any zone, shows as usual (C# shows nothing). Three
   cases in `tests/corpus_recurrence.rs`, each twinned with the same series ending on 30 December.
+- 2026-12-08: a series that starts before the year 1 on its own clock gets its real occurrences (C# clamps its start to
+  .NET's first moment). One case in `tests/corpus_recurrence.rs`, twinned with the same series 400 years later.
+- Search (`tests/corpus_search.rs`), each but the zone-data case checked against a twin and, beside it, the edge that
+  gave C#'s answer (a twin moved by years removes every edge at once, those Rust keeps included):
+  - 2026-12-07: zone data, a weekly series in Vancouver against an event in Warsaw. One case.
+  - 2026-12-07 and 08: past jiff's end, the error, or the last past occurrence where the look ahead ends at jiff's last
+    moment. Five cases, each twinned with the series ending just before its occurrence past jiff.
+  - 2026-12-08: occurrences Ical.Net loses in 9999, of any rule. Eight cases, twinned 400 years earlier; C#'s 60 days
+    ahead must stay within .NET's dates, and Rust's extra rows within the days C# could search.
+  - 2026-12-08: at the year 1, a clock behind UTC (four cases, twinned with now in UTC), an all-day event on 1 January
+    (two) and a series starting before the year 1 on its own clock (one), twinned 400 years later; a past occurrence
+    must come from a look back that stays from the year 1 in UTC.
 - Reminders, at the ends of the dates (`tests/corpus_reminders.rs`):
   - 2026-12-07: a plan with a reminder time, an end or an all-day start past jiff's last moment fails, naming the
     occurrence. Five cases.
@@ -221,6 +241,8 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
   (the expander reads it as wall-clock time); a split after a COUNT series has ended, or COUNT=0, gives COUNT=1; a
   skipped time moves on by one hour (also across Lord Howe's half hour), a repeated one is its later pass; whether
   "until" shows the year is judged on Gregorian years.
+- Search: a query or event text holding U+FFFE fails, as .NET's normaliser throws. A look back that runs before the
+  year 1 in UTC itself fails, as in C# (three golden cases).
 - Reminders: after `find_new`, the seeded accounts are the accounts synced, replacing the old ones (C#'s comment says
   they are added; its code replaces them). An all-day event using its calendar's defaults gets no reminders, as Google
   doesn't share its all-day defaults.
@@ -234,6 +256,11 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
 - Known limit of the golden tests: a zone-data decision is checked only by jiff giving some recorded instant another
   offset than C# used, not by the rest of the output being right (reminders, editing, display, search). A twin can't
   stand in for it.
+- Known limit of the search golden test: a case mixing an event the year-1 rulings cover (an all-day event on 1 January
+  of the year 1, or a series starting before the year 1 on its own clock) with a series whose look back runs before
+  the year 1 in UTC gets the real result for the first and C#'s skip, showing a changed occurrence, for the second.
+  C# throws there and no twin shows that mix, so such cases aren't recorded. Fuzzing found about 40 in 8,000; without
+  the covered event, C# and Rust agree on each.
 - Shortcut: a rule repeating hourly or more often with a BY part and an INTERVAL above 1 steps a clock interval after a
   clock change, not a real one (plan, section 7).
 - Shortcut: EXRULE starts are kept up to the end of the range with no cap, so a SECONDLY EXRULE over a long range is
@@ -257,7 +284,7 @@ Run on 2026-12-08, Windows x64:
 
 - The Windows job's commands from `.github/workflows/rust.yml`: `cargo fmt --all --check`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In
-  `dayflower-core`, 158 tests pass, the ported C# tests, the golden-file tests and the Rust-only ones; the golden-file
+  `dayflower-core`, 174 tests pass, the ported C# tests, the golden-file tests and the Rust-only ones; the golden-file
   tests report the counts in the table above.
 - Each golden-file test was seen failing on deliberate breaks. Recurrence: nine, of `recurrence.rs` and of the
   hand-written `DECIDED` lists, each caught by the cases it should be. Resolve: without the final sort, 4 of 11
@@ -268,6 +295,12 @@ Run on 2026-12-08, Windows x64:
   caught. Casing: 177 code points differed before .NET's exceptions were added. HTML decoding: six breaks, among them
   an extra entity name. Display: 33 breaks across its modules, and dropping any part of the merge key without a UID.
   Recurrence's whole-second and range rules: the golden cases differed before each change.
+- Search passed four reviews (the owner approved the fourth), which fuzzed it against the real C# code (folding over
+  800,000 texts, city search over 100,000 queries, searches over about 140,000 cases at normal dates and at both ends)
+  and injected wrong decisions. The fourth review's attacks on the twin checks (two 9999-end mutants of the look
+  ahead, a year-1 decision through a kept look back) were rerun with its own tools after the cause checks were added
+  (2026-12-08), and each is refused with its reason; in its year-0 fuzz (8,000 cases), every difference left is a ruled
+  one or the mixed kind in Follow-ups.
 - Reminders passed four reviews (the owner approved the fourth), which fuzzed plans, due checks and invitation checks
   against the real C# code (about 22,000 of each) and injected wrong decisions; each wrong decision is refused by its
   twin, except the zone-data kind (Follow-ups). Re-recording all golden files changes none.
