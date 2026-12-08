@@ -11,8 +11,10 @@
 //! on only in the zones where Windows' data is known to be behind. The Rust app's dates end where jiff's do, late on
 //! 30 December 9999 (decided the same day): a time C# gives past that is an error in Rust. At the year 1, where C#
 //! throws only because a time falls before .NET's first moment, Rust gives its normal results, and in the year 9999 it
-//! finds occurrences Ical.Net loses (both decided on 2026-12-08). Each decided case names its reason, and a guard per
-//! reason proves the case is what the reason says.
+//! finds occurrences Ical.Net loses (both decided on 2026-12-08). Each decided case names its reason, which a check
+//! confirms applies; where the decided output can be, it is checked whole against C#'s output for a twin recorded from
+//! C#, the same case moved by whole 400-year cycles or kept from its point past jiff, with only differences a ruling
+//! names (`TWINS`, `TWIN_DIFFERENCES`).
 
 mod common;
 
@@ -476,18 +478,76 @@ fn shift_years(value: &Value, years: i32) -> Value {
     }
 }
 
-/// Checks a decided output against C#'s for its twin, mapped back, or says why not.
+/// What a case is given: everything but its name and what C# made of it.
+fn inputs(case: &Value) -> Value {
+    if case["ahead"].is_array() {
+        let steps: Vec<Value> = list(&case["steps"])
+            .iter()
+            .map(|s| json!({"events": s["events"], "synced": s["synced"]}))
+            .collect();
+        json!({"now": case["now"], "events": case["events"], "known": case["known"], "seeded": case["seeded"], "steps": steps})
+    } else {
+        let mut given = json!({});
+        for field in [
+            "zone",
+            "culture",
+            "starting_now",
+            "meetings",
+            "defaults",
+            "account_order",
+            "events",
+            "occurrences",
+        ] {
+            given[field] = case[field].clone();
+        }
+        given
+    }
+}
+
+/// Checks a decided output against C#'s for its twin, mapped back, or says why not. The twin must be the case itself,
+/// its inputs moved by the twin's years; a twin in the same years differs only by an UNTIL a second before the start
+/// of each changed invitation's occurrence ahead, so C# itself has nothing ahead.
 fn check_twin(
     twin: &Twin,
     case: &Value,
     cases: &[Value],
     csharp: &impl Fn(&Value) -> Value,
+    want: &Value,
     decided: &Value,
 ) -> Result<(), String> {
     let recorded = cases
         .iter()
         .find(|c| c["name"] == twin.twin)
         .ok_or_else(|| format!("its twin {:?} isn't recorded", twin.twin))?;
+    let mut expected_inputs = inputs(case);
+    if twin.years == 0 {
+        for i in changed_events(want, decided) {
+            let ahead = case["ahead"][i]
+                .as_str()
+                .ok_or("a changed invitation has nothing ahead")?;
+            let start = civil_times(ahead.split(' ').next().unwrap()).1;
+            let until = start
+                .checked_sub(SignedDuration::from_secs(1))
+                .unwrap()
+                .strftime("%Y%m%dT%H%M%SZ")
+                .to_string();
+            for line in expected_inputs["events"][i]["recurrence"]
+                .as_array_mut()
+                .unwrap()
+                .iter_mut()
+                .filter(|l| l.as_str().is_some_and(|l| l.starts_with("RRULE")))
+            {
+                *line = json!(format!("{};UNTIL={until}", line.as_str().unwrap()));
+            }
+        }
+    }
+    let twin_inputs = shift_years(&inputs(recorded), -twin.years);
+    if twin_inputs != expected_inputs {
+        return Err(format!(
+            "its twin isn't the case {} years away\n  twin, moved back: {twin_inputs}\n  case:             {expected_inputs}",
+            twin.years
+        ));
+    }
     // The same zones with the same offsets, at the times each case placed in them.
     let offsets = |c: &Value| -> Vec<(String, String)> {
         list(&c["offsets"])
@@ -689,7 +749,9 @@ fn compare(
             };
             match TWINS.iter().find(|t| t.case == name) {
                 Some(twin) => {
-                    if let Err(why_not) = check_twin(twin, case, &cases, &csharp, &rust_decided) {
+                    if let Err(why_not) =
+                        check_twin(twin, case, &cases, &csharp, &want, &rust_decided)
+                    {
                         panic!("{name}: decided as {:?}, but {why_not}", decision.why);
                     }
                 }
@@ -995,7 +1057,7 @@ fn due_json(call: &Value, plan: &[PlannedReminder]) -> Value {
 fn every_plan_matches_csharp() {
     compare(
         "reminders-plan",
-        81,
+        87,
         DECIDED_PLAN,
         DECIDED_PLAN_COUNT,
         csharp_plan,
@@ -1019,7 +1081,7 @@ fn every_due_matches_csharp() {
 fn every_invitation_check_matches_csharp() {
     compare(
         "reminders-invitations",
-        50,
+        54,
         DECIDED_INVITATIONS,
         DECIDED_INVITATIONS_COUNT,
         |case| {
