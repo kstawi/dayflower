@@ -27,7 +27,7 @@ struct Decided {
     case: &'static str,
     /// How many occurrences C# gave when it was decided; if that changes, the decision needs a fresh look.
     csharp_count: usize,
-    /// The zone every time in the case is labelled with.
+    /// The zone every time in the case is labelled with; empty for an all-day case.
     zone: &'static str,
     /// What Rust gives instead, written out by hand.
     rust: &'static [(&'static str, &'static str)],
@@ -141,6 +141,60 @@ const DECIDED: &[Decided] = &[
             ("2026-11-03T09:00:00-07:00", "2026-11-03T09:30:00-07:00"),
         ],
     },
+    // 2026-12-08: C# shows nothing for a series whose UNTIL is dated 31 December 9999; Rust shows it as it shows the
+    // same series ending on 30 December (checked against that case in `TWINS`).
+    Decided {
+        case: "until: the last second of 9999 in UTC",
+        csharp_count: 0,
+        zone: "Europe/Warsaw",
+        rust: &[
+            ("2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00"),
+            ("2026-11-09T15:00:00+01:00", "2026-11-09T16:00:00+01:00"),
+            ("2026-11-16T15:00:00+01:00", "2026-11-16T16:00:00+01:00"),
+            ("2026-11-23T15:00:00+01:00", "2026-11-23T16:00:00+01:00"),
+            ("2026-11-30T15:00:00+01:00", "2026-11-30T16:00:00+01:00"),
+        ],
+    },
+    Decided {
+        case: "until: the last second of 9999 as local time",
+        csharp_count: 0,
+        zone: "Europe/Warsaw",
+        rust: &[
+            ("2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00"),
+            ("2026-11-09T15:00:00+01:00", "2026-11-09T16:00:00+01:00"),
+            ("2026-11-16T15:00:00+01:00", "2026-11-16T16:00:00+01:00"),
+            ("2026-11-23T15:00:00+01:00", "2026-11-23T16:00:00+01:00"),
+            ("2026-11-30T15:00:00+01:00", "2026-11-30T16:00:00+01:00"),
+        ],
+    },
+    Decided {
+        case: "until: the last day of 9999 on an all-day series",
+        csharp_count: 0,
+        zone: "",
+        rust: &[
+            ("2026-11-03", "2026-11-04"),
+            ("2026-11-10", "2026-11-11"),
+            ("2026-11-17", "2026-11-18"),
+            ("2026-11-24", "2026-11-25"),
+            ("2026-12-01", "2026-12-02"),
+        ],
+    },
+];
+
+/// Decided cases whose Rust output must equal C#'s for another recorded case: (decided, twin).
+const TWINS: &[(&str, &str)] = &[
+    (
+        "until: the last second of 9999 in UTC",
+        "until: the last second of 30 December 9999 in UTC, past jiff's last moment",
+    ),
+    (
+        "until: the last second of 9999 as local time",
+        "until: local time late on 30 December 9999, past jiff's last moment",
+    ),
+    (
+        "until: the last day of 9999 on an all-day series",
+        "until: 30 December 9999 on an all-day series",
+    ),
 ];
 
 /// What a case expanded to: its occurrences as `EventTime`'s text, or `None` for a rule that can't be read. Long
@@ -235,7 +289,10 @@ fn every_recorded_case_expands_as_in_csharp() {
                 csharp.0, decided.csharp_count,
                 "{name}: the C# output changed, so the decision needs a fresh look"
             );
-            let label = |t: &str| format!("{t} [{}]", decided.zone);
+            let label = |t: &str| match decided.zone {
+                "" => t.to_owned(),
+                zone => format!("{t} [{zone}]"),
+            };
             want = shorten(
                 decided
                     .rust
@@ -248,6 +305,17 @@ fn every_recorded_case_expands_as_in_csharp() {
                 &recorded(case),
                 "{name}: Rust is decided to differ from C# here, but the two lists are the same"
             );
+            if let Some((_, twin)) = TWINS.iter().find(|(case, _)| *case == name) {
+                let twin = cases
+                    .iter()
+                    .find(|c| c["name"] == *twin)
+                    .unwrap_or_else(|| panic!("{name}: its twin {twin:?} is recorded"));
+                assert_eq!(
+                    want,
+                    recorded(twin),
+                    "{name}: the decided output isn't C#'s for its twin"
+                );
+            }
         }
         let got = rust(case);
         if got != want {

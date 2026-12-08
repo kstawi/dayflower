@@ -209,8 +209,9 @@ Bugs and improvements found during the port, fixed after parity.
   rule (`EventEditor.cs:1421`); a zoneless UNTIL is read as UTC where the expander reads wall-clock time; a split after
   a COUNT series ends, or COUNT=0, gives COUNT=1. Several change what the shipped app writes to Google.
 - **C# bugs at the ends of .NET's dates, not copied (found in step 2, 2026-12-07 and 08).** In the year 9999,
-  Ical.Net loses yearly occurrences depending on where a search starts; at the year 1, an all-day event on 1 January
-  or a clock just behind UTC makes search and the resolver throw. The Rust port returns results there (section 8).
+  Ical.Net loses occurrences depending on where a search starts, and a series whose UNTIL is dated 31 December 9999,
+  in any zone, shows nothing at all, even in 2026; at the year 1, an all-day event on 1 January or a clock just behind
+  UTC makes search and the resolver throw. The Rust port returns results there (section 8).
 - **C# bugs in meeting links, kept for parity except the crash (found in step 2, 2026-12-07).** A conference
   solution named like "Acme Meeting" counts as Google Meet, and opening it for an account adds Google's `authuser` to
   a non-Google address; a Meet link with a password and no user name can't be opened for an account (`UriBuilder`
@@ -302,3 +303,18 @@ Dated changes to this contract and why.
 - 2026-12-08, decided by the project owner: the year-9999 rule above covers occurrences of any repeat rule that
   Ical.Net loses there, not only yearly ones (it also loses weekly all-day occurrences in late December 9999). Each
   such case is written out as decided.
+- 2026-12-08, decided by the project owner: the year-1 rule above also covers search results C# gets wrong without
+  throwing, because a time it reads internally falls before .NET's first moment: it leaves out a repeating event whose
+  look back runs before the year 1, and gives a series that starts before the year 1 on its own clock a zero-length
+  occurrence at the wrong time. The Rust port gives the real results. Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: when search looks ahead and its window ends at jiff's last moment, the Rust
+  port shows what it finds before that, as for any window; a series whose next occurrence lies past jiff's last moment
+  then shows its last past occurrence, where C# shows the next one (an error would also hit searches where C# shows
+  the past occurrence too, since the Rust port can't tell an occurrence past its end exists).
+- 2026-12-08, decided by the project owner: a repeating event whose UNTIL is dated 31 December 9999, in any zone, timed
+  or all-day, shows as usual, as it would with an UNTIL on 30 December; C# shows nothing for the whole series. An UNTIL
+  past jiff's last moment ends nothing the Rust port can hold. The cases are written out as decided in
+  `crates/dayflower-core/tests/corpus_recurrence.rs`, each checked against C#'s output for the same series ending on
+  30 December.
+- 2026-12-08, decided by the project owner: invitations follow the look-ahead rule above. The year ahead ends at jiff's
+  last moment, and an invitation whose only occurrence ahead lies past it isn't open, where C# announces it.
