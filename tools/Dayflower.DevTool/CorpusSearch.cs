@@ -92,11 +92,17 @@ internal static partial class Corpus
         var beforeLow = new List<string>();
         var afterHigh = new List<string>();
         var splits = new List<int>();
+        var marks = new List<int>();
         for (int codePoint = 0; codePoint <= 0x10FFFF; codePoint++)
         {
             if (codePoint is >= 0xD800 and <= 0xDFFF)
             {
                 continue;
+            }
+
+            if (codePoint <= 0xFFFF && CharUnicodeInfo.GetUnicodeCategory((char)codePoint) == UnicodeCategory.NonSpacingMark)
+            {
+                marks.Add(codePoint);
             }
 
             string c = char.ConvertFromUtf32(codePoint);
@@ -133,6 +139,8 @@ internal static partial class Corpus
         cases.Add(new SearchTextCase("sweep: each code point followed by U+1D167, where Fold moves them", Rows: beforeLow));
         cases.Add(new SearchTextCase("sweep: U+1D185 followed by each code point, where Fold moves them", Rows: afterHigh));
         cases.Add(new SearchTextCase("sweep: the code points Words splits at", CodePoints: Runs(splits)));
+        // What Fold drops after FormD; FormD decomposes some of these first, so the sweeps alone don't show them all.
+        cases.Add(new SearchTextCase("dotnet: non-spacing marks below U+FFFF", CodePoints: Runs(marks)));
 
         // Scripts and letters, folded as a query or an event's text would be.
         Add("empty", "");
@@ -410,7 +418,7 @@ internal static partial class Corpus
             Utc("weekly", "9999-10-04T10:00:00+00:00", "9999-10-04T11:00:00+00:00", "RRULE:FREQ=WEEKLY"));
         AddAt("range: a weekly series, 60 days ahead ends between jiff's end and .NET's", "9999-11-01T12:00:00+00:00", "review",
             Utc("weekly", "9999-10-04T10:00:00+00:00", "9999-10-04T11:00:00+00:00", "RRULE:FREQ=WEEKLY"));
-        AddAt("range: a yearly series whose next occurrence is past jiff's end", "9999-11-01T12:00:00+00:00", "review",
+        AddAt("range: a yearly series on 31 December 9999, which Ical.Net loses, so 730 days ahead runs past 9999", "9999-11-01T12:00:00+00:00", "review",
             Utc("yearly", "9990-12-31T10:00:00+00:00", "9990-12-31T11:00:00+00:00", "RRULE:FREQ=YEARLY"));
         AddAt("range: a yearly series needs 730 days ahead in 9999", "9999-06-01T00:00:00+00:00", "review",
             Utc("yearly", "9990-01-10T10:00:00+00:00", "9990-01-10T11:00:00+00:00", "RRULE:FREQ=YEARLY"));
@@ -424,6 +432,32 @@ internal static partial class Corpus
             Utc("weekly", "0001-01-01T10:00:00+00:00", "0001-01-01T11:00:00+00:00", "RRULE:FREQ=WEEKLY"));
         AddAt("range: an event in the year 1", "0001-01-02T00:00:00+00:00", "review",
             Utc("first", "0001-01-01T10:00:00+00:00", "0001-01-01T11:00:00+00:00"));
+
+        // An occurrence past jiff's last moment, which C# finds and Rust can't hold.
+        AddAt("range: every 60 days, the next occurrence on 31 December 9999", "9999-11-01T12:00:00+00:00", "review",
+            Utc("d60", "9999-11-01T00:00:00+00:00", "9999-11-01T01:00:00+00:00", "RRULE:FREQ=DAILY;INTERVAL=60"));
+        AddAt("range: monthly on the 31st, the next occurrence on 31 December 9999", "9999-11-01T12:00:00+00:00", "review",
+            Utc("m31", "9999-10-31T10:00:00+00:00", "9999-10-31T11:00:00+00:00", "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"));
+
+        // Ical.Net loses a yearly occurrence in 9999 within 60 days, so C# looks 730 days ahead and throws.
+        AddAt("range: a yearly series in 9999, which Ical.Net loses", "9999-05-16T19:00:00+00:00", "review",
+            Utc("yearly", "9998-06-29T15:00:00+00:00", "9998-06-29T15:30:00+00:00", "RRULE:FREQ=YEARLY"));
+
+        // C#'s resolver works on now's clock at -05:00, which runs before the year 1 when it looks back, so it skips the
+        // series looking ahead (the same moment in UTC finds 27 December of the year 2), and looking 60 days back throws.
+        AddAt("range: now on New Year's Day of the year 1 at -05:00, a series that starts in the year 2", "0001-01-01T00:30:00-05:00", "review",
+            Utc("e40", "0002-12-27T23:30:00+00:00", "0002-12-28T00:30:00+00:00", "RRULE:FREQ=DAILY;INTERVAL=40"));
+
+        // An all-day event on .NET's first day starts 14 hours before it, so C# throws when sorting reaches it.
+        SearchEvent[] firstDay =
+        [
+            new SearchEvent("year1", "0001-01-01", "0001-01-02", "Review", null),
+            Named("soon", "Review", "2026-11-09T10:00:00+01:00", "2026-11-09T11:00:00+01:00"),
+        ];
+        Add("range: an all-day event on 1 January of the year 1", "review", firstDay);
+        AddLimited("range: an all-day event on 1 January of the year 1, limit 2", "review", 2, firstDay);
+        AddLimited("range: an all-day event on 1 January of the year 1, limit 1", "review", 1, firstDay);
+        AddLimited("range: an all-day event on 1 January of the year 1, limit 0", "review", 0, firstDay);
 
         // DateTimeOffset checks the time on now's own clock as well as in UTC, so an offset reaches the ends sooner.
         AddAt("range: now 5 hours ahead of UTC, 60 days ahead runs past 9999 on its clock", "9999-11-02T01:00:00+05:00", "review",

@@ -3432,7 +3432,7 @@
       ]
     },
     {
-      "name": "range: a yearly series whose next occurrence is past jiff's end",
+      "name": "range: a yearly series on 31 December 9999, which Ical.Net loses, so 730 days ahead runs past 9999",
       "now": "9999-11-01T12:00:00+00:00",
       "query": "review",
       "events": [
@@ -3559,6 +3559,175 @@
       "results": [
         "google:1/primary/first | 0001-01-01T10:00:00+00:00 | 0001-01-01T11:00:00+00:00 | -"
       ]
+    },
+    {
+      "name": "range: every 60 days, the next occurrence on 31 December 9999",
+      "now": "9999-11-01T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "d60",
+          "start": "9999-11-01T00:00:00+00:00",
+          "end": "9999-11-01T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=60"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/d60 | 9999-12-31T00:00:00+00:00 | 9999-12-31T01:00:00+00:00 | 9999-12-31T00:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: monthly on the 31st, the next occurrence on 31 December 9999",
+      "now": "9999-11-01T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "m31",
+          "start": "9999-10-31T10:00:00+00:00",
+          "end": "9999-10-31T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/m31 | 9999-12-31T10:00:00+00:00 | 9999-12-31T11:00:00+00:00 | 9999-12-31T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: a yearly series in 9999, which Ical.Net loses",
+      "now": "9999-05-16T19:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "yearly",
+          "start": "9998-06-29T15:00:00+00:00",
+          "end": "9998-06-29T15:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: now on New Year's Day of the year 1 at -05:00, a series that starts in the year 2",
+      "now": "0001-01-01T00:30:00-05:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e40",
+          "start": "0002-12-27T23:30:00+00:00",
+          "end": "0002-12-28T00:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=40"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day event on 1 January of the year 1",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "year1",
+          "start": "0001-01-01",
+          "end": "0001-01-02",
+          "summary": "Review"
+        },
+        {
+          "id": "soon",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day event on 1 January of the year 1, limit 2",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "limit": 2,
+      "events": [
+        {
+          "id": "year1",
+          "start": "0001-01-01",
+          "end": "0001-01-02",
+          "summary": "Review"
+        },
+        {
+          "id": "soon",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day event on 1 January of the year 1, limit 1",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "limit": 1,
+      "events": [
+        {
+          "id": "year1",
+          "start": "0001-01-01",
+          "end": "0001-01-02",
+          "summary": "Review"
+        },
+        {
+          "id": "soon",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/soon | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -"
+      ]
+    },
+    {
+      "name": "range: an all-day event on 1 January of the year 1, limit 0",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "review",
+      "limit": 0,
+      "events": [
+        {
+          "id": "year1",
+          "start": "0001-01-01",
+          "end": "0001-01-02",
+          "summary": "Review"
+        },
+        {
+          "id": "soon",
+          "start": "2026-11-09T10:00:00+01:00",
+          "end": "2026-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "results": []
     },
     {
       "name": "range: now 5 hours ahead of UTC, 60 days ahead runs past 9999 on its clock",
