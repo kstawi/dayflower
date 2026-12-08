@@ -402,6 +402,24 @@ internal static partial class Corpus
             [ReminderPopups(ReminderMeeting("m", "9999-12-30T21:00:00Z", "9999-12-30T22:00:00Z", zone: null), "Popup 10")],
             startingNow: true, meetings: ["m"]);
 
+        // Twins of the cases decided as before the year 1: the same events 400 years (one Gregorian cycle, whole weeks)
+        // later, where C# doesn't throw, so the Rust test can check its decided output against C#'s mapped back. The
+        // reminder 2,147,483,647 minutes before a 2026 event still falls before the year 1 400 years later, so that
+        // twin is 2,400 years (six cycles) later. Fixed offsets only, so the offsets are the same in both years.
+        Add("twin: range: ten minutes before .NET's first moment, 400 years later",
+            [Early("0401-01-01T00:05:00Z", "0401-01-01T00:30:00Z", "Popup 10")]);
+        Add("twin: range: behind UTC, the clock goes before the year 1, 400 years later",
+            [Early("0401-01-01T00:05:00-05:00", "0401-01-01T00:30:00-05:00", "Popup 10")]);
+        Add("twin: range: ahead of UTC, the instant goes before the year 1, 400 years later",
+            [Early("0401-01-01T10:00:00+09:00", "0401-01-01T10:30:00+09:00", "Popup 61")]);
+        Add("twin: range: the first day ahead of UTC, a minute before, 400 years later",
+            [Day("0401-01-01", "0401-01-02", "Popup 1")], zone: "Etc/GMT-9");
+        Add("twin: range: the most minutes there are, 2,400 years later",
+            [ReminderPopups(ReminderMeeting("m", "4426-11-06T10:00:00+01:00", "4426-11-06T10:30:00+01:00"), "Popup 10", "Popup 2147483647")]);
+        Add("twin: range: one occurrence out of range fails the whole plan, 400 years later",
+            [ReminderPopups(ReminderMeeting("m", "2426-11-06T10:00:00+01:00", "2426-11-06T10:30:00+01:00"), "Popup 10"),
+             Early("0401-01-01T00:05:00Z", "0401-01-01T00:30:00Z", "Popup 10")]);
+
         // Due.
         var meeting = ReminderPopups(ReminderMeeting("m", "2026-11-06T10:00:00+01:00", "2026-11-06T10:30:00+01:00"), "Popup 10");
         Add("due: at the very time, and not once the event has ended", [meeting], startingNow: true, meetings: ["m"],
@@ -740,6 +758,21 @@ internal static partial class Corpus
             [], ["google:1", "google:3"], ([0], one), ([0, 1], one), ([0, 1], ["google:1", "google:3"]), ([0, 1, 2], ["google:1", "google:3"]));
         Add("state: the same invitation twice", noon, [Next("a"), Next("a")], [], one, ([0, 1], one));
         Add("state: nothing to look at", noon, [], ["google:1|me@example.com|a"], one, ([], []));
+
+        // Twins of the decided invitation cases, checked against C#'s output for them in the Rust test: the year-1 case
+        // 400 years later and the case C# loses in 9999 400 years earlier (one Gregorian cycle, whole weeks), and each
+        // series whose only occurrence ahead lies past jiff's last moment with an UNTIL a second before that occurrence.
+        Add("twin: announce: a whole day from the year 1 beside another, 400 years later", "2426-11-06T12:00:00+01:00",
+            [Invite("a", "2426-11-10T10:00:00+01:00", "2426-11-10T11:00:00+01:00"), Invite("ancient", "0401-01-01", "2427-01-01")],
+            [], one, ([0, 1], one));
+        Add("twin: year: a weekly whole day in late December 9999, which C# loses, 400 years earlier", "9598-12-29T00:00:00Z",
+            [Weekly("days", "9599-12-29", "9599-12-30")], [], one, ([0], one));
+        Add("twin: year: the only occurrence ahead is past jiff's last moment, ending a second before it", "9998-12-31T12:00:00Z",
+            [Weekly("yearly", "9998-12-30T23:00:00Z", "9998-12-30T23:30:00Z", "RRULE:FREQ=YEARLY;UNTIL=99991230T225959Z") with { Zone = "Etc/UTC" }],
+            [], one, ([0], one));
+        Add("twin: year: the only occurrence ahead ends past jiff's last moment, ending a second before it", "9998-12-31T12:00:00Z",
+            [Weekly("yearly", "9998-12-30T21:30:00Z", "9998-12-30T22:30:00Z", "RRULE:FREQ=YEARLY;UNTIL=99991230T212959Z") with { Zone = "Etc/UTC" }],
+            [], one, ([0], one));
         return cases;
     }
 }
