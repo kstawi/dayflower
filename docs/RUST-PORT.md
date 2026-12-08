@@ -295,3 +295,10 @@ Dated changes to this contract and why.
 - 2026-12-08, decided by the project owner: in the year 9999, Ical.Net loses yearly occurrences depending on where a
   search starts (a yearly event on 29 June 9999 isn't found from mid-May, but is from 1 January); the Rust port finds
   them. Each such case is written out as decided, and the C# behaviour is in section 7.
+- 2026-12-08, decided by the project owner: the year-1 rule above covers reminders too. Where C# throws because a
+  reminder would fire before .NET's first moment, or because sorting new invitations reads an all-day invitation on
+  1 January of the year 1 through `EventTime.EarliestUtc`, the Rust port gives the reminder or invitation as usual.
+  Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: the year-9999 rule above covers occurrences of any repeat rule that
+  Ical.Net loses there, not only yearly ones (it also loses weekly all-day occurrences in late December 9999). Each
+  such case is written out as decided.
