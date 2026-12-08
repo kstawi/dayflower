@@ -822,11 +822,13 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
                 Why::BeforeYear1 => before_year_1(case, &want, decision.rust),
                 Why::LostIn9999 => lost_in_9999(case, &want, decision.rust),
             };
-            assert!(
-                proven,
-                "{name}: decided as {:?}, but the case isn't that kind",
-                decision.why
-            );
+            if !proven {
+                differences.push(format!(
+                    "{name}: decided as {:?}, but the case isn't that kind",
+                    decision.why
+                ));
+                continue;
+            }
             want = decision.rust.to_owned();
             decided += 1;
         }
