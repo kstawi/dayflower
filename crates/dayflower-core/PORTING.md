@@ -13,12 +13,12 @@ security interfaces the engine uses. Their other parts come in steps 3 and 4 (be
 | C# (`src/Dayflower.Core`) | Rust (`crates/dayflower-core/src`) | Notes |
 |---|---|---|
 | `Model/EventTime` | `model::EventTime` | An enum: `Day(Date)` or `At { moment, zone }`. `DateTimeOffset` becomes a jiff `ZonedDateTime` in a fixed offset; like `DateTimeOffset`, two moments are equal when they are the same instant. `EarliestUtc` and `LatestUtc` stop at the ends of jiff's range instead of throwing. |
-| `Model/CalendarEvent` and its records and enums | `model::CalendarEvent` and the types beside it | `CalendarEvent::new` sets the C# defaults. `Updated` is a `Timestamp`. |
+| `Model/CalendarEvent` and its records and enums: `EventKey`, `EventStatus`, `EventKind`, `EventVisibility`, `Attendee`, `AttendeeResponse`, `EventPerson`, `Reminder`, `ReminderMethod`, `ReminderSettings`, `ConferenceInfo`, `ConferenceEntryPoint`, `AutoDeclineMode`, `WorkingLocationType`, `WorkspaceDetails` | `model::CalendarEvent` and the types of the same names beside it | `CalendarEvent::new` sets the C# defaults. `Updated` is a `Timestamp`. |
 | `Model/Accounts` | `model::AccountRecord`, `CalendarRecord`, `AccountState`, `CalendarAccess` | `CalendarAccess` is ordered, as the C# enum's values are. `LastSyncedUtc` is a `Timestamp`. |
 | `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` | `text::equals_ignoring_case` | The model uses it to compare an organiser's email with a calendar ID. |
 | `string.ToUpperInvariant`, `ToLowerInvariant` | `text::to_upper_invariant`, `to_lower_invariant` | Rust's simple case mappings, with .NET's exceptions: "ı" keeps its case, Greek letters with iota subscript take one capital, and 150 letters only newer Unicode gives a case are left alone (the Unicode data .NET had when recording). |
 | `WebUtility.HtmlDecode` (used by `Display/HtmlText` and meeting links) | `text::html_decode` | The 253 names .NET knows, copied from `html-decode.json` and checked against it by `text::tests::html_entities_are_the_names_dotnet_knows`; .NET's NUL and number-parsing quirks kept. |
-| `Recurrence/RecurrenceExpander.Expand` | `recurrence::expand` | Returns an error instead of throwing, also where the search range runs past .NET's dates. Works in whole seconds, as C# writes the series for Ical.Net. See "Repeating events" below. |
+| `Recurrence/RecurrenceExpander.Expand`, `SeriesOccurrence` | `recurrence::expand`, `SeriesOccurrence` | Returns an error instead of throwing, also where the search range runs past .NET's dates. Works in whole seconds, as C# writes the series for Ical.Net. See "Repeating events" below. |
 | `Recurrence/RecurrenceExpander.Overlaps` | `recurrence::overlaps` | |
 | `Recurrence/OccurrenceResolver.Resolve` and `EventOccurrence` | `recurrence::resolve` and `EventOccurrence` | `skipped` gets the `RecurrenceError`; occurrences borrow their event. |
 | `Calendar/CalendarViewKind` | `calendar::CalendarViewKind` | |
@@ -122,7 +122,7 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/reminders-plan.json` | `ReminderPlanner.Plan`, and `Due` on some of its plans | 87, 6 of them twins | `tests/corpus_reminders.rs` | 87 / 0 (12 decided) |
 | `tests/corpus/reminders-due.json` | `ReminderPlanner.Due` | 11 | `tests/corpus_reminders.rs` | 11 / 0 |
 | `tests/corpus/reminders-invitations.json` | `InvitationWatch.IsOpen` and `FindNew`, step by step | 54, 4 of them twins | `tests/corpus_reminders.rs` | 54 / 0 (4 decided) |
-| `tests/corpus/sync.json` | `SyncEngine` against scripted stand-ins: every call to the cache, the connections, the protector and the clock, with its answer, and each step's report or exception; the stand-in cache refuses calls once the sync is cancelled, as the real one does | 58 (81 steps) | `tests/corpus_sync.rs` | 58 / 0 (81 steps, every call compared) |
+| `tests/corpus/sync.json` | `SyncEngine` against scripted stand-ins: every call to the cache, the connections, the protector and the clock, with its answer, and each step's report or exception; the stand-in cache refuses calls once the sync is cancelled, as the real one does | 64 (89 steps) | `tests/corpus_sync.rs` | 64 / 0 (89 steps, every call compared) |
 | `tests/corpus/meetings-find.json` | `MeetingLinkDetector.Find` | 190 | `tests/corpus_meetings.rs` | 182 / 0 (8 decided) |
 | `tests/corpus/meetings-recognize.json` | `Recognize`, and `ForAccount` for 8 e-mails on 2 Meet links | 118 | `tests/corpus_meetings.rs` | 117 / 0 (1 decided) |
 | `tests/corpus/meetings-uri.json` | .NET's `Uri`, through `Find`'s conference data, each also under a solution name with "Meet" in it | 413 | `tests/corpus_meetings.rs` | 826 / 0 |
@@ -326,7 +326,8 @@ Run on 2026-12-08, Windows x64:
   two. Its review's fault sweep (524 cases, 1,620 steps: each kind of failure at each call of a two-account sync, with
   and without quitting, then a clean sync) was rerun on the final engine with 0 different; of the review's 24 broken
   engines, the committed tests catch 23, and the 24th (a rejected sign-in while quitting stopping before it is
-  marked) is equivalent to the engine now that nothing is saved after quitting.
+  marked) is equivalent to the engine now that nothing is saved after quitting. Each of the engine's eleven checks
+  for quitting before a cache call was removed on its own, and each removal fails a committed case.
 - Search passed four reviews (the owner approved the fourth), which fuzzed it against the real C# code (folding over
   800,000 texts, city search over 100,000 queries, and searches at normal dates and at both ends of the dates)
   and injected wrong decisions. The fourth review's attacks on the twin checks (two 9999-end mutants of the look

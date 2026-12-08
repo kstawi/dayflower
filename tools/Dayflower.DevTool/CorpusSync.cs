@@ -152,6 +152,22 @@ internal static partial class Corpus
             w => w.CancelAfter("connection.event_changes google:1 team token=-"), All());
         Add("cancel: a calendar list that arrives after quitting isn't saved",
             w => w.CancelAfter("connection.calendar_changes google:1 token=-"), All());
+        // Quitting just before each kind of cache call: the cache refuses it, and nothing after it runs.
+        Add("cancel: syncing again after quitting reads nothing", null,
+            All(w => w.CancelAfter("store.set_account_synced google:1 2026-11-06T12:00:00Z")), All());
+        Add("cancel: syncing one account after quitting reads nothing", null,
+            All(w => w.CancelAfter("store.set_account_synced google:1 2026-11-06T12:00:00Z")), One(SyncAccount));
+        Add("cancel: quitting as a missing sign-in is found doesn't mark the account", w =>
+        {
+            w.Store.Secrets.Remove(SyncAccount);
+            w.CancelAfter("store.account_secret google:1");
+        }, All());
+        Add("cancel: quitting after connecting reads no list token",
+            w => w.CancelAfter("provider.connect fake google:1 refresh-token"), All());
+        Add("cancel: quitting after the list is saved reads no calendars",
+            w => w.CancelAfter("store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1"), All());
+        Add("cancel: quitting after a calendar is saved reads no next token",
+            w => w.CancelAfter("store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1"), All());
         Add("cancel: a calendar failing while quitting stops before the sync time is saved",
             w => w.Fail("connection.event_changes google:1 team token=-", new InvalidOperationException("Not Found"), cancels: true),
             All());
