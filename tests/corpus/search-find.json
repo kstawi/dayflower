@@ -3884,7 +3884,7 @@
       "error": "find: ArgumentOutOfRangeException"
     },
     {
-      "name": "range: an all-day weekly series from 20 December 9999, which Ical.Net loses and Rust can't look for",
+      "name": "range: an all-day weekly series from 20 December 9999, which neither side can search",
       "now": "9999-10-31T12:00:00+00:00",
       "query": "review",
       "events": [
