@@ -28,7 +28,7 @@ use dayflower_core::search::{DEFAULT_LIMIT, EventSearchIndex, FindError, fold, w
 use jiff::civil::{Date, DateTime};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
-use serde_json::Value;
+use serde_json::{Value, json};
 
 /// A search case the project owner decided should differ from the C# output (docs/RUST-PORT.md, section 8).
 struct Decided {
@@ -755,13 +755,12 @@ fn lost_in_9999(case: &Value, csharp: &str, rust: &str) -> bool {
 }
 
 /// Whether C# gets the case wrong only because a time it reads falls before .NET's first moment, for an event the
-/// search reads:
-/// - an all-day event on 1 January of the year 1, read 14 hours before its day, and C# threw;
-/// - a series whose look back on now's clock runs before the year 1: its length before now, before 60 days back, or
-///   730 days back (where C# throws);
-/// - a series that starts before the year 1 on its own clock.
-///
-/// Unless C# threw where Rust doesn't, the rows that differ must all be the series' own.
+/// search reads (not cancelled, every query word in its title):
+/// - where C# throws and Rust doesn't: an all-day event on 1 January of the year 1, read 14 hours before its day; or a
+///   series whose look back on now's clock runs before the year 1 (its length before now or before 60 days back, or
+///   730 days back);
+/// - where C# gives other rows: a series whose length before now, on now's clock, or whose start on its own clock is
+///   before the year 1, and every row that differs is that series' own.
 fn before_year_1(case: &Value, csharp: &str, rust: &str) -> bool {
     let thrown = throws(csharp) && !throws(rust);
     let matched = matched_events(case);
@@ -778,9 +777,9 @@ fn before_year_1(case: &Value, csharp: &str, rust: &str) -> bool {
             .end
             .latest_utc()
             .duration_since(series.start.earliest_utc());
-        let looks_back_before = back_before_first(length)
-            || back_before_first(SIXTY_DAYS + length)
-            || back_before_first(SEVEN_HUNDRED_THIRTY_DAYS);
+        let ahead_before = back_before_first(length);
+        let behind_before =
+            back_before_first(SIXTY_DAYS + length) || back_before_first(SEVEN_HUNDRED_THIRTY_DAYS);
         let starts_before = series.start.moment().is_some_and(|start| {
             let zone = series
                 .start
@@ -789,11 +788,14 @@ fn before_year_1(case: &Value, csharp: &str, rust: &str) -> bool {
             zone.to_datetime(start.timestamp()) < DOTNET_FIRST
         });
         let own = group(case, series);
-        (looks_back_before || starts_before)
-            && (thrown
-                || differing
+        if thrown {
+            ahead_before || behind_before || starts_before
+        } else {
+            (ahead_before || starts_before)
+                && differing
                     .iter()
-                    .all(|row| own.iter().any(|key| key == row_event(row))))
+                    .all(|row| own.iter().any(|key| key == row_event(row)))
+        }
     })
 }
 
@@ -854,10 +856,7 @@ fn the_guards_read_zoned_and_all_day_times() {
     assert!(past_jiffs_end("9999-12-31T00:30:00+00:00"));
     assert!(!past_jiffs_end("9999-12-30"));
     assert!(!past_jiffs_end("9999-12-31T01:45:00+14:00"));
-    assert!(shows_past_jiffs_end(&format!(
-        "count 1
-{all_day}"
-    )));
+    assert!(shows_past_jiffs_end(&format!("count 1\n{all_day}")));
 
     // Within the 60 days ahead of 9999-10-31T17:15Z: zoned and all-day starts are read.
     let from: Timestamp = "9999-10-31T17:15:00Z".parse().unwrap();
@@ -871,6 +870,41 @@ fn the_guards_read_zoned_and_all_day_times() {
         from + SignedDuration::from_hours(30 * 24)
     ));
     assert!(!starts_within("9999-10-29", from, to));
+}
+
+/// `lost_in_9999` counts only occurrences of query-matching series with a repeat rule: a one-off event's row in 9999,
+/// or a series whose title doesn't match, isn't a lost occurrence.
+#[test]
+fn only_matching_series_count_as_lost_in_9999() {
+    let case = |summary: &str, recurrence: Value| {
+        json!({
+            "name": "test",
+            "now": "9999-10-31T17:15:00+00:00",
+            "query": "review",
+            "events": [{
+                "id": "e0",
+                "start": "9999-12-25T07:45:00+00:00",
+                "end": "9999-12-25T08:45:00+00:00",
+                "summary": summary,
+                "recurrence": recurrence,
+            }],
+        })
+    };
+    let csharp = "count 1\nfind: ArgumentOutOfRangeException";
+    let rust = "count 1\n\
+                google:1/primary/e0 | 9999-12-25T07:45:00+00:00 | 9999-12-25T08:45:00+00:00 | 9999-12-25T07:45:00+00:00";
+
+    assert!(lost_in_9999(
+        &case("Review", json!(["RRULE:FREQ=WEEKLY"])),
+        csharp,
+        rust
+    ));
+    assert!(!lost_in_9999(&case("Review", json!([])), csharp, rust));
+    assert!(!lost_in_9999(
+        &case("Planning", json!(["RRULE:FREQ=WEEKLY"])),
+        csharp,
+        rust
+    ));
 }
 
 // ---- Cities.Find ----------------------------------------------------------------------------------------------
