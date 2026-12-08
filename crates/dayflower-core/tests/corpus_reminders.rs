@@ -451,7 +451,7 @@ const TWIN_DIFFERENCES: &[TwinDifference] = &[
 ];
 
 /// Every date ("yyyy-MM-dd") in the strings of `value` moved by `years`, a year before 1 written as jiff writes it
-/// ("-2057", "0000").
+/// ("-2057", "-001", "0000"). Compact iCalendar dates ("99981215") aren't moved.
 fn shift_years(value: &Value, years: i32) -> Value {
     match value {
         Value::String(text) => {
@@ -459,7 +459,7 @@ fn shift_years(value: &Value, years: i32) -> Value {
             let shifted = date.replace_all(text, |c: &Captures<'_>| {
                 let year = c[1].parse::<i32>().unwrap() + years;
                 let year = if year < 0 {
-                    format!("-{:04}", -year)
+                    format!("-{:03}", -year)
                 } else {
                     format!("{year:04}")
                 };
@@ -519,6 +519,25 @@ fn check_twin(
         .iter()
         .find(|c| c["name"] == twin.twin)
         .ok_or_else(|| format!("its twin {:?} isn't recorded", twin.twin))?;
+    // `shift_years` moves only dashed dates, so a twin years away can't tie an UNTIL, EXDATE or RDATE to its case.
+    let compact_dates = |c: &Value| {
+        list(&c["events"]).iter().any(|e| {
+            e["recurrence"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .any(|line| {
+                    let line = line.as_str().unwrap();
+                    !line.starts_with("RRULE:") || line.contains("UNTIL=")
+                })
+        })
+    };
+    if twin.years != 0 && (compact_dates(case) || compact_dates(recorded)) {
+        return Err(
+            "its events have an UNTIL, EXDATE or RDATE, which a twin years away can't move"
+                .to_owned(),
+        );
+    }
     let mut expected_inputs = inputs(case);
     if twin.years == 0 {
         for i in changed_events(want, decided) {
@@ -1017,9 +1036,15 @@ fn rust_plan(case: &Value) -> Value {
                 .filter(|r| reminder_past_jiff(r))
                 .min_by_key(|r| r["occurrence"].as_u64().unwrap())
                 .map(|r| text(r, "occurrence_key"));
-            // Where C# planned nothing (it threw, say for a reminder before the year 1 in the same plan), there is no
-            // key to pin; the comparison then shows whether Rust should have failed.
-            if let Some(expected) = expected {
+            // Where C# threw (say for a reminder before the year 1 in the same plan), there is no key to pin; the
+            // comparison then shows whether Rust should have failed.
+            if case["reminders"].is_array() {
+                let expected = expected.unwrap_or_else(|| {
+                    panic!(
+                        "{}: Rust fails where C# planned no time past jiff's last moment",
+                        text(case, "name")
+                    )
+                });
                 assert_eq!(
                     error.key,
                     expected,
@@ -1158,6 +1183,29 @@ fn every_invitation_check_matches_csharp() {
                 .collect();
             json!({"keys": events.iter().map(key).collect::<Vec<_>>(), "open": open, "steps": steps})
         },
+    );
+}
+
+/// Twins are moved back by whole years into years before 1, which `moment` writes with jiff's `%Y`.
+#[test]
+fn twins_move_dates_as_jiff_writes_them() {
+    for year in [-2057, -999, -99, -1, 0, 1, 343] {
+        let jiff = jiff::civil::date(year, 12, 31)
+            .strftime("%Y-%m-%d")
+            .to_string();
+        let twin = jiff::civil::date(year + 2400, 12, 31)
+            .strftime("%Y-%m-%d")
+            .to_string();
+        assert_eq!(
+            shift_years(&json!(twin), -2400),
+            json!(jiff),
+            "the year {year}"
+        );
+    }
+    assert_eq!(
+        shift_years(&json!("RRULE:FREQ=WEEKLY;UNTIL=99981215T000000Z"), -400),
+        json!("RRULE:FREQ=WEEKLY;UNTIL=99981215T000000Z"),
+        "compact dates aren't moved, so a twin with them is refused"
     );
 }
 

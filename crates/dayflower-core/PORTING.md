@@ -4,9 +4,9 @@ Step 2 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md). This file is the ledger 
 which C# items and tests have a Rust counterpart, which golden files check them, and every difference that was decided
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
-Status: the model, repeating events, calendar periods and headings, the display maths, meeting links and editing are
-ported. Reminders and search are being ported; the sync engine, with the provider, storage and security interfaces,
-comes last. Reminders, search and the sync engine follow, each after its golden files.
+Status: the model, repeating events, calendar periods and headings, the display maths, meeting links, editing and
+reminders are ported. Search is being ported; the sync engine, with the provider, storage and security interfaces,
+comes last, after its golden files.
 
 ## Items
 
@@ -40,6 +40,8 @@ comes last. Reminders, search and the sync engine follow, each after its golden 
 | `Meetings/MeetingLink` | `meetings::MeetingLink` | Its `Uri` is a `WebUri`: `as_str()` is .NET's `OriginalString`, the text the app opens (CsWinRT hands Windows `OriginalString`), and the other accessors are .NET's normalised parts; `Uri.ToString()` isn't ported. `JoinLabel` returns a `String`. `ForAccount` returns `Result<WebUri, InvalidUri>` where `UriBuilder` throws. |
 | `Meetings/MeetingLinkDetector.Find`, `.Recognize` | `meetings::find`, `meetings::recognize` | An address that overruns .NET's IPv6 parser is no link (decided 2026-12-07), and `find` reads on past it. |
 | .NET's `Uri` for http and https, `UriBuilder`, `Uri.EscapeDataString`/`UnescapeDataString`, as the detector uses them | `meetings::WebUri` (`src/meetings/uri.rs`), with .NET's letter and normaliser data in `src/meetings/unicode.rs` | IPv4 first (when the host starts with a digit), then DNS and UNC names as `DomainNameHelper` and `UncNameHelper` check them; "localhost" and "loopback" become "localhost"; .NET's IPv6 validator and parser ported as they are; escaping in .NET's two passes on UTF-16 units; the fragment trimmed in IRI mode; NFC as .NET's older normaliser does it; the builder always writes the port. |
+| `Reminders/ReminderPlanner.Plan`, `Due`, `OccurrenceKey`, `PlannedReminder`, `ReminderKind` | `reminders::reminder_planner::{plan, due, occurrence_key, PlannedReminder, ReminderKind}` | `plan` takes the calendar defaults and the meeting check as closures, and returns `OutOfRange`, naming the occurrence, where a reminder's time, its event's end or its all-day start is past jiff's last moment (decided 2026-12-07); a reminder before the year 1 is planned as usual (decided 2026-12-08). Sorting is stable, as LINQ's `OrderBy`. |
+| `Reminders/InvitationWatch.Key`, `IsOpen`, `FindNew` | `reminders::invitation_watch::{key, is_open, find_new}` | `is_open` returns `OutOfRange` where a year after now is past 9999, on now's clock or in UTC, as C# throws; past jiff's last moment the year ahead ends there, so an invitation whose only occurrence ahead lies past it isn't open (decided 2026-12-08). `find_new` sorts an all-day invitation on 1 January of the year 1 as usual (decided 2026-12-08), and leaves `known` and `seeded_accounts` as they were when it fails. |
 | `Display/City`, `Cities.All` | `display::cities` | `Cities.Find` moves to the Search module (it uses Search's folding and the user's sort order). |
 
 ### Repeating events
@@ -77,8 +79,8 @@ reads the names from `date-names.json`, so the two always agree.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 102 | `tests/corpus_recurrence.rs` | 102 / 0 (8 decided, below) |
-| `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 11 | `tests/corpus_resolve.rs` | 11 / 0 |
+| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 119 | `tests/corpus_recurrence.rs` | 119 / 0 (11 decided, below) |
+| `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 12 | `tests/corpus_resolve.rs` | 12 / 0 |
 | `tests/corpus/casing.json` | `string.Equals(..., OrdinalIgnoreCase)` | 21 | `tests/corpus_casing.rs` | 21 / 0 |
 | `tests/corpus/casing-invariant.json` | `ToUpperInvariant`, `ToLowerInvariant` | 2,877 code points that change | `tests/corpus_casing_invariant.rs` | 1,112,064 code points / 0 |
 | `tests/corpus/html-decode.json` | `WebUtility.HtmlDecode` | 405 | `tests/corpus_html_decode.rs` | 405 / 0 |
@@ -99,6 +101,9 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/editing-split.json` | `SeriesSplit` | 53 | `tests/corpus_editing.rs` | 53 / 0 |
 | `tests/corpus/editing-shift.json` | `SeriesShift.Move` | 34 | `tests/corpus_editing.rs` | 34 / 0 (5 decided) |
 | `tests/corpus/editing-edits.json`, `editing-targets.json` | `EventEdit`, `EventTarget` | 18, 4 | `tests/corpus_editing.rs` | 18 / 0, 4 / 0 |
+| `tests/corpus/reminders-plan.json` | `ReminderPlanner.Plan`, and `Due` on some of its plans | 87, 6 of them twins | `tests/corpus_reminders.rs` | 87 / 0 (12 decided) |
+| `tests/corpus/reminders-due.json` | `ReminderPlanner.Due` | 11 | `tests/corpus_reminders.rs` | 11 / 0 |
+| `tests/corpus/reminders-invitations.json` | `InvitationWatch.IsOpen` and `FindNew`, step by step | 54, 4 of them twins | `tests/corpus_reminders.rs` | 54 / 0 (4 decided) |
 | `tests/corpus/meetings-find.json` | `MeetingLinkDetector.Find` | 190 | `tests/corpus_meetings.rs` | 182 / 0 (8 decided) |
 | `tests/corpus/meetings-recognize.json` | `Recognize`, and `ForAccount` for 8 e-mails on 2 Meet links | 118 | `tests/corpus_meetings.rs` | 117 / 0 (1 decided) |
 | `tests/corpus/meetings-uri.json` | .NET's `Uri`, through `Find`'s conference data, each also under a solution name with "Meet" in it | 413 | `tests/corpus_meetings.rs` | 826 / 0 |
@@ -112,7 +117,7 @@ only in the zones each test names as known to be behind in Windows' data.
 ## C# tests
 
 167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count, where each row of a `[Theory]` counts as one.
-Ported so far: 133, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
+Ported so far: 152, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
 table.
 
 | C# (`tests/Dayflower.Core.Tests`) | Rust (`crates/dayflower-core/tests`) |
@@ -125,6 +130,8 @@ table.
 | `PeriodTitleFormatterTests`: all 6 | `period_title_formatter.rs`, with the English names written out |
 | `DisplayTests`: all 26 cases (`CalendarGridTests` 2, `LocalSpanTests` 5, `TimeGridLayoutTests` 4, `LaneLayoutTests` 1, `DuplicateMergerTests` 5, `HtmlTextTests` a `[Theory]` of 9 rows) | `display_calendar_grid.rs`, `display_local_span.rs`, `display_time_grid_layout.rs`, `display_lane_layout.rs`, `display_duplicate_merger.rs`, `display_html_text.rs` |
 | `MeetingLinkDetectorTests`: all 36 cases (14 `[Fact]`s and three `[Theory]`s of 2, 10 and 10 rows) | `meeting_link_detector.rs` (17 tests). `Meet_opens_as_the_given_account` expects `https://meet.google.com:443/abc-defg-hij?hs=122&authuser=kacper%40example.com`: the C# test compares `Uri.ToString()`, which drops the port, but the app opens `OriginalString`, which `UriBuilder` writes with it. The other `ToString()` asserts compare `as_str()`, which reads the same for those addresses. |
+| `ReminderPlannerTests`: all 12 | `reminder_planner.rs` |
+| `InvitationWatchTests` (in `SearchAndClockTests.cs`): all 7 | `invitation_watch.rs` |
 | `WorldClockTests` (in `SearchAndClockTests.cs`): 4 of 5; `Every_city_has_a_time_zone_windows_knows` becomes `every_citys_time_zone_is_known_to_jiff` | `display_world_clock.rs`. `Cities_are_found_by_the_start_of_their_name_or_country` moves to the Search module. |
 
 Rust only:
@@ -135,12 +142,18 @@ Rust only:
 - `display_local_span.rs`: a day skipped entirely (Apia) and days before the year 1;
 - `text::tests::html_entities_are_the_names_dotnet_knows`, a unit test in `src/text.rs`;
 - `meetings::unicode::tests::the_normaliser_table_is_what_the_golden_file_implies`, a unit test in
-  `src/meetings/unicode.rs`.
+  `src/meetings/unicode.rs`;
+- `reminder_planner.rs`: `a_reminder_keeps_the_offset_of_a_start_given_in_a_time_zone` and
+  `an_out_of_range_reminder_names_its_occurrence`; `invitation_watch.rs`: `now_in_a_time_zone_counts_a_year_in_its_offset`
+  and `an_out_of_range_check_names_the_invitation`;
+- `corpus_reminders.rs`: `guards_read_times_in_every_form` and `twins_move_dates_as_jiff_writes_them`, for the
+  golden test's own checks.
 
 ## Decided differences
 
 Each one is dated in the plan's section 8, and each case is written out by hand in a `DECIDED` list in its golden test,
-which also fails if the C# output it was decided against changes.
+which also fails if the C# output it was decided against changes. Where a twin is named, the hand-written output must
+equal C#'s output for another recorded case (the twin), so a wrong decision fails too.
 
 - 2026-12-05: an occurrence that starts in the repeated hour of an autumn clock change ends its length after its start
   (C# ended it before its start). Three cases.
@@ -159,7 +172,22 @@ which also fails if the C# output it was decided against changes.
   Eleven cases, in `tests/corpus_editing.rs`.
 - 2026-12-07: zone rules come from IANA's data, not Windows'. Recurrence: a daily series in Vancouver across
   1 November 2026. Display: 22 world-clock readings and 3 zones' change lists (Vancouver, Edmonton, Casablanca), one
-  local day (Casablanca, 15 January 2026), and the world clock in Warsaw in October 1990.
+  local day (Casablanca, 15 January 2026), and the world clock in Warsaw in October 1990. Reminders: Vancouver's
+  all-day reminders on 2 November 2026.
+- 2026-12-08: a series whose UNTIL is dated 31 December 9999, in any zone, shows as usual (C# shows nothing). Three
+  cases in `tests/corpus_recurrence.rs`, each twinned with the same series ending on 30 December.
+- Reminders, at the ends of the dates (`tests/corpus_reminders.rs`):
+  - 2026-12-07: a plan with a reminder time, an end or an all-day start past jiff's last moment fails, naming the
+    occurrence. Five cases.
+  - 2026-12-08: an invitation whose only occurrence ahead lies past jiff's last moment isn't open (C# announces it).
+    Two cases, each twinned with the same series ending a second before that occurrence.
+  - 2026-12-08: a reminder before the year 1 is planned, and an all-day invitation on 1 January of the year 1 is
+    sorted, as usual (C# throws). Seven cases, each twinned with the same case 400 years later (2,400 for a reminder
+    over 4,000 years early). One named difference: on 1 January of the year 1 ahead of UTC, the day starts at .NET's
+    first moment, as C#'s `LocalDays.StartUtc` clamps it, so a reminder a minute before fires at 23:59 UTC on
+    31 December of the year 0, 9 hours after the twin's.
+  - 2026-12-08: an occurrence Ical.Net loses in 9999 is found (a weekly all-day invitation from 29 December 9999). One
+    case, twinned with the same case 400 years earlier.
 
 ## Quirks kept
 
@@ -193,6 +221,9 @@ which also fails if the C# output it was decided against changes.
   (the expander reads it as wall-clock time); a split after a COUNT series has ended, or COUNT=0, gives COUNT=1; a
   skipped time moves on by one hour (also across Lord Howe's half hour), a repeated one is its later pass; whether
   "until" shows the year is judged on Gregorian years.
+- Reminders: after `find_new`, the seeded accounts are the accounts synced, replacing the old ones (C#'s comment says
+  they are added; its code replaces them). An all-day event using its calendar's defaults gets no reminders, as Google
+  doesn't share its all-day defaults.
 - Meeting links: a solution name containing "Meet" counts as Google Meet, and `for_account` then adds `authuser` to a
   non-Google address; `for_account` errs on a Meet link with a password and no user name; the opened Meet link carries
   `:443`; only the first video entry point is tried; the display text shows a path's non-ASCII letters escaped; a UNC
@@ -200,6 +231,9 @@ which also fails if the C# output it was decided against changes.
 
 ## Follow-ups
 
+- Known limit of the golden tests: a zone-data decision is checked only by jiff giving some recorded instant another
+  offset than C# used, not by the rest of the output being right (reminders, editing, display, search). A twin can't
+  stand in for it.
 - Shortcut: a rule repeating hourly or more often with a BY part and an INTERVAL above 1 steps a clock interval after a
   clock change, not a real one (plan, section 7).
 - Shortcut: EXRULE starts are kept up to the end of the range with no cap, so a SECONDLY EXRULE over a long range is
@@ -219,11 +253,11 @@ which also fails if the C# output it was decided against changes.
 
 ## Verification
 
-Run on 2026-12-07, Windows x64:
+Run on 2026-12-08, Windows x64:
 
 - The Windows job's commands from `.github/workflows/rust.yml`: `cargo fmt --all --check`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In
-  `dayflower-core`, 82 tests pass, the ported C# tests, the golden-file tests and the Rust-only ones; the golden-file
+  `dayflower-core`, 158 tests pass, the ported C# tests, the golden-file tests and the Rust-only ones; the golden-file
   tests report the counts in the table above.
 - Each golden-file test was seen failing on deliberate breaks. Recurrence: nine, of `recurrence.rs` and of the
   hand-written `DECIDED` lists, each caught by the cases it should be. Resolve: without the final sort, 4 of 11
@@ -234,6 +268,9 @@ Run on 2026-12-07, Windows x64:
   caught. Casing: 177 code points differed before .NET's exceptions were added. HTML decoding: six breaks, among them
   an extra entity name. Display: 33 breaks across its modules, and dropping any part of the merge key without a UID.
   Recurrence's whole-second and range rules: the golden cases differed before each change.
+- Reminders passed four reviews (the owner approved the fourth), which fuzzed plans, due checks and invitation checks
+  against the real C# code (about 22,000 of each) and injected wrong decisions; each wrong decision is refused by its
+  twin, except the zone-data kind (Follow-ups). Re-recording all golden files changes none.
 - Display and the HTML decoder each passed two independent reviews, which fuzzed them against the real C# code
   (HTML decoding over 2.8 million inputs; layout, merging and description text over 140,000; local days over 1.6
   million days).
