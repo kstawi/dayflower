@@ -531,8 +531,124 @@ internal static partial class Corpus
             endedInYear1,
             Changed(endedInYear1, "ended_1", "0001-01-12T10:00:00+00:00", "0001-01-20T10:00:00+00:00", "0001-01-20T11:00:00+00:00"));
 
+        // More shapes of occurrences Ical.Net loses in 9999 (the review's fuzz cases).
+        AddAt("range: a yearly occurrence under way on 31 October 9999, which Ical.Net loses", "9999-10-31T05:45:00+00:00", "review",
+            new SearchEvent("e0", "9999-05-08", "9999-05-10", "Review", null),
+            Utc("e1", "9998-08-21T05:45:00+00:00", "9998-11-29T05:45:00+00:00", "RRULE:FREQ=YEARLY"));
+        AddAt("range: a yearly series Ical.Net loses in 9999, beside events that don't repeat", "9999-10-31T10:00:00+00:00", "review",
+            new SearchEvent("e0", "9997-12-20", "9997-12-22", "Review", null),
+            Utc("e1", "9997-11-12T22:30:00+00:00", "9997-11-15T22:30:00+00:00", "RRULE:FREQ=YEARLY"),
+            new SearchEvent("e2", "9998-11-04", "9998-11-05", "Review", null),
+            new SearchEvent("e3", "9999-10-01", "9999-10-02", "Review", null),
+            new SearchEvent("e1_0", "9997-11-09T22:30:00+00:00", "9997-11-09T23:30:00+00:00", "Other", null,
+                RecurringEventId: "e1", OriginalStart: "9997-11-12T22:30:00+00:00"),
+            new SearchEvent("e1_1", "9997-11-12T00:30:00+00:00", "9997-11-12T01:30:00+00:00", "Other", null,
+                RecurringEventId: "e1", OriginalStart: "9997-11-14T22:30:00+00:00"));
+        AddAt("range: an all-day yearly series Ical.Net loses in 9999, beside events in other zones", "9999-10-31T05:15:00+14:00", "review",
+            new SearchEvent("e0", "9998-02-02T22:15:00+05:30", "9998-02-05T22:15:00+05:30", "Review", "Asia/Kolkata",
+                ["RRULE:FREQ=MONTHLY;BYMONTHDAY=31"], Status: "Cancelled"),
+            new SearchEvent("e1", "9997-10-10", "9997-11-19", "Review", null, ["RRULE:FREQ=YEARLY"]),
+            new SearchEvent("e2", "9998-10-22T09:15:00-05:00", "9998-10-25T09:15:00-05:00", "Review", "America/New_York"),
+            new SearchEvent("e3", "9998-12-02", "9998-12-03", "Review", null),
+            new SearchEvent("e0_0", "9998-01-30T22:15:00+05:30", "9998-01-30T23:15:00+05:30", "Other", "Asia/Kolkata",
+                RecurringEventId: "e0", OriginalStart: "9998-02-02T22:15:00+05:30"));
+        AddAt("range: a single weekly occurrence on 28 December 9999, found 730 days ahead", "9997-12-29T18:30:00-12:00", "review",
+            new SearchEvent("e0", "9998-05-17T19:30:00-05:00", "9998-05-17T20:30:00-05:00", "Review", "Etc/GMT+5"),
+            Utc("e1", "9999-12-28T19:30:00+00:00", "9999-12-28T20:30:00+00:00", "RRULE:FREQ=WEEKLY;COUNT=1"),
+            new SearchEvent("e2", "9999-09-12T17:00:00+05:00", "9999-11-21T17:00:00+05:00", "Other review", "Etc/GMT-5", ["RRULE:FREQ=DAILY;INTERVAL=731"]),
+            new SearchEvent("e3", "9997-08-20T18:00:00+14:00", "9997-08-20T18:00:00+14:00", "Other review", "Etc/GMT-14"),
+            new SearchEvent("e2_0", "9999-09-15T17:00:00+05:00", "9999-09-15T18:00:00+05:00", "Review", "Etc/GMT-5",
+                RecurringEventId: "e2", OriginalStart: "9999-09-15T17:00:00+05:00"),
+            new SearchEvent("e2_1", "9999-12-11T17:00:00+05:00", "9999-12-11T18:00:00+05:00", "Other", "Etc/GMT-5",
+                RecurringEventId: "e2", OriginalStart: "9999-09-12T17:00:00+05:00"));
+        cases.Add(SearchFindOne("range: limit 0, with a yearly series Ical.Net loses in 9999", "9999-01-31T08:00:00+05:30", "review", 0,
+        [
+            new SearchEvent("e0", "9998-02-24T08:30:00-03:00", "9998-02-24T08:30:00-03:00", "Review", "Etc/GMT+3", ["RRULE:FREQ=YEARLY"]),
+            new SearchEvent("e1", "9997-05-14", "9997-05-15", "Review", null),
+            new SearchEvent("e0_1", "9998-02-23T10:30:00-03:00", "9998-02-23T11:30:00-03:00", "Review", "Etc/GMT+3",
+                RecurringEventId: "e0", OriginalStart: "9998-02-24T08:30:00-03:00"),
+        ]));
+
+        // Twins: for each case decided at the ends of .NET's dates, a case whose C# answer, mapped back, is what Rust
+        // gives (checked in corpus_search.rs): the same moment in UTC for a clock behind UTC; the case 400 years later
+        // (one Gregorian cycle, the same weekdays) for a time read before the year 1; the case 400 years earlier for an
+        // occurrence Ical.Net loses in 9999; and the series ending just before its occurrence past jiff's last moment.
+        (string Case, string How)[] twins =
+        [
+            ("range: now on New Year's Day of the year 1 at -05:00, a series that starts in the year 2", "utc"),
+            ("range: now in March of the year 1 at -05:00, a weekly series that ended", "utc"),
+            ("range: now on New Year's Day of the year 1 at -05:00, a daily series and a change", "utc"),
+            ("range: now 5 hours behind UTC, 60 days back runs before the year 1 on its clock", "utc"),
+            ("range: an all-day event on 1 January of the year 1", "later"),
+            ("range: an all-day event on 1 January of the year 1, limit 2", "later"),
+            ("range: a daily series that starts before the year 1 on its own clock", "later"),
+            ("range: a yearly series in 9999, which Ical.Net loses", "earlier"),
+            ("range: a weekly series on 25 December 9999, which Ical.Net loses", "earlier"),
+            ("range: a weekly series in Kolkata on 25 December 9999, which Ical.Net loses", "earlier"),
+            ("range: a yearly occurrence under way on 31 October 9999, which Ical.Net loses", "earlier"),
+            ("range: a yearly series Ical.Net loses in 9999, beside events that don't repeat", "earlier"),
+            ("range: an all-day yearly series Ical.Net loses in 9999, beside events in other zones", "earlier"),
+            ("range: a single weekly occurrence on 28 December 9999, found 730 days ahead", "earlier"),
+            ("range: limit 0, with a yearly series Ical.Net loses in 9999", "earlier"),
+            ("range: every 60 days, the next occurrence on 31 December 9999", "until d60"),
+            ("range: monthly on the 31st, the next occurrence on 31 December 9999", "until m31"),
+            ("range: every 730 days, the next occurrence on 31 December 9999, found 730 days ahead", "until d730"),
+            ("range: monthly on the 31st past jiff's end, limit 1 shows only another series", "until e0"),
+            ("range: monthly on the 31st past jiff's end, with another series", "until e0"),
+        ];
+        foreach (var (name, how) in twins)
+        {
+            cases.Add(SearchTwin(cases.Single(c => c.Name == name), how));
+        }
+
         return cases;
     }
+
+    /// <summary>The twin of a decided case, named "twin: " and its name (see <c>SearchFindCases</c>).</summary>
+    private static SearchFindCase SearchTwin(SearchFindCase decided, string how)
+    {
+        string now = decided.Now;
+        var events = decided.Events.ToList();
+        if (how == "utc")
+        {
+            now = SearchTimeText(At(now).ToUniversalTime());
+        }
+        else if (how is "later" or "earlier")
+        {
+            int years = how == "later" ? 400 : -400;
+            now = SearchShift(now, years);
+            events = events.Select(e => e with
+            {
+                Start = SearchShift(e.Start, years),
+                End = SearchShift(e.End, years),
+                OriginalStart = e.OriginalStart is null ? null : SearchShift(e.OriginalStart, years),
+                Recurrence = e.Recurrence?.Select(line => line.Contains("UNTIL", StringComparison.Ordinal)
+                    ? throw new InvalidOperationException($"{decided.Name}: an UNTIL would need moving too")
+                    : line).ToList(),
+            }).ToList();
+        }
+        else
+        {
+            // The series named after "until " ends at the last second of 30 December 9999, past jiff's last moment.
+            string id = how["until ".Length..];
+            events = events.Select(e => e.Id != id ? e : e with
+            {
+                Recurrence = e.Recurrence!.Select(line => line.StartsWith("RRULE:", StringComparison.Ordinal)
+                    ? line + ";UNTIL=99991230T235959Z"
+                    : line).ToList(),
+            }).ToList();
+        }
+
+        return SearchFindOne("twin: " + decided.Name, now, decided.Query, decided.Limit, events.ToArray());
+    }
+
+    /// <summary>A time as the cases write it, moved by whole years.</summary>
+    private static string SearchShift(string time, int years) => time.Length == 10
+        ? DateOnly.ParseExact(time, "yyyy-MM-dd", CultureInfo.InvariantCulture).AddYears(years).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+        : SearchTimeText(At(time).AddYears(years));
+
+    private static string SearchTimeText(DateTimeOffset time) =>
+        time.ToString("yyyy-MM-dd'T'HH:mm:sszzz", CultureInfo.InvariantCulture);
 
     private static SearchFindCase SearchFindOne(string name, string now, string query, int? limit, SearchEvent[] events)
     {

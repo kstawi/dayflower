@@ -4191,6 +4191,827 @@
       ],
       "count": 2,
       "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a yearly occurrence under way on 31 October 9999, which Ical.Net loses",
+      "now": "9999-10-31T05:45:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9999-05-08",
+          "end": "9999-05-10",
+          "summary": "Review"
+        },
+        {
+          "id": "e1",
+          "start": "9998-08-21T05:45:00+00:00",
+          "end": "9998-11-29T05:45:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        }
+      ],
+      "count": 2,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a yearly series Ical.Net loses in 9999, beside events that don't repeat",
+      "now": "9999-10-31T10:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9997-12-20",
+          "end": "9997-12-22",
+          "summary": "Review"
+        },
+        {
+          "id": "e1",
+          "start": "9997-11-12T22:30:00+00:00",
+          "end": "9997-11-15T22:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        },
+        {
+          "id": "e2",
+          "start": "9998-11-04",
+          "end": "9998-11-05",
+          "summary": "Review"
+        },
+        {
+          "id": "e3",
+          "start": "9999-10-01",
+          "end": "9999-10-02",
+          "summary": "Review"
+        },
+        {
+          "id": "e1_0",
+          "start": "9997-11-09T22:30:00+00:00",
+          "end": "9997-11-09T23:30:00+00:00",
+          "summary": "Other",
+          "recurring_event_id": "e1",
+          "original_start": "9997-11-12T22:30:00+00:00"
+        },
+        {
+          "id": "e1_1",
+          "start": "9997-11-12T00:30:00+00:00",
+          "end": "9997-11-12T01:30:00+00:00",
+          "summary": "Other",
+          "recurring_event_id": "e1",
+          "original_start": "9997-11-14T22:30:00+00:00"
+        }
+      ],
+      "count": 6,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day yearly series Ical.Net loses in 9999, beside events in other zones",
+      "now": "9999-10-31T05:15:00+14:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9998-02-02T22:15:00+05:30",
+          "end": "9998-02-05T22:15:00+05:30",
+          "summary": "Review",
+          "time_zone": "Asia/Kolkata",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+          ],
+          "status": "Cancelled"
+        },
+        {
+          "id": "e1",
+          "start": "9997-10-10",
+          "end": "9997-11-19",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        },
+        {
+          "id": "e2",
+          "start": "9998-10-22T09:15:00-05:00",
+          "end": "9998-10-25T09:15:00-05:00",
+          "summary": "Review",
+          "time_zone": "America/New_York"
+        },
+        {
+          "id": "e3",
+          "start": "9998-12-02",
+          "end": "9998-12-03",
+          "summary": "Review"
+        },
+        {
+          "id": "e0_0",
+          "start": "9998-01-30T22:15:00+05:30",
+          "end": "9998-01-30T23:15:00+05:30",
+          "summary": "Other",
+          "time_zone": "Asia/Kolkata",
+          "recurring_event_id": "e0",
+          "original_start": "9998-02-02T22:15:00+05:30"
+        }
+      ],
+      "count": 4,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a single weekly occurrence on 28 December 9999, found 730 days ahead",
+      "now": "9997-12-29T18:30:00-12:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9998-05-17T19:30:00-05:00",
+          "end": "9998-05-17T20:30:00-05:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+5"
+        },
+        {
+          "id": "e1",
+          "start": "9999-12-28T19:30:00+00:00",
+          "end": "9999-12-28T20:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=1"
+          ]
+        },
+        {
+          "id": "e2",
+          "start": "9999-09-12T17:00:00+05:00",
+          "end": "9999-11-21T17:00:00+05:00",
+          "summary": "Other review",
+          "time_zone": "Etc/GMT-5",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=731"
+          ]
+        },
+        {
+          "id": "e3",
+          "start": "9997-08-20T18:00:00+14:00",
+          "end": "9997-08-20T18:00:00+14:00",
+          "summary": "Other review",
+          "time_zone": "Etc/GMT-14"
+        },
+        {
+          "id": "e2_0",
+          "start": "9999-09-15T17:00:00+05:00",
+          "end": "9999-09-15T18:00:00+05:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT-5",
+          "recurring_event_id": "e2",
+          "original_start": "9999-09-15T17:00:00+05:00"
+        },
+        {
+          "id": "e2_1",
+          "start": "9999-12-11T17:00:00+05:00",
+          "end": "9999-12-11T18:00:00+05:00",
+          "summary": "Other",
+          "time_zone": "Etc/GMT-5",
+          "recurring_event_id": "e2",
+          "original_start": "9999-09-12T17:00:00+05:00"
+        }
+      ],
+      "count": 6,
+      "results": [
+        "google:1/primary/e0 | 9998-05-17T19:30:00-05:00 [Etc/GMT+5] | 9998-05-17T20:30:00-05:00 [Etc/GMT+5] | -",
+        "google:1/primary/e2_0 | 9999-09-15T17:00:00+05:00 [Etc/GMT-5] | 9999-09-15T18:00:00+05:00 [Etc/GMT-5] | 9999-09-15T17:00:00+05:00 [Etc/GMT-5]",
+        "google:1/primary/e3 | 9997-08-20T18:00:00+14:00 [Etc/GMT-14] | 9997-08-20T18:00:00+14:00 [Etc/GMT-14] | -"
+      ]
+    },
+    {
+      "name": "range: limit 0, with a yearly series Ical.Net loses in 9999",
+      "now": "9999-01-31T08:00:00+05:30",
+      "query": "review",
+      "limit": 0,
+      "events": [
+        {
+          "id": "e0",
+          "start": "9998-02-24T08:30:00-03:00",
+          "end": "9998-02-24T08:30:00-03:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+3",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        },
+        {
+          "id": "e1",
+          "start": "9997-05-14",
+          "end": "9997-05-15",
+          "summary": "Review"
+        },
+        {
+          "id": "e0_1",
+          "start": "9998-02-23T10:30:00-03:00",
+          "end": "9998-02-23T11:30:00-03:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+3",
+          "recurring_event_id": "e0",
+          "original_start": "9998-02-24T08:30:00-03:00"
+        }
+      ],
+      "count": 3,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "twin: range: now on New Year's Day of the year 1 at -05:00, a series that starts in the year 2",
+      "now": "0001-01-01T05:30:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e40",
+          "start": "0002-12-27T23:30:00+00:00",
+          "end": "0002-12-28T00:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=40"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/e40 | 0002-12-27T23:30:00+00:00 | 0002-12-28T00:30:00+00:00 | 0002-12-27T23:30:00+00:00"
+      ]
+    },
+    {
+      "name": "twin: range: now in March of the year 1 at -05:00, a weekly series that ended",
+      "now": "0001-03-02T06:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e1",
+          "start": "0001-01-01T10:00:00+00:00",
+          "end": "0001-01-01T12:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/e1 | 0001-01-08T10:00:00+00:00 | 0001-01-08T12:00:00+00:00 | 0001-01-08T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "twin: range: now on New Year's Day of the year 1 at -05:00, a daily series and a change",
+      "now": "0001-01-01T05:30:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e1",
+          "start": "0001-01-01T06:00:00+00:00",
+          "end": "0001-01-01T07:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ]
+        },
+        {
+          "id": "e1_0",
+          "start": "0001-01-03T08:00:00+00:00",
+          "end": "0001-01-03T09:00:00+00:00",
+          "summary": "Review (changed)",
+          "recurring_event_id": "e1",
+          "original_start": "0001-01-03T06:00:00+00:00"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/e1 | 0001-01-01T06:00:00+00:00 | 0001-01-01T07:00:00+00:00 | 0001-01-01T06:00:00+00:00"
+      ]
+    },
+    {
+      "name": "twin: range: now 5 hours behind UTC, 60 days back runs before the year 1 on its clock",
+      "now": "0001-03-02T03:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "ended",
+          "start": "0001-01-05T10:00:00+00:00",
+          "end": "0001-01-05T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/ended | 0001-01-12T10:00:00+00:00 | 0001-01-12T11:00:00+00:00 | 0001-01-12T10:00:00+00:00"
+      ]
+    },
+    {
+      "name": "twin: range: an all-day event on 1 January of the year 1",
+      "now": "2426-11-06T12:00:00+01:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "year1",
+          "start": "0401-01-01",
+          "end": "0401-01-02",
+          "summary": "Review"
+        },
+        {
+          "id": "soon",
+          "start": "2426-11-09T10:00:00+01:00",
+          "end": "2426-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/soon | 2426-11-09T10:00:00+01:00 [Europe/Warsaw] | 2426-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/year1 | 0401-01-01 | 0401-01-02 | -"
+      ]
+    },
+    {
+      "name": "twin: range: an all-day event on 1 January of the year 1, limit 2",
+      "now": "2426-11-06T12:00:00+01:00",
+      "query": "review",
+      "limit": 2,
+      "events": [
+        {
+          "id": "year1",
+          "start": "0401-01-01",
+          "end": "0401-01-02",
+          "summary": "Review"
+        },
+        {
+          "id": "soon",
+          "start": "2426-11-09T10:00:00+01:00",
+          "end": "2426-11-09T11:00:00+01:00",
+          "summary": "Review",
+          "time_zone": "Europe/Warsaw"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/soon | 2426-11-09T10:00:00+01:00 [Europe/Warsaw] | 2426-11-09T11:00:00+01:00 [Europe/Warsaw] | -",
+        "google:1/primary/year1 | 0401-01-01 | 0401-01-02 | -"
+      ]
+    },
+    {
+      "name": "twin: range: a daily series that starts before the year 1 on its own clock",
+      "now": "0401-01-05T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "s",
+          "start": "0401-01-01T03:00:00+00:00",
+          "end": "0401-01-01T04:00:00+00:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+5",
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/s | 0401-01-04T22:00:00-05:00 [Etc/GMT+5] | 0401-01-04T23:00:00-05:00 [Etc/GMT+5] | 0401-01-04T22:00:00-05:00 [Etc/GMT+5]"
+      ],
+      "offsets": [
+        "Etc/GMT+5 0401-01-05T03:00:00Z -05:00:00",
+        "Etc/GMT+5 0401-01-05T04:00:00Z -05:00:00"
+      ]
+    },
+    {
+      "name": "twin: range: a yearly series in 9999, which Ical.Net loses",
+      "now": "9599-05-16T19:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "yearly",
+          "start": "9598-06-29T15:00:00+00:00",
+          "end": "9598-06-29T15:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/yearly | 9599-06-29T15:00:00+00:00 | 9599-06-29T15:30:00+00:00 | 9599-06-29T15:00:00+00:00"
+      ]
+    },
+    {
+      "name": "twin: range: a weekly series on 25 December 9999, which Ical.Net loses",
+      "now": "9599-10-31T17:15:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9599-12-25T07:45:00+00:00",
+          "end": "9599-12-25T08:45:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/e0 | 9599-12-25T07:45:00+00:00 | 9599-12-25T08:45:00+00:00 | 9599-12-25T07:45:00+00:00"
+      ]
+    },
+    {
+      "name": "twin: range: a weekly series in Kolkata on 25 December 9999, which Ical.Net loses",
+      "now": "9599-10-31T17:15:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9599-12-25T13:15:00+05:30",
+          "end": "9599-12-25T14:15:00+05:30",
+          "summary": "Review",
+          "time_zone": "Asia/Kolkata",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/e0 | 9599-12-25T13:15:00+05:30 [Asia/Kolkata] | 9599-12-25T14:15:00+05:30 [Asia/Kolkata] | 9599-12-25T13:15:00+05:30 [Asia/Kolkata]"
+      ],
+      "offsets": [
+        "Asia/Kolkata 9599-12-25T07:45:00Z +05:30:00",
+        "Asia/Kolkata 9599-12-25T08:45:00Z +05:30:00"
+      ]
+    },
+    {
+      "name": "twin: range: a yearly occurrence under way on 31 October 9999, which Ical.Net loses",
+      "now": "9599-10-31T05:45:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9599-05-08",
+          "end": "9599-05-10",
+          "summary": "Review"
+        },
+        {
+          "id": "e1",
+          "start": "9598-08-21T05:45:00+00:00",
+          "end": "9598-11-29T05:45:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/e1 | 9599-08-21T05:45:00+00:00 | 9599-11-29T05:45:00+00:00 | 9599-08-21T05:45:00+00:00",
+        "google:1/primary/e0 | 9599-05-08 | 9599-05-10 | -"
+      ]
+    },
+    {
+      "name": "twin: range: a yearly series Ical.Net loses in 9999, beside events that don't repeat",
+      "now": "9599-10-31T10:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9597-12-20",
+          "end": "9597-12-22",
+          "summary": "Review"
+        },
+        {
+          "id": "e1",
+          "start": "9597-11-12T22:30:00+00:00",
+          "end": "9597-11-15T22:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        },
+        {
+          "id": "e2",
+          "start": "9598-11-04",
+          "end": "9598-11-05",
+          "summary": "Review"
+        },
+        {
+          "id": "e3",
+          "start": "9599-10-01",
+          "end": "9599-10-02",
+          "summary": "Review"
+        },
+        {
+          "id": "e1_0",
+          "start": "9597-11-09T22:30:00+00:00",
+          "end": "9597-11-09T23:30:00+00:00",
+          "summary": "Other",
+          "recurring_event_id": "e1",
+          "original_start": "9597-11-12T22:30:00+00:00"
+        },
+        {
+          "id": "e1_1",
+          "start": "9597-11-12T00:30:00+00:00",
+          "end": "9597-11-12T01:30:00+00:00",
+          "summary": "Other",
+          "recurring_event_id": "e1",
+          "original_start": "9597-11-14T22:30:00+00:00"
+        }
+      ],
+      "count": 6,
+      "results": [
+        "google:1/primary/e1 | 9599-11-12T22:30:00+00:00 | 9599-11-15T22:30:00+00:00 | 9599-11-12T22:30:00+00:00",
+        "google:1/primary/e3 | 9599-10-01 | 9599-10-02 | -",
+        "google:1/primary/e2 | 9598-11-04 | 9598-11-05 | -",
+        "google:1/primary/e0 | 9597-12-20 | 9597-12-22 | -"
+      ]
+    },
+    {
+      "name": "twin: range: an all-day yearly series Ical.Net loses in 9999, beside events in other zones",
+      "now": "9599-10-31T05:15:00+14:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9598-02-02T22:15:00+05:30",
+          "end": "9598-02-05T22:15:00+05:30",
+          "summary": "Review",
+          "time_zone": "Asia/Kolkata",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+          ],
+          "status": "Cancelled"
+        },
+        {
+          "id": "e1",
+          "start": "9597-10-10",
+          "end": "9597-11-19",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        },
+        {
+          "id": "e2",
+          "start": "9598-10-22T09:15:00-05:00",
+          "end": "9598-10-25T09:15:00-05:00",
+          "summary": "Review",
+          "time_zone": "America/New_York"
+        },
+        {
+          "id": "e3",
+          "start": "9598-12-02",
+          "end": "9598-12-03",
+          "summary": "Review"
+        },
+        {
+          "id": "e0_0",
+          "start": "9598-01-30T22:15:00+05:30",
+          "end": "9598-01-30T23:15:00+05:30",
+          "summary": "Other",
+          "time_zone": "Asia/Kolkata",
+          "recurring_event_id": "e0",
+          "original_start": "9598-02-02T22:15:00+05:30"
+        }
+      ],
+      "count": 4,
+      "results": [
+        "google:1/primary/e1 | 9599-10-10 | 9599-11-19 | 9599-10-10",
+        "google:1/primary/e3 | 9598-12-02 | 9598-12-03 | -",
+        "google:1/primary/e2 | 9598-10-22T09:15:00-05:00 [America/New_York] | 9598-10-25T09:15:00-05:00 [America/New_York] | -"
+      ]
+    },
+    {
+      "name": "twin: range: a single weekly occurrence on 28 December 9999, found 730 days ahead",
+      "now": "9597-12-29T18:30:00-12:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9598-05-17T19:30:00-05:00",
+          "end": "9598-05-17T20:30:00-05:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+5"
+        },
+        {
+          "id": "e1",
+          "start": "9599-12-28T19:30:00+00:00",
+          "end": "9599-12-28T20:30:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=1"
+          ]
+        },
+        {
+          "id": "e2",
+          "start": "9599-09-12T17:00:00+05:00",
+          "end": "9599-11-21T17:00:00+05:00",
+          "summary": "Other review",
+          "time_zone": "Etc/GMT-5",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=731"
+          ]
+        },
+        {
+          "id": "e3",
+          "start": "9597-08-20T18:00:00+14:00",
+          "end": "9597-08-20T18:00:00+14:00",
+          "summary": "Other review",
+          "time_zone": "Etc/GMT-14"
+        },
+        {
+          "id": "e2_0",
+          "start": "9599-09-15T17:00:00+05:00",
+          "end": "9599-09-15T18:00:00+05:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT-5",
+          "recurring_event_id": "e2",
+          "original_start": "9599-09-15T17:00:00+05:00"
+        },
+        {
+          "id": "e2_1",
+          "start": "9599-12-11T17:00:00+05:00",
+          "end": "9599-12-11T18:00:00+05:00",
+          "summary": "Other",
+          "time_zone": "Etc/GMT-5",
+          "recurring_event_id": "e2",
+          "original_start": "9599-09-12T17:00:00+05:00"
+        }
+      ],
+      "count": 6,
+      "results": [
+        "google:1/primary/e0 | 9598-05-17T19:30:00-05:00 [Etc/GMT+5] | 9598-05-17T20:30:00-05:00 [Etc/GMT+5] | -",
+        "google:1/primary/e2_0 | 9599-09-15T17:00:00+05:00 [Etc/GMT-5] | 9599-09-15T18:00:00+05:00 [Etc/GMT-5] | 9599-09-15T17:00:00+05:00 [Etc/GMT-5]",
+        "google:1/primary/e1 | 9599-12-28T19:30:00+00:00 | 9599-12-28T20:30:00+00:00 | 9599-12-28T19:30:00+00:00",
+        "google:1/primary/e3 | 9597-08-20T18:00:00+14:00 [Etc/GMT-14] | 9597-08-20T18:00:00+14:00 [Etc/GMT-14] | -"
+      ]
+    },
+    {
+      "name": "twin: range: limit 0, with a yearly series Ical.Net loses in 9999",
+      "now": "9599-01-31T08:00:00+05:30",
+      "query": "review",
+      "limit": 0,
+      "events": [
+        {
+          "id": "e0",
+          "start": "9598-02-24T08:30:00-03:00",
+          "end": "9598-02-24T08:30:00-03:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+3",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ]
+        },
+        {
+          "id": "e1",
+          "start": "9597-05-14",
+          "end": "9597-05-15",
+          "summary": "Review"
+        },
+        {
+          "id": "e0_1",
+          "start": "9598-02-23T10:30:00-03:00",
+          "end": "9598-02-23T11:30:00-03:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+3",
+          "recurring_event_id": "e0",
+          "original_start": "9598-02-24T08:30:00-03:00"
+        }
+      ],
+      "count": 3,
+      "results": []
+    },
+    {
+      "name": "twin: range: every 60 days, the next occurrence on 31 December 9999",
+      "now": "9999-11-01T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "d60",
+          "start": "9999-11-01T00:00:00+00:00",
+          "end": "9999-11-01T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=60;UNTIL=99991230T235959Z"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "twin: range: monthly on the 31st, the next occurrence on 31 December 9999",
+      "now": "9999-11-01T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "m31",
+          "start": "9999-10-31T10:00:00+00:00",
+          "end": "9999-10-31T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;UNTIL=99991230T235959Z"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "twin: range: every 730 days, the next occurrence on 31 December 9999, found 730 days ahead",
+      "now": "9997-12-31T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "d730",
+          "start": "9997-12-31T00:00:00+00:00",
+          "end": "9997-12-31T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=730;UNTIL=99991230T235959Z"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/d730 | 9997-12-31T00:00:00+00:00 | 9997-12-31T01:00:00+00:00 | 9997-12-31T00:00:00+00:00"
+      ]
+    },
+    {
+      "name": "twin: range: monthly on the 31st past jiff's end, limit 1 shows only another series",
+      "now": "9999-11-01T10:30:00+00:00",
+      "query": "review",
+      "limit": 1,
+      "events": [
+        {
+          "id": "e0",
+          "start": "9998-06-25T00:30:00+00:00",
+          "end": "9998-06-25T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;UNTIL=99991230T235959Z"
+          ]
+        },
+        {
+          "id": "e1",
+          "start": "9999-01-16T18:00:00+00:00",
+          "end": "9999-01-19T18:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=60"
+          ]
+        },
+        {
+          "id": "e1_0",
+          "start": "9999-01-15T20:00:00+00:00",
+          "end": "9999-01-15T21:00:00+00:00",
+          "summary": "Review",
+          "recurring_event_id": "e1",
+          "original_start": "9999-01-16T18:00:00+00:00"
+        }
+      ],
+      "count": 3,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "twin: range: monthly on the 31st past jiff's end, with another series",
+      "now": "9999-11-01T10:30:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9998-06-25T00:30:00+00:00",
+          "end": "9998-06-25T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;UNTIL=99991230T235959Z"
+          ]
+        },
+        {
+          "id": "e1",
+          "start": "9999-01-16T18:00:00+00:00",
+          "end": "9999-01-19T18:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=60"
+          ]
+        },
+        {
+          "id": "e1_0",
+          "start": "9999-01-15T20:00:00+00:00",
+          "end": "9999-01-15T21:00:00+00:00",
+          "summary": "Review",
+          "recurring_event_id": "e1",
+          "original_start": "9999-01-16T18:00:00+00:00"
+        }
+      ],
+      "count": 3,
+      "error": "find: ArgumentOutOfRangeException"
     }
   ]
 }
