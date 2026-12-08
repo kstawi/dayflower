@@ -76,6 +76,11 @@ internal static partial class Corpus
         Add("until: the last second of 30 December 9999 in UTC, past jiff's last moment", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Europe/Warsaw", "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991230T235959Z");
         Add("until: local time late on 30 December 9999, past jiff's last moment", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Europe/Warsaw", "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991230T235959");
         Add("until: 30 December 9999 on an all-day series", "2026-11-03", "2026-11-04", null, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991230");
+        // C# shows nothing for a series whose UNTIL is dated 31 December 9999, in any zone; the Rust port shows it, as
+        // the same series ending on 30 December (decided 2026-12-08). Some calendar files may write it for no end.
+        Add("until: the last second of 9999 in UTC", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Europe/Warsaw", "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991231T235959Z");
+        Add("until: the last second of 9999 as local time", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Europe/Warsaw", "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991231T235959");
+        Add("until: the last day of 9999 on an all-day series", "2026-11-03", "2026-11-04", null, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991231");
         Add("until: a UTC time late in 9999, before jiff's last moment", "9999-12-20T10:00:00Z", "9999-12-20T11:00:00Z", "UTC", "9999-12-19T00:00:00Z", "9999-12-30T00:00:00Z", "RRULE:FREQ=DAILY;UNTIL=99991228T100000Z");
         Add("until: a UTC moment on an all-day series", "2026-11-03", "2026-11-04", null, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261124T000000Z");
         Add("all-day: Tuesdays and Thursdays until a date", "2026-11-03", "2026-11-04", null, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261124");
