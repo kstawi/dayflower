@@ -218,7 +218,9 @@ impl SyncEngine {
                     message,
                 ))
             }
-            Err(Stop::Offline(message)) => {
+            // A request that ended without an answer because the sync was cancelled is the cancel, as in C#.
+            Err(Stop::TimedOut(_)) if cancel.is_cancelled() => Err(SyncError::Cancelled),
+            Err(Stop::Offline(message) | Stop::TimedOut(message)) => {
                 info!(account = id, provider = account.provider_id, error = %message, "can't reach the provider");
                 Ok(AccountSyncResult::stopped(
                     id,
@@ -342,10 +344,17 @@ impl SyncEngine {
     }
 }
 
+// The engine runs on a background thread (decided 2026-12-08), so it must be able to move there.
+const _: () = {
+    const fn sendable<T: Send>() {}
+    sendable::<SyncEngine>();
+};
+
 /// Why an account's sync stopped part way; `Failed` from a calendar fails only that calendar.
 enum Stop {
     SignIn(String),
     Offline(String),
+    TimedOut(String),
     Cancelled,
     Failed(String),
 }
@@ -354,9 +363,8 @@ impl From<ProviderError> for Stop {
     fn from(error: ProviderError) -> Self {
         match error {
             ProviderError::SignInRequired(message) => Self::SignIn(message),
-            ProviderError::Offline(message) | ProviderError::TimedOut(message) => {
-                Self::Offline(message)
-            }
+            ProviderError::Offline(message) => Self::Offline(message),
+            ProviderError::TimedOut(message) => Self::TimedOut(message),
             ProviderError::Cancelled => Self::Cancelled,
             ProviderError::SyncTokenExpired(message) | ProviderError::Other(message) => {
                 Self::Failed(message)

@@ -264,14 +264,19 @@ struct ReplayConnection {
     recording: Shared,
 }
 
-/// A connection's exception as the error the Rust provider gives for it.
-fn provider_error((kind, message, cancelled): (String, String, bool)) -> ProviderError {
+/// A connection's exception as the error the Rust provider gives for it. Where C# cancelled the sync's token first, so
+/// does this one: the engine tells a time-out from cancelling by the token, as C# does.
+fn provider_error(
+    (kind, message, cancelled): (String, String, bool),
+    cancel: &CancellationToken,
+) -> ProviderError {
+    if cancelled {
+        cancel.cancel();
+    }
     match kind.as_str() {
         "AccountSignInRequiredException" => ProviderError::SignInRequired(message),
         "HttpRequestException" => ProviderError::Offline(message),
-        "TaskCanceledException" | "OperationCanceledException" if cancelled => {
-            ProviderError::Cancelled
-        }
+        "OperationCanceledException" => ProviderError::Cancelled,
         "TaskCanceledException" => ProviderError::TimedOut(message),
         "SyncTokenExpiredException" => ProviderError::SyncTokenExpired(message),
         "InvalidOperationException" => ProviderError::Other(message),
@@ -283,14 +288,14 @@ impl CalendarConnection for ReplayConnection {
     fn calendar_changes(
         &self,
         sync_token: Option<&str>,
-        _cancel: &CancellationToken,
+        cancel: &CancellationToken,
     ) -> Result<CalendarListChanges, ProviderError> {
         let call = format!(
             "connection.calendar_changes {} token={}",
             self.account,
             token(sync_token)
         );
-        let answer = answer(&self.recording, &call).map_err(provider_error)?;
+        let answer = answer(&self.recording, &call).map_err(|e| provider_error(e, cancel))?;
         Ok(CalendarListChanges {
             is_full_sync: answer["full"].as_bool().unwrap(),
             changed: texts(&answer["changed"])
@@ -306,14 +311,14 @@ impl CalendarConnection for ReplayConnection {
         &self,
         calendar_id: &str,
         sync_token: Option<&str>,
-        _cancel: &CancellationToken,
+        cancel: &CancellationToken,
     ) -> Result<EventChangeSet, ProviderError> {
         let call = format!(
             "connection.event_changes {} {calendar_id} token={}",
             self.account,
             token(sync_token)
         );
-        let answer = answer(&self.recording, &call).map_err(provider_error)?;
+        let answer = answer(&self.recording, &call).map_err(|e| provider_error(e, cancel))?;
         let epoch = Timestamp::UNIX_EPOCH.to_zoned_datetime(TimeZone::UTC);
         let change = |id: String| match id.strip_prefix('-') {
             Some(removed) => EventChange {

@@ -318,9 +318,11 @@ Run on 2026-12-08, Windows x64:
   caught. Casing: 177 code points differed before .NET's exceptions were added. HTML decoding: six breaks, among them
   an extra entity name. Display: 33 breaks across its modules, and dropping any part of the merge key without a UID.
   Recurrence's whole-second and range rules: the golden cases differed before each change.
-- The sync engine: its golden test was seen failing on six breaks (the six-hour mark set after the save, a refresh at
-  exactly six hours, a time-out failing the account, a lost connection failing only its calendar, a rejected sign-in
-  not saved, `sync_account` skipping accounts that need to sign in), and its ported tests on two.
+- The sync engine: its golden test was seen failing on nine breaks (the six-hour mark set after the save, a refresh at
+  exactly six hours, six-hour marks kept by calendar only, a time-out failing the account, a time-out after cancelling
+  not taken as the cancel, a lost connection failing only its calendar, a rejected sign-in not saved, the provider
+  checked after the sign-in is read, `sync_account` skipping accounts that need to sign in), and its ported tests on
+  two.
 - Search passed four reviews (the owner approved the fourth), which fuzzed it against the real C# code (folding over
   800,000 texts, city search over 100,000 queries, and searches at normal dates and at both ends of the dates)
   and injected wrong decisions. The fourth review's attacks on the twin checks (two 9999-end mutants of the look

@@ -44,6 +44,12 @@ pub trait CalendarProvider: Send + Sync {
 }
 
 /// API access for one signed-in account.
+///
+/// Which error a call gives: [`ProviderError::Cancelled`] when it stopped because `cancel` was set before it had an
+/// answer; [`ProviderError::TimedOut`] when no answer came in time (the engine counts it as cancelling when `cancel`
+/// is set by then, as C# does); [`ProviderError::Offline`] when the provider can't be reached;
+/// [`ProviderError::SignInRequired`] when it refuses the saved sign-in; [`ProviderError::SyncTokenExpired`] when the
+/// sync token is too old; and [`ProviderError::Other`] for anything else.
 pub trait CalendarConnection {
     /// Calendar-list changes since `sync_token`, or the whole list when it's `None`.
     ///
