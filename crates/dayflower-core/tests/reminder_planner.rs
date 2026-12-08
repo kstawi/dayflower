@@ -400,39 +400,21 @@ fn a_reminder_keeps_the_offset_of_a_start_given_in_a_time_zone() {
     assert_eq!(text(&only.event_end), "2026-03-29T04:00:00+02:00");
 }
 
-/// Rust only: where planning fails, the error names the occurrence's key.
+/// Rust only: where planning fails (a day starting past jiff's last moment), the error names that occurrence's key,
+/// not the first occurrence's.
 #[test]
 fn an_out_of_range_reminder_names_its_occurrence() {
     let fine = CalendarEvent {
         reminders: own(&[popup(10)]),
         ..meeting("m")
     };
-    let early = CalendarEvent {
-        reminders: own(&[popup(10)]),
-        ..timed(
-            "early",
-            "0001-01-01T00:05:00Z",
-            "0001-01-01T00:30:00Z",
-            None,
-            &[],
-        )
-    };
     let last = CalendarEvent {
         reminders: own(&[popup(60)]),
         ..all_day("day", date(9999, 12, 31), date(9999, 12, 30), &[])
     };
-    let before_year_1 = [single(&fine), single(&early)];
-    let past_jiff = [single(&last)];
+    let merged = [single(&fine), single(&last)];
 
-    let error = |merged| {
-        plan(merged, |_, _| TEN_MINUTES, |_| false, false, &warsaw())
-            .unwrap_err()
-            .key
-    };
+    let error = plan(&merged, |_, _| TEN_MINUTES, |_| false, false, &warsaw()).unwrap_err();
 
-    assert_eq!(
-        error(&before_year_1),
-        "google:1|primary|early|0001-01-01T00:05:00Z"
-    );
-    assert_eq!(error(&past_jiff), "google:1|primary|day|9999-12-31");
+    assert_eq!(error.key, "google:1|primary|day|9999-12-31");
 }

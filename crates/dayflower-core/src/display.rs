@@ -21,7 +21,7 @@ use jiff::civil::{self, DateTime};
 use jiff::tz::{Offset, TimeZone};
 
 /// .NET's first wall-clock time, 00:00 on 1 January of year 1.
-pub(crate) const DOTNET_FIRST: DateTime = civil::date(1, 1, 1).at(0, 0, 0, 0);
+const DOTNET_FIRST: DateTime = civil::date(1, 1, 1).at(0, 0, 0, 0);
 
 /// .NET's `TimeZoneInfo.ConvertTime(DateTimeOffset, zone)`: the wall-clock time and offset in `zone`. Before .NET's
 /// first wall-clock time it gives that time with no offset, as .NET clamps.

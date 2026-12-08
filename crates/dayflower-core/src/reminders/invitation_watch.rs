@@ -12,7 +12,6 @@ use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp, ToSpan, ZonedDateTime};
 
 use super::OutOfRange;
-use crate::display::local_days::dotnet_first_utc;
 use crate::model::{AttendeeResponse, CalendarEvent, EventKind};
 use crate::recurrence::resolve;
 
@@ -53,7 +52,8 @@ pub fn is_open(event: &CalendarEvent, now: &ZonedDateTime) -> Result<bool, OutOf
             clock.checked_sub(SignedDuration::from_secs(now.offset().seconds().into()))
         })
         .map_err(|_| OutOfRange { key: key(event) })?;
-    // Past jiff's last moment, the year ahead ends there, as search's ranges do.
+    // Past jiff's last moment, the year ahead ends there: where C#'s answer is representable, Rust gives it
+    // (docs/RUST-PORT.md, section 8, the 2026-12-07 range ruling).
     let year_later = TimeZone::UTC
         .to_timestamp(year_later_utc)
         .unwrap_or(Timestamp::MAX);
@@ -76,8 +76,8 @@ pub fn is_open(event: &CalendarEvent, now: &ZonedDateTime) -> Result<bool, OutOf
 ///
 /// # Errors
 ///
-/// [`OutOfRange`] where [`is_open`] gives it, or where C# throws sorting two or more to announce, one of them a whole
-/// day from the year 1. `known` and `seeded_accounts` are left as they were.
+/// [`OutOfRange`] where [`is_open`] gives it; `known` and `seeded_accounts` are left as they were. Sorting a whole day
+/// from the year 1 among others to announce, where C# throws, gives the invitations as usual (decided 2026-12-08).
 pub fn find_new<'a>(
     events: impl IntoIterator<Item = &'a CalendarEvent>,
     now: &ZonedDateTime,
@@ -99,14 +99,6 @@ pub fn find_new<'a>(
         .filter(|e| seeded_accounts.contains(&e.key.account_id) && !known.contains(&key(e)))
         .filter(|e| meetings.insert(e.ical_uid.clone().unwrap_or_else(|| key(e))))
         .collect();
-    // LINQ's OrderBy reads the starts only when there are two or more, and C#'s throws before the year 1.
-    if announce.len() > 1
-        && let Some(e) = announce
-            .iter()
-            .find(|e| e.start.earliest_utc() < dotnet_first_utc())
-    {
-        return Err(OutOfRange { key: key(e) });
-    }
     // Stable, as LINQ's OrderBy is.
     announce.sort_by_key(|e| e.start.earliest_utc());
 

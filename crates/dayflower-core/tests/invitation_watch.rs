@@ -9,7 +9,7 @@ mod common;
 
 use std::collections::HashSet;
 
-use common::{WARSAW, at, date, timed};
+use common::{WARSAW, at, timed};
 use dayflower_core::model::{
     Attendee, AttendeeResponse, CalendarEvent, EventKey, EventPerson, EventTime,
 };
@@ -294,12 +294,7 @@ fn an_out_of_range_check_names_the_invitation() {
         None,
         &["RRULE:FREQ=WEEKLY"],
     );
-    let next = unanswered("a", "2026-11-10T10:00:00+01:00");
-    let ancient = CalendarEvent {
-        start: EventTime::all_day(date(1, 1, 1)),
-        end: EventTime::all_day(date(2027, 1, 1)),
-        ..unanswered("ancient", "2026-11-10T10:00:00+01:00")
-    };
+    let next = unanswered("a", "9999-03-04T10:00:00Z");
     let mut known = set(&["kept"]);
     let mut seeded = set(&["google:1"]);
     let synced = accounts(&["google:2"]);
@@ -308,11 +303,16 @@ fn an_out_of_range_check_names_the_invitation() {
         is_open(&weekly, &last_year).unwrap_err().key,
         "google:1|me@example.com|weekly"
     );
-    let passed_on = find_new([&weekly], &last_year, &mut known, &mut seeded, &synced);
-    let sorting = find_new([&next, &ancient], &now(), &mut known, &mut seeded, &synced);
+    // The series is given second: the error still names it, not the first invitation.
+    let passed_on = find_new(
+        [&next, &weekly],
+        &last_year,
+        &mut known,
+        &mut seeded,
+        &synced,
+    );
 
     assert_eq!(passed_on.unwrap_err().key, "google:1|me@example.com|weekly");
-    assert_eq!(sorting.unwrap_err().key, "google:1|me@example.com|ancient");
     assert_eq!(known, set(&["kept"]));
     assert_eq!(seeded, set(&["google:1"]));
 }

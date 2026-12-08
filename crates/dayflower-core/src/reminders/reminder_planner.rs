@@ -12,10 +12,8 @@ use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp, ZonedDateTime};
 
 use super::OutOfRange;
-use crate::display::DOTNET_FIRST;
 use crate::display::duplicate_merger::MergedOccurrence;
 use crate::display::local_days;
-use crate::display::local_days::dotnet_first_utc;
 use crate::model::{
     AttendeeResponse, CalendarEvent, EventStatus, EventTime, Reminder, ReminderMethod,
 };
@@ -53,8 +51,9 @@ pub struct PlannedReminder {
 ///
 /// # Errors
 ///
-/// [`OutOfRange`] when a reminder would fire before the year 1, as C# throws, or when its time, its event's end or its
-/// event's all-day start is past jiff's last moment (decided 2026-12-07). Nothing is planned then, as in C#.
+/// [`OutOfRange`] when a reminder's time, its event's end or its event's all-day start is past jiff's last moment
+/// (decided 2026-12-07); nothing is planned then. A reminder before the year 1, where C# throws, is planned as usual
+/// (decided 2026-12-08).
 pub fn plan<'a, 'd>(
     occurrences: &[MergedOccurrence<'a>],
     calendar_defaults: impl Fn(&str, &str) -> &'d [Reminder],
@@ -218,12 +217,11 @@ fn starts_at(time: &EventTime, zone: &TimeZone) -> Option<ZonedDateTime> {
     }
 }
 
-/// `start` moved back `minutes`, as .NET's `DateTimeOffset.AddMinutes(-minutes)`: on the clock in start's own offset,
-/// which like the instant must stay in the year 1 or later (C# throws otherwise).
+/// `start` moved back `minutes`, in start's own offset, as .NET's `DateTimeOffset.AddMinutes(-minutes)`. Before the
+/// year 1, where C# throws, it is the time as usual (decided 2026-12-08); None only before jiff's first moment, which
+/// no `i32` of minutes reaches from the year 1.
 fn minutes_earlier(start: &ZonedDateTime, minutes: i32) -> Option<ZonedDateTime> {
-    let moment = start
+    start
         .checked_sub(SignedDuration::from_mins(i64::from(minutes)))
-        .ok()?;
-    (moment.datetime() >= DOTNET_FIRST && moment.timestamp() >= dotnet_first_utc())
-        .then_some(moment)
+        .ok()
 }
