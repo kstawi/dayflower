@@ -3,8 +3,8 @@
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
 //! Unicode data as the C# app's .NET had it when the golden files were recorded: which characters it calls
-//! non-spacing marks, the ones search drops. `tests/corpus/search-text.json` records what .NET's folding does to every
-//! code point, which checks this table.
+//! non-spacing marks, the ones search drops. `tests/corpus/search-text.json` records them, and what .NET's folding does
+//! to every code point; the test below checks the table against the first.
 
 /// .NET's `CharUnicodeInfo.GetUnicodeCategory(char) == NonSpacingMark`, on one UTF-16 unit. A code point above U+FFFF
 /// is two surrogate units, never a mark, so .NET keeps the marks up there.
@@ -53,3 +53,39 @@ const NONSPACING_MARKS: [u16; 424] = [
     0xAAC1, 0xAAC1, 0xAAEC, 0xAAED, 0xAAF6, 0xAAF6, 0xABE5, 0xABE5, 0xABE8, 0xABE8, 0xABED, 0xABED, 0xFB1E, 0xFB1E,
     0xFE00, 0xFE0F, 0xFE20, 0xFE2F,
 ];
+
+#[cfg(test)]
+mod tests {
+    use serde_json::Value;
+
+    use super::NONSPACING_MARKS;
+
+    /// The table holds exactly the runs `tests/corpus/search-text.json` records. The folding sweeps can't show all of
+    /// them: FormD decomposes 16 marks (U+0340 and U+0F73 among them) before the filter sees them.
+    #[test]
+    fn the_mark_table_is_what_the_golden_file_records() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/corpus/search-text.json"
+        );
+        let corpus: Value =
+            serde_json::from_str(&std::fs::read_to_string(path).expect("the golden file is there"))
+                .expect("the golden file is JSON");
+        let runs = corpus["cases"]
+            .as_array()
+            .expect("a list of cases")
+            .iter()
+            .find(|case| case["name"] == "dotnet: non-spacing marks below U+FFFF")
+            .and_then(|case| case["code_points"].as_str())
+            .expect("the marks are in the golden file");
+        let recorded: Vec<[u16; 2]> = runs
+            .split_whitespace()
+            .map(|run| {
+                let (first, last) = run.split_once('-').unwrap_or((run, run));
+                [first, last].map(|hex| u16::from_str_radix(hex, 16).unwrap())
+            })
+            .collect();
+
+        assert_eq!(NONSPACING_MARKS.as_chunks::<2>().0, &recorded[..]);
+    }
+}

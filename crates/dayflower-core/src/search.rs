@@ -196,14 +196,14 @@ impl EventSearchIndex {
 /// The query's words, folded like the indexed text, each once, in the order they first appear.
 pub fn words(query: &str) -> Result<Vec<String>, InvalidUnicode> {
     let folded = fold(query)?;
-    let mut words: Vec<String> = Vec::new();
+    // The first of each, as C#'s Distinct keeps them.
+    let mut seen = HashSet::new();
     // .NET's char.IsWhiteSpace and Rust's agree on every code point (search-text.json).
-    for word in folded.split(char::is_whitespace).filter(|w| !w.is_empty()) {
-        if !words.iter().any(|w| w == word) {
-            words.push(word.to_owned());
-        }
-    }
-    Ok(words)
+    Ok(folded
+        .split(char::is_whitespace)
+        .filter(|w| !w.is_empty() && seen.insert(*w))
+        .map(str::to_owned)
+        .collect())
 }
 
 /// Lower case without accents, so "Łódź" and "lodz" compare equal: .NET's FormD, without the non-spacing marks below

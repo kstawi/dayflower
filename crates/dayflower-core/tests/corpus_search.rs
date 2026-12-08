@@ -9,7 +9,8 @@
 //!
 //! Zone rules come from IANA's data in Rust and from Windows' in C# (decided on 2026-12-07). A search case lists the
 //! offsets C# used for the occurrences it worked out; a case may differ only where jiff gives one of those instants
-//! another offset, and from 2020 on that may only happen in the zones where Windows' data is known to be behind.
+//! another offset, and from 2020 on that may only happen in the zones where Windows' data is known to be behind. The
+//! other decided cases sit at the ends of .NET's dates, each with a check that it is the kind the owner ruled on.
 //!
 //! City search takes the order of names from the caller (decided on 2026-12-07): each case runs with the order its
 //! culture gave every city name in C#, so no city case may differ.
@@ -24,31 +25,97 @@ use dayflower_core::model::{
     Attendee, AttendeeResponse, CalendarEvent, EventKey, EventPerson, EventStatus,
 };
 use dayflower_core::search::{DEFAULT_LIMIT, EventSearchIndex, FindError, fold, words};
-use jiff::Timestamp;
 use jiff::tz::TimeZone;
+use jiff::{SignedDuration, Timestamp};
 use serde_json::Value;
 
-/// A search case the project owner decided should differ from the C# output (docs/RUST-PORT.md, section 8): zone
-/// rules come from IANA's data, not Windows' (2026-12-07).
+/// A search case the project owner decided should differ from the C# output (docs/RUST-PORT.md, section 8).
 struct Decided {
     case: &'static str,
+    why: Why,
     /// What C# gave when it was decided; if that changes, the decision needs a fresh look.
     csharp: &'static str,
     /// What Rust gives instead, written out by hand.
     rust: &'static str,
 }
 
-const DECIDED_FIND: &[Decided] = &[Decided {
+/// Which decision lets a case differ; each is checked against the case.
+#[derive(Debug, Clone, Copy)]
+enum Why {
+    /// 2026-12-07: zone rules come from IANA's data, not Windows'.
+    ZoneData,
+    /// 2026-12-07: the Rust app's dates end where jiff's do, and C# finds an occurrence past jiff's last moment.
+    PastJiff,
+    /// 2026-12-08: C# throws only because a time falls before .NET's first moment, on a clock or 14 hours before an
+    /// all-day event, where Rust gives results.
+    BeforeYear1,
+    /// 2026-12-08: C#'s Ical.Net loses an occurrence in the year 9999 that Rust finds.
+    LostIn9999,
+}
+
+const ALL_DAY_ON_DOTNETS_FIRST_DAY: &str = "count 2\n\
+     google:1/primary/soon | 2026-11-09T10:00:00+01:00 [Europe/Warsaw] | 2026-11-09T11:00:00+01:00 [Europe/Warsaw] | -\n\
+     google:1/primary/year1 | 0001-01-01 | 0001-01-02 | -";
+
+const DECIDED_FIND: &[Decided] = &[
     // Windows' data has British Columbia back on standard time (-08:00) from 1 November 2026; IANA's keeps -07:00, so
     // the series' 09:00 is 16:00 UTC, before the Warsaw event at 16:30 UTC instead of after it.
-    case: "zone data: a weekly series in Vancouver against an event in Warsaw",
-    csharp: "count 2\n\
-             google:1/primary/warsaw | 2026-11-06T17:30:00+01:00 [Europe/Warsaw] | 2026-11-06T18:00:00+01:00 [Europe/Warsaw] | -\n\
-             google:1/primary/vancouver | 2026-11-06T09:00:00-08:00 [America/Vancouver] | 2026-11-06T09:30:00-08:00 [America/Vancouver] | 2026-11-06T09:00:00-08:00 [America/Vancouver]",
-    rust: "count 2\n\
-           google:1/primary/vancouver | 2026-11-06T09:00:00-07:00 [America/Vancouver] | 2026-11-06T09:30:00-07:00 [America/Vancouver] | 2026-11-06T09:00:00-07:00 [America/Vancouver]\n\
-           google:1/primary/warsaw | 2026-11-06T17:30:00+01:00 [Europe/Warsaw] | 2026-11-06T18:00:00+01:00 [Europe/Warsaw] | -",
-}];
+    Decided {
+        case: "zone data: a weekly series in Vancouver against an event in Warsaw",
+        why: Why::ZoneData,
+        csharp: "count 2\n\
+                 google:1/primary/warsaw | 2026-11-06T17:30:00+01:00 [Europe/Warsaw] | 2026-11-06T18:00:00+01:00 [Europe/Warsaw] | -\n\
+                 google:1/primary/vancouver | 2026-11-06T09:00:00-08:00 [America/Vancouver] | 2026-11-06T09:30:00-08:00 [America/Vancouver] | 2026-11-06T09:00:00-08:00 [America/Vancouver]",
+        rust: "count 2\n\
+               google:1/primary/vancouver | 2026-11-06T09:00:00-07:00 [America/Vancouver] | 2026-11-06T09:30:00-07:00 [America/Vancouver] | 2026-11-06T09:00:00-07:00 [America/Vancouver]\n\
+               google:1/primary/warsaw | 2026-11-06T17:30:00+01:00 [Europe/Warsaw] | 2026-11-06T18:00:00+01:00 [Europe/Warsaw] | -",
+    },
+    // 31 December 9999 is past jiff's last moment, so Rust's 60 days ahead end before it, and 730 days ahead run past
+    // the year 9999, as in C#.
+    Decided {
+        case: "range: every 60 days, the next occurrence on 31 December 9999",
+        why: Why::PastJiff,
+        csharp: "count 1\n\
+                 google:1/primary/d60 | 9999-12-31T00:00:00+00:00 | 9999-12-31T01:00:00+00:00 | 9999-12-31T00:00:00+00:00",
+        rust: "count 1\nfind: ArgumentOutOfRangeException",
+    },
+    Decided {
+        case: "range: monthly on the 31st, the next occurrence on 31 December 9999",
+        why: Why::PastJiff,
+        csharp: "count 1\n\
+                 google:1/primary/m31 | 9999-12-31T10:00:00+00:00 | 9999-12-31T11:00:00+00:00 | 9999-12-31T10:00:00+00:00",
+        rust: "count 1\nfind: ArgumentOutOfRangeException",
+    },
+    // Ical.Net misses 29 June 9999 within 60 days, so C# looks 730 days ahead, past the year 9999, and throws.
+    Decided {
+        case: "range: a yearly series in 9999, which Ical.Net loses",
+        why: Why::LostIn9999,
+        csharp: "count 1\nfind: ArgumentOutOfRangeException",
+        rust: "count 1\n\
+               google:1/primary/yearly | 9999-06-29T15:00:00+00:00 | 9999-06-29T15:30:00+00:00 | 9999-06-29T15:00:00+00:00",
+    },
+    // C#'s resolver runs now's clock (-05:00) before the year 1, so it skips the series, then throws looking back.
+    Decided {
+        case: "range: now on New Year's Day of the year 1 at -05:00, a series that starts in the year 2",
+        why: Why::BeforeYear1,
+        csharp: "count 1\nfind: ArgumentOutOfRangeException",
+        rust: "count 1\n\
+               google:1/primary/e40 | 0002-12-27T23:30:00+00:00 | 0002-12-28T00:30:00+00:00 | 0002-12-27T23:30:00+00:00",
+    },
+    // C# throws sorting the past results, 14 hours before the all-day event; with limit 1 it never sorts them.
+    Decided {
+        case: "range: an all-day event on 1 January of the year 1",
+        why: Why::BeforeYear1,
+        csharp: "count 2\nfind: ArgumentOutOfRangeException",
+        rust: ALL_DAY_ON_DOTNETS_FIRST_DAY,
+    },
+    Decided {
+        case: "range: an all-day event on 1 January of the year 1, limit 2",
+        why: Why::BeforeYear1,
+        csharp: "count 2\nfind: ArgumentOutOfRangeException",
+        rust: ALL_DAY_ON_DOTNETS_FIRST_DAY,
+    },
+];
 
 /// Zones whose offsets jiff and Windows' data may give differently from 2020 on (docs/RUST-PORT.md, section 8).
 const BEHIND_IN_WINDOWS: [&str; 6] = [
@@ -218,6 +285,8 @@ fn marks_are_ordered_and_words_split_as_in_dotnet() {
         };
         compared += 1;
         let code_point = u32::from(c);
+        // Building the plain answer from Rust's own `folded` is sound: `every_code_point_folds_as_in_dotnet` pins `fold`
+        // of each code point to .NET's.
         let checks = [
             (
                 "followed by U+1D167",
@@ -438,11 +507,40 @@ fn zone_data_differs(case: &Value) -> bool {
     differs
 }
 
+fn throws(output: &str) -> bool {
+    output.ends_with("find: ArgumentOutOfRangeException")
+}
+
+/// Whether C#'s output holds a time past jiff's last moment, late on 30 December 9999.
+fn past_jiff(output: &str) -> bool {
+    output
+        .split([' ', '\n'])
+        .filter(|t| t.starts_with("9999-12-3") && t.contains('T'))
+        .any(|t| t.parse::<Timestamp>().is_err())
+}
+
+/// Whether a time in the case falls before .NET's first moment: 60 days back on now's clock (where C#'s look back
+/// throws), or the start of an event, all-day ones 14 hours before their day.
+fn before_dotnets_first_moment(case: &Value) -> bool {
+    let first = jiff::civil::date(1, 1, 1).at(0, 0, 0, 0);
+    let clock_back = at(text(case, "now"))
+        .datetime()
+        .checked_sub(SignedDuration::from_hours(60 * 24))
+        .map_or(true, |t| t < first);
+    let first_instant = TimeZone::UTC.to_timestamp(first).unwrap();
+    clock_back
+        || case["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|spec| event(spec).start.earliest_utc() < first_instant)
+}
+
 #[test]
 fn every_recorded_search_finds_the_same_as_in_csharp() {
     let cases = corpus("search-find");
     assert!(
-        cases.len() >= 84,
+        cases.len() >= 92,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -457,9 +555,18 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
                 want, decision.csharp,
                 "{name}: the C# output changed, so the decision needs a fresh look"
             );
+            let proven = match decision.why {
+                Why::ZoneData => zone_data,
+                Why::PastJiff => past_jiff(&want),
+                Why::BeforeYear1 => {
+                    throws(&want) && !throws(decision.rust) && before_dotnets_first_moment(case)
+                }
+                Why::LostIn9999 => !want.contains("| 9999-") && decision.rust.contains("| 9999-"),
+            };
             assert!(
-                zone_data,
-                "{name}: decided as zone data, but jiff gives everything the offset C# used"
+                proven,
+                "{name}: decided as {:?}, but the case isn't that kind",
+                decision.why
             );
             want = decision.rust.to_owned();
             decided += 1;
@@ -469,7 +576,7 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
             differences.push(format!("{name}\n  C#:   {want}\n  Rust: {got}"));
         }
     }
-    report("search-find.json", cases.len(), &differences, decided, 1);
+    report("search-find.json", cases.len(), &differences, decided, 7);
 }
 
 // ---- Cities.Find ----------------------------------------------------------------------------------------------
