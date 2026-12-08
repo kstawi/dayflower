@@ -22,9 +22,9 @@ use common::{at, time};
 use dayflower_core::display::duplicate_merger::{MergedOccurrence, merge};
 use dayflower_core::model::{
     Attendee, AttendeeResponse, CalendarEvent, EventKey, EventKind, EventPerson, EventStatus,
-    EventTime, Reminder, ReminderMethod, ReminderSettings,
+    Reminder, ReminderMethod, ReminderSettings,
 };
-use dayflower_core::recurrence::{EventOccurrence, resolve};
+use dayflower_core::recurrence::EventOccurrence;
 use dayflower_core::reminders::OutOfRange;
 use dayflower_core::reminders::invitation_watch::{find_new, is_open, key};
 use dayflower_core::reminders::reminder_planner::{
@@ -33,6 +33,7 @@ use dayflower_core::reminders::reminder_planner::{
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::{AmbiguousOffset, TimeZone};
 use jiff::{SignedDuration, Timestamp, ZonedDateTime};
+use regex::{Captures, Regex};
 use serde_json::{Value, json};
 
 /// A case the project owner decided should differ from the C# output (docs/RUST-PORT.md, section 8).
@@ -52,7 +53,7 @@ enum Why {
     /// another offset.
     ZoneData,
     /// 2026-12-07: the Rust app's dates end where jiff's do; C#'s answer depends on a time whose start or end is after
-    /// 22:00 UTC on 30 December 9999.
+    /// 22:00 UTC on 30 December 9999. For invitations, the look-ahead rule of 2026-12-08.
     PastJiff,
     /// 2026-12-08: where C# throws only because a time falls before .NET's first moment (a reminder's, or an all-day
     /// invitation's start read through `EarliestUtc`), Rust gives its normal results.
@@ -158,8 +159,9 @@ const DECIDED_DUE_COUNT: usize = 0;
 
 const DECIDED_INVITATIONS: &[Decided] = &[
     // C# finds the series open through its occurrence at 23:00 UTC on 30 December 9999, after jiff's last moment, so
-    // Rust can't see it: not open, nothing announced (docs/RUST-PORT.md, section 8, 2026-12-07; the same limit as
-    // recurrence's "limit: a rule running past the last representable date").
+    // Rust can't see it: not open, nothing announced. Invitations follow the look-ahead rule: the year ahead ends at
+    // jiff's last moment, and an invitation whose only occurrence ahead lies past it isn't open, where C# announces it
+    // (docs/RUST-PORT.md, section 8, 2026-12-08).
     Decided {
         case: "year: the only occurrence ahead is past jiff's last moment",
         why: Why::PastJiff,
@@ -167,7 +169,7 @@ const DECIDED_INVITATIONS: &[Decided] = &[
         rust: r#"{"keys":["google:1|me@example.com|yearly"],"open":["false"],"steps":[{"announced":[],"error":null,"known":[],"seeded":["google:1"]}]}"#,
     },
     // The same, through an occurrence that starts at 21:30 UTC on 30 December 9999 and ends at 22:30, after jiff's last
-    // moment: Rust can't hold its end, so it can't see it either.
+    // moment: Rust can't hold its end, so it can't see it either (the look-ahead rule, section 8, 2026-12-08).
     Decided {
         case: "year: the only occurrence ahead ends past jiff's last moment",
         why: Why::PastJiff,
@@ -354,23 +356,178 @@ fn changed_events(want: &Value, decided: &Value) -> Vec<usize> {
         .collect()
 }
 
-/// The invitation steps with the `changed` events taken out of what was announced and known.
-fn steps_without(output: &Value, case: &Value, changed: &[usize]) -> Value {
-    let keys: Vec<&Value> = changed.iter().map(|&i| &case["keys"][i]).collect();
-    let mut steps = output["steps"].clone();
-    for step in steps.as_array_mut().unwrap() {
-        if let Some(announced) = step["announced"].as_array_mut() {
-            announced.retain(|a| !changed.contains(&usize::try_from(a.as_u64().unwrap()).unwrap()));
-        }
-        step["known"]
-            .as_array_mut()
-            .unwrap()
-            .retain(|k| !keys.contains(&k));
-    }
-    steps
+/// A decided case checked against a twin recorded from C#: Rust's decided output must equal C#'s output for `twin`
+/// with every date moved back `years` (whole 400-year Gregorian cycles, so every date keeps its day of the week), apart
+/// from the differences named in `TWIN_DIFFERENCES`. The two cases' zone offsets must match.
+struct Twin {
+    case: &'static str,
+    twin: &'static str,
+    /// How many years later than the case the twin is.
+    years: i32,
 }
 
-/// Checks that a decision is what its reason says, or says why not.
+const TWINS: &[Twin] = &[
+    // Before the year 1: the same events 400 years later, where C# doesn't throw.
+    Twin {
+        case: "range: ten minutes before .NET's first moment",
+        twin: "twin: range: ten minutes before .NET's first moment, 400 years later",
+        years: 400,
+    },
+    Twin {
+        case: "range: behind UTC, the clock goes before the year 1",
+        twin: "twin: range: behind UTC, the clock goes before the year 1, 400 years later",
+        years: 400,
+    },
+    Twin {
+        case: "range: ahead of UTC, the instant goes before the year 1",
+        twin: "twin: range: ahead of UTC, the instant goes before the year 1, 400 years later",
+        years: 400,
+    },
+    Twin {
+        case: "range: the first day ahead of UTC, a minute before",
+        twin: "twin: range: the first day ahead of UTC, a minute before, 400 years later",
+        years: 400,
+    },
+    // 2,147,483,647 minutes, some 4,083 years, before 2026 is still before the year 1 400 years later; 2,400 years
+    // (six cycles) later it isn't.
+    Twin {
+        case: "range: the most minutes there are",
+        twin: "twin: range: the most minutes there are, 2,400 years later",
+        years: 2400,
+    },
+    Twin {
+        case: "range: one occurrence out of range fails the whole plan",
+        twin: "twin: range: one occurrence out of range fails the whole plan, 400 years later",
+        years: 400,
+    },
+    Twin {
+        case: "announce: a whole day from the year 1 beside another",
+        twin: "twin: announce: a whole day from the year 1 beside another, 400 years later",
+        years: 400,
+    },
+    // Lost in 9999: the same case 400 years earlier, where Ical.Net finds the occurrence.
+    Twin {
+        case: "year: a weekly whole day in late December 9999, which C# loses",
+        twin: "twin: year: a weekly whole day in late December 9999, which C# loses, 400 years earlier",
+        years: -400,
+    },
+    // Past jiff's last moment: the same series ending a second before its occurrence past jiff, so C# itself has
+    // nothing ahead.
+    Twin {
+        case: "year: the only occurrence ahead is past jiff's last moment",
+        twin: "twin: year: the only occurrence ahead is past jiff's last moment, ending a second before it",
+        years: 0,
+    },
+    Twin {
+        case: "year: the only occurrence ahead ends past jiff's last moment",
+        twin: "twin: year: the only occurrence ahead ends past jiff's last moment, ending a second before it",
+        years: 0,
+    },
+];
+
+/// A difference between a decided output and its twin's, mapped back, that a ruling allows: at `pointer` (a JSON
+/// pointer into the output) the twin gives `twin` and Rust gives `rust`.
+struct TwinDifference {
+    case: &'static str,
+    pointer: &'static str,
+    twin: &'static str,
+    rust: &'static str,
+}
+
+const TWIN_DIFFERENCES: &[TwinDifference] = &[
+    // The day starts at midnight at +09:00, 15:00 UTC on 31 December of the year 0, before .NET's first moment, where
+    // LocalDays.StartUtc clamps it as .NET's ConvertTimeToUtc does (ported with that clamp in
+    // display::local_days::start_utc); C# then throws at the reminder a minute before. Rust gives that reminder, a
+    // minute before the clamped start (the year-1 rule, docs/RUST-PORT.md, section 8, 2026-12-08). Four hundred years
+    // later nothing is clamped, so the twin's reminder is a minute before 15:00 UTC.
+    TwinDifference {
+        case: "range: the first day ahead of UTC, a minute before",
+        pointer: "/reminders/0/fire_at",
+        twin: "0000-12-31T14:59:00+00:00",
+        rust: "0000-12-31T23:59:00+00:00",
+    },
+];
+
+/// Every date ("yyyy-MM-dd") in the strings of `value` moved by `years`, a year before 1 written as jiff writes it
+/// ("-2057", "0000").
+fn shift_years(value: &Value, years: i32) -> Value {
+    match value {
+        Value::String(text) => {
+            let date = Regex::new(r"\b(\d{4})-(\d{2})-(\d{2})").unwrap();
+            let shifted = date.replace_all(text, |c: &Captures<'_>| {
+                let year = c[1].parse::<i32>().unwrap() + years;
+                let year = if year < 0 {
+                    format!("-{:04}", -year)
+                } else {
+                    format!("{year:04}")
+                };
+                format!("{year}-{}-{}", &c[2], &c[3])
+            });
+            json!(shifted)
+        }
+        Value::Array(items) => Value::Array(items.iter().map(|v| shift_years(v, years)).collect()),
+        Value::Object(fields) => Value::Object(
+            fields
+                .iter()
+                .map(|(k, v)| (k.clone(), shift_years(v, years)))
+                .collect(),
+        ),
+        other => other.clone(),
+    }
+}
+
+/// Checks a decided output against C#'s for its twin, mapped back, or says why not.
+fn check_twin(
+    twin: &Twin,
+    case: &Value,
+    cases: &[Value],
+    csharp: &impl Fn(&Value) -> Value,
+    decided: &Value,
+) -> Result<(), String> {
+    let recorded = cases
+        .iter()
+        .find(|c| c["name"] == twin.twin)
+        .ok_or_else(|| format!("its twin {:?} isn't recorded", twin.twin))?;
+    // The same zones with the same offsets, at the times each case placed in them.
+    let offsets = |c: &Value| -> Vec<(String, String)> {
+        list(&c["offsets"])
+            .iter()
+            .map(|entry| {
+                let parts: Vec<&str> = entry.as_str().unwrap().split(' ').collect();
+                (parts[0].to_owned(), parts[2].to_owned())
+            })
+            .collect()
+    };
+    if offsets(case) != offsets(recorded) {
+        return Err(format!(
+            "its twin's zone offsets differ: {:?} against {:?}",
+            offsets(recorded),
+            offsets(case)
+        ));
+    }
+    let mut expected = shift_years(&csharp(recorded), -twin.years);
+    for difference in TWIN_DIFFERENCES.iter().filter(|d| d.case == twin.case) {
+        let slot = expected
+            .pointer_mut(difference.pointer)
+            .ok_or_else(|| format!("its twin has no {}", difference.pointer))?;
+        if *slot != difference.twin {
+            return Err(format!(
+                "its twin gives {slot} at {}, not the named {}",
+                difference.pointer, difference.twin
+            ));
+        }
+        *slot = json!(difference.rust);
+    }
+    if *decided == expected {
+        Ok(())
+    } else {
+        Err(format!(
+            "the decided output isn't C#'s for its twin, mapped back\n  twin:    {expected}\n  decided: {decided}"
+        ))
+    }
+}
+
+/// Checks that a decision is for its reason, or says why not; `check_twin` checks the decided output itself.
 fn justify(
     why: Why,
     case: &Value,
@@ -383,7 +540,7 @@ fn justify(
         Why::ZoneData => check(zone_data, "jiff gives everything the offset C# used"),
         Why::PastJiff if case["ahead"].is_array() => {
             // Every changed invitation is open in C# through an occurrence ahead that starts or ends past jiff's last
-            // moment, and not open in Rust; nothing else differs.
+            // moment, and not open in Rust.
             let changed = changed_events(want, decided);
             check(!changed.is_empty(), "no invitation's answer changes")?;
             for &i in &changed {
@@ -397,15 +554,11 @@ fn justify(
                     "a changed invitation's occurrence ahead neither starts nor ends past jiff's last moment",
                 )?;
             }
-            check(want["keys"] == decided["keys"], "the keys differ")?;
-            check(
-                steps_without(want, case, &changed) == steps_without(decided, case, &changed),
-                "the steps differ through more than the changed invitations",
-            )
+            Ok(())
         }
         Why::PastJiff => {
             // C# planned a reminder whose time, its event's end, or its event's start (the time plus its minutes) is
-            // past jiff's last moment, and Rust fails the plan.
+            // past jiff's last moment, and Rust fails the plan (at that occurrence: `rust_plan` pins the key).
             check(want["error"].is_null(), "C# failed")?;
             check(
                 decided["error"] == THROWN && decided["reminders"].is_null(),
@@ -421,30 +574,16 @@ fn justify(
             )
         }
         Why::BeforeYear1 if case["ahead"].is_array() => {
-            // C# threw sorting two or more new invitations, one a whole day from the year 1 (its earliest moment, 14
-            // hours before midnight UTC, is before .NET's first); Rust announces them, that one among them.
-            check(want["keys"] == decided["keys"], "the keys differ")?;
-            check(
-                want["open"] == decided["open"],
-                "an invitation's answer differs",
-            )?;
+            // C# threw sorting new invitations, one a whole day whose earliest moment (14 hours before its midnight
+            // UTC) is before .NET's first; Rust announces it.
             let steps = (list(&want["steps"]), list(&decided["steps"]));
             let thrown = (0..steps.0.len())
                 .find(|&i| steps.0[i]["error"] == THROWN)
                 .ok_or("C# didn't throw")?;
-            check(
-                steps.0[..thrown] == steps.1[..thrown],
-                "steps before C# threw differ",
-            )?;
             let step = &steps.1[thrown];
             check(step["error"].is_null(), "Rust fails too")?;
-            let announced = indexes(&step["announced"]);
             check(
-                announced.len() > 1,
-                "Rust announces fewer than two, so C# wouldn't sort",
-            )?;
-            check(
-                announced.iter().any(|&i| {
+                indexes(&step["announced"]).iter().any(|&i| {
                     let start = text(&case["events"][i], "start");
                     let earliest = civil_times(start)
                         .1
@@ -452,70 +591,23 @@ fn justify(
                     start.len() == 10 && earliest.is_ok_and(|e| e < DOTNET_FIRST)
                 }),
                 "no invitation announced is a whole day whose earliest moment is before the year 1",
-            )?;
-            // Rust announces only invitations given that are open, knows every one of them, and is seeded as synced.
-            let given = &case["steps"][thrown];
-            let open: Vec<usize> = indexes(&given["events"])
-                .into_iter()
-                .filter(|&i| want["open"][i] == "true")
-                .collect();
-            check(
-                announced.iter().all(|i| open.contains(i)),
-                "Rust announces an invitation that isn't given and open",
-            )?;
-            let mut known: Vec<&str> = open
-                .iter()
-                .map(|&i| case["keys"][i].as_str().unwrap())
-                .collect();
-            known.sort_unstable();
-            known.dedup();
-            check(
-                step["known"] == json!(known),
-                "Rust doesn't know exactly the open invitations given",
-            )?;
-            let mut synced = strings(&given["synced"]);
-            synced.sort();
-            synced.dedup();
-            check(
-                step["seeded"] == json!(synced),
-                "Rust isn't seeded with the accounts synced",
             )
         }
         Why::BeforeYear1 => {
-            // C# threw because a reminder fires before .NET's first moment; Rust plans it, from an event that has it.
+            // C# threw because a reminder fires before .NET's first moment; Rust plans it.
             check(want["error"] == THROWN, "C# didn't throw")?;
             check(decided["error"].is_null(), "Rust fails too")?;
             check(
-                want["merged"] == decided["merged"],
-                "the merged occurrences differ",
-            )?;
-            let reminders = list(&decided["reminders"]);
-            check(
-                reminders.iter().all(|r| reminder_is_the_events(case, r)),
-                "a reminder Rust plans doesn't belong to its event",
-            )?;
-            check(
-                reminders.iter().any(|r| before_year_1(text(r, "fire_at"))),
+                list(&decided["reminders"])
+                    .iter()
+                    .any(|r| before_year_1(text(r, "fire_at"))),
                 "no reminder fires before the year 1",
             )
         }
         Why::LostIn9999 => {
-            // Ical.Net lost the only occurrence ahead of a repeating invitation in the year 9999: C# found none and
-            // says it isn't open; Rust finds it, in 9999, and announces it. Nothing else differs.
+            // C# found nothing ahead for a repeating invitation that Rust finds open.
             let changed = changed_events(want, decided);
             check(!changed.is_empty(), "no invitation's answer changes")?;
-            let events = events(case);
-            let now = at(text(case, "now"));
-            // The year ahead is_open looks in: a year on now's clock, ending at jiff's last moment past it.
-            let year_ahead = now
-                .datetime()
-                .checked_add(jiff::ToSpan::year(1))
-                .and_then(|clock| {
-                    clock.checked_sub(SignedDuration::from_secs(now.offset().seconds().into()))
-                })
-                .ok()
-                .and_then(|utc| TimeZone::UTC.to_timestamp(utc).ok())
-                .unwrap_or(Timestamp::MAX);
             for &i in &changed {
                 check(
                     want["open"][i] == "false"
@@ -523,33 +615,14 @@ fn justify(
                         && decided["open"][i] == "true",
                     "a changed invitation isn't closed in C# with nothing ahead, and open in Rust",
                 )?;
-                let event = &events[i];
                 check(
-                    event.recurrence.iter().any(|l| l.starts_with("RRULE")),
+                    strings(&case["events"][i]["recurrence"])
+                        .iter()
+                        .any(|l| l.starts_with("RRULE")),
                     "a changed invitation has no repeat rule",
                 )?;
-                let first = resolve(
-                    std::slice::from_ref(event),
-                    now.timestamp(),
-                    year_ahead,
-                    |_, _| {},
-                );
-                let year = first.first().map(|o| match &o.start {
-                    EventTime::Day(day) => day.year(),
-                    EventTime::At { moment, .. } => {
-                        moment.timestamp().to_zoned_datetime(TimeZone::UTC).year()
-                    }
-                });
-                check(
-                    year == Some(9999),
-                    "Rust's first occurrence ahead isn't in the year 9999",
-                )?;
             }
-            check(want["keys"] == decided["keys"], "the keys differ")?;
-            check(
-                steps_without(want, case, &changed) == steps_without(decided, case, &changed),
-                "the steps differ through more than the changed invitations",
-            )
+            Ok(())
         }
     }
 }
@@ -565,71 +638,6 @@ fn reminder_past_jiff(reminder: &Value) -> bool {
     past_jiff(text(reminder, "fire_at"))
         || past_jiff(text(reminder, "event_end"))
         || start > jiff_last()
-}
-
-/// Whether a planned reminder belongs to its occurrence's event: the primary copy is neither cancelled nor declined;
-/// it has the reminder's minutes as a pop-up (its own, or its calendar's defaults), or the reminder is a starting-now
-/// alert (0 minutes) for a meeting with the alert on; the keys name its account, calendar and event and end in its
-/// minutes; its start is the reminder's time plus its minutes and its end the reminder's event end (for a whole day,
-/// within a day's offsets of that day's midnight UTC).
-///
-/// Not seen: the start part of the keys, the order, and a reminder the event has that Rust leaves out.
-fn reminder_is_the_events(case: &Value, reminder: &Value) -> bool {
-    let group = usize::try_from(reminder["occurrence"].as_u64().unwrap()).unwrap();
-    let copies = list(&case["merged"])[group].as_str().unwrap();
-    let primary: usize = copies.split(' ').next().unwrap().parse().unwrap();
-    let occurrence = &case["occurrences"][primary];
-    let event = &case["events"][usize::try_from(occurrence["event"].as_u64().unwrap()).unwrap()];
-    let minutes = reminder["minutes_before"].as_i64().unwrap();
-    let popup = format!("Popup {minutes}");
-    let reminders = if event["use_default"].as_bool().unwrap() {
-        list(&case["defaults"])
-            .iter()
-            .find(|d| d["account"] == event["account"] && d["calendar"] == event["calendar"])
-            .map_or_else(Vec::new, |d| strings(&d["reminders"]))
-    } else {
-        strings(&event["reminders"])
-    };
-    let (has_it, suffix) = if reminder["kind"] == "StartingNow" {
-        let meeting = list(&case["meetings"]).contains(&event["id"]);
-        (
-            minutes == 0 && meeting && case["starting_now"] == true,
-            "@start".to_owned(),
-        )
-    } else {
-        (reminders.contains(&popup), format!("@{minutes}"))
-    };
-    let id = event["recurring_event_id"]
-        .as_str()
-        .unwrap_or_else(|| text(event, "id"));
-    let occurrence_key = text(reminder, "occurrence_key");
-    let keyed = occurrence_key.starts_with(&format!(
-        "{}|{}|{id}|",
-        text(event, "account"),
-        text(event, "calendar")
-    )) && text(reminder, "key").starts_with(occurrence_key)
-        && text(reminder, "key").ends_with(&suffix);
-    let start = civil_times(text(reminder, "fire_at"))
-        .1
-        .checked_add(SignedDuration::from_mins(minutes))
-        .unwrap();
-    let near = |time: DateTime, written: &str| {
-        let expected = civil_times(written).1;
-        if written.len() == 10 {
-            time.duration_since(expected).abs() <= SignedDuration::from_hours(26)
-        } else {
-            time == expected
-        }
-    };
-    event["status"] != "Cancelled"
-        && event["self_response"] != "Declined"
-        && has_it
-        && keyed
-        && near(start, text(occurrence, "start"))
-        && near(
-            civil_times(text(reminder, "event_end")).1,
-            text(occurrence, "end"),
-        )
 }
 
 /// Compares every case's C# output with Rust's, letting only `decided` cases differ, and checks that the file has
@@ -661,8 +669,31 @@ fn compare(
                 "{name}: the C# output changed, so the decision needs a fresh look"
             );
             let rust_decided: Value = serde_json::from_str(decision.rust).unwrap();
+            assert_ne!(
+                want, rust_decided,
+                "{name}: decided to differ from C#, but the decided output is C#'s"
+            );
             if let Err(why_not) = justify(decision.why, case, &want, &rust_decided, zone_data) {
                 panic!("{name}: decided as {:?}, but {why_not}", decision.why);
+            }
+            // Before the year 1, lost in 9999 and (for invitations) past jiff's last moment, the decided output is
+            // checked against C#'s for a twin; a past-jiff plan error and zone data have none.
+            let needs_twin = match decision.why {
+                Why::BeforeYear1 | Why::LostIn9999 => true,
+                Why::PastJiff => case["ahead"].is_array(),
+                Why::ZoneData => false,
+            };
+            match TWINS.iter().find(|t| t.case == name) {
+                Some(twin) => {
+                    if let Err(why_not) = check_twin(twin, case, &cases, &csharp, &rust_decided) {
+                        panic!("{name}: decided as {:?}, but {why_not}", decision.why);
+                    }
+                }
+                None => assert!(
+                    !needs_twin,
+                    "{name}: decided as {:?}, but it has no twin to check the decided output against",
+                    decision.why
+                ),
             }
             want = rust_decided;
             used += 1;
@@ -892,7 +923,8 @@ fn csharp_plan(case: &Value) -> Value {
     output
 }
 
-/// What Rust plans for a case, written as `csharp_plan` writes C#'s. An error must name one of the case's occurrences.
+/// What Rust plans for a case, written as `csharp_plan` writes C#'s. An error must name the first occurrence C# planned
+/// a time past jiff's last moment for, or, where C# planned nothing, one of the case's occurrences.
 fn rust_plan(case: &Value) -> Value {
     let events = events(case);
     let given = occurrences(case, &events);
@@ -919,20 +951,22 @@ fn rust_plan(case: &Value) -> Value {
                 .filter(|r| reminder_past_jiff(r))
                 .min_by_key(|r| r["occurrence"].as_u64().unwrap())
                 .map(|r| text(r, "occurrence_key"));
-            let Some(expected) = expected else {
-                panic!(
-                    "{}: Rust fails at {:?}, where C# planned no time past jiff's last moment",
-                    text(case, "name"),
-                    error.key
+            // Where C# planned nothing (it threw, say for a reminder before the year 1 in the same plan), there is no
+            // key to pin; the comparison then shows whether Rust should have failed.
+            if let Some(expected) = expected {
+                assert_eq!(
+                    error.key,
+                    expected,
+                    "{}: the error names another occurrence than the first C# planned past jiff's last moment for",
+                    text(case, "name")
                 );
-            };
-            assert_eq!(
-                error.key,
-                expected,
-                "{}: the error names another occurrence than the first C# planned past jiff's last moment for",
-                text(case, "name")
+            }
+            assert!(
+                merged.iter().any(|m| occurrence_key(m) == error.key),
+                "{}: the error names {:?}, which is no occurrence of the case",
+                text(case, "name"),
+                error.key
             );
-            assert!(merged.iter().any(|m| occurrence_key(m) == error.key));
             output["error"] = json!(THROWN);
         }
     }
