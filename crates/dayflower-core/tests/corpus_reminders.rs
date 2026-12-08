@@ -9,7 +9,10 @@
 //! Zone rules come from IANA's data in Rust and from Windows' in C# (decided on 2026-12-07). A case that turns on a
 //! zone lists the offsets C# used; a case may differ only where jiff gives one of those another offset, and from 2020
 //! on only in the zones where Windows' data is known to be behind. The Rust app's dates end where jiff's do, late on
-//! 30 December 9999 (decided the same day): a time C# gives past that is an error in Rust.
+//! 30 December 9999 (decided the same day): a time C# gives past that is an error in Rust. At the year 1, where C#
+//! throws only because a time falls before .NET's first moment, Rust gives its normal results, and in the year 9999 it
+//! finds occurrences Ical.Net loses (both decided on 2026-12-08). Each decided case names its reason, and a guard per
+//! reason proves the case is what the reason says.
 
 mod common;
 
@@ -449,6 +452,33 @@ fn justify(
                     start.len() == 10 && earliest.is_ok_and(|e| e < DOTNET_FIRST)
                 }),
                 "no invitation announced is a whole day whose earliest moment is before the year 1",
+            )?;
+            // Rust announces only invitations given that are open, knows every one of them, and is seeded as synced.
+            let given = &case["steps"][thrown];
+            let open: Vec<usize> = indexes(&given["events"])
+                .into_iter()
+                .filter(|&i| want["open"][i] == "true")
+                .collect();
+            check(
+                announced.iter().all(|i| open.contains(i)),
+                "Rust announces an invitation that isn't given and open",
+            )?;
+            let mut known: Vec<&str> = open
+                .iter()
+                .map(|&i| case["keys"][i].as_str().unwrap())
+                .collect();
+            known.sort_unstable();
+            known.dedup();
+            check(
+                step["known"] == json!(known),
+                "Rust doesn't know exactly the open invitations given",
+            )?;
+            let mut synced = strings(&given["synced"]);
+            synced.sort();
+            synced.dedup();
+            check(
+                step["seeded"] == json!(synced),
+                "Rust isn't seeded with the accounts synced",
             )
         }
         Why::BeforeYear1 => {
@@ -459,11 +489,14 @@ fn justify(
                 want["merged"] == decided["merged"],
                 "the merged occurrences differ",
             )?;
+            let reminders = list(&decided["reminders"]);
             check(
-                list(&decided["reminders"])
-                    .iter()
-                    .any(|r| before_year_1(text(r, "fire_at")) && reminder_is_the_events(case, r)),
-                "no reminder fires before the year 1 from an event that has it",
+                reminders.iter().all(|r| reminder_is_the_events(case, r)),
+                "a reminder Rust plans doesn't belong to its event",
+            )?;
+            check(
+                reminders.iter().any(|r| before_year_1(text(r, "fire_at"))),
+                "no reminder fires before the year 1",
             )
         }
         Why::LostIn9999 => {
@@ -534,9 +567,13 @@ fn reminder_past_jiff(reminder: &Value) -> bool {
         || start > jiff_last()
 }
 
-/// Whether a planned reminder belongs to its occurrence's event: the primary copy is neither cancelled nor declined,
-/// and has the reminder's minutes as a pop-up (its own, or its calendar's defaults for a timed event), and its start is
-/// the reminder's time plus its minutes (for a whole day, within a day's offsets of that day's midnight UTC).
+/// Whether a planned reminder belongs to its occurrence's event: the primary copy is neither cancelled nor declined;
+/// it has the reminder's minutes as a pop-up (its own, or its calendar's defaults), or the reminder is a starting-now
+/// alert (0 minutes) for a meeting with the alert on; the keys name its account, calendar and event and end in its
+/// minutes; its start is the reminder's time plus its minutes and its end the reminder's event end (for a whole day,
+/// within a day's offsets of that day's midnight UTC).
+///
+/// Not seen: the start part of the keys, the order, and a reminder the event has that Rust leaves out.
 fn reminder_is_the_events(case: &Value, reminder: &Value) -> bool {
     let group = usize::try_from(reminder["occurrence"].as_u64().unwrap()).unwrap();
     let copies = list(&case["merged"])[group].as_str().unwrap();
@@ -553,21 +590,46 @@ fn reminder_is_the_events(case: &Value, reminder: &Value) -> bool {
     } else {
         strings(&event["reminders"])
     };
+    let (has_it, suffix) = if reminder["kind"] == "StartingNow" {
+        let meeting = list(&case["meetings"]).contains(&event["id"]);
+        (
+            minutes == 0 && meeting && case["starting_now"] == true,
+            "@start".to_owned(),
+        )
+    } else {
+        (reminders.contains(&popup), format!("@{minutes}"))
+    };
+    let id = event["recurring_event_id"]
+        .as_str()
+        .unwrap_or_else(|| text(event, "id"));
+    let occurrence_key = text(reminder, "occurrence_key");
+    let keyed = occurrence_key.starts_with(&format!(
+        "{}|{}|{id}|",
+        text(event, "account"),
+        text(event, "calendar")
+    )) && text(reminder, "key").starts_with(occurrence_key)
+        && text(reminder, "key").ends_with(&suffix);
     let start = civil_times(text(reminder, "fire_at"))
         .1
         .checked_add(SignedDuration::from_mins(minutes))
         .unwrap();
-    let occurrence_start = text(occurrence, "start");
-    let (_, expected) = civil_times(occurrence_start);
-    let starts_there = if occurrence_start.len() == 10 {
-        start.duration_since(expected).abs() <= SignedDuration::from_hours(26)
-    } else {
-        start == expected
+    let near = |time: DateTime, written: &str| {
+        let expected = civil_times(written).1;
+        if written.len() == 10 {
+            time.duration_since(expected).abs() <= SignedDuration::from_hours(26)
+        } else {
+            time == expected
+        }
     };
     event["status"] != "Cancelled"
         && event["self_response"] != "Declined"
-        && reminders.contains(&popup)
-        && starts_there
+        && has_it
+        && keyed
+        && near(start, text(occurrence, "start"))
+        && near(
+            civil_times(text(reminder, "event_end")).1,
+            text(occurrence, "end"),
+        )
 }
 
 /// Compares every case's C# output with Rust's, letting only `decided` cases differ, and checks that the file has
@@ -857,8 +919,15 @@ fn rust_plan(case: &Value) -> Value {
                 .filter(|r| reminder_past_jiff(r))
                 .min_by_key(|r| r["occurrence"].as_u64().unwrap())
                 .map(|r| text(r, "occurrence_key"));
+            let Some(expected) = expected else {
+                panic!(
+                    "{}: Rust fails at {:?}, where C# planned no time past jiff's last moment",
+                    text(case, "name"),
+                    error.key
+                );
+            };
             assert_eq!(
-                Some(error.key.as_str()),
+                error.key,
                 expected,
                 "{}: the error names another occurrence than the first C# planned past jiff's last moment for",
                 text(case, "name")
@@ -967,9 +1036,14 @@ fn every_invitation_check_matches_csharp() {
                                     .into_iter()
                                     .find(|&i| case["open"][i] == THROWN)
                                     .map(|i| key(&events[i]));
+                                let Some(expected) = expected else {
+                                    panic!(
+                                        "{name}: Rust fails at {:?}, where C# threw on no invitation given",
+                                        error.key
+                                    );
+                                };
                                 assert_eq!(
-                                    Some(&error.key),
-                                    expected.as_ref(),
+                                    error.key, expected,
                                     "{name}: the error names another invitation than the first C# threw on"
                                 );
                                 (Value::Null, json!(THROWN))
