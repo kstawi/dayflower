@@ -438,6 +438,8 @@ internal static partial class Corpus
             Utc("d60", "9999-11-01T00:00:00+00:00", "9999-11-01T01:00:00+00:00", "RRULE:FREQ=DAILY;INTERVAL=60"));
         AddAt("range: monthly on the 31st, the next occurrence on 31 December 9999", "9999-11-01T12:00:00+00:00", "review",
             Utc("m31", "9999-10-31T10:00:00+00:00", "9999-10-31T11:00:00+00:00", "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"));
+        AddAt("range: every 730 days, the next occurrence on 31 December 9999, found 730 days ahead", "9997-12-31T12:00:00+00:00", "review",
+            Utc("d730", "9997-12-31T00:00:00+00:00", "9997-12-31T01:00:00+00:00", "RRULE:FREQ=DAILY;INTERVAL=730"));
 
         // Ical.Net loses a yearly occurrence in 9999 within 60 days, so C# looks 730 days ahead and throws.
         AddAt("range: a yearly series in 9999, which Ical.Net loses", "9999-05-16T19:00:00+00:00", "review",

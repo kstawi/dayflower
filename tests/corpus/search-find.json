@@ -3601,6 +3601,26 @@
       ]
     },
     {
+      "name": "range: every 730 days, the next occurrence on 31 December 9999, found 730 days ahead",
+      "now": "9997-12-31T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "d730",
+          "start": "9997-12-31T00:00:00+00:00",
+          "end": "9997-12-31T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=730"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/d730 | 9999-12-31T00:00:00+00:00 | 9999-12-31T01:00:00+00:00 | 9999-12-31T00:00:00+00:00"
+      ]
+    },
+    {
       "name": "range: a yearly series in 9999, which Ical.Net loses",
       "now": "9999-05-16T19:00:00+00:00",
       "query": "review",
