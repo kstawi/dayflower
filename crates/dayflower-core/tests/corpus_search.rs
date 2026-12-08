@@ -25,6 +25,7 @@ use dayflower_core::model::{
     Attendee, AttendeeResponse, CalendarEvent, EventKey, EventPerson, EventStatus,
 };
 use dayflower_core::search::{DEFAULT_LIMIT, EventSearchIndex, FindError, fold, words};
+use jiff::civil::{Date, DateTime};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 use serde_json::Value;
@@ -44,12 +45,14 @@ struct Decided {
 enum Why {
     /// 2026-12-07: zone rules come from IANA's data, not Windows'.
     ZoneData,
-    /// 2026-12-07: the Rust app's dates end where jiff's do, and C# finds an occurrence past jiff's last moment.
+    /// 2026-12-07: the Rust app's dates end where jiff's do, and C#'s answer depends on an occurrence past jiff's last
+    /// moment.
     PastJiff,
-    /// 2026-12-08: C# throws only because a time falls before .NET's first moment, on a clock or 14 hours before an
-    /// all-day event, where Rust gives results.
+    /// 2026-12-08: C# throws, or gets a series wrong, only because a time it reads falls before .NET's first moment: on
+    /// now's clock looking back, on the series' own clock, or 14 hours before an all-day event. Rust gives the real
+    /// results.
     BeforeYear1,
-    /// 2026-12-08: C#'s Ical.Net loses an occurrence in the year 9999 that Rust finds.
+    /// 2026-12-08: C#'s Ical.Net loses an occurrence in the year 9999, of any repeat rule, that Rust finds.
     LostIn9999,
 }
 
@@ -86,8 +89,8 @@ const DECIDED_FIND: &[Decided] = &[
                  google:1/primary/m31 | 9999-12-31T10:00:00+00:00 | 9999-12-31T11:00:00+00:00 | 9999-12-31T10:00:00+00:00",
         rust: "count 1\nfind: ArgumentOutOfRangeException",
     },
-    // C# finds 31 December 9999 looking 730 days ahead; Rust's 730 days stop at jiff's last moment, so it shows the
-    // last occurrence, as a past one.
+    // C# finds 31 December 9999 looking 730 days ahead. When search looks ahead and its window ends at jiff's last
+    // moment, Rust shows what it finds before that, so it shows the last past occurrence (section 8, 2026-12-08).
     Decided {
         case: "range: every 730 days, the next occurrence on 31 December 9999, found 730 days ahead",
         why: Why::PastJiff,
@@ -124,6 +127,67 @@ const DECIDED_FIND: &[Decided] = &[
         why: Why::BeforeYear1,
         csharp: "count 2\nfind: ArgumentOutOfRangeException",
         rust: ALL_DAY_ON_DOTNETS_FIRST_DAY,
+    },
+    // Ical.Net loses 25 December 9999 within 60 days, so C# looks 730 days ahead, past the year 9999, and throws.
+    Decided {
+        case: "range: a weekly series on 25 December 9999, which Ical.Net loses",
+        why: Why::LostIn9999,
+        csharp: "count 1\nfind: ArgumentOutOfRangeException",
+        rust: "count 1\n\
+               google:1/primary/e0 | 9999-12-25T07:45:00+00:00 | 9999-12-25T08:45:00+00:00 | 9999-12-25T07:45:00+00:00",
+    },
+    Decided {
+        case: "range: a weekly series in Kolkata on 25 December 9999, which Ical.Net loses",
+        why: Why::LostIn9999,
+        csharp: "count 1\nfind: ArgumentOutOfRangeException",
+        rust: "count 1\n\
+               google:1/primary/e0 | 9999-12-25T13:15:00+05:30 [Asia/Kolkata] | 9999-12-25T14:15:00+05:30 [Asia/Kolkata] | 9999-12-25T13:15:00+05:30 [Asia/Kolkata]",
+    },
+    // C#'s resolver takes the series' two hours off 60 days back on now's clock, before the year 1, so it skips the
+    // series; 730 days back then throws.
+    Decided {
+        case: "range: now in March of the year 1 at -05:00, a weekly series that ended",
+        why: Why::BeforeYear1,
+        csharp: "count 1\nfind: ArgumentOutOfRangeException",
+        rust: "count 1\n\
+               google:1/primary/e1 | 0001-01-08T10:00:00+00:00 | 0001-01-08T12:00:00+00:00 | 0001-01-08T10:00:00+00:00",
+    },
+    // C#'s look ahead takes the series' hour off now's clock, before the year 1, so it skips the series and shows its
+    // change instead of its next occurrence.
+    Decided {
+        case: "range: now on New Year's Day of the year 1 at -05:00, a daily series and a change",
+        why: Why::BeforeYear1,
+        csharp: "count 2\n\
+                 google:1/primary/e1_0 | 0001-01-03T08:00:00+00:00 | 0001-01-03T09:00:00+00:00 | 0001-01-03T06:00:00+00:00",
+        rust: "count 2\n\
+               google:1/primary/e1 | 0001-01-01T06:00:00+00:00 | 0001-01-01T07:00:00+00:00 | 0001-01-01T06:00:00+00:00",
+    },
+    // The series starts at 22:00 on 31 December of the year 0 on its own clock; C# gives it a zero-length occurrence
+    // at midnight.
+    Decided {
+        case: "range: a daily series that starts before the year 1 on its own clock",
+        why: Why::BeforeYear1,
+        csharp: "count 1\n\
+                 google:1/primary/s | 0001-01-05T00:00:00-05:00 [Etc/GMT+5] | 0001-01-05T00:00:00-05:00 [Etc/GMT+5] | 0001-01-05T00:00:00-05:00 [Etc/GMT+5]",
+        rust: "count 1\n\
+               google:1/primary/s | 0001-01-04T22:00:00-05:00 [Etc/GMT+5] | 0001-01-04T23:00:00-05:00 [Etc/GMT+5] | 0001-01-04T22:00:00-05:00 [Etc/GMT+5]",
+    },
+    // e0's next occurrence is 31 December 9999, past jiff's last moment, so Rust's 730 days ahead run past the year
+    // 9999; C#'s limit 1 shows e1 only, and the same search without the limit shows e0's too.
+    Decided {
+        case: "range: monthly on the 31st past jiff's end, limit 1 shows only another series",
+        why: Why::PastJiff,
+        csharp: "count 3\n\
+                 google:1/primary/e1 | 9999-11-12T18:00:00+00:00 | 9999-11-15T18:00:00+00:00 | 9999-11-12T18:00:00+00:00",
+        rust: "count 3\nfind: ArgumentOutOfRangeException",
+    },
+    Decided {
+        case: "range: monthly on the 31st past jiff's end, with another series",
+        why: Why::PastJiff,
+        csharp: "count 3\n\
+                 google:1/primary/e1 | 9999-11-12T18:00:00+00:00 | 9999-11-15T18:00:00+00:00 | 9999-11-12T18:00:00+00:00\n\
+                 google:1/primary/e0 | 9999-12-31T00:30:00+00:00 | 9999-12-31T01:00:00+00:00 | 9999-12-31T00:30:00+00:00",
+        rust: "count 3\nfind: ArgumentOutOfRangeException",
     },
 ];
 
@@ -517,65 +581,227 @@ fn zone_data_differs(case: &Value) -> bool {
     differs
 }
 
+const SIXTY_DAYS: SignedDuration = SignedDuration::from_hours(60 * 24);
+const SEVEN_HUNDRED_THIRTY_DAYS: SignedDuration = SignedDuration::from_hours(730 * 24);
+
+/// .NET's first moment, 00:00 on 1 January of the year 1.
+const DOTNET_FIRST: DateTime = jiff::civil::date(1, 1, 1).at(0, 0, 0, 0);
+
 fn throws(output: &str) -> bool {
     output.ends_with("find: ArgumentOutOfRangeException")
 }
 
-/// Whether C#'s output holds a time past jiff's last moment, late on 30 December 9999.
-fn past_jiff(output: &str) -> bool {
+/// The result rows of an output, "account/calendar/id | start | end | original start"; none where it threw.
+fn rows(output: &str) -> Vec<&str> {
     output
-        .split([' ', '\n'])
-        .filter(|t| t.starts_with("9999-12-3") && t.contains('T'))
-        .any(|t| t.parse::<Timestamp>().is_err())
+        .lines()
+        .skip(1)
+        .filter(|row| !row.starts_with("find: "))
+        .collect()
 }
 
-/// Whether Rust finds an occurrence in 9999 that C# doesn't list, starting within 60 days of now, where C# searched
-/// first: those 60 days stay inside .NET's dates on now's clock and in UTC.
+/// A row's event, "account/calendar/id".
+fn row_event(row: &str) -> &str {
+    row.split(" | ").next().unwrap()
+}
+
+/// A row's start, end or original start (1, 2 or 3) without its zone: "2026-11-06" or "2026-11-06T09:00:00+01:00".
+fn row_time(row: &str, field: usize) -> &str {
+    let time = row.split(" | ").nth(field).unwrap();
+    time.split(" [").next().unwrap()
+}
+
+/// Whether a written time is past jiff's last moment: an all-day 31 December 9999, or an instant jiff can't hold.
+fn past_jiffs_end(time: &str) -> bool {
+    if time.len() == 10 {
+        time == "9999-12-31"
+    } else {
+        time.starts_with("9999-12-3") && time.parse::<Timestamp>().is_err()
+    }
+}
+
+/// Whether an output lists a result that starts or ends past jiff's last moment.
+fn shows_past_jiffs_end(output: &str) -> bool {
+    rows(output)
+        .iter()
+        .any(|row| past_jiffs_end(row_time(row, 1)) || past_jiffs_end(row_time(row, 2)))
+}
+
+/// Whether C#'s answer depends on a result past jiff's last moment: it lists one, or, where a limit cut it off, the
+/// same search recorded without the limit lists one.
+fn past_jiff(case: &Value, csharp: &str, cases: &[Value]) -> bool {
+    if case.get("limit").is_none() {
+        return shows_past_jiffs_end(csharp);
+    }
+    cases
+        .iter()
+        .find(|other| {
+            other.get("limit").is_none()
+                && ["now", "query", "events"]
+                    .iter()
+                    .all(|field| other[*field] == case[*field])
+        })
+        .is_some_and(|unlimited| shows_past_jiffs_end(&csharp_find(unlimited)))
+}
+
+/// The case's events that the search reads: not cancelled, with every query word in their title.
+fn matched_events(case: &Value) -> Vec<CalendarEvent> {
+    let words = words(text(case, "query")).unwrap();
+    case["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(event)
+        .filter(|e| e.status != EventStatus::Cancelled)
+        .filter(|e| {
+            let title = fold(e.summary.as_deref().unwrap_or_default()).unwrap();
+            words.iter().all(|w| title.contains(w.as_str()))
+        })
+        .collect()
+}
+
+/// "account/calendar/id" of each event in `series`' group: the series, and its changes on its account and calendar.
+fn group(case: &Value, series: &CalendarEvent) -> Vec<String> {
+    let key = |e: &CalendarEvent| {
+        format!(
+            "{}/{}/{}",
+            e.key.account_id, e.key.calendar_id, e.key.event_id
+        )
+    };
+    case["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(event)
+        .filter(|e| {
+            e.key == series.key
+                || (e.key.account_id == series.key.account_id
+                    && e.key.calendar_id == series.key.calendar_id
+                    && e.recurring_event_id.as_deref() == Some(&series.key.event_id))
+        })
+        .map(|e| key(&e))
+        .collect()
+}
+
+/// The rows one output has and the other doesn't.
+fn differing_rows<'a>(csharp: &'a str, rust: &'a str) -> Vec<&'a str> {
+    let (csharp, rust) = (rows(csharp), rows(rust));
+    csharp
+        .iter()
+        .filter(|row| !rust.contains(row))
+        .chain(rust.iter().filter(|row| !csharp.contains(row)))
+        .copied()
+        .collect()
+}
+
+/// Whether a row's start, as `row_time` gives it, falls from `from` to `to`; an all-day date counts if its day
+/// overlaps them in some zone (14 hours either side of the day in UTC).
+fn starts_within(time: &str, from: Timestamp, to: Timestamp) -> bool {
+    match time.parse::<Timestamp>() {
+        Ok(start) => from <= start && start < to,
+        Err(_) => time.parse::<Date>().is_ok_and(|day| {
+            let (from, to) = (
+                TimeZone::UTC.to_datetime(from),
+                TimeZone::UTC.to_datetime(to),
+            );
+            let midnight = day.at(0, 0, 0, 0);
+            let first = midnight
+                .checked_sub(SignedDuration::from_hours(14))
+                .unwrap_or(DateTime::MIN);
+            let last = midnight
+                .checked_add(SignedDuration::from_hours(38))
+                .unwrap_or(DateTime::MAX);
+            first < to && from < last
+        }),
+    }
+}
+
+/// Whether Rust's extra rows are occurrences in 9999, within the 60 days ahead that C# searched first, of query-matching
+/// series with a repeat rule, and nothing else differs unless C# threw. Those 60 days stay inside .NET's dates on now's
+/// clock and in UTC, so C# did search them.
 fn lost_in_9999(case: &Value, csharp: &str, rust: &str) -> bool {
     let now = at(text(case, "now"));
-    let sixty_days = SignedDuration::from_hours(60 * 24);
-    let searched = now.datetime().checked_add(sixty_days).is_ok()
+    let searched = now.datetime().checked_add(SIXTY_DAYS).is_ok()
         && TimeZone::UTC
             .to_datetime(now.timestamp())
-            .checked_add(sixty_days)
+            .checked_add(SIXTY_DAYS)
             .is_ok();
-    let found_within = rust.lines().skip(1).any(|line| {
-        let start = line.split(" | ").nth(1).unwrap_or_default();
-        start.starts_with("9999-")
-            && !csharp.contains(start)
-            && start.parse::<Timestamp>().is_ok_and(|start| {
-                start >= now.timestamp()
-                    && now
-                        .timestamp()
-                        .checked_add(sixty_days)
-                        .is_ok_and(|end| start < end)
-            })
-    });
-    searched && found_within
+    let from = now.timestamp();
+    let to = from.checked_add(SIXTY_DAYS).unwrap_or(Timestamp::MAX);
+    let series: Vec<String> = matched_events(case)
+        .iter()
+        .filter(|e| e.recurrence.iter().any(|line| line.starts_with("RRULE:")))
+        .map(|e| {
+            format!(
+                "{}/{}/{}",
+                e.key.account_id, e.key.calendar_id, e.key.event_id
+            )
+        })
+        .collect();
+    let csharp_rows = rows(csharp);
+    let extra: Vec<&str> = rows(rust)
+        .into_iter()
+        .filter(|row| !csharp_rows.contains(row))
+        .collect();
+    let lost = !extra.is_empty()
+        && extra.iter().all(|row| {
+            let start = row_time(row, 1);
+            series.iter().any(|s| s == row_event(row))
+                && start.starts_with("9999-")
+                && starts_within(start, from, to)
+        });
+    let nothing_else = throws(csharp) || csharp_rows.iter().all(|row| rows(rust).contains(row));
+    searched && lost && nothing_else
 }
 
-/// Whether a time in the case falls before .NET's first moment: 60 days back on now's clock (where C#'s look back
-/// throws), or the start of an event, all-day ones 14 hours before their day.
-fn before_dotnets_first_moment(case: &Value) -> bool {
-    let first = jiff::civil::date(1, 1, 1).at(0, 0, 0, 0);
-    let clock_back = at(text(case, "now"))
-        .datetime()
-        .checked_sub(SignedDuration::from_hours(60 * 24))
-        .map_or(true, |t| t < first);
-    let first_instant = TimeZone::UTC.to_timestamp(first).unwrap();
-    clock_back
-        || case["events"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .any(|spec| event(spec).start.earliest_utc() < first_instant)
+/// Whether C# gets the case wrong only because a time it reads falls before .NET's first moment, for an event the
+/// search reads:
+/// - an all-day event on 1 January of the year 1, read 14 hours before its day, and C# threw;
+/// - a series whose look back on now's clock runs before the year 1: its length before now, before 60 days back, or
+///   730 days back (where C# throws);
+/// - a series that starts before the year 1 on its own clock.
+///
+/// Unless C# threw where Rust doesn't, the rows that differ must all be the series' own.
+fn before_year_1(case: &Value, csharp: &str, rust: &str) -> bool {
+    let thrown = throws(csharp) && !throws(rust);
+    let matched = matched_events(case);
+    let first = TimeZone::UTC.to_timestamp(DOTNET_FIRST).unwrap();
+    if thrown && matched.iter().any(|e| e.start.earliest_utc() < first) {
+        return true;
+    }
+    let clock = at(text(case, "now")).datetime();
+    let back_before_first =
+        |by: SignedDuration| clock.checked_sub(by).map_or(true, |t| t < DOTNET_FIRST);
+    let differing = differing_rows(csharp, rust);
+    matched.iter().filter(|e| e.is_series()).any(|series| {
+        let length = series
+            .end
+            .latest_utc()
+            .duration_since(series.start.earliest_utc());
+        let looks_back_before = back_before_first(length)
+            || back_before_first(SIXTY_DAYS + length)
+            || back_before_first(SEVEN_HUNDRED_THIRTY_DAYS);
+        let starts_before = series.start.moment().is_some_and(|start| {
+            let zone = series
+                .start
+                .zone()
+                .map_or(TimeZone::UTC, |z| TimeZone::get(z).unwrap());
+            zone.to_datetime(start.timestamp()) < DOTNET_FIRST
+        });
+        let own = group(case, series);
+        (looks_back_before || starts_before)
+            && (thrown
+                || differing
+                    .iter()
+                    .all(|row| own.iter().any(|key| key == row_event(row))))
+    })
 }
 
 #[test]
 fn every_recorded_search_finds_the_same_as_in_csharp() {
     let cases = corpus("search-find");
     assert!(
-        cases.len() >= 93,
+        cases.len() >= 105,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -592,10 +818,8 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
             );
             let proven = match decision.why {
                 Why::ZoneData => zone_data,
-                Why::PastJiff => past_jiff(&want),
-                Why::BeforeYear1 => {
-                    throws(&want) && !throws(decision.rust) && before_dotnets_first_moment(case)
-                }
+                Why::PastJiff => past_jiff(case, &want, &cases),
+                Why::BeforeYear1 => before_year_1(case, &want, decision.rust),
                 Why::LostIn9999 => lost_in_9999(case, &want, decision.rust),
             };
             assert!(
@@ -611,7 +835,40 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
             differences.push(format!("{name}\n  C#:   {want}\n  Rust: {got}"));
         }
     }
-    report("search-find.json", cases.len(), &differences, decided, 8);
+    report("search-find.json", cases.len(), &differences, decided, 15);
+}
+
+/// The guards read zoned and all-day rows: a time before its zone, and a date alone.
+#[test]
+fn the_guards_read_zoned_and_all_day_times() {
+    let zoned = "google:1/primary/e0 | 9999-12-25T13:15:00+05:30 [Asia/Kolkata] | 9999-12-25T14:15:00+05:30 [Asia/Kolkata] | -";
+    let all_day = "google:1/primary/e0 | 9999-12-31 | 10000-01-01 | -";
+    assert_eq!(row_time(zoned, 1), "9999-12-25T13:15:00+05:30");
+    assert_eq!(row_time(all_day, 1), "9999-12-31");
+
+    // Past jiff's last moment: an all-day 31 December 9999, or an instant jiff can't hold, zoned or not.
+    assert!(past_jiffs_end("9999-12-31"));
+    assert!(past_jiffs_end("9999-12-31T10:00:00+05:00"));
+    assert!(past_jiffs_end("9999-12-31T00:30:00+00:00"));
+    assert!(!past_jiffs_end("9999-12-30"));
+    assert!(!past_jiffs_end("9999-12-31T01:45:00+14:00"));
+    assert!(shows_past_jiffs_end(&format!(
+        "count 1
+{all_day}"
+    )));
+
+    // Within the 60 days ahead of 9999-10-31T17:15Z: zoned and all-day starts are read.
+    let from: Timestamp = "9999-10-31T17:15:00Z".parse().unwrap();
+    let to = from + SIXTY_DAYS;
+    assert!(starts_within(row_time(zoned, 1), from, to));
+    assert!(starts_within("9999-12-20", from, to));
+    assert!(starts_within("9999-12-31", from, to));
+    assert!(!starts_within(
+        "9999-12-31",
+        from,
+        from + SignedDuration::from_hours(30 * 24)
+    ));
+    assert!(!starts_within("9999-10-29", from, to));
 }
 
 // ---- Cities.Find ----------------------------------------------------------------------------------------------
