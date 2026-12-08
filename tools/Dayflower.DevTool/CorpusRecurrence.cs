@@ -99,6 +99,11 @@ internal static partial class Corpus
         Add("range: occurrence starting exactly where the range ends", "2026-11-02T10:00:00Z", "2026-11-02T11:00:00Z", "UTC", "2026-11-03T00:00:00Z", "2026-11-03T10:00:00Z", "RRULE:FREQ=DAILY");
         Add("limit: hourly for a year stops at 5,000 occurrences", "2026-01-01T00:00:00Z", "2026-01-01T00:30:00Z", "UTC", "2026-01-01T00:00:00Z", "2027-01-01T00:00:00Z", "RRULE:FREQ=HOURLY");
         Add("limit: a rule running past the last representable date", "9999-12-25T10:00:00Z", "9999-12-25T11:00:00Z", "UTC", "9999-12-20T00:00:00Z", "9999-12-31T23:00:00Z", "RRULE:FREQ=DAILY");
+        // jiff's instants end at 22:00 UTC on 30 December 9999; both of these are still before that.
+        Add("limit: a zero-length occurrence at jiff's last moment, in a range running past it",
+            "9999-12-29T22:00:00Z", "9999-12-29T22:00:00Z", "UTC", "9999-12-29T00:00:00Z", "9999-12-31T00:00:00Z", "RRULE:FREQ=DAILY");
+        Add("limit: daily in Kolkata into 31 December 9999 on its clock, before jiff's last moment",
+            "9999-12-28T01:00:00+05:30", "9999-12-28T02:00:00+05:30", "Asia/Kolkata", "9999-12-27T00:00:00Z", "9999-12-30T21:00:00Z", "RRULE:FREQ=DAILY");
         // Windows' zone data still has British Columbia falling back on 1 November 2026; IANA's (2026b on) doesn't.
         Add("zone data: daily in Vancouver across 1 November 2026",
             "2026-10-29T09:00:00-07:00", "2026-10-29T09:30:00-07:00", "America/Vancouver", "2026-10-28T00:00:00Z", "2026-11-04T00:00:00Z",

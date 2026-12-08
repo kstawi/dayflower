@@ -208,6 +208,9 @@ Bugs and improvements found during the port, fixed after parity.
   rule, BYMONTH on a weekly or monthly one) are dropped when the start date changes, and the editor then sends that
   rule (`EventEditor.cs:1421`); a zoneless UNTIL is read as UTC where the expander reads wall-clock time; a split after
   a COUNT series ends, or COUNT=0, gives COUNT=1. Several change what the shipped app writes to Google.
+- **C# bugs at the ends of .NET's dates, not copied (found in step 2, 2026-12-07 and 08).** In the year 9999,
+  Ical.Net loses yearly occurrences depending on where a search starts; at the year 1, an all-day event on 1 January
+  or a clock just behind UTC makes search and the resolver throw. The Rust port returns results there (section 8).
 - **C# bugs in meeting links, kept for parity except the crash (found in step 2, 2026-12-07).** A conference
   solution named like "Acme Meeting" counts as Google Meet, and opening it for an account adds Google's `authuser` to
   a non-Google address; a Meet link with a password and no user name can't be opened for an account (`UriBuilder`
@@ -281,4 +284,29 @@ Dated changes to this contract and why.
   app starts with one fixed order (folded name, then name), which is .NET's invariant order and matches 802 of .NET's
   890 cultures; a per-language order can be plugged in later without changing Core.
 - 2026-12-07, decided by the project owner (the year-9999 answer above): the Rust app's dates end where jiff's do,
-  in every module. A result C# gives past that point is an error in Rust, written out as decided.
+  in every module. A result C# gives past that point is an error in Rust, written out as decided. This covers any C#
+  answer that depends on a time whose start or end lies past jiff's last moment, an all-day event starting on
+  31 December 9999 included; where C#'s answer is representable, Rust gives it (a search window or a year ahead ends at
+  jiff's last moment instead of failing).
+- 2026-12-08, decided by the project owner: at the year 1, where C# throws only because a time falls before .NET's
+  first moment (on a clock behind UTC, or through `EventTime.EarliestUtc` for an all-day event on 1 January of the year
+  1), the Rust port returns its normal results instead. Copying the throw would change the shared date code in every
+  module for dates no calendar has. Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: in the year 9999, Ical.Net loses yearly occurrences depending on where a
+  search starts (a yearly event on 29 June 9999 isn't found from mid-May, but is from 1 January); the Rust port finds
+  them. Each such case is written out as decided, and the C# behaviour is in section 7.
+- 2026-12-08, decided by the project owner: the year-1 rule above covers reminders too. Where C# throws because a
+  reminder would fire before .NET's first moment, or because sorting new invitations reads an all-day invitation on
+  1 January of the year 1 through `EventTime.EarliestUtc`, the Rust port gives the reminder or invitation as usual.
+  Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: the year-9999 rule above covers occurrences of any repeat rule that
+  Ical.Net loses there, not only yearly ones (it also loses weekly all-day occurrences in late December 9999). Each
+  such case is written out as decided.
+- 2026-12-08, decided by the project owner: the year-1 rule above also covers search results C# gets wrong without
+  throwing, because a time it reads internally falls before .NET's first moment: it leaves out a repeating event whose
+  look back runs before the year 1, and gives a series that starts before the year 1 on its own clock a zero-length
+  occurrence at the wrong time. The Rust port gives the real results. Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: when search looks ahead and its window ends at jiff's last moment, the Rust
+  port shows what it finds before that, as for any window; a series whose next occurrence lies past jiff's last moment
+  then shows its last past occurrence, where C# shows the next one (an error would also hit searches where C# shows
+  the past occurrence too, since the Rust port can't tell an occurrence past its end exists).
