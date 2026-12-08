@@ -157,7 +157,12 @@ pub fn expand(
                     !has_rule || moment.checked_sub(length).is_ok_and(after_dotnet_first)
                 })
                 .ok_or_else(|| error(OUTSIDE_DOTNET.to_owned()))?;
-            let search_to = whole_seconds(to);
+            // `Timestamp::MAX` stands for any end past jiff's last instant, which C# would cut after it.
+            let search_to = if to == Timestamp::MAX {
+                to
+            } else {
+                whole_seconds(to)
+            };
             let layout_zone = known.clone().unwrap_or(TimeZone::UTC);
             let layout = Layout {
                 first,
@@ -420,12 +425,15 @@ fn rule_starts(
 
     let (mut found, mut given) = (Vec::new(), 0);
     'steps: for step in &set {
-        // rrule was given the wall clock written as UTC, so its UTC reading is the wall clock. Past the instants jiff
-        // can hold, the series ends (docs/RUST-PORT.md, section 8).
-        let Ok(wall) = Timestamp::from_second(step.timestamp()) else {
+        // rrule was given the wall clock written as UTC, so its UTC reading is the wall clock, which in a zone ahead of
+        // UTC can run past jiff's last instant while the moment it stands for doesn't. Past the instants jiff can hold,
+        // the series ends (docs/RUST-PORT.md, section 8).
+        let Ok(wall) = UNIX_EPOCH.checked_add(SignedDuration::from_secs(step.timestamp())) else {
             break;
         };
-        let wall = wall.to_zoned_datetime(TimeZone::UTC).datetime();
+        if zone.to_ambiguous_timestamp(wall).compatible().is_err() {
+            break;
+        }
         for instant in instants_of(wall, rule.steps, zone).into_iter().flatten() {
             if rule.count.is_some_and(|count| given >= count)
                 || rule.until.is_some_and(|until| instant > until)
@@ -536,6 +544,8 @@ fn whole_seconds(moment: Timestamp) -> Timestamp {
         )
         .unwrap_or(moment)
 }
+
+const UNIX_EPOCH: DateTime = DateTime::constant(1970, 1, 1, 0, 0, 0, 0);
 
 fn utc_date(moment: Timestamp) -> Date {
     moment.to_zoned_datetime(TimeZone::UTC).date()
