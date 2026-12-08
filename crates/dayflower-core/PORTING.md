@@ -82,7 +82,7 @@ reads the names from `date-names.json`, so the two always agree.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 121, 2 of them twins | `tests/corpus_recurrence.rs` | 121 / 0 (12 decided, below) |
+| `tests/corpus/recurrence.json` | `RecurrenceExpander.Expand` | 121, 4 of them twins | `tests/corpus_recurrence.rs` | 121 / 0 (12 decided, below) |
 | `tests/corpus/resolve.json` | `OccurrenceResolver.Resolve` | 12 | `tests/corpus_resolve.rs` | 12 / 0 |
 | `tests/corpus/casing.json` | `string.Equals(..., OrdinalIgnoreCase)` | 21 | `tests/corpus_casing.rs` | 21 / 0 |
 | `tests/corpus/casing-invariant.json` | `ToUpperInvariant`, `ToLowerInvariant` | 2,877 code points that change | `tests/corpus_casing_invariant.rs` | 1,112,064 code points / 0 |
@@ -99,7 +99,7 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/display-cities.json` | `Cities.All` | 131 | `tests/corpus_display_time.rs` | 131 / 0 |
 | `tests/corpus/display-city-search.json` | `Cities.Find` | 37 | `tests/corpus_search.rs` | 37 / 0 |
 | `tests/corpus/search-cities.json` | `Cities.Find`, and the order of every city in 8 cultures | 108 (100 searches) | `tests/corpus_search.rs` | 100 / 0; in the invariant order 131 / 0 |
-| `tests/corpus/search-text.json` | .NET's folding and word splitting, as `EventSearchIndex` uses them | 48 | `tests/corpus_search.rs`, and a unit test in `src/search/unicode.rs` | 48 / 0; every code point folded 1,112,064 / 0; marks and white space 1,112,063 / 0 |
+| `tests/corpus/search-text.json` | .NET's folding and word splitting, as `EventSearchIndex` uses them | 53: 48 texts, and the per-code-point sweeps | `tests/corpus_search.rs`, and a unit test in `src/search/unicode.rs` | 48 / 0; every code point folded 1,112,064 / 0; marks and white space 1,112,063 / 0 |
 | `tests/corpus/search-find.json` | `EventSearchIndex.Find` | 130, 20 of them twins | `tests/corpus_search.rs` | 130 / 0 (21 decided) |
 | `tests/corpus/editing-parse.json` | `RecurrenceRule.Parse`, with `ToRRule` | 111 | `tests/corpus_editing.rs` | 111 / 0 (1 decided) |
 | `tests/corpus/editing-build.json` | `RecurrenceRule.ToRRule`, with `Parse` | 49 | `tests/corpus_editing.rs` | 49 / 0 (5 decided) |
@@ -269,7 +269,9 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
   4): `to_rrule` for a skipped 23:59:59 (Nuuk, Pyongyang) or past .NET's last date; `end_before`,
   `occurrences_before` and `move_series` at the ends of .NET's dates; `LocalSpan::of` on 31 December 9999;
   `PeriodTitleFormatter::format` outside a calendar's range; `expand` for a search past .NET's dates, which `resolve`
-  reports and skips as C# does.
+  reports and skips as C# does; `reminder_planner::plan` past jiff's last moment; `invitation_watch::is_open` and
+  `find_new` a year past 9999; `EventSearchIndex::find` at the ends of the dates, and text holding U+FFFE in search and
+  city search.
 - `CalendarPeriod::new` panics past 31 December 9999, where C# throws: how navigation stops there is for the screens
   step.
 - `world_clock::format_difference` writes hours as whole numbers where C# goes through floating point; they differ
@@ -296,11 +298,13 @@ Run on 2026-12-08, Windows x64:
   an extra entity name. Display: 33 breaks across its modules, and dropping any part of the merge key without a UID.
   Recurrence's whole-second and range rules: the golden cases differed before each change.
 - Search passed four reviews (the owner approved the fourth), which fuzzed it against the real C# code (folding over
-  800,000 texts, city search over 100,000 queries, searches over about 140,000 cases at normal dates and at both ends)
+  800,000 texts, city search over 100,000 queries, and searches at normal dates and at both ends of the dates)
   and injected wrong decisions. The fourth review's attacks on the twin checks (two 9999-end mutants of the look
   ahead, a year-1 decision through a kept look back) were rerun with its own tools after the cause checks were added
   (2026-12-08), and each is refused with its reason; in its year-0 fuzz (8,000 cases), every difference left is a ruled
-  one or the mixed kind in Follow-ups.
+  one or the mixed kind in Follow-ups. Those cause checks and the own-clock fix in `recurrence.rs` had no independent
+  review (the owner chose that); their evidence is those reruns, every module's golden tests, and each new check seen
+  refusing a wrong decision made for it.
 - Reminders passed four reviews (the owner approved the fourth), which fuzzed plans, due checks and invitation checks
   against the real C# code (about 22,000 of each) and injected wrong decisions; each wrong decision is refused by its
   twin, except the zone-data kind (Follow-ups). Re-recording all golden files changes none.
