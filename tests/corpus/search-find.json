@@ -2992,6 +2992,78 @@
       ]
     },
     {
+      "name": "series: a change on another calendar, moved before the next occurrence, is listed on its own",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_t",
+          "start": "2026-11-07T09:00:00+01:00",
+          "end": "2026-11-07T09:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00",
+          "calendar": "team"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/team/weekly_t | 2026-11-07T09:00:00+01:00 [Europe/Warsaw] | 2026-11-07T09:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]",
+        "google:1/primary/weekly | 2026-11-12T09:00:00+01:00 [Europe/Warsaw] | 2026-11-12T09:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-12T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-12T08:15:00Z +01:00:00"
+      ]
+    },
+    {
+      "name": "series: a change on another account, moved before the next occurrence, is listed on its own",
+      "now": "2026-11-06T12:00:00+01:00",
+      "query": "standup",
+      "events": [
+        {
+          "id": "weekly",
+          "start": "2026-10-01T09:00:00+02:00",
+          "end": "2026-10-01T09:15:00+02:00",
+          "summary": "Standup",
+          "time_zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        },
+        {
+          "id": "weekly_a",
+          "start": "2026-11-07T09:00:00+01:00",
+          "end": "2026-11-07T09:15:00+01:00",
+          "summary": "Standup (changed)",
+          "time_zone": "Europe/Warsaw",
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-12T09:00:00+01:00",
+          "account": "google:2"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:2/primary/weekly_a | 2026-11-07T09:00:00+01:00 [Europe/Warsaw] | 2026-11-07T09:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]",
+        "google:1/primary/weekly | 2026-11-12T09:00:00+01:00 [Europe/Warsaw] | 2026-11-12T09:15:00+01:00 [Europe/Warsaw] | 2026-11-12T09:00:00+01:00 [Europe/Warsaw]"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-12T08:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-12T08:15:00Z +01:00:00"
+      ]
+    },
+    {
       "name": "series: the next occurrence moved into the past",
       "now": "2026-11-06T12:00:00+01:00",
       "query": "standup",
@@ -3748,6 +3820,195 @@
       ],
       "count": 2,
       "results": []
+    },
+    {
+      "name": "range: a series in Kolkata whose next occurrence is on 31 December 9999 on its clock",
+      "now": "9999-11-01T21:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e1",
+          "start": "9999-11-02T01:00:00+05:30",
+          "end": "9999-11-02T02:00:00+05:30",
+          "summary": "Review",
+          "time_zone": "Asia/Kolkata",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=59"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/e1 | 9999-12-31T01:00:00+05:30 [Asia/Kolkata] | 9999-12-31T02:00:00+05:30 [Asia/Kolkata] | 9999-12-31T01:00:00+05:30 [Asia/Kolkata]"
+      ],
+      "offsets": [
+        "Asia/Kolkata 9999-12-30T19:30:00Z +05:30:00",
+        "Asia/Kolkata 9999-12-30T20:30:00Z +05:30:00"
+      ]
+    },
+    {
+      "name": "range: a weekly series on 25 December 9999, which Ical.Net loses",
+      "now": "9999-10-31T17:15:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9999-12-25T07:45:00+00:00",
+          "end": "9999-12-25T08:45:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: now in March of the year 1 at -05:00, a weekly series that ended",
+      "now": "0001-03-02T01:00:00-05:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e1",
+          "start": "0001-01-01T10:00:00+00:00",
+          "end": "0001-01-01T12:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: now on New Year's Day of the year 1 at -05:00, a daily series and a change",
+      "now": "0001-01-01T00:30:00-05:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e1",
+          "start": "0001-01-01T06:00:00+00:00",
+          "end": "0001-01-01T07:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ]
+        },
+        {
+          "id": "e1_0",
+          "start": "0001-01-03T08:00:00+00:00",
+          "end": "0001-01-03T09:00:00+00:00",
+          "summary": "Review (changed)",
+          "recurring_event_id": "e1",
+          "original_start": "0001-01-03T06:00:00+00:00"
+        }
+      ],
+      "count": 2,
+      "results": [
+        "google:1/primary/e1_0 | 0001-01-03T08:00:00+00:00 | 0001-01-03T09:00:00+00:00 | 0001-01-03T06:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: a daily series that starts before the year 1 on its own clock",
+      "now": "0001-01-05T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "s",
+          "start": "0001-01-01T03:00:00+00:00",
+          "end": "0001-01-01T04:00:00+00:00",
+          "summary": "Review",
+          "time_zone": "Etc/GMT+5",
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ]
+        }
+      ],
+      "count": 1,
+      "results": [
+        "google:1/primary/s | 0001-01-05T00:00:00-05:00 [Etc/GMT+5] | 0001-01-05T00:00:00-05:00 [Etc/GMT+5] | 0001-01-05T00:00:00-05:00 [Etc/GMT+5]"
+      ],
+      "offsets": [
+        "Etc/GMT+5 0001-01-05T05:00:00Z -05:00:00"
+      ]
+    },
+    {
+      "name": "range: monthly on the 31st past jiff's end, limit 1 shows only another series",
+      "now": "9999-11-01T10:30:00+00:00",
+      "query": "review",
+      "limit": 1,
+      "events": [
+        {
+          "id": "e0",
+          "start": "9998-06-25T00:30:00+00:00",
+          "end": "9998-06-25T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+          ]
+        },
+        {
+          "id": "e1",
+          "start": "9999-01-16T18:00:00+00:00",
+          "end": "9999-01-19T18:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=60"
+          ]
+        },
+        {
+          "id": "e1_0",
+          "start": "9999-01-15T20:00:00+00:00",
+          "end": "9999-01-15T21:00:00+00:00",
+          "summary": "Review",
+          "recurring_event_id": "e1",
+          "original_start": "9999-01-16T18:00:00+00:00"
+        }
+      ],
+      "count": 3,
+      "results": [
+        "google:1/primary/e1 | 9999-11-12T18:00:00+00:00 | 9999-11-15T18:00:00+00:00 | 9999-11-12T18:00:00+00:00"
+      ]
+    },
+    {
+      "name": "range: monthly on the 31st past jiff's end, with another series",
+      "now": "9999-11-01T10:30:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9998-06-25T00:30:00+00:00",
+          "end": "9998-06-25T01:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+          ]
+        },
+        {
+          "id": "e1",
+          "start": "9999-01-16T18:00:00+00:00",
+          "end": "9999-01-19T18:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;INTERVAL=60"
+          ]
+        },
+        {
+          "id": "e1_0",
+          "start": "9999-01-15T20:00:00+00:00",
+          "end": "9999-01-15T21:00:00+00:00",
+          "summary": "Review",
+          "recurring_event_id": "e1",
+          "original_start": "9999-01-16T18:00:00+00:00"
+        }
+      ],
+      "count": 3,
+      "results": [
+        "google:1/primary/e1 | 9999-11-12T18:00:00+00:00 | 9999-11-15T18:00:00+00:00 | 9999-11-12T18:00:00+00:00",
+        "google:1/primary/e0 | 9999-12-31T00:30:00+00:00 | 9999-12-31T01:00:00+00:00 | 9999-12-31T00:30:00+00:00"
+      ]
     },
     {
       "name": "range: now 5 hours ahead of UTC, 60 days ahead runs past 9999 on its clock",

@@ -373,6 +373,10 @@ internal static partial class Corpus
             weekly, Changed(weekly, "weekly_c", "2026-11-12T09:00:00+01:00", "2026-11-12T09:00:00+01:00", "2026-11-12T09:15:00+01:00", "Cancelled"));
         Add("series: the next occurrence moved after the one after it", "standup",
             weekly, Changed(weekly, "weekly_m", "2026-11-12T09:00:00+01:00", "2026-11-20T09:00:00+01:00", "2026-11-20T09:15:00+01:00"));
+        Add("series: a change on another calendar, moved before the next occurrence, is listed on its own", "standup",
+            weekly, Changed(weekly, "weekly_t", "2026-11-12T09:00:00+01:00", "2026-11-07T09:00:00+01:00", "2026-11-07T09:15:00+01:00") with { Calendar = "team" });
+        Add("series: a change on another account, moved before the next occurrence, is listed on its own", "standup",
+            weekly, Changed(weekly, "weekly_a", "2026-11-12T09:00:00+01:00", "2026-11-07T09:00:00+01:00", "2026-11-07T09:15:00+01:00") with { Account = "google:2" });
         Add("series: the next occurrence moved into the past", "standup",
             weekly, Changed(weekly, "weekly_p", "2026-11-12T09:00:00+01:00", "2026-11-05T09:00:00+01:00", "2026-11-05T09:15:00+01:00"));
         Add("series: a changed occurrence on another calendar is listed on its own", "standup",
@@ -460,6 +464,42 @@ internal static partial class Corpus
         AddLimited("range: an all-day event on 1 January of the year 1, limit 2", "review", 2, firstDay);
         AddLimited("range: an all-day event on 1 January of the year 1, limit 1", "review", 1, firstDay);
         AddLimited("range: an all-day event on 1 January of the year 1, limit 0", "review", 0, firstDay);
+
+        // In a zone ahead of UTC the clock reaches 31 December 9999 while the moment is still before jiff's last one.
+        AddAt("range: a series in Kolkata whose next occurrence is on 31 December 9999 on its clock", "9999-11-01T21:00:00+00:00", "review",
+            new SearchEvent("e1", "9999-11-02T01:00:00+05:30", "9999-11-02T02:00:00+05:30", "Review", "Asia/Kolkata", ["RRULE:FREQ=DAILY;INTERVAL=59"]));
+
+        // Ical.Net loses occurrences of other rules in 9999 too.
+        AddAt("range: a weekly series on 25 December 9999, which Ical.Net loses", "9999-10-31T17:15:00+00:00", "review",
+            Utc("e0", "9999-12-25T07:45:00+00:00", "9999-12-25T08:45:00+00:00", "RRULE:FREQ=WEEKLY"));
+
+        // C#'s resolver takes the series' length off its window's start on now's clock, so 60 days back from 1 a.m. on
+        // 2 March of the year 1 at -05:00 skips the series, and 730 days back throws.
+        AddAt("range: now in March of the year 1 at -05:00, a weekly series that ended", "0001-03-02T01:00:00-05:00", "review",
+            Utc("e1", "0001-01-01T10:00:00+00:00", "0001-01-01T12:00:00+00:00", "RRULE:FREQ=WEEKLY;COUNT=2"));
+
+        // The same look back, ahead of now, skips the series without throwing; its change is found on its own.
+        var daily = Utc("e1", "0001-01-01T06:00:00+00:00", "0001-01-01T07:00:00+00:00", "RRULE:FREQ=DAILY");
+        AddAt("range: now on New Year's Day of the year 1 at -05:00, a daily series and a change", "0001-01-01T00:30:00-05:00", "review",
+            daily, Changed(daily, "e1_0", "0001-01-03T06:00:00+00:00", "0001-01-03T08:00:00+00:00", "0001-01-03T09:00:00+00:00"));
+
+        // A series that starts on 31 December of the year 0 on its own clock (-05:00).
+        AddAt("range: a daily series that starts before the year 1 on its own clock", "0001-01-05T00:00:00+00:00", "review",
+            new SearchEvent("s", "0001-01-01T03:00:00+00:00", "0001-01-01T04:00:00+00:00", "Review", "Etc/GMT+5", ["RRULE:FREQ=DAILY"]));
+
+        // A result past jiff's last moment that limit 1 leaves out; the same search without the limit shows it.
+        SearchEvent[] hidden =
+        [
+            Utc("e0", "9998-06-25T00:30:00+00:00", "9998-06-25T01:00:00+00:00", "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"),
+            Utc("e1", "9999-01-16T18:00:00+00:00", "9999-01-19T18:00:00+00:00", "RRULE:FREQ=DAILY;INTERVAL=60"),
+            Utc("e1_0", "9999-01-15T20:00:00+00:00", "9999-01-15T21:00:00+00:00") with
+            {
+                RecurringEventId = "e1",
+                OriginalStart = "9999-01-16T18:00:00+00:00",
+            },
+        ];
+        cases.Add(SearchFindOne("range: monthly on the 31st past jiff's end, limit 1 shows only another series", "9999-11-01T10:30:00+00:00", "review", 1, hidden));
+        AddAt("range: monthly on the 31st past jiff's end, with another series", "9999-11-01T10:30:00+00:00", "review", hidden);
 
         // DateTimeOffset checks the time on now's own clock as well as in UTC, so an offset reaches the ends sooner.
         AddAt("range: now 5 hours ahead of UTC, 60 days ahead runs past 9999 on its clock", "9999-11-02T01:00:00+05:00", "review",
