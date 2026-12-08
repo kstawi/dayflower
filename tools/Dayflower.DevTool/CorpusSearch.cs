@@ -475,7 +475,9 @@ internal static partial class Corpus
 
         AddAt("range: a weekly series in Kolkata on 25 December 9999, which Ical.Net loses", "9999-10-31T17:15:00+00:00", "review",
             new SearchEvent("e0", "9999-12-25T13:15:00+05:30", "9999-12-25T14:15:00+05:30", "Review", "Asia/Kolkata", ["RRULE:FREQ=WEEKLY"]));
-        AddAt("range: an all-day weekly series from 20 December 9999, which Ical.Net loses", "9999-10-31T12:00:00+00:00", "review",
+        // An all-day series' look ahead to jiff's last moment runs past 31 December 9999 once widened by 14 hours, which
+        // Rust's resolver refuses, so both throw looking 730 days ahead.
+        AddAt("range: an all-day weekly series from 20 December 9999, which Ical.Net loses and Rust can't look for", "9999-10-31T12:00:00+00:00", "review",
             new SearchEvent("e0", "9999-12-20", "9999-12-21", "Review", null, ["RRULE:FREQ=WEEKLY"]));
 
         // A cancelled all-day event on .NET's first day is never read, so only the year 9999 makes C# throw here.
