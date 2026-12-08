@@ -9,8 +9,12 @@
 //!
 //! Zone rules come from IANA's data in Rust and from Windows' in C# (decided on 2026-12-07). A search case lists the
 //! offsets C# used for the occurrences it worked out; a case may differ only where jiff gives one of those instants
-//! another offset, and from 2020 on that may only happen in the zones where Windows' data is known to be behind. The
-//! other decided cases sit at the ends of .NET's dates, each with a check that it is the kind the owner ruled on.
+//! another offset, and from 2020 on that may only happen in the zones where Windows' data is known to be behind.
+//!
+//! The other decided cases sit at the ends of .NET's dates. Each has a twin recorded from C# (`SearchTwin` in
+//! tools/Dayflower.DevTool/CorpusSearch.cs) where C# isn't hit by the edge: the same moment in UTC, the case 400 years
+//! later or earlier, or its series ending before jiff's last moment. The Rust answer written out for the case must be
+//! C#'s answer for its twin, moved back (approved by the project owner on 2026-12-08).
 //!
 //! City search takes the order of names from the caller (decided on 2026-12-07): each case runs with the order its
 //! culture gave every city name in C#, so no city case may differ.
@@ -25,10 +29,10 @@ use dayflower_core::model::{
     Attendee, AttendeeResponse, CalendarEvent, EventKey, EventPerson, EventStatus,
 };
 use dayflower_core::search::{DEFAULT_LIMIT, EventSearchIndex, FindError, fold, words};
-use jiff::civil::{Date, DateTime};
+use jiff::Timestamp;
+use jiff::civil::DateTime;
 use jiff::tz::TimeZone;
-use jiff::{SignedDuration, Timestamp};
-use serde_json::{Value, json};
+use serde_json::Value;
 
 /// A search case the project owner decided should differ from the C# output (docs/RUST-PORT.md, section 8).
 struct Decided {
@@ -40,17 +44,17 @@ struct Decided {
     rust: &'static str,
 }
 
-/// Which decision lets a case differ; each is checked against the case.
+/// Which decision lets a case differ; each but zone data is checked against a twin recorded from C#.
 #[derive(Debug, Clone, Copy)]
 enum Why {
     /// 2026-12-07: zone rules come from IANA's data, not Windows'.
     ZoneData,
-    /// 2026-12-07: the Rust app's dates end where jiff's do, and C#'s answer depends on an occurrence past jiff's last
-    /// moment.
+    /// 2026-12-07 and 2026-12-08: the Rust app's dates end where jiff's do; C#'s answer depends on an occurrence past
+    /// jiff's last moment, and Rust gives what C# gives with that series ending before it (the last past occurrence,
+    /// or C#'s error where 730 days ahead run past 9999).
     PastJiff,
     /// 2026-12-08: C# throws, or gets a series wrong, only because a time it reads falls before .NET's first moment: on
-    /// now's clock looking back, on the series' own clock, or 14 hours before an all-day event. Rust gives the real
-    /// results.
+    /// a clock behind UTC, on the series' own clock, or 14 hours before an all-day event. Rust gives the real results.
     BeforeYear1,
     /// 2026-12-08: C#'s Ical.Net loses an occurrence in the year 9999, of any repeat rule, that Rust finds.
     LostIn9999,
@@ -188,6 +192,66 @@ const DECIDED_FIND: &[Decided] = &[
                  google:1/primary/e1 | 9999-11-12T18:00:00+00:00 | 9999-11-15T18:00:00+00:00 | 9999-11-12T18:00:00+00:00\n\
                  google:1/primary/e0 | 9999-12-31T00:30:00+00:00 | 9999-12-31T01:00:00+00:00 | 9999-12-31T00:30:00+00:00",
         rust: "count 3\nfind: ArgumentOutOfRangeException",
+    },
+    // 60 days back from 22:00 on 1 March of the year 1 at -05:00 is before the year 1 on that clock, so C# throws; Rust
+    // looks back from the moment in UTC, as for any clock behind UTC at the year 1.
+    Decided {
+        case: "range: now 5 hours behind UTC, 60 days back runs before the year 1 on its clock",
+        why: Why::BeforeYear1,
+        csharp: "count 1\nfind: ArgumentOutOfRangeException",
+        rust: "count 1\n\
+               google:1/primary/ended | 0001-01-12T10:00:00+00:00 | 0001-01-12T11:00:00+00:00 | 0001-01-12T10:00:00+00:00",
+    },
+    // Ical.Net loses the yearly occurrence under way at now, so C# looks 730 days ahead, past the year 9999, and throws.
+    Decided {
+        case: "range: a yearly occurrence under way on 31 October 9999, which Ical.Net loses",
+        why: Why::LostIn9999,
+        csharp: "count 2\nfind: ArgumentOutOfRangeException",
+        rust: "count 2\n\
+               google:1/primary/e1 | 9999-08-21T05:45:00+00:00 | 9999-11-29T05:45:00+00:00 | 9999-08-21T05:45:00+00:00\n\
+               google:1/primary/e0 | 9999-05-08 | 9999-05-10 | -",
+    },
+    // The same throw, with events that don't repeat shown beside the series.
+    Decided {
+        case: "range: a yearly series Ical.Net loses in 9999, beside events that don't repeat",
+        why: Why::LostIn9999,
+        csharp: "count 6\nfind: ArgumentOutOfRangeException",
+        rust: "count 6\n\
+               google:1/primary/e1 | 9999-11-12T22:30:00+00:00 | 9999-11-15T22:30:00+00:00 | 9999-11-12T22:30:00+00:00\n\
+               google:1/primary/e3 | 9999-10-01 | 9999-10-02 | -\n\
+               google:1/primary/e2 | 9998-11-04 | 9998-11-05 | -\n\
+               google:1/primary/e0 | 9997-12-20 | 9997-12-22 | -",
+    },
+    Decided {
+        case: "range: an all-day yearly series Ical.Net loses in 9999, beside events in other zones",
+        why: Why::LostIn9999,
+        csharp: "count 4\nfind: ArgumentOutOfRangeException",
+        rust: "count 4\n\
+               google:1/primary/e1 | 9999-10-10 | 9999-11-19 | 9999-10-10\n\
+               google:1/primary/e3 | 9998-12-02 | 9998-12-03 | -\n\
+               google:1/primary/e2 | 9998-10-22T09:15:00-05:00 [America/New_York] | 9998-10-25T09:15:00-05:00 [America/New_York] | -",
+    },
+    // Ical.Net loses 28 December 9999 within 730 days ahead, which here stay inside .NET's dates, so C# doesn't throw
+    // and leaves the series out.
+    Decided {
+        case: "range: a single weekly occurrence on 28 December 9999, found 730 days ahead",
+        why: Why::LostIn9999,
+        csharp: "count 6\n\
+                 google:1/primary/e0 | 9998-05-17T19:30:00-05:00 [Etc/GMT+5] | 9998-05-17T20:30:00-05:00 [Etc/GMT+5] | -\n\
+                 google:1/primary/e2_0 | 9999-09-15T17:00:00+05:00 [Etc/GMT-5] | 9999-09-15T18:00:00+05:00 [Etc/GMT-5] | 9999-09-15T17:00:00+05:00 [Etc/GMT-5]\n\
+                 google:1/primary/e3 | 9997-08-20T18:00:00+14:00 [Etc/GMT-14] | 9997-08-20T18:00:00+14:00 [Etc/GMT-14] | -",
+        rust: "count 6\n\
+               google:1/primary/e0 | 9998-05-17T19:30:00-05:00 [Etc/GMT+5] | 9998-05-17T20:30:00-05:00 [Etc/GMT+5] | -\n\
+               google:1/primary/e2_0 | 9999-09-15T17:00:00+05:00 [Etc/GMT-5] | 9999-09-15T18:00:00+05:00 [Etc/GMT-5] | 9999-09-15T17:00:00+05:00 [Etc/GMT-5]\n\
+               google:1/primary/e1 | 9999-12-28T19:30:00+00:00 | 9999-12-28T20:30:00+00:00 | 9999-12-28T19:30:00+00:00\n\
+               google:1/primary/e3 | 9997-08-20T18:00:00+14:00 [Etc/GMT-14] | 9997-08-20T18:00:00+14:00 [Etc/GMT-14] | -",
+    },
+    // C# throws looking for the lost occurrence before it applies the limit; Rust shows nothing, as limit 0 asks.
+    Decided {
+        case: "range: limit 0, with a yearly series Ical.Net loses in 9999",
+        why: Why::LostIn9999,
+        csharp: "count 3\nfind: ArgumentOutOfRangeException",
+        rust: "count 3",
     },
 ];
 
@@ -581,67 +645,42 @@ fn zone_data_differs(case: &Value) -> bool {
     differs
 }
 
-const SIXTY_DAYS: SignedDuration = SignedDuration::from_hours(60 * 24);
-const SEVEN_HUNDRED_THIRTY_DAYS: SignedDuration = SignedDuration::from_hours(730 * 24);
-
 /// .NET's first moment, 00:00 on 1 January of the year 1.
 const DOTNET_FIRST: DateTime = jiff::civil::date(1, 1, 1).at(0, 0, 0, 0);
 
-fn throws(output: &str) -> bool {
-    output.ends_with("find: ArgumentOutOfRangeException")
+/// The UNTIL a PastJiff twin gives its series: the last second of 30 December 9999, past jiff's last moment, so it
+/// ends nothing Rust can hold.
+const UNTIL_PAST_JIFF: &str = ";UNTIL=99991230T235959Z";
+
+/// How a decided case's twin is recorded (`SearchTwin` in tools/Dayflower.DevTool/CorpusSearch.cs).
+#[derive(Debug, Clone, Copy)]
+enum Twin {
+    /// The same case with now at the same moment in UTC, for a clock behind UTC in the year 1 or 2.
+    Utc,
+    /// The case moved by whole years: 400 later for a time read before the year 1, 400 earlier for an occurrence
+    /// Ical.Net loses in 9999 (one Gregorian cycle, so the weekdays stay). Its answer is moved back.
+    Years(i32),
+    /// The series given an UNTIL past jiff's last moment, so C# shows what is left without the occurrence past it.
+    Until,
 }
 
-/// The result rows of an output, "account/calendar/id | start | end | original start"; none where it threw.
-fn rows(output: &str) -> Vec<&str> {
-    output
-        .lines()
-        .skip(1)
-        .filter(|row| !row.starts_with("find: "))
-        .collect()
-}
-
-/// A row's event, "account/calendar/id".
-fn row_event(row: &str) -> &str {
-    row.split(" | ").next().unwrap()
-}
-
-/// A row's start, end or original start (1, 2 or 3) without its zone: "2026-11-06" or "2026-11-06T09:00:00+01:00".
-fn row_time(row: &str, field: usize) -> &str {
-    let time = row.split(" | ").nth(field).unwrap();
-    time.split(" [").next().unwrap()
-}
-
-/// Whether a written time is past jiff's last moment: an all-day 31 December 9999, or an instant jiff can't hold.
-fn past_jiffs_end(time: &str) -> bool {
-    if time.len() == 10 {
-        time == "9999-12-31"
-    } else {
-        time.starts_with("9999-12-3") && time.parse::<Timestamp>().is_err()
+/// The twin a decision's ruling needs for this case, or why the case isn't of the kind the ruling covers.
+fn twin_kind(case: &Value, why: Why) -> Result<Twin, String> {
+    let now = at(text(case, "now"));
+    match why {
+        Why::ZoneData => Err("a zone-data case has no twin".to_owned()),
+        Why::PastJiff => Ok(Twin::Until),
+        Why::LostIn9999 if now.year() >= 9997 => Ok(Twin::Years(-400)),
+        Why::LostIn9999 => Err(format!(
+            "now is in the year {}, not near the end of 9999",
+            now.year()
+        )),
+        Why::BeforeYear1 if now.offset().seconds() < 0 && now.year() <= 2 => Ok(Twin::Utc),
+        Why::BeforeYear1 if reads_before_dotnets_first(case) => Ok(Twin::Years(400)),
+        Why::BeforeYear1 => Err(
+            "now's clock isn't behind UTC in the year 1 or 2, and it reads no time before the year 1".to_owned(),
+        ),
     }
-}
-
-/// Whether an output lists a result that starts or ends past jiff's last moment.
-fn shows_past_jiffs_end(output: &str) -> bool {
-    rows(output)
-        .iter()
-        .any(|row| past_jiffs_end(row_time(row, 1)) || past_jiffs_end(row_time(row, 2)))
-}
-
-/// Whether C#'s answer depends on a result past jiff's last moment: it lists one, or, where a limit cut it off, the
-/// same search recorded without the limit lists one.
-fn past_jiff(case: &Value, csharp: &str, cases: &[Value]) -> bool {
-    if case.get("limit").is_none() {
-        return shows_past_jiffs_end(csharp);
-    }
-    cases
-        .iter()
-        .find(|other| {
-            other.get("limit").is_none()
-                && ["now", "query", "events"]
-                    .iter()
-                    .all(|field| other[*field] == case[*field])
-        })
-        .is_some_and(|unlimited| shows_past_jiffs_end(&csharp_find(unlimited)))
 }
 
 /// The case's events that the search reads: not cancelled, with every query word in their title.
@@ -660,150 +699,172 @@ fn matched_events(case: &Value) -> Vec<CalendarEvent> {
         .collect()
 }
 
-/// "account/calendar/id" of each event in `series`' group: the series, and its changes on its account and calendar.
-fn group(case: &Value, series: &CalendarEvent) -> Vec<String> {
-    let key = |e: &CalendarEvent| {
-        format!(
-            "{}/{}/{}",
-            e.key.account_id, e.key.calendar_id, e.key.event_id
-        )
-    };
-    case["events"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(event)
-        .filter(|e| {
-            e.key == series.key
-                || (e.key.account_id == series.key.account_id
-                    && e.key.calendar_id == series.key.calendar_id
-                    && e.recurring_event_id.as_deref() == Some(&series.key.event_id))
-        })
-        .map(|e| key(&e))
-        .collect()
-}
-
-/// The rows one output has and the other doesn't.
-fn differing_rows<'a>(csharp: &'a str, rust: &'a str) -> Vec<&'a str> {
-    let (csharp, rust) = (rows(csharp), rows(rust));
-    csharp
-        .iter()
-        .filter(|row| !rust.contains(row))
-        .chain(rust.iter().filter(|row| !csharp.contains(row)))
-        .copied()
-        .collect()
-}
-
-/// Whether a row's start, as `row_time` gives it, falls from `from` to `to`; an all-day date counts if its day
-/// overlaps them in some zone (14 hours either side of the day in UTC).
-fn starts_within(time: &str, from: Timestamp, to: Timestamp) -> bool {
-    match time.parse::<Timestamp>() {
-        Ok(start) => from <= start && start < to,
-        Err(_) => time.parse::<Date>().is_ok_and(|day| {
-            let (from, to) = (
-                TimeZone::UTC.to_datetime(from),
-                TimeZone::UTC.to_datetime(to),
-            );
-            let midnight = day.at(0, 0, 0, 0);
-            let first = midnight
-                .checked_sub(SignedDuration::from_hours(14))
-                .unwrap_or(DateTime::MIN);
-            let last = midnight
-                .checked_add(SignedDuration::from_hours(38))
-                .unwrap_or(DateTime::MAX);
-            first < to && from < last
-        }),
-    }
-}
-
-/// Whether Rust's extra rows are occurrences in 9999, within the 60 days ahead that C# searched first, of query-matching
-/// series with a repeat rule, and nothing else differs unless C# threw. Those 60 days stay inside .NET's dates on now's
-/// clock and in UTC, so C# did search them.
-fn lost_in_9999(case: &Value, csharp: &str, rust: &str) -> bool {
-    let now = at(text(case, "now"));
-    let searched = now.datetime().checked_add(SIXTY_DAYS).is_ok()
-        && TimeZone::UTC
-            .to_datetime(now.timestamp())
-            .checked_add(SIXTY_DAYS)
-            .is_ok();
-    let from = now.timestamp();
-    let to = from.checked_add(SIXTY_DAYS).unwrap_or(Timestamp::MAX);
-    let series: Vec<String> = matched_events(case)
-        .iter()
-        .filter(|e| e.recurrence.iter().any(|line| line.starts_with("RRULE:")))
-        .map(|e| {
-            format!(
-                "{}/{}/{}",
-                e.key.account_id, e.key.calendar_id, e.key.event_id
-            )
-        })
-        .collect();
-    let csharp_rows = rows(csharp);
-    let extra: Vec<&str> = rows(rust)
-        .into_iter()
-        .filter(|row| !csharp_rows.contains(row))
-        .collect();
-    let lost = !extra.is_empty()
-        && extra.iter().all(|row| {
-            let start = row_time(row, 1);
-            series.iter().any(|s| s == row_event(row))
-                && start.starts_with("9999-")
-                && starts_within(start, from, to)
-        });
-    let nothing_else = throws(csharp) || csharp_rows.iter().all(|row| rows(rust).contains(row));
-    searched && lost && nothing_else
-}
-
-/// Whether C# gets the case wrong only because a time it reads falls before .NET's first moment, for an event the
-/// search reads (not cancelled, every query word in its title):
-/// - where C# throws and Rust doesn't: an all-day event on 1 January of the year 1, read 14 hours before its day; or a
-///   series whose look back on now's clock runs before the year 1 (its length before now or before 60 days back, or
-///   730 days back);
-/// - where C# gives other rows: a series whose length before now, on now's clock, or whose start on its own clock is
-///   before the year 1, and every row that differs is that series' own.
-fn before_year_1(case: &Value, csharp: &str, rust: &str) -> bool {
-    let thrown = throws(csharp) && !throws(rust);
-    let matched = matched_events(case);
+/// Whether the search reads a time before .NET's first moment: an all-day event on 1 January of the year 1 (14 hours
+/// before its day), or a series that starts before the year 1 on its own clock.
+fn reads_before_dotnets_first(case: &Value) -> bool {
     let first = TimeZone::UTC.to_timestamp(DOTNET_FIRST).unwrap();
-    if thrown && matched.iter().any(|e| e.start.earliest_utc() < first) {
-        return true;
-    }
-    let clock = at(text(case, "now")).datetime();
-    let back_before_first =
-        |by: SignedDuration| clock.checked_sub(by).map_or(true, |t| t < DOTNET_FIRST);
-    let differing = differing_rows(csharp, rust);
-    matched.iter().filter(|e| e.is_series()).any(|series| {
-        let length = series
-            .end
-            .latest_utc()
-            .duration_since(series.start.earliest_utc());
-        let ahead_before = back_before_first(length);
-        let behind_before =
-            back_before_first(SIXTY_DAYS + length) || back_before_first(SEVEN_HUNDRED_THIRTY_DAYS);
-        let starts_before = series.start.moment().is_some_and(|start| {
-            let zone = series
-                .start
-                .zone()
-                .map_or(TimeZone::UTC, |z| TimeZone::get(z).unwrap());
-            zone.to_datetime(start.timestamp()) < DOTNET_FIRST
-        });
-        let own = group(case, series);
-        if thrown {
-            ahead_before || behind_before || starts_before
-        } else {
-            (ahead_before || starts_before)
-                && differing
-                    .iter()
-                    .all(|row| own.iter().any(|key| key == row_event(row)))
-        }
+    matched_events(case).iter().any(|e| {
+        e.start.earliest_utc() < first
+            || (e.is_series()
+                && e.start.moment().is_some_and(|start| {
+                    let zone = e
+                        .start
+                        .zone()
+                        .map_or(TimeZone::UTC, |z| TimeZone::get(z).unwrap());
+                    zone.to_datetime(start.timestamp()) < DOTNET_FIRST
+                }))
     })
+}
+
+/// A time as the golden files write it ("0001-01-01", "0001-01-01T10:00:00+00:00", or either with " [zone]"), moved by
+/// whole years.
+fn shift_years(time: &str, years: i32) -> String {
+    let year: i32 = time[..4].parse().unwrap();
+    format!("{:04}{}", year + years, &time[4..])
+}
+
+/// The case's events with every time moved by whole years.
+fn shifted_events(case: &Value, years: i32) -> Value {
+    let mut events = case["events"].clone();
+    for event in events.as_array_mut().unwrap() {
+        for field in ["start", "end", "original_start"] {
+            if let Some(time) = event[field].as_str() {
+                event[field] = Value::from(shift_years(time, years));
+            }
+        }
+        assert!(
+            !event["recurrence"].to_string().contains("UNTIL"),
+            "an UNTIL would need moving too"
+        );
+    }
+    events
+}
+
+/// `find`'s answer as `csharp_find` writes it, every time in its rows moved by whole years. Where a row's time is in a
+/// zone, jiff must give the zone the same offset at both times, so the move keeps it.
+fn shift_answer(answer: &str, years: i32) -> String {
+    answer
+        .lines()
+        .map(|line| {
+            let fields: Vec<&str> = line.split(" | ").collect();
+            if fields.len() != 4 {
+                return line.to_owned();
+            }
+            let mut moved = vec![fields[0].to_owned()];
+            for time in &fields[1..] {
+                if *time == "-" {
+                    moved.push("-".to_owned());
+                    continue;
+                }
+                let shifted = shift_years(time, years);
+                if let Some((at_time, zone)) = time.split_once(" [") {
+                    let zone = TimeZone::get(zone.trim_end_matches(']')).unwrap();
+                    let offset = |t: &str| {
+                        let instant: Timestamp = t.split(" [").next().unwrap().parse().unwrap();
+                        zone.to_offset(instant)
+                    };
+                    assert_eq!(
+                        offset(at_time),
+                        offset(&shifted),
+                        "{time}: the zone's offset differs {years} years away"
+                    );
+                }
+                moved.push(shifted);
+            }
+            moved.join(" | ")
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+/// Whether `twin` is `case` recorded as `kind` says: the same query and limit, with now and the events moved.
+fn is_twin(case: &Value, twin: &Value, kind: Twin) -> Result<(), String> {
+    if case["query"] != twin["query"] || case["limit"] != twin["limit"] {
+        return Err("its twin searches for something else".to_owned());
+    }
+    let (now, twin_now) = (at(text(case, "now")), at(text(twin, "now")));
+    let same_events = |events: &Value| {
+        if *events == twin["events"] {
+            Ok(())
+        } else {
+            Err("its twin's events aren't the case's, moved".to_owned())
+        }
+    };
+    match kind {
+        Twin::Utc
+            if twin_now.timestamp() == now.timestamp() && twin_now.offset().seconds() == 0 =>
+        {
+            same_events(&case["events"])
+        }
+        Twin::Utc => Err("its twin's now isn't the same moment in UTC".to_owned()),
+        Twin::Years(years) if text(twin, "now") == shift_years(text(case, "now"), years) => {
+            same_events(&shifted_events(case, years))
+        }
+        Twin::Years(years) => Err(format!("its twin's now isn't {years} years away")),
+        Twin::Until if twin_now == now => {
+            let mut events = case["events"].clone();
+            let mut ended = 0;
+            for (event, twin_event) in events
+                .as_array_mut()
+                .unwrap()
+                .iter_mut()
+                .zip(twin["events"].as_array().unwrap())
+            {
+                if event != twin_event {
+                    for line in event["recurrence"].as_array_mut().into_iter().flatten() {
+                        if line.as_str().unwrap().starts_with("RRULE:") {
+                            *line =
+                                Value::from(format!("{}{UNTIL_PAST_JIFF}", line.as_str().unwrap()));
+                        }
+                    }
+                    ended += 1;
+                }
+            }
+            if ended == 0 {
+                return Err("its twin ends no series".to_owned());
+            }
+            same_events(&events)
+        }
+        Twin::Until => Err("its twin's now isn't the case's".to_owned()),
+    }
+}
+
+/// Checks a decision against its twin: the twin is the case recorded as its ruling says, and C#'s answer for the twin,
+/// moved back, is the Rust answer the decision writes out. An error says what doesn't hold.
+fn check_twin(case: &Value, cases: &[Value], why: Why, rust: &str) -> Result<(), String> {
+    let kind = twin_kind(case, why)?;
+    let name = format!("twin: {}", text(case, "name"));
+    let twin = cases
+        .iter()
+        .find(|c| c["name"] == name)
+        .ok_or("its twin isn't recorded")?;
+    is_twin(case, twin, kind)?;
+    let twin_answer = csharp_find(twin);
+    if let Twin::Until = kind
+        && twin_answer == csharp_find(case)
+    {
+        return Err("its twin's UNTIL changes nothing in C#'s answer".to_owned());
+    }
+    let expected = match kind {
+        Twin::Years(years) => shift_answer(&twin_answer, -years),
+        Twin::Utc | Twin::Until => twin_answer,
+    };
+    if expected == rust {
+        Ok(())
+    } else {
+        Err(format!(
+            "the decided Rust answer isn't its twin's C# answer ({kind:?}):\n    twin:    {}\n    decided: {}",
+            expected.replace('\n', " // "),
+            rust.replace('\n', " // ")
+        ))
+    }
 }
 
 #[test]
 fn every_recorded_search_finds_the_same_as_in_csharp() {
     let cases = corpus("search-find");
     assert!(
-        cases.len() >= 105,
+        cases.len() >= 130,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -818,15 +879,16 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
                 want, decision.csharp,
                 "{name}: the C# output changed, so the decision needs a fresh look"
             );
-            let proven = match decision.why {
-                Why::ZoneData => zone_data,
-                Why::PastJiff => past_jiff(case, &want, &cases),
-                Why::BeforeYear1 => before_year_1(case, &want, decision.rust),
-                Why::LostIn9999 => lost_in_9999(case, &want, decision.rust),
+            let checked = match decision.why {
+                Why::ZoneData if zone_data => Ok(()),
+                Why::ZoneData => {
+                    Err("jiff gives every recorded instant the offset C# used".to_owned())
+                }
+                why => check_twin(case, &cases, why, decision.rust),
             };
-            if !proven {
+            if let Err(why_not) = checked {
                 differences.push(format!(
-                    "{name}: decided as {:?}, but the case isn't that kind",
+                    "{name}: decided as {:?}, but {why_not}",
                     decision.why
                 ));
                 continue;
@@ -839,72 +901,7 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
             differences.push(format!("{name}\n  C#:   {want}\n  Rust: {got}"));
         }
     }
-    report("search-find.json", cases.len(), &differences, decided, 15);
-}
-
-/// The guards read zoned and all-day rows: a time before its zone, and a date alone.
-#[test]
-fn the_guards_read_zoned_and_all_day_times() {
-    let zoned = "google:1/primary/e0 | 9999-12-25T13:15:00+05:30 [Asia/Kolkata] | 9999-12-25T14:15:00+05:30 [Asia/Kolkata] | -";
-    let all_day = "google:1/primary/e0 | 9999-12-31 | 10000-01-01 | -";
-    assert_eq!(row_time(zoned, 1), "9999-12-25T13:15:00+05:30");
-    assert_eq!(row_time(all_day, 1), "9999-12-31");
-
-    // Past jiff's last moment: an all-day 31 December 9999, or an instant jiff can't hold, zoned or not.
-    assert!(past_jiffs_end("9999-12-31"));
-    assert!(past_jiffs_end("9999-12-31T10:00:00+05:00"));
-    assert!(past_jiffs_end("9999-12-31T00:30:00+00:00"));
-    assert!(!past_jiffs_end("9999-12-30"));
-    assert!(!past_jiffs_end("9999-12-31T01:45:00+14:00"));
-    assert!(shows_past_jiffs_end(&format!("count 1\n{all_day}")));
-
-    // Within the 60 days ahead of 9999-10-31T17:15Z: zoned and all-day starts are read.
-    let from: Timestamp = "9999-10-31T17:15:00Z".parse().unwrap();
-    let to = from + SIXTY_DAYS;
-    assert!(starts_within(row_time(zoned, 1), from, to));
-    assert!(starts_within("9999-12-20", from, to));
-    assert!(starts_within("9999-12-31", from, to));
-    assert!(!starts_within(
-        "9999-12-31",
-        from,
-        from + SignedDuration::from_hours(30 * 24)
-    ));
-    assert!(!starts_within("9999-10-29", from, to));
-}
-
-/// `lost_in_9999` counts only occurrences of query-matching series with a repeat rule: a one-off event's row in 9999,
-/// or a series whose title doesn't match, isn't a lost occurrence.
-#[test]
-fn only_matching_series_count_as_lost_in_9999() {
-    let case = |summary: &str, recurrence: Value| {
-        json!({
-            "name": "test",
-            "now": "9999-10-31T17:15:00+00:00",
-            "query": "review",
-            "events": [{
-                "id": "e0",
-                "start": "9999-12-25T07:45:00+00:00",
-                "end": "9999-12-25T08:45:00+00:00",
-                "summary": summary,
-                "recurrence": recurrence,
-            }],
-        })
-    };
-    let csharp = "count 1\nfind: ArgumentOutOfRangeException";
-    let rust = "count 1\n\
-                google:1/primary/e0 | 9999-12-25T07:45:00+00:00 | 9999-12-25T08:45:00+00:00 | 9999-12-25T07:45:00+00:00";
-
-    assert!(lost_in_9999(
-        &case("Review", json!(["RRULE:FREQ=WEEKLY"])),
-        csharp,
-        rust
-    ));
-    assert!(!lost_in_9999(&case("Review", json!([])), csharp, rust));
-    assert!(!lost_in_9999(
-        &case("Planning", json!(["RRULE:FREQ=WEEKLY"])),
-        csharp,
-        rust
-    ));
+    report("search-find.json", cases.len(), &differences, decided, 21);
 }
 
 // ---- Cities.Find ----------------------------------------------------------------------------------------------

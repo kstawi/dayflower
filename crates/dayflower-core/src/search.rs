@@ -13,7 +13,6 @@ use std::collections::{HashMap, HashSet};
 use std::fmt;
 
 use icu_normalizer::DecomposingNormalizerBorrowed;
-use jiff::civil::DateTime;
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp, ZonedDateTime};
 
@@ -47,8 +46,8 @@ impl std::error::Error for InvalidUnicode {}
 pub enum FindError {
     /// The query holds U+FFFE (C#'s `ArgumentException`).
     InvalidUnicode,
-    /// A repeating event's next or last occurrence is looked for past the years 1 to 9999, on `now`'s clock or in UTC,
-    /// with `now` within 730 days of either end (C#'s `ArgumentOutOfRangeException`).
+    /// A repeating event's next or last occurrence is looked for past 9999 on `now`'s clock or in UTC, or before the
+    /// year 1 in UTC, with `now` within 730 days of either end (C#'s `ArgumentOutOfRangeException`).
     OutOfRange,
 }
 
@@ -318,17 +317,22 @@ fn representative<'a>(
     Ok(None)
 }
 
-/// `now` moved by `by` as C#'s `DateTimeOffset` arithmetic does: an error unless both the time on `now`'s own clock and
-/// the moment in UTC stay within the years 1 to 9999, and jiff's last instant where .NET's dates go on past it, late on
-/// 30 December 9999.
+/// `now` moved by `by` as C#'s `DateTimeOffset` arithmetic does, but for a clock behind UTC at the year 1: an error
+/// unless the moment in UTC stays within the years 1 to 9999 and the time on `now`'s own clock stays within 9999, and
+/// jiff's last instant where .NET's dates go on past it, late on 30 December 9999. Where only a clock behind UTC runs
+/// before the year 1, C# throws and Rust looks on (decided 2026-12-08).
 fn shifted(now: &ZonedDateTime, by: SignedDuration) -> Result<Timestamp, FindError> {
-    let moved = |time: DateTime| time.checked_add(by).ok().filter(|t| t.year() >= 1);
     // `now`'s clock is the one a DateTimeOffset in its fixed offset has, whatever zone `now` is in.
-    match (
-        moved(now.datetime()),
-        moved(TimeZone::UTC.to_datetime(now.timestamp())),
-    ) {
-        (Some(_), Some(utc)) => Ok(TimeZone::UTC.to_timestamp(utc).unwrap_or(Timestamp::MAX)),
+    let clock_within_9999 = now.datetime().checked_add(by).is_ok();
+    let utc = TimeZone::UTC
+        .to_datetime(now.timestamp())
+        .checked_add(by)
+        .ok()
+        .filter(|t| t.year() >= 1);
+    match utc {
+        Some(utc) if clock_within_9999 => {
+            Ok(TimeZone::UTC.to_timestamp(utc).unwrap_or(Timestamp::MAX))
+        }
         _ => Err(FindError::OutOfRange),
     }
 }
