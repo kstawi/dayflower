@@ -473,6 +473,16 @@ internal static partial class Corpus
         AddAt("range: a weekly series on 25 December 9999, which Ical.Net loses", "9999-10-31T17:15:00+00:00", "review",
             Utc("e0", "9999-12-25T07:45:00+00:00", "9999-12-25T08:45:00+00:00", "RRULE:FREQ=WEEKLY"));
 
+        AddAt("range: a weekly series in Kolkata on 25 December 9999, which Ical.Net loses", "9999-10-31T17:15:00+00:00", "review",
+            new SearchEvent("e0", "9999-12-25T13:15:00+05:30", "9999-12-25T14:15:00+05:30", "Review", "Asia/Kolkata", ["RRULE:FREQ=WEEKLY"]));
+        AddAt("range: an all-day weekly series from 20 December 9999, which Ical.Net loses", "9999-10-31T12:00:00+00:00", "review",
+            new SearchEvent("e0", "9999-12-20", "9999-12-21", "Review", null, ["RRULE:FREQ=WEEKLY"]));
+
+        // A cancelled all-day event on .NET's first day is never read, so only the year 9999 makes C# throw here.
+        AddAt("range: a cancelled all-day event on 1 January of the year 1, and a weekly series near the end of 9999", "9999-12-01T00:00:00+00:00", "review",
+            new SearchEvent("year1", "0001-01-01", "0001-01-02", "Review", null, Status: "Cancelled"),
+            Utc("weekly", "9999-10-04T10:00:00+00:00", "9999-10-04T11:00:00+00:00", "RRULE:FREQ=WEEKLY"));
+
         // C#'s resolver takes the series' length off its window's start on now's clock, so 60 days back from 1 a.m. on
         // 2 March of the year 1 at -05:00 skips the series, and 730 days back throws.
         AddAt("range: now in March of the year 1 at -05:00, a weekly series that ended", "0001-03-02T01:00:00-05:00", "review",

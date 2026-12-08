@@ -3865,6 +3865,68 @@
       "error": "find: ArgumentOutOfRangeException"
     },
     {
+      "name": "range: a weekly series in Kolkata on 25 December 9999, which Ical.Net loses",
+      "now": "9999-10-31T17:15:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9999-12-25T13:15:00+05:30",
+          "end": "9999-12-25T14:15:00+05:30",
+          "summary": "Review",
+          "time_zone": "Asia/Kolkata",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day weekly series from 20 December 9999, which Ical.Net loses",
+      "now": "9999-10-31T12:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "e0",
+          "start": "9999-12-20",
+          "end": "9999-12-21",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a cancelled all-day event on 1 January of the year 1, and a weekly series near the end of 9999",
+      "now": "9999-12-01T00:00:00+00:00",
+      "query": "review",
+      "events": [
+        {
+          "id": "year1",
+          "start": "0001-01-01",
+          "end": "0001-01-02",
+          "summary": "Review",
+          "status": "Cancelled"
+        },
+        {
+          "id": "weekly",
+          "start": "9999-10-04T10:00:00+00:00",
+          "end": "9999-10-04T11:00:00+00:00",
+          "summary": "Review",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ]
+        }
+      ],
+      "count": 1,
+      "error": "find: ArgumentOutOfRangeException"
+    },
+    {
       "name": "range: now in March of the year 1 at -05:00, a weekly series that ended",
       "now": "0001-03-02T01:00:00-05:00",
       "query": "review",
