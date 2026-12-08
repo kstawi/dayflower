@@ -86,6 +86,16 @@ const DECIDED_FIND: &[Decided] = &[
                  google:1/primary/m31 | 9999-12-31T10:00:00+00:00 | 9999-12-31T11:00:00+00:00 | 9999-12-31T10:00:00+00:00",
         rust: "count 1\nfind: ArgumentOutOfRangeException",
     },
+    // C# finds 31 December 9999 looking 730 days ahead; Rust's 730 days stop at jiff's last moment, so it shows the
+    // last occurrence, as a past one.
+    Decided {
+        case: "range: every 730 days, the next occurrence on 31 December 9999, found 730 days ahead",
+        why: Why::PastJiff,
+        csharp: "count 1\n\
+                 google:1/primary/d730 | 9999-12-31T00:00:00+00:00 | 9999-12-31T01:00:00+00:00 | 9999-12-31T00:00:00+00:00",
+        rust: "count 1\n\
+               google:1/primary/d730 | 9997-12-31T00:00:00+00:00 | 9997-12-31T01:00:00+00:00 | 9997-12-31T00:00:00+00:00",
+    },
     // Ical.Net misses 29 June 9999 within 60 days, so C# looks 730 days ahead, past the year 9999, and throws.
     Decided {
         case: "range: a yearly series in 9999, which Ical.Net loses",
@@ -519,6 +529,31 @@ fn past_jiff(output: &str) -> bool {
         .any(|t| t.parse::<Timestamp>().is_err())
 }
 
+/// Whether Rust finds an occurrence in 9999 that C# doesn't list, starting within 60 days of now, where C# searched
+/// first: those 60 days stay inside .NET's dates on now's clock and in UTC.
+fn lost_in_9999(case: &Value, csharp: &str, rust: &str) -> bool {
+    let now = at(text(case, "now"));
+    let sixty_days = SignedDuration::from_hours(60 * 24);
+    let searched = now.datetime().checked_add(sixty_days).is_ok()
+        && TimeZone::UTC
+            .to_datetime(now.timestamp())
+            .checked_add(sixty_days)
+            .is_ok();
+    let found_within = rust.lines().skip(1).any(|line| {
+        let start = line.split(" | ").nth(1).unwrap_or_default();
+        start.starts_with("9999-")
+            && !csharp.contains(start)
+            && start.parse::<Timestamp>().is_ok_and(|start| {
+                start >= now.timestamp()
+                    && now
+                        .timestamp()
+                        .checked_add(sixty_days)
+                        .is_ok_and(|end| start < end)
+            })
+    });
+    searched && found_within
+}
+
 /// Whether a time in the case falls before .NET's first moment: 60 days back on now's clock (where C#'s look back
 /// throws), or the start of an event, all-day ones 14 hours before their day.
 fn before_dotnets_first_moment(case: &Value) -> bool {
@@ -540,7 +575,7 @@ fn before_dotnets_first_moment(case: &Value) -> bool {
 fn every_recorded_search_finds_the_same_as_in_csharp() {
     let cases = corpus("search-find");
     assert!(
-        cases.len() >= 92,
+        cases.len() >= 93,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -561,7 +596,7 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
                 Why::BeforeYear1 => {
                     throws(&want) && !throws(decision.rust) && before_dotnets_first_moment(case)
                 }
-                Why::LostIn9999 => !want.contains("| 9999-") && decision.rust.contains("| 9999-"),
+                Why::LostIn9999 => lost_in_9999(case, &want, decision.rust),
             };
             assert!(
                 proven,
@@ -576,7 +611,7 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
             differences.push(format!("{name}\n  C#:   {want}\n  Rust: {got}"));
         }
     }
-    report("search-find.json", cases.len(), &differences, decided, 7);
+    report("search-find.json", cases.len(), &differences, decided, 8);
 }
 
 // ---- Cities.Find ----------------------------------------------------------------------------------------------
