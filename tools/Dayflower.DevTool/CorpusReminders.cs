@@ -387,6 +387,9 @@ internal static partial class Corpus
              Early("0001-01-01T00:05:00Z", "0001-01-01T00:30:00Z", "Popup 10")]);
         Add("range: the last days in Warsaw with no reminders", [ReminderMeeting("day", "9999-12-30", "9999-12-31")], defaults: tenMinutes);
         Add("range: the last days in Warsaw, ending past jiff's last moment", [Day("9999-12-30", "9999-12-31", "Popup 60")]);
+        Add("range: a meeting, then the last days in Warsaw ending past jiff's last moment",
+            [ReminderPopups(ReminderMeeting("m", "2026-11-06T10:00:00+01:00", "2026-11-06T10:30:00+01:00"), "Popup 10"),
+             Day("9999-12-30", "9999-12-31", "Popup 60")]);
         Add("range: the last day 12 hours behind UTC, starting past jiff's last moment",
             [Day("9999-12-31", "9999-12-31", "Popup 60")], zone: "Etc/GMT+12");
         Add("range: the last day in Warsaw, starting past jiff's last moment, its reminder and end before it",
@@ -683,6 +686,11 @@ internal static partial class Corpus
         Add("year: whole days, the year ahead just past jiff's last moment", "9998-12-30T22:30:00Z",
             [Weekly("days", "9998-12-01", "9998-12-02")],
             [], one, ([0], one));
+        Add("year: the only occurrence ahead at jiff's last whole second", "9998-12-30T22:00:01Z",
+            [Weekly("yearly", "9998-12-30T22:00:00Z", "9998-12-30T22:00:00Z", "RRULE:FREQ=YEARLY") with { Zone = "Etc/UTC" }],
+            [], one, ([0], one));
+        Add("year: a weekly whole day in late December 9999, which C# loses", "9998-12-29T00:00:00Z",
+            [Weekly("days", "9999-12-29", "9999-12-30")], [], one, ([0], one));
         Add("year: a year from now in 9999 on the clock, past it in UTC", "9998-12-31T23:00:00-05:00",
             [Weekly("weekly", "9998-12-01T10:00:00Z", "9998-12-01T11:00:00Z") with { Zone = "Etc/UTC" },
              Invite("once", "9999-01-04T10:00:00Z", "9999-01-04T11:00:00Z") with { Zone = "Etc/UTC" }],
@@ -694,7 +702,7 @@ internal static partial class Corpus
         Add("year: now in the last year", "9999-03-01T00:00:00Z",
             [Weekly("weekly", "9999-01-04T10:00:00Z", "9999-01-04T11:00:00Z") with { Zone = "Etc/UTC" },
              Invite("once", "9999-03-04T10:00:00Z", "9999-03-04T11:00:00Z") with { Zone = "Etc/UTC" }],
-            ["google:1|me@example.com|kept"], one, ([1], one), ([0, 1], both));
+            ["google:1|me@example.com|kept"], one, ([1], one), ([0, 1], both), ([1, 0], both));
         Add("year: now on the first day", "0001-01-01T12:00:00Z",
             [Weekly("weekly", "0001-01-01T13:00:00Z", "0001-01-01T14:00:00Z") with { Zone = "Etc/UTC" },
              Weekly("long", "0001-01-01T13:00:00Z", "0001-01-02T14:00:00Z") with { Zone = "Etc/UTC" }],

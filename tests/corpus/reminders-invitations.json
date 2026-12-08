@@ -2481,6 +2481,122 @@
       ]
     },
     {
+      "name": "year: the only occurrence ahead at jiff's last whole second",
+      "now": "9998-12-30T22:00:01Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "yearly",
+          "uid": "yearly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-30T22:00:00Z",
+          "end": "9998-12-30T22:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-30T22:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-30T22:00:01Z +00:00:00",
+        "Etc/UTC 9999-12-30T22:00:01Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|yearly"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        "9999-12-30T22:00:00+00:00 9999-12-30T22:00:00+00:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|yearly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: a weekly whole day in late December 9999, which C# loses",
+      "now": "9998-12-29T00:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-29",
+          "end": "9999-12-30",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|days"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
       "name": "year: a year from now in 9999 on the clock, past it in UTC",
       "now": "9998-12-31T23:00:00-05:00",
       "events": [
@@ -2749,6 +2865,23 @@
           "events": [
             0,
             1
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ],
+          "error": "ArgumentOutOfRangeException"
+        },
+        {
+          "events": [
+            1,
+            0
           ],
           "synced": [
             "google:1",

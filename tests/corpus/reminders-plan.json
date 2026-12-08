@@ -4577,6 +4577,90 @@
       ]
     },
     {
+      "name": "range: a meeting, then the last days in Warsaw ending past jiff's last moment",
+      "zone": "Europe/Warsaw",
+      "starting_now": false,
+      "meetings": [],
+      "defaults": [],
+      "account_order": [],
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "m",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 10"
+          ]
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "day",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-30",
+          "end": "9999-12-31",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": false,
+          "reminders": [
+            "Popup 60"
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "event": 0,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T10:30:00+01:00"
+        },
+        {
+          "event": 1,
+          "start": "9999-12-30",
+          "end": "9999-12-31"
+        }
+      ],
+      "merged": [
+        "0",
+        "1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 9999-12-30T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-29T23:00:00Z +01:00:00",
+        "Europe/Warsaw 9999-12-31T00:00:00 +01:00:00",
+        "Europe/Warsaw 9999-12-30T23:00:00Z +01:00:00"
+      ],
+      "reminders": [
+        {
+          "occurrence": 0,
+          "kind": "Reminder",
+          "minutes_before": 10,
+          "fire_at": "2026-11-06T09:50:00+01:00",
+          "event_end": "2026-11-06T10:30:00+01:00",
+          "occurrence_key": "google:1|primary|m|2026-11-06T09:00:00Z",
+          "key": "google:1|primary|m|2026-11-06T09:00:00Z@10"
+        },
+        {
+          "occurrence": 1,
+          "kind": "Reminder",
+          "minutes_before": 60,
+          "fire_at": "9999-12-29T22:00:00+00:00",
+          "event_end": "9999-12-30T23:00:00+00:00",
+          "occurrence_key": "google:1|primary|day|9999-12-30",
+          "key": "google:1|primary|day|9999-12-30@60"
+        }
+      ]
+    },
+    {
       "name": "range: the last day 12 hours behind UTC, starting past jiff's last moment",
       "zone": "Etc/GMT+12",
       "starting_now": false,
