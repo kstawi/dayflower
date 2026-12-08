@@ -606,6 +606,10 @@ fn justify(
         }
         Why::LostIn9999 => {
             // C# found nothing ahead for a repeating invitation that Rust finds open.
+            check(
+                case["ahead"].is_array(),
+                "only an invitation's look ahead can lose an occurrence in 9999",
+            )?;
             let changed = changed_events(want, decided);
             check(!changed.is_empty(), "no invitation's answer changes")?;
             for &i in &changed {
