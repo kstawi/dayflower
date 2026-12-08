@@ -14,7 +14,7 @@ use std::collections::HashMap;
 use std::fmt;
 
 use jiff::civil::{Date, DateTime, Time};
-use jiff::tz::{AmbiguousOffset, TimeZone};
+use jiff::tz::{AmbiguousOffset, Offset, TimeZone};
 use jiff::{RoundMode, SignedDuration, Timestamp, TimestampRound, ToSpan, Unit};
 use rrule::RRuleSet;
 
@@ -469,22 +469,26 @@ fn instants_of(wall: DateTime, steps: Steps, zone: &TimeZone) -> [Option<Timesta
 
 /// An UNTIL value as an instant, as Ical.Net reads it (tests/corpus/recurrence.json, "until: ..."): on an all-day series
 /// only its date counts and that day is included; a zoneless time is wall clock in the series' zone, the earlier pass
-/// when the clocks repeat it and with the offset that follows the change when they skip it.
+/// when the clocks repeat it and with the offset that follows the change when they skip it. Past jiff's last instant
+/// it ends nothing jiff can hold, so it reads as that instant (docs/RUST-PORT.md, section 8).
 fn read_until(value: &str, layout: &Layout) -> Option<Timestamp> {
-    if layout.all_day {
-        let day = read_wall_clock(value.get(..8)?)?;
-        return TimeZone::UTC.to_timestamp(day).ok();
-    }
-    let wall = read_wall_clock(value)?;
-    if value.ends_with('Z') {
-        return TimeZone::UTC.to_timestamp(wall).ok();
-    }
-    let offset = match layout.zone.to_ambiguous_timestamp(wall).offset() {
-        AmbiguousOffset::Unambiguous { offset } => offset,
-        AmbiguousOffset::Fold { before, .. } => before,
-        AmbiguousOffset::Gap { after, .. } => after,
+    let (wall, offset) = if layout.all_day {
+        (read_wall_clock(value.get(..8)?)?, Offset::UTC)
+    } else {
+        let wall = read_wall_clock(value)?;
+        if value.ends_with('Z') {
+            (wall, Offset::UTC)
+        } else {
+            let offset = match layout.zone.to_ambiguous_timestamp(wall).offset() {
+                AmbiguousOffset::Unambiguous { offset } => offset,
+                AmbiguousOffset::Fold { before, .. } => before,
+                AmbiguousOffset::Gap { after, .. } => after,
+            };
+            (wall, offset)
+        }
     };
-    offset.to_timestamp(wall).ok()
+    // A wall clock that reads is never before jiff's first instant, so only the last can be passed.
+    Some(offset.to_timestamp(wall).unwrap_or(Timestamp::MAX))
 }
 
 /// EXDATE or RDATE values as instants, as Ical.Net reads them: with TZID, wall clock in that zone; a date, midnight

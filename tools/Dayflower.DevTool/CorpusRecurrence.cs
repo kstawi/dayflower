@@ -72,6 +72,11 @@ internal static partial class Corpus
         Add("until: a zoneless time that is after the last start in UTC but before it in local time", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Europe/Warsaw", "2026-11-01T00:00:00Z", "2027-01-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=20261116T143000");
         Add("until: local time on a series without a time zone", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", null, "2026-11-01T00:00:00Z", "2027-01-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=20261116T140000");
         Add("until: local time with an unknown time zone", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Mars/Olympus", "2026-11-01T00:00:00Z", "2027-01-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=20261116T140000");
+        // jiff's instants end at 22:00 UTC on 30 December 9999; an UNTIL after that on the same day still reads in C#.
+        Add("until: the last second of 30 December 9999 in UTC, past jiff's last moment", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Europe/Warsaw", "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991230T235959Z");
+        Add("until: local time late on 30 December 9999, past jiff's last moment", "2026-11-02T15:00:00+01:00", "2026-11-02T16:00:00+01:00", "Europe/Warsaw", "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991230T235959");
+        Add("until: 30 December 9999 on an all-day series", "2026-11-03", "2026-11-04", null, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;UNTIL=99991230");
+        Add("until: a UTC time late in 9999, before jiff's last moment", "9999-12-20T10:00:00Z", "9999-12-20T11:00:00Z", "UTC", "9999-12-19T00:00:00Z", "9999-12-30T00:00:00Z", "RRULE:FREQ=DAILY;UNTIL=99991228T100000Z");
         Add("until: a UTC moment on an all-day series", "2026-11-03", "2026-11-04", null, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261124T000000Z");
         Add("all-day: Tuesdays and Thursdays until a date", "2026-11-03", "2026-11-04", null, "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261124");
         Add("all-day: three-day event that started before the range", "2026-11-06", "2026-11-09", null, "2026-11-08T00:00:00Z", "2026-11-30T00:00:00Z", "RRULE:FREQ=WEEKLY;COUNT=4");
