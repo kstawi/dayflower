@@ -1,0 +1,496 @@
+{
+  "cases": [
+    {
+      "name": "test: moving an occurrence later moves the series by the same local time",
+      "series_start": "2026-10-19T09:00:00+02:00",
+      "series_end": "2026-10-19T09:30:00+02:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-16T11:30:00+01:00",
+      "new_end": "2026-11-16T12:15:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-10-19T11:30:00+02:00 [Europe/Warsaw]",
+      "end": "2026-10-19T12:15:00+02:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-10-19T07:00:00Z +02:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T10:30:00Z +01:00",
+        "Europe/Warsaw 2026-10-19T11:30:00 +02:00"
+      ]
+    },
+    {
+      "name": "test: moving an occurrence to another day moves the series start by days",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-17T09:00:00+01:00",
+      "new_end": "2026-11-17T09:30:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+      "end": "2026-11-03T09:30:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-17T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-03T09:00:00 +01:00"
+      ]
+    },
+    {
+      "name": "test: all-day series moves by days",
+      "series_start": "2026-11-02",
+      "series_end": "2026-11-03",
+      "occurrence_start": "2026-11-16",
+      "new_start": "2026-11-18",
+      "new_end": "2026-11-20",
+      "start": "2026-11-04",
+      "end": "2026-11-06"
+    },
+    {
+      "name": "day: a day earlier",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-15T09:00:00+01:00",
+      "new_end": "2026-11-15T09:30:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-11-01T09:00:00+01:00 [Europe/Warsaw]",
+      "end": "2026-11-01T09:30:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-15T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-01T09:00:00 +01:00"
+      ]
+    },
+    {
+      "name": "day: a week later",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-23T09:00:00+01:00",
+      "new_end": "2026-11-23T09:30:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+      "end": "2026-11-09T09:30:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-23T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-09T09:00:00 +01:00"
+      ]
+    },
+    {
+      "name": "day: across a month end",
+      "series_start": "2027-01-31T09:00:00+01:00",
+      "series_end": "2027-01-31T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2027-03-31T09:00:00+02:00",
+      "new_start": "2027-04-01T09:00:00+02:00",
+      "new_end": "2027-04-01T09:30:00+02:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2027-02-01T09:00:00+01:00 [Europe/Warsaw]",
+      "end": "2027-02-01T09:30:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2027-01-31T08:00:00Z +01:00",
+        "Europe/Warsaw 2027-03-31T07:00:00Z +02:00",
+        "Europe/Warsaw 2027-04-01T07:00:00Z +02:00",
+        "Europe/Warsaw 2027-02-01T09:00:00 +01:00"
+      ]
+    },
+    {
+      "name": "all-day: an end on the start day still lasts a day",
+      "series_start": "2026-11-02",
+      "series_end": "2026-11-03",
+      "occurrence_start": "2026-11-16",
+      "new_start": "2026-11-18",
+      "new_end": "2026-11-18",
+      "start": "2026-11-04",
+      "end": "2026-11-05"
+    },
+    {
+      "name": "all-day: three days",
+      "series_start": "2026-11-02",
+      "series_end": "2026-11-03",
+      "occurrence_start": "2026-11-16",
+      "new_start": "2026-11-18",
+      "new_end": "2026-11-21",
+      "start": "2026-11-04",
+      "end": "2026-11-07"
+    },
+    {
+      "name": "dst: the first day's new time is skipped in spring",
+      "series_start": "2026-03-29T09:00:00+02:00",
+      "series_end": "2026-03-29T09:30:00+02:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-04-12T09:00:00+02:00",
+      "new_start": "2026-04-12T02:30:00+02:00",
+      "new_end": "2026-04-12T03:00:00+02:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-03-29T03:30:00+02:00 [Europe/Warsaw]",
+      "end": "2026-03-29T04:00:00+02:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-03-29T07:00:00Z +02:00",
+        "Europe/Warsaw 2026-04-12T07:00:00Z +02:00",
+        "Europe/Warsaw 2026-04-12T00:30:00Z +02:00",
+        "Europe/Warsaw 2026-03-29T03:30:00 +02:00"
+      ]
+    },
+    {
+      "name": "dst: the first day's new time happens twice in autumn",
+      "series_start": "2026-10-25T09:00:00+01:00",
+      "series_end": "2026-10-25T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-08T09:00:00+01:00",
+      "new_start": "2026-11-08T02:30:00+01:00",
+      "new_end": "2026-11-08T03:00:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-10-25T02:30:00+01:00 [Europe/Warsaw]",
+      "end": "2026-10-25T03:00:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-10-25T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-08T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-08T01:30:00Z +01:00",
+        "Europe/Warsaw 2026-10-25T02:30:00 +01:00"
+      ]
+    },
+    {
+      "name": "dst: Lord Howe skips half an hour",
+      "series_start": "2026-10-04T09:00:00+11:00",
+      "series_end": "2026-10-04T10:00:00+11:00",
+      "series_time_zone": "Australia/Lord_Howe",
+      "occurrence_start": "2026-10-11T09:00:00+11:00",
+      "new_start": "2026-10-11T02:15:00+11:00",
+      "new_end": "2026-10-11T03:15:00+11:00",
+      "new_time_zone": "Australia/Lord_Howe",
+      "start": "2026-10-04T03:15:00+11:00 [Australia/Lord_Howe]",
+      "end": "2026-10-04T04:15:00+11:00 [Australia/Lord_Howe]",
+      "offsets": [
+        "Australia/Lord_Howe 2026-10-03T22:00:00Z +11:00",
+        "Australia/Lord_Howe 2026-10-10T22:00:00Z +11:00",
+        "Australia/Lord_Howe 2026-10-10T15:15:00Z +11:00",
+        "Australia/Lord_Howe 2026-10-04T03:15:00 +11:00"
+      ]
+    },
+    {
+      "name": "dst: an overnight first day across the autumn change",
+      "series_start": "2026-10-24T23:00:00+02:00",
+      "series_end": "2026-10-25T02:00:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-07T23:00:00+01:00",
+      "new_start": "2026-11-07T22:00:00+01:00",
+      "new_end": "2026-11-08T03:00:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-10-24T22:00:00+02:00 [Europe/Warsaw]",
+      "end": "2026-10-25T03:00:00+02:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-10-24T21:00:00Z +02:00",
+        "Europe/Warsaw 2026-11-07T22:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-07T21:00:00Z +01:00",
+        "Europe/Warsaw 2026-10-24T22:00:00 +02:00"
+      ]
+    },
+    {
+      "name": "zone: a new start in another zone than the series",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-16T09:00:00-05:00",
+      "new_end": "2026-11-16T10:00:00-05:00",
+      "new_time_zone": "America/New_York",
+      "start": "2026-11-02T09:00:00-05:00 [America/New_York]",
+      "end": "2026-11-02T10:00:00-05:00 [America/New_York]",
+      "offsets": [
+        "America/New_York 2026-11-02T08:00:00Z -05:00",
+        "America/New_York 2026-11-16T08:00:00Z -05:00",
+        "America/New_York 2026-11-16T14:00:00Z -05:00",
+        "America/New_York 2026-11-02T09:00:00 -05:00"
+      ]
+    },
+    {
+      "name": "zone: no zone anywhere",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-16T11:30:00+01:00",
+      "new_end": "2026-11-16T12:15:00+01:00",
+      "start": "2026-11-02T11:30:00+01:00",
+      "end": "2026-11-02T12:15:00+01:00"
+    },
+    {
+      "name": "zone: no zone, a new start in another offset",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-16T10:30:00Z",
+      "new_end": "2026-11-16T11:15:00Z",
+      "start": "2026-11-02T10:30:00+00:00",
+      "end": "2026-11-02T11:15:00+00:00"
+    },
+    {
+      "name": "zone: an unknown zone keeps its name",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Mars/Olympus",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-16T10:30:00Z",
+      "new_end": "2026-11-16T11:15:00Z",
+      "new_time_zone": "Mars/Olympus",
+      "start": "2026-11-02T10:30:00+00:00 [Mars/Olympus]",
+      "end": "2026-11-02T11:15:00+00:00 [Mars/Olympus]",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
+    },
+    {
+      "name": "zone: a new start written in UTC",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-16T10:30:00Z",
+      "new_end": "2026-11-16T11:15:00Z",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T11:30:00+01:00 [Europe/Warsaw]",
+      "end": "2026-11-02T12:15:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T10:30:00Z +01:00",
+        "Europe/Warsaw 2026-11-02T11:30:00 +01:00"
+      ]
+    },
+    {
+      "name": "kind: a timed series moved to all day",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-17",
+      "new_end": "2026-11-18",
+      "start": "2026-11-03",
+      "end": "2026-11-04",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "kind: an all-day series moved to a time",
+      "series_start": "2026-11-02",
+      "series_end": "2026-11-03",
+      "occurrence_start": "2026-11-16",
+      "new_start": "2026-11-17T09:00:00+01:00",
+      "new_end": "2026-11-17T10:00:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+      "end": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-11-17T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-03T09:00:00 +01:00"
+      ]
+    },
+    {
+      "name": "time: an occurrence near midnight moved past it",
+      "series_start": "2026-11-02T23:30:00+01:00",
+      "series_end": "2026-11-02T23:45:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T23:30:00+01:00",
+      "new_start": "2026-11-17T00:30:00+01:00",
+      "new_end": "2026-11-17T01:00:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "2026-11-03T00:30:00+01:00 [Europe/Warsaw]",
+      "end": "2026-11-03T01:00:00+01:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T22:30:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T22:30:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T23:30:00Z +01:00",
+        "Europe/Warsaw 2026-11-03T00:30:00 +01:00"
+      ]
+    },
+    {
+      "name": "error: an all-day start with a timed end",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-17",
+      "new_end": "2026-11-17T10:00:00+01:00",
+      "error": "InvalidOperationException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "error: a timed start with an all-day end",
+      "series_start": "2026-11-02T09:00:00+01:00",
+      "series_end": "2026-11-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-17T09:00:00+01:00",
+      "new_end": "2026-11-18",
+      "new_time_zone": "Europe/Warsaw",
+      "error": "InvalidOperationException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-17T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "range: an all-day move past 9999-12-31",
+      "series_start": "9999-12-30",
+      "series_end": "9999-12-31",
+      "occurrence_start": "9999-12-01",
+      "new_start": "9999-12-02",
+      "new_end": "9999-12-03",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day move before the year 1",
+      "series_start": "0001-01-03",
+      "series_end": "0001-01-04",
+      "occurrence_start": "0001-01-10",
+      "new_start": "0001-01-05",
+      "new_end": "0001-01-06",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a timed move before the year 1",
+      "series_start": "0001-01-03T10:00:00Z",
+      "series_end": "0001-01-03T11:00:00Z",
+      "occurrence_start": "0001-01-10T10:00:00Z",
+      "new_start": "0001-01-05T10:00:00Z",
+      "new_end": "0001-01-05T11:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a timed move to a start before the year 1 in UTC",
+      "series_start": "0001-01-02T00:30:00+01:00",
+      "series_end": "0001-01-02T01:00:00+01:00",
+      "occurrence_start": "0001-01-09T00:30:00+01:00",
+      "new_start": "0001-01-08T00:30:00+01:00",
+      "new_end": "0001-01-08T01:00:00+01:00",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a start whose local day is before .NET's first",
+      "series_start": "0001-01-01T03:00:00Z",
+      "series_end": "0001-01-01T03:30:00Z",
+      "series_time_zone": "Etc/GMT+5",
+      "occurrence_start": "0001-01-08T03:00:00Z",
+      "new_start": "0001-01-08T04:00:00Z",
+      "new_end": "0001-01-08T04:30:00Z",
+      "new_time_zone": "Etc/GMT+5",
+      "start": "0001-01-01T23:00:00-05:00 [Etc/GMT+5]",
+      "end": "0001-01-01T23:30:00-05:00 [Etc/GMT+5]",
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T03:00:00Z -05:00",
+        "Etc/GMT+5 0001-01-08T03:00:00Z -05:00",
+        "Etc/GMT+5 0001-01-08T04:00:00Z -05:00",
+        "Etc/GMT+5 0001-01-01T23:00:00 -05:00"
+      ]
+    },
+    {
+      "name": "range: a timed move whose end is before the year 1",
+      "series_start": "0001-01-01T10:00:00Z",
+      "series_end": "0001-01-01T11:00:00Z",
+      "occurrence_start": "0001-01-08T10:00:00Z",
+      "new_start": "0001-01-08T10:00:00Z",
+      "new_end": "0001-01-07T10:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a timed move whose end's wall-clock time is before the year 1",
+      "series_start": "0001-01-02T10:00:00-05:00",
+      "series_end": "0001-01-02T11:00:00-05:00",
+      "occurrence_start": "0001-01-09T10:00:00-05:00",
+      "new_start": "0001-01-09T10:00:00-05:00",
+      "new_end": "0001-01-07T23:00:00-05:00",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "jiff range: a timed move past jiff's last instant",
+      "series_start": "9999-12-30T10:00:00Z",
+      "series_end": "9999-12-30T11:00:00Z",
+      "occurrence_start": "9999-12-01T10:00:00Z",
+      "new_start": "9999-12-02T10:00:00Z",
+      "new_end": "9999-12-02T11:00:00Z",
+      "start": "9999-12-31T10:00:00+00:00",
+      "end": "9999-12-31T11:00:00+00:00"
+    },
+    {
+      "name": "jiff range: a move in New York past jiff's last instant",
+      "series_start": "9999-12-30T15:00:00Z",
+      "series_end": "9999-12-30T16:00:00Z",
+      "series_time_zone": "America/New_York",
+      "occurrence_start": "9999-12-01T15:00:00Z",
+      "new_start": "9999-12-02T04:30:00Z",
+      "new_end": "9999-12-02T05:00:00Z",
+      "new_time_zone": "America/New_York",
+      "start": "9999-12-30T23:30:00-05:00 [America/New_York]",
+      "end": "9999-12-31T00:00:00-05:00 [America/New_York]",
+      "offsets": [
+        "America/New_York 9999-12-30T15:00:00Z -05:00",
+        "America/New_York 9999-12-01T15:00:00Z -05:00",
+        "America/New_York 9999-12-02T04:30:00Z -05:00",
+        "America/New_York 9999-12-30T23:30:00 -05:00"
+      ]
+    },
+    {
+      "name": "zone data: Volgograd's first day, the night its clocks went back",
+      "series_start": "2020-12-27T10:00:00+03:00",
+      "series_end": "2020-12-27T11:00:00+03:00",
+      "series_time_zone": "Europe/Volgograd",
+      "occurrence_start": "2021-01-03T10:00:00+03:00",
+      "new_start": "2021-01-03T01:30:00+03:00",
+      "new_end": "2021-01-03T02:30:00+03:00",
+      "new_time_zone": "Europe/Volgograd",
+      "start": "2020-12-27T01:30:00+04:00 [Europe/Volgograd]",
+      "end": "2020-12-27T02:30:00+04:00 [Europe/Volgograd]",
+      "offsets": [
+        "Europe/Volgograd 2020-12-27T07:00:00Z +04:00",
+        "Europe/Volgograd 2021-01-03T07:00:00Z +03:00",
+        "Europe/Volgograd 2021-01-02T22:30:00Z +03:00",
+        "Europe/Volgograd 2020-12-27T01:30:00 +04:00"
+      ]
+    },
+    {
+      "name": "zone data: Troll, a zone .NET doesn't know, skips two hours",
+      "series_start": "2026-03-29T10:00:00+02:00",
+      "series_end": "2026-03-29T11:00:00+02:00",
+      "series_time_zone": "Antarctica/Troll",
+      "occurrence_start": "2026-04-05T10:00:00+02:00",
+      "new_start": "2026-04-05T01:30:00+02:00",
+      "new_end": "2026-04-05T02:00:00+02:00",
+      "new_time_zone": "Antarctica/Troll",
+      "start": "2026-03-29T01:30:00+02:00 [Antarctica/Troll]",
+      "end": "2026-03-29T02:00:00+02:00 [Antarctica/Troll]",
+      "offsets": [
+        "Antarctica/Troll unknown"
+      ]
+    },
+    {
+      "name": "zone data: a series that started in Warsaw in summer 1975",
+      "series_start": "1975-06-02T09:00:00+01:00",
+      "series_end": "1975-06-02T09:30:00+01:00",
+      "series_time_zone": "Europe/Warsaw",
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "new_start": "2026-11-16T10:00:00+01:00",
+      "new_end": "2026-11-16T10:30:00+01:00",
+      "new_time_zone": "Europe/Warsaw",
+      "start": "1975-06-02T10:00:00+02:00 [Europe/Warsaw]",
+      "end": "1975-06-02T10:30:00+02:00 [Europe/Warsaw]",
+      "offsets": [
+        "Europe/Warsaw 1975-06-02T08:00:00Z +02:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T09:00:00Z +01:00",
+        "Europe/Warsaw 1975-06-02T10:00:00 +02:00"
+      ]
+    }
+  ]
+}

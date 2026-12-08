@@ -5,7 +5,8 @@ same, how that's measured, and the order the work goes in. It changes only on pu
 [Contract changes](#8-contract-changes).
 
 Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day, and step 0 (toolchain, workspace and CI)
-is done. Step 1, the Slint trial, ended the same day with Slint chosen; step 2 is next.
+is done. Step 1, the Slint trial, ended the same day with Slint chosen. Step 2 (Core) is under way: the model,
+repeating events, and calendar periods and headings are ported (`crates/dayflower-core/PORTING.md`).
 
 ## 1. Decisions
 
@@ -20,6 +21,7 @@ Decided by the project owner on 2026-12-03.
 | Platforms | Windows 11 first, x64 and ARM64 as today. Mac and Linux later, so Windows-only code stays in one place behind a small interface. |
 | Existing installs | Update to the Rust version through the same Velopack updater, keeping sign-ins, cached events, settings and reminder state. |
 | Timing and place | After 0.7.0. The `rust-port` branch of this repo, merged from `main` as it moves. The C# app gets bug fixes only until the Rust app replaces it; a fix made in C# meanwhile also gets a corpus case (section 3). |
+| Repeating events | Decided by the project owner on 2026-12-07, after trying three set-ups against the golden files: the [rrule](https://crates.io/crates/rrule) crate steps through the rule patterns, and [jiff](https://crates.io/crates/jiff) does every date, time and time zone, with its zone data compiled in. rrule brings chrono and chrono-tz, which RUSTSEC lists as unmaintained (RUSTSEC-2026-0543, RUSTSEC-2026-0555, no fixed version); the port only gives rrule wall-clock times written as UTC, so chrono-tz's frozen zone data (2025b) is never used. Look again when rrule moves off chrono, or when a jiff-based rule crate (such as `occur`, 0.1.1 when tried) is mature; the default `cargo deny` set-up stopped reporting the two notices once neither crate was a direct dependency. |
 | Toolchain | Stable Rust with the MSVC target, which needs Microsoft's C++ Build Tools (command line only, no Visual Studio). Installed when step 0 starts. Packing the installer still uses Velopack's `vpk`, which needs the .NET SDK on the build machine; the app itself ships without .NET. |
 
 ## 2. Parity contract
@@ -158,6 +160,19 @@ For the project owner, before the step that needs the answer.
 1. The MSIX build kept "for a possible Microsoft Store listing": port it, or drop it? (Before step 6.)
 2. Clean-ups that only fix early betas, such as the Temp folder of dated icons and shortcuts pointed at them (the code
    already says to drop them once no copy that old is left): port them, or drop them? (Before step 6.)
+3. Where the Rust app reads the display language's day and month names, its calendar, and the regional short date
+   format. The C# app gets them from .NET, which takes them from ICU; Windows' own lists and data bundled with the app
+   can differ from those in visible text, such as abbreviated month names. Core takes them as plain values
+   (`dayflower_core::calendar::DateNames`). (Before step 6.)
+4. What the app shows where the old app throws and the Rust port returns an error instead: the heading outside a
+   calendar's range (Saudi Arabic outside 30 April 1900 to 16 November 2077, Persian before 22 March 622), a repeat
+   rule whose UNTIL day has no 23:59:59 in its zone (Nuuk, Pyongyang), and edits, splits and spans at the ends of
+   .NET's dates (`crates/dayflower-core/PORTING.md`, "Follow-ups"). (Before step 7.)
+5. Which rules apply to the PC's own time zone. Section 8 (2026-12-07) has the app follow IANA's zone data; where
+   Windows' data is behind (British Columbia and Alberta from November 2026, on the PC where it was checked), the
+   app's times would then be an hour off the taskbar clock for people there. (Before step 6.)
+6. City search order: decided on 2026-12-07 (section 8). Still open: whether the Rust app later plugs in a
+   per-language order, and where it gets the language from (question 3). (Before step 7.)
 
 ## 7. Follow-ups
 
@@ -168,6 +183,53 @@ Bugs and improvements found during the port, fixed after parity.
   Win+arrow. `crates/dayflower/src/platform.rs` hooks the window's messages to apply Windows' rect instead. Remove it
   once Slint ships a winit that uses the suggested rect, then recheck Win+arrow, Win+Shift+arrow, dragging and a
   maximised move between two such screens.
+- **C# bugs, fixed in Rust by decision (found in step 2, 2026-12-05 and 2026-12-07).** Nothing to fix in the C# app,
+  which the port replaces; see section 8. `RecurrenceExpander`, around the autumn clock change in Warsaw (25 October
+  2026):
+  - a daily 02:30-03:00 occurrence that starts in the repeated hour ends at 02:00+02:00, before it starts;
+  - a daily 01:30-03:30 occurrence that runs across the change ends at 02:30+02:00, one real hour long;
+  - an hourly series loses the occurrences after the repeated hour: 3 of 5 for `FREQ=HOURLY;COUNT=5` from midnight,
+    and 5 of 9 for `FREQ=HOURLY;BYHOUR=1,2,3;COUNT=9`.
+- **C# bug: the heading throws at the edge of a calendar (found in step 2, 2026-12-07).** `PeriodTitleFormatter`
+  writes dates in the display language's calendar, and .NET's `UmAlQuraCalendar` only covers 30 April 1900 to
+  16 November 2077 (and `PersianCalendar` starts on 22 March 622), so with a Saudi Arabic display language the heading
+  throws `ArgumentOutOfRangeException` for a view outside that range, reachable with Next. The app's handler logs it;
+  what the app does next wasn't checked. The Rust formatter returns an error; what the Rust app shows is open question
+  4 in section 6.
+- **C# bugs and oddities in the display maths, kept for parity (found in step 2, 2026-12-07).** In event
+  descriptions the last of `href` and `data-href` wins, a link's address is decoded twice, `<link>` becomes a bullet,
+  and a link inside a link keeps the outer address; copies of one event without a UID on one calendar merge; a
+  world-clock difference under a minute reads "+0h". `crates/dayflower-core/PORTING.md`, "Quirks kept", lists each with
+  its golden case.
+- **C# bugs in editing, kept for parity (found in step 2, 2026-12-07).** Splitting a series with an EXDATE before the
+  split gives the new series one occurrence too many (one too few with an RDATE); with more than 5,000 occurrences
+  before the split the count stops at 5,000; a rule written with COUNT before FREQ keeps its COUNT and gains an UNTIL,
+  which the expander can't read; `x-count=` is rewritten as COUNT; BY parts the editor can't show (BYMONTHDAY on a daily
+  rule, BYMONTH on a weekly or monthly one) are dropped when the start date changes, and the editor then sends that
+  rule (`EventEditor.cs:1421`); a zoneless UNTIL is read as UTC where the expander reads wall-clock time; a split after
+  a COUNT series ends, or COUNT=0, gives COUNT=1. Several change what the shipped app writes to Google.
+- **C# bugs at the ends of .NET's dates, not copied (found in step 2, 2026-12-07 and 08).** In the year 9999,
+  Ical.Net loses occurrences depending on where a search starts, and a series whose UNTIL is dated 31 December 9999,
+  in any zone, shows nothing at all, even in 2026; at the year 1, an all-day event on 1 January or a clock just behind
+  UTC makes search and the resolver throw, and a series that starts before the year 1 on its own clock is clamped to
+  .NET's first moment, which shortens it. The Rust port returns real results there (section 8).
+- **C# bugs in meeting links, kept for parity except the crash (found in step 2, 2026-12-07).** A conference
+  solution named like "Acme Meeting" counts as Google Meet, and opening it for an account adds Google's `authuser` to
+  a non-Google address; a Meet link with a password and no user name can't be opened for an account (`UriBuilder`
+  throws, the app logs it and Join does nothing); the opened Meet address carries `:443`; only the first video entry
+  point is tried; the shortened link text shows non-ASCII path letters escaped. And `MeetingLinkDetector` throws
+  `IndexOutOfRangeException` on an address that overruns .NET's IPv6 parser, even beside a usable link, which the Rust
+  port doesn't copy (section 8).
+- **Headings that may read wrong, kept for parity (found in step 2, 2026-12-07).** `PeriodTitleFormatter` puts the day
+  before the month only when the regional short date pattern's first `d` comes before its first `M`, so a Swedish
+  `yyyy-MM-dd` format gives "Friday, November 6, 2026", and a custom format starting with the weekday (`ddd`) counts
+  as day first. It judges whether a week spans two months on the Gregorian dates, so in Saudi Arabic a week can read
+  "جمادى الأولى – جمادى الأولى 1448". The Rust port does the same (`crates/dayflower-core/PORTING.md`, "Quirks
+  kept").
+- **Shortcut in the Rust recurrence (step 2, 2026-12-07).** A rule repeating hourly or more often that also has a BY
+  part (such as BYHOUR) steps through clock readings, so with an INTERVAL above 1 its steps after a clock change are a
+  clock interval apart, not a real one. Ical.Net's own output for that case wasn't recorded. Fix it if a real
+  calendar has such a rule.
 
 ## 8. Contract changes
 
@@ -176,3 +238,98 @@ Dated changes to this contract and why.
 - 2026-12-03: `record-corpus` moved from step 0 to the start of step 2, built one module at a time, because the
   golden files' shape is only settled once a Rust test reads them. The rule that a module's golden files come first
   is unchanged.
+- 2026-12-05, decided by the project owner: an occurrence of a repeating event that starts in the repeated hour of an
+  autumn clock change ends its length after its start, not before it as the C# app has it (section 7). The golden
+  cases "dst: start time that happens twice on the autumn change", "exdate: a UTC time on the second pass of the
+  repeated autumn hour" and "until: a UTC time between the two passes of the repeated autumn hour" keep the C#
+  output; the Rust test expects the correct end, written out in `DECIDED` in
+  `crates/dayflower-core/tests/corpus_recurrence.rs`.
+- 2026-12-07, decided by the project owner, for repeating events (section 7 has the C# output; each case is written
+  out in `DECIDED` in `crates/dayflower-core/tests/corpus_recurrence.rs`):
+  - an occurrence that runs across an autumn clock change keeps its full length ("dst: occurrence that runs across
+    the autumn change");
+  - a series repeating hourly or more often steps through every real hour, so both passes of the repeated autumn hour
+    count ("dst: hourly in Warsaw across the autumn change"; also "sub-daily: hourly at chosen hours in Warsaw across
+    the autumn change", where a BYHOUR hour is matched on both passes);
+  - the Rust app's dates end where jiff's do, at 22:00 UTC on 30 December 9999, a day before .NET's ("limit: a rule
+    running past the last representable date" gives 6 occurrences instead of 7);
+  - the libraries in the "Repeating events" row of section 1.
+- 2026-12-07, decided by the project owner: headings keep writing dates in the display language's own calendar, as the
+  C# app does, even though the grid below is Gregorian: Thai Buddhist years for Thai, Umm al-Qura dates for Saudi
+  Arabic, and Persian dates for Persian, Pashto and a few others (the calendars .NET cultures default to). The Rust
+  port builds the three from tables recorded out of .NET (`tests/corpus/calendars.json`), so it matches it on every
+  date .NET can write in them.
+- 2026-12-07, decided by the project owner: time-zone rules come from IANA's database as jiff bundles it, not from
+  Windows' as the C# app has them, everywhere (repeating events, display, editing). They differ where Windows is
+  behind or simpler: British Columbia and Alberta keep summer time from November 2026 (Vancouver and Edmonton an hour
+  apart from the C# app from then on), Morocco's clock change around Ramadan in early 2026, and many zones' history
+  before 2007. Golden cases record the offsets C# used; a case may differ only where jiff's offset differs, and each
+  such case is written out in its Rust test (the first: "zone data: daily in Vancouver across 1 November 2026").
+  The decision covers every module and every zone, the PC's own included (question 5). Zones found so far where
+  Windows' data on the recording PC is behind IANA's or lacks the zone: Vancouver and Edmonton (November 2026 on),
+  Casablanca (2026), Almaty (March 2024 on), Scoresbysund (2025), Volgograd (2020), Chihuahua (October 2022 on), Gaza
+  and Nuuk (2035 on), and Antarctica/Troll and America/Ciudad_Juarez, which .NET doesn't know at all.
+- 2026-12-07, decided by the project owner: zone names are found as jiff finds them, IANA names in any letter case;
+  Windows' own names such as "Central European Standard Time" aren't. .NET finds a name in another case only after
+  its proper spelling was looked up in the same run, and does know Windows' names; Google and the app's own picker
+  only write correctly spelled IANA names.
+- 2026-12-07, decided by the project owner: an address that overruns .NET's IPv6 parser (eight groups and an empty
+  ninth before a prefix or zone, such as `https://[1:2:3:4:5:6:7:8:/64]/x`) is no meeting link, and the detector
+  reads on past it to any later link; C# throws `IndexOutOfRangeException` there (section 7). Nine cases are written
+  out in `DECIDED` in `crates/dayflower-core/tests/corpus_meetings.rs`. On the same day, the full copy of .NET's
+  address rules for meeting links was approved.
+- 2026-12-07 (the port's own choice, no change in what the app does): a meeting link exposes the text the app opens
+  (.NET's `OriginalString`), not `Uri.ToString()`, so the ported `Meet_opens_as_the_given_account` expects the opened
+  address with `:443`, which C#'s test hid by comparing `ToString()`.
+- 2026-12-07, decided by the project owner: city search in the world clock takes its name order from the app
+  (`cities::find` is given the comparison), so Core can match the C# app's culture-sorted results exactly in tests. The
+  app starts with one fixed order (folded name, then name), which is .NET's invariant order and matches 802 of .NET's
+  890 cultures; a per-language order can be plugged in later without changing Core.
+- 2026-12-07, decided by the project owner (the year-9999 answer above): the Rust app's dates end where jiff's do,
+  in every module. A result C# gives past that point is an error in Rust, written out as decided. This covers any C#
+  answer that depends on a time whose start or end lies past jiff's last moment, an all-day event starting on
+  31 December 9999 included; where C#'s answer is representable, Rust gives it (a search window or a year ahead ends at
+  jiff's last moment instead of failing).
+- 2026-12-08, decided by the project owner: at the year 1, where C# throws only because a time falls before .NET's
+  first moment (on a clock behind UTC, or through `EventTime.EarliestUtc` for an all-day event on 1 January of the year
+  1), the Rust port returns its normal results instead. Copying the throw would change the shared date code in every
+  module for dates no calendar has. Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: in the year 9999, Ical.Net loses yearly occurrences depending on where a
+  search starts (a yearly event on 29 June 9999 isn't found from mid-May, but is from 1 January); the Rust port finds
+  them. Each such case is written out as decided, and the C# behaviour is in section 7.
+- 2026-12-08, decided by the project owner: the year-1 rule above covers reminders too. Where C# throws because a
+  reminder would fire before .NET's first moment, or because sorting new invitations reads an all-day invitation on
+  1 January of the year 1 through `EventTime.EarliestUtc`, the Rust port gives the reminder or invitation as usual.
+  Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: the year-9999 rule above covers occurrences of any repeat rule that
+  Ical.Net loses there, not only yearly ones (it also loses weekly all-day occurrences in late December 9999). Each
+  such case is written out as decided.
+- 2026-12-08, decided by the project owner: the year-1 rule above also covers search results C# gets wrong without
+  throwing, because a time it reads internally falls before .NET's first moment: it leaves out a repeating event whose
+  look back runs before the year 1, and gives a series that starts before the year 1 on its own clock a zero-length
+  occurrence at the wrong time. The Rust port gives the real results. Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: when search looks ahead and its window ends at jiff's last moment, the Rust
+  port shows what it finds before that, as for any window; a series whose next occurrence lies past jiff's last moment
+  then shows its last past occurrence, where C# shows the next one (an error would also hit searches where C# shows
+  the past occurrence too, since the Rust port can't tell an occurrence past its end exists).
+- 2026-12-08, decided by the project owner: a repeating event whose UNTIL is dated 31 December 9999, in any zone, timed
+  or all-day, shows as usual, as it would with an UNTIL on 30 December; C# shows nothing for the whole series. An UNTIL
+  past jiff's last moment ends nothing the Rust port can hold. The cases are written out as decided in
+  `crates/dayflower-core/tests/corpus_recurrence.rs`, each checked against C#'s output for the same series ending on
+  30 December.
+- 2026-12-08, decided by the project owner: invitations follow the look-ahead rule above. The year ahead ends at jiff's
+  last moment, and an invitation whose only occurrence ahead lies past it isn't open, where C# announces it.
+- 2026-12-08, decided by the project owner, for the sync engine and what it talks to:
+  - the Rust app talks to providers and the cache with plain calls that wait for their answer, run on a background
+    thread, not async tasks. The interfaces are ordinary traits, Core has no async runtime, and cancelling is a shared
+    flag the provider checks, so a request already sent finishes or times out first (C# can drop it at once);
+  - step 2 defines only the parts of `ICalendarProvider`, `ICalendarConnection`, `ICalendarStore` and `ISecretProtector`
+    that the sync engine uses; the rest come with the code that implements and tests them, in steps 3 (cache) and 4
+    (Google), and `crates/dayflower-core/PORTING.md` lists them as coming there;
+  - the engine is checked against call traces recorded from the C# engine run against scripted stand-ins
+    (`tests/corpus/sync.json`): every call to the cache, the connection, the secret protector and the clock, in order,
+    with its arguments and the answer or exception, and each step's report or escaping exception. The Rust test
+    answers the same calls with the recorded answers. The 8 C# tests are ported too.
+- 2026-12-08, decided by the project owner: once a sync is cancelled (the app quitting), nothing more is read from or
+  saved to the cache, as in C#, whose cache refuses every command then; an answer that arrives after quitting isn't
+  saved. The engine checks the token before each cache call, so the cache trait takes none.

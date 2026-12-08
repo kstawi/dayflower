@@ -1,0 +1,483 @@
+{
+  "cases": [
+    {
+      "name": "test: line breaks",
+      "html": "Agenda:<br>1. Intro<br/>2. Demo",
+      "text": "Agenda:\n1. Intro\n2. Demo"
+    },
+    {
+      "name": "test: tags and entities",
+      "html": "<b>Bold</b> &amp; <i>italic</i>&nbsp;text",
+      "text": "Bold & italic text"
+    },
+    {
+      "name": "test: list",
+      "html": "<ul><li>One</li><li>Two</li></ul>",
+      "text": "• One\n• Two"
+    },
+    {
+      "name": "test: link with a label",
+      "html": "Join <a href=\"https://zoom.us/j/1\">here</a>",
+      "text": "Join here (https://zoom.us/j/1)"
+    },
+    {
+      "name": "test: link whose label is its address",
+      "html": "<a href=\"https://zoom.us/j/1\">https://zoom.us/j/1</a>",
+      "text": "https://zoom.us/j/1"
+    },
+    {
+      "name": "test: paragraphs",
+      "html": "<p>One</p><p>Two</p>",
+      "text": "One\nTwo"
+    },
+    {
+      "name": "test: table",
+      "html": "<table><tr><td>Segue</td><td>5 min</td></tr><tr><td>Scorecard</td><td>5 min</td></tr></table>",
+      "text": "Segue · 5 min\nScorecard · 5 min"
+    },
+    {
+      "name": "test: blank lines",
+      "html": "Plain text\n\n\n\nwith gaps",
+      "text": "Plain text\n\nwith gaps"
+    },
+    {
+      "name": "test: null",
+      "text": ""
+    },
+    {
+      "name": "empty",
+      "html": "",
+      "text": ""
+    },
+    {
+      "name": "spaces",
+      "html": "   ",
+      "text": ""
+    },
+    {
+      "name": "tab and newline",
+      "html": "\t\n",
+      "text": ""
+    },
+    {
+      "name": "raw no-break space",
+      "html": "\u00A0",
+      "text": ""
+    },
+    {
+      "name": "no-break space entity",
+      "html": "&nbsp;",
+      "text": ""
+    },
+    {
+      "name": "only tags",
+      "html": "<p><br></p>",
+      "text": ""
+    },
+    {
+      "name": "trimmed: em space and ideographic space",
+      "html": "\u2003x\u3000",
+      "text": "x"
+    },
+    {
+      "name": "trimmed: next line and line separator",
+      "html": "\u0085x\u2028",
+      "text": "x"
+    },
+    {
+      "name": "trimmed: Ogham space mark and narrow no-break space",
+      "html": "\u1680x\u202F",
+      "text": "x"
+    },
+    {
+      "name": "not trimmed: zero-width space",
+      "html": "​x​",
+      "text": "​x​"
+    },
+    {
+      "name": "not trimmed: byte order mark",
+      "html": "\uFEFFx\uFEFF",
+      "text": "\uFEFFx\uFEFF"
+    },
+    {
+      "name": "not trimmed: Mongolian vowel separator",
+      "html": "᠎x᠎",
+      "text": "᠎x᠎"
+    },
+    {
+      "name": "information separators: control characters, not white space",
+      "html": "\u001Cx\u001F",
+      "text": "\u001Cx\u001F"
+    },
+    {
+      "name": "trimmed after decoding: em space entity",
+      "html": "&emsp;x&#x3000;",
+      "text": "x"
+    },
+    {
+      "name": "br, capitals",
+      "html": "a<BR>b",
+      "text": "a\nb"
+    },
+    {
+      "name": "br, mixed case and slash",
+      "html": "a<Br/>b",
+      "text": "a\nb"
+    },
+    {
+      "name": "br with a space and slash",
+      "html": "a<br />b",
+      "text": "a\nb"
+    },
+    {
+      "name": "br with a tab",
+      "html": "a<br\t/>b",
+      "text": "a\nb"
+    },
+    {
+      "name": "br with spaces before the end",
+      "html": "a<br  >b",
+      "text": "a\nb"
+    },
+    {
+      "name": "br with a no-break space",
+      "html": "a<br\u00A0/>b",
+      "text": "a\nb"
+    },
+    {
+      "name": "br with an em space",
+      "html": "a<br\u2003/>b",
+      "text": "a\nb"
+    },
+    {
+      "name": "br with next line",
+      "html": "a<br\u0085>b",
+      "text": "a\nb"
+    },
+    {
+      "name": "not br: brx",
+      "html": "a<brx>b",
+      "text": "ab"
+    },
+    {
+      "name": "br with a dotted capital I is just a tag",
+      "html": "a<bİr>b",
+      "text": "ab"
+    },
+    {
+      "name": "block ends, capitals and spaces",
+      "html": "a</P >b</DIV\n>c</H6>d",
+      "text": "a\nb\nc\nd"
+    },
+    {
+      "name": "block ends: every kind",
+      "html": "1</p>2</div>3</h1>4</h2>5</h3>6</h4>7</h5>8</h6>9</ul>10</ol>11</tr>12</table>13",
+      "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13"
+    },
+    {
+      "name": "not a block end: h7 and pre",
+      "html": "a</h7>b</pre>c",
+      "text": "abc"
+    },
+    {
+      "name": "block end with a dotted capital I",
+      "html": "a</dİv>b",
+      "text": "ab"
+    },
+    {
+      "name": "block end with a dotless i",
+      "html": "a</dıv>b",
+      "text": "ab"
+    },
+    {
+      "name": "block end with a capital I",
+      "html": "a</dIV>b",
+      "text": "a\nb"
+    },
+    {
+      "name": "cells, capitals",
+      "html": "a</TD>b</tH>c",
+      "text": "a · b · c"
+    },
+    {
+      "name": "cell then the end",
+      "html": "a</td>",
+      "text": "a"
+    },
+    {
+      "name": "cells then blank lines",
+      "html": "a</td>\n\n\nb",
+      "text": "a\nb"
+    },
+    {
+      "name": "cell then an em space and newline",
+      "html": "a</td>\u2003\nb",
+      "text": "a\nb"
+    },
+    {
+      "name": "cell then an ideographic space at the end",
+      "html": "a</td>\u3000",
+      "text": "a"
+    },
+    {
+      "name": "two cells in a row",
+      "html": "a</td></td>b",
+      "text": "a ·  · b"
+    },
+    {
+      "name": "written middle dots",
+      "html": "a · \nb · ",
+      "text": "a\nb"
+    },
+    {
+      "name": "not a cell end",
+      "html": "a</t d>b",
+      "text": "ab"
+    },
+    {
+      "name": "list item with attributes",
+      "html": "<UL><LI class=\"x\">One</LI></UL>",
+      "text": "• One"
+    },
+    {
+      "name": "link element read as a list item",
+      "html": "a<link rel=\"stylesheet\">b",
+      "text": "a\n• b"
+    },
+    {
+      "name": "list item with a dotted capital I",
+      "html": "a<lİ>b",
+      "text": "ab"
+    },
+    {
+      "name": "list item with a dotless i",
+      "html": "a<lı>b",
+      "text": "ab"
+    },
+    {
+      "name": "unclosed list items",
+      "html": "<ol><li>One<li>Two</ol>",
+      "text": "• One\n• Two"
+    },
+    {
+      "name": "nested lists",
+      "html": "<ul><li>One<ul><li>One a</li></ul></li><li>Two</li></ul>",
+      "text": "• One\n• One a\n\n• Two"
+    },
+    {
+      "name": "link",
+      "html": "<a href=\"https://example.com\">Example</a>",
+      "text": "Example (https://example.com)"
+    },
+    {
+      "name": "link, capitals",
+      "html": "<A HREF=\"https://example.com\">Example</A>",
+      "text": "Example (https://example.com)"
+    },
+    {
+      "name": "link in single quotes isn't one",
+      "html": "<a href='https://example.com'>Example</a>",
+      "text": "Example"
+    },
+    {
+      "name": "data-href before href",
+      "html": "<a data-href=\"https://example.com/a\" href=\"https://example.com/b\">x</a>",
+      "text": "x (https://example.com/b)"
+    },
+    {
+      "name": "href before data-href: the last one wins",
+      "html": "<a href=\"https://example.com/b\" data-href=\"https://example.com/a\">x</a>",
+      "text": "x (https://example.com/a)"
+    },
+    {
+      "name": "newline after a",
+      "html": "<a\nhref=\"https://example.com\">x</a>",
+      "text": "x (https://example.com)"
+    },
+    {
+      "name": "no-break space after a",
+      "html": "<a\u00A0href=\"https://example.com\">x</a>",
+      "text": "x (https://example.com)"
+    },
+    {
+      "name": "no space after a",
+      "html": "<ahref=\"https://example.com\">x</a>",
+      "text": "x"
+    },
+    {
+      "name": "tags in the label",
+      "html": "<a href=\"https://example.com\"><b>Bold</b> label</a>",
+      "text": "Bold label (https://example.com)"
+    },
+    {
+      "name": "label over two lines",
+      "html": "<a href=\"https://example.com\">two\nlines</a>",
+      "text": "two\nlines (https://example.com)"
+    },
+    {
+      "name": "blank label",
+      "html": "<a href=\"https://example.com\">  </a>",
+      "text": "https://example.com"
+    },
+    {
+      "name": "label that is a no-break space",
+      "html": "<a href=\"https://example.com\">&nbsp;</a>",
+      "text": "(https://example.com)"
+    },
+    {
+      "name": "label equal to the address once decoded",
+      "html": "<a href=\"https://example.com/?a=1&amp;b=2\">https://example.com/?a=1&amp;b=2</a>",
+      "text": "https://example.com/?a=1&b=2"
+    },
+    {
+      "name": "label equal to the address with spaces",
+      "html": "<a href=\"https://example.com\"> https://example.com </a>",
+      "text": "https://example.com"
+    },
+    {
+      "name": "label equal to the address but for case",
+      "html": "<a href=\"https://example.com\">HTTPS://EXAMPLE.COM</a>",
+      "text": "HTTPS://EXAMPLE.COM (https://example.com)"
+    },
+    {
+      "name": "address decoded twice",
+      "html": "<a href=\"https://example.com/?a=1&amp;amp;b=2\">x</a>",
+      "text": "x (https://example.com/?a=1&b=2)"
+    },
+    {
+      "name": "address with an escaped tag, removed after decoding",
+      "html": "<a href=\"https://example.com/?q=&lt;b&gt;x\">y</a>",
+      "text": "y (https://example.com/?q=x)"
+    },
+    {
+      "name": "empty address",
+      "html": "<a href=\"\">empty</a>",
+      "text": "empty ()"
+    },
+    {
+      "name": "unclosed link",
+      "html": "<a href=\"https://example.com\">unclosed",
+      "text": "unclosed"
+    },
+    {
+      "name": "two links",
+      "html": "<a href=\"https://example.com/1\">one</a> and <a href=\"https://example.com/2\">two</a>",
+      "text": "one (https://example.com/1) and two (https://example.com/2)"
+    },
+    {
+      "name": "a link inside a link",
+      "html": "<a href=\"https://example.com/1\">one <a href=\"https://example.com/2\">two</a>",
+      "text": "one two (https://example.com/1)"
+    },
+    {
+      "name": "emoji in the label and address",
+      "html": "<a href=\"https://example.com/\uD83D\uDE00\">\uD83D\uDE00 smile</a>",
+      "text": "\uD83D\uDE00 smile (https://example.com/\uD83D\uDE00)"
+    },
+    {
+      "name": "other attributes",
+      "html": "<a target=\"_blank\" href=\"https://example.com\" rel=\"noopener\">Join</a>",
+      "text": "Join (https://example.com)"
+    },
+    {
+      "name": "closing tag with a space",
+      "html": "<a href=\"https://example.com\">x</a >y</a>",
+      "text": "xy (https://example.com)"
+    },
+    {
+      "name": "tag with attributes",
+      "html": "<span style=\"color: red\">red</span>",
+      "text": "red"
+    },
+    {
+      "name": "angle brackets around words",
+      "html": "a < b > c",
+      "text": "a  c"
+    },
+    {
+      "name": "unclosed tag",
+      "html": "a <b c",
+      "text": "a <b c"
+    },
+    {
+      "name": "empty tag",
+      "html": "a<>b",
+      "text": "a<>b"
+    },
+    {
+      "name": "comment",
+      "html": "a<!-- note -->b",
+      "text": "ab"
+    },
+    {
+      "name": "escaped tag stays",
+      "html": "&lt;b&gt;bold&lt;/b&gt;",
+      "text": "<b>bold</b>"
+    },
+    {
+      "name": "escaped entity decoded once",
+      "html": "&amp;nbsp;",
+      "text": "&nbsp;"
+    },
+    {
+      "name": "no-break space as a number",
+      "html": "a&#160;b",
+      "text": "a b"
+    },
+    {
+      "name": "spaces before a newline",
+      "html": "a  \nb",
+      "text": "a\nb"
+    },
+    {
+      "name": "tab before a newline",
+      "html": "a\t\nb",
+      "text": "a\nb"
+    },
+    {
+      "name": "spaces and tabs before a newline at the end",
+      "html": "a \t \n",
+      "text": "a"
+    },
+    {
+      "name": "no-break space before a newline",
+      "html": "a&nbsp;\nb",
+      "text": "a\nb"
+    },
+    {
+      "name": "em space before a newline",
+      "html": "a\u2003\nb",
+      "text": "a\u2003\nb"
+    },
+    {
+      "name": "Windows line ends",
+      "html": "a\r\nb\r\n\r\n\r\n\r\nc",
+      "text": "a\nb\n\nc"
+    },
+    {
+      "name": "a lone carriage return",
+      "html": "a\rb",
+      "text": "a\rb"
+    },
+    {
+      "name": "three newlines",
+      "html": "a\n\n\nb",
+      "text": "a\n\nb"
+    },
+    {
+      "name": "empty paragraphs",
+      "html": "<p>a</p><p></p><p></p><p>b</p>",
+      "text": "a\n\nb"
+    },
+    {
+      "name": "description",
+      "html": "<b>Agenda</b><br><ul><li>Intro</li><li>Demo&nbsp;&amp; Q&amp;A</li></ul><br>Join: <a href=\"https://meet.example.com/abc-defg-hij\">https://meet.example.com/abc-defg-hij</a><br>Notes: <a href=\"https://docs.example.com/d/1\">Meeting notes</a>",
+      "text": "Agenda\n\n• Intro\n• Demo & Q&A\n\nJoin: https://meet.example.com/abc-defg-hij\nNotes: Meeting notes (https://docs.example.com/d/1)"
+    },
+    {
+      "name": "astral characters",
+      "html": "\uD83D\uDE00<br>\uD83D\uDE00</td>\uD83D\uDE00",
+      "text": "\uD83D\uDE00\n\uD83D\uDE00 · \uD83D\uDE00"
+    }
+  ]
+}

@@ -1,0 +1,1444 @@
+{
+  "cases": [
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, 6 November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, November 6, 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-20",
+      "title": "November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-06",
+      "title": "November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "Oct – Nov 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "Dec 2026 – Jan 2027"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, 6 November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, November 6, 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "Oct – Nov 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "Dec 2026 – Jan 2027"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "Nov – Dec 2026"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "piątek, 6 listopada 2026"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "piątek, listopada 6, 2026"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "listopad 2026"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "listopad 2026"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "paź – lis 2026"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "gru 2026 – sty 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "lis – gru 2026"
+    },
+    {
+      "names": "de-DE",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Freitag, 6 November 2026"
+    },
+    {
+      "names": "de-DE",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Freitag, November 6, 2026"
+    },
+    {
+      "names": "de-DE",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "November 2026"
+    },
+    {
+      "names": "de-DE",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "November 2026"
+    },
+    {
+      "names": "de-DE",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "Okt – Nov 2026"
+    },
+    {
+      "names": "de-DE",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "Dez 2026 – Jan 2027"
+    },
+    {
+      "names": "de-DE",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "Nov – Dez 2026"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "пятница, 6 ноября 2026"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "пятница, ноября 6, 2026"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "ноябрь 2026"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "ноябрь 2026"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "окт. – нояб. 2026"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "дек. 2026 – янв. 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "нояб. – дек. 2026"
+    },
+    {
+      "names": "ja-JP",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "金曜日, 6 11月 2026"
+    },
+    {
+      "names": "ja-JP",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "金曜日, 11月 6, 2026"
+    },
+    {
+      "names": "ja-JP",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "11月 2026"
+    },
+    {
+      "names": "ja-JP",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "11月 2026"
+    },
+    {
+      "names": "ja-JP",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "10月 – 11月 2026"
+    },
+    {
+      "names": "ja-JP",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "12月 2026 – 1月 2027"
+    },
+    {
+      "names": "ja-JP",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "11月 – 12月 2026"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "วันศุกร์, 6 พฤศจิกายน 2569"
+    },
+    {
+      "names": "th-TH",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "วันศุกร์, พฤศจิกายน 6, 2569"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "พฤศจิกายน 2569"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "พฤศจิกายน 2569"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "ต.ค. – พ.ย. 2569"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "ธ.ค. 2569 – ม.ค. 2570"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "พ.ย. – ธ.ค. 2569"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "الجمعة, 26 جمادى الأولى 1448"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "الجمعة, جمادى الأولى 26, 1448"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "جمادى الأولى 1448"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "جمادى الأولى 1448"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "جمادى الأولى – جمادى الأولى 1448"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "رجب 1448 – رجب 1448"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "جمادى الآخرة – رجب 1448"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "جمعه, 15 آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "جمعه, آبان 15, 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2026-11-06",
+      "title": "آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-11-04",
+      "title": "آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-10-28",
+      "title": "آبان – آبان 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2026-12-30",
+      "title": "دی 1405 – دی 1405"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2026-11-20",
+      "title": "آبان – آذر 1405"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-01-01",
+      "title": "piątek, 1 stycznia 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-01-01",
+      "title": "piątek, stycznia 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-01-01",
+      "title": "styczeń 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-01-31",
+      "title": "styczeń 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-02-01",
+      "title": "poniedziałek, 1 lutego 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-02-01",
+      "title": "poniedziałek, lutego 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-02-01",
+      "title": "luty 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-02-28",
+      "title": "luty 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-03-01",
+      "title": "poniedziałek, 1 marca 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-03-01",
+      "title": "poniedziałek, marca 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-03-01",
+      "title": "marzec 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-03-31",
+      "title": "mar – kwi 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-04-01",
+      "title": "czwartek, 1 kwietnia 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-04-01",
+      "title": "czwartek, kwietnia 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-04-01",
+      "title": "kwiecień 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-04-30",
+      "title": "kwi – maj 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-05-01",
+      "title": "sobota, 1 maja 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-05-01",
+      "title": "sobota, maja 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-05-01",
+      "title": "maj 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-05-31",
+      "title": "maj – cze 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-06-01",
+      "title": "wtorek, 1 czerwca 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-06-01",
+      "title": "wtorek, czerwca 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-06-01",
+      "title": "czerwiec 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-06-30",
+      "title": "cze – lip 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-07-01",
+      "title": "czwartek, 1 lipca 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-07-01",
+      "title": "czwartek, lipca 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-07-01",
+      "title": "lipiec 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-07-31",
+      "title": "lip – sie 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-08-01",
+      "title": "niedziela, 1 sierpnia 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-08-01",
+      "title": "niedziela, sierpnia 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-08-01",
+      "title": "sierpień 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-08-31",
+      "title": "sie – wrz 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-09-01",
+      "title": "środa, 1 września 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-09-01",
+      "title": "środa, września 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-09-01",
+      "title": "wrzesień 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-09-30",
+      "title": "wrz – paź 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-10-01",
+      "title": "piątek, 1 października 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-10-01",
+      "title": "piątek, października 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-10-01",
+      "title": "październik 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-10-31",
+      "title": "październik 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-11-01",
+      "title": "poniedziałek, 1 listopada 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-11-01",
+      "title": "poniedziałek, listopada 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-11-01",
+      "title": "listopad 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-11-30",
+      "title": "lis – gru 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-12-01",
+      "title": "środa, 1 grudnia 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-12-01",
+      "title": "środa, grudnia 1, 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-12-01",
+      "title": "grudzień 2027"
+    },
+    {
+      "names": "pl-PL",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-12-31",
+      "title": "gru 2027 – sty 2028"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-01-01",
+      "title": "пятница, 1 января 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-01-01",
+      "title": "пятница, января 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-01-01",
+      "title": "январь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-01-31",
+      "title": "январь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-02-01",
+      "title": "понедельник, 1 февраля 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-02-01",
+      "title": "понедельник, февраля 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-02-01",
+      "title": "февраль 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-02-28",
+      "title": "февраль 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-03-01",
+      "title": "понедельник, 1 марта 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-03-01",
+      "title": "понедельник, марта 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-03-01",
+      "title": "март 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-03-31",
+      "title": "март – апр. 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-04-01",
+      "title": "четверг, 1 апреля 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-04-01",
+      "title": "четверг, апреля 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-04-01",
+      "title": "апрель 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-04-30",
+      "title": "апр. – май 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-05-01",
+      "title": "суббота, 1 мая 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-05-01",
+      "title": "суббота, мая 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-05-01",
+      "title": "май 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-05-31",
+      "title": "май – июнь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-06-01",
+      "title": "вторник, 1 июня 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-06-01",
+      "title": "вторник, июня 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-06-01",
+      "title": "июнь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-06-30",
+      "title": "июнь – июль 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-07-01",
+      "title": "четверг, 1 июля 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-07-01",
+      "title": "четверг, июля 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-07-01",
+      "title": "июль 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-07-31",
+      "title": "июль – авг. 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-08-01",
+      "title": "воскресенье, 1 августа 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-08-01",
+      "title": "воскресенье, августа 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-08-01",
+      "title": "август 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-08-31",
+      "title": "авг. – сент. 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-09-01",
+      "title": "среда, 1 сентября 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-09-01",
+      "title": "среда, сентября 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-09-01",
+      "title": "сентябрь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-09-30",
+      "title": "сент. – окт. 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-10-01",
+      "title": "пятница, 1 октября 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-10-01",
+      "title": "пятница, октября 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-10-01",
+      "title": "октябрь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-10-31",
+      "title": "октябрь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-11-01",
+      "title": "понедельник, 1 ноября 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-11-01",
+      "title": "понедельник, ноября 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-11-01",
+      "title": "ноябрь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-11-30",
+      "title": "нояб. – дек. 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2027-12-01",
+      "title": "среда, 1 декабря 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2027-12-01",
+      "title": "среда, декабря 1, 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2027-12-01",
+      "title": "декабрь 2027"
+    },
+    {
+      "names": "ru-RU",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2027-12-31",
+      "title": "дек. 2027 – янв. 2028"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2025-03-19",
+      "title": "چهارشنبه, 29 اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2025-03-20",
+      "title": "پنجشنبه, 30 اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2025-03-21",
+      "title": "جمعه, 1 فروردین 1404"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "0622-03-22",
+      "title": "جمعه, 1 فروردین 0001"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Month",
+      "anchor": "2025-03-20",
+      "title": "اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2025-03-19",
+      "title": "اسفند 1403"
+    },
+    {
+      "names": "fa-IR",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Agenda",
+      "anchor": "2025-03-10",
+      "title": "اسفند – فروردین 1404"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "1900-04-30",
+      "title": "الاثنين, 1 محرم 1318"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2077-11-16",
+      "title": "الثلاثاء, 30 ذو الحجة 1500"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2077-11-10",
+      "title": "ذو الحجة 1500"
+    },
+    {
+      "names": "ar-SA",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "2077-11-16",
+      "title": "ذو الحجة 1500"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "0001-01-01",
+      "title": "วันจันทร์, 1 มกราคม 0544"
+    },
+    {
+      "names": "th-TH",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Week",
+      "anchor": "9999-12-20",
+      "title": "ธันวาคม 10542"
+    },
+    {
+      "names": "en-US",
+      "regional": "en-US",
+      "short_date_pattern": "M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, November 6, 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "en-GB",
+      "short_date_pattern": "dd/MM/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, 6 November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL",
+      "short_date_pattern": "d.MM.yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, 6 November 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "sv-SE",
+      "short_date_pattern": "yyyy-MM-dd",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, November 6, 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "pl-PL with yyyy-MM-dd",
+      "short_date_pattern": "yyyy-MM-dd",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, November 6, 2026"
+    },
+    {
+      "names": "en-US",
+      "regional": "en-US with ddd M/d/yyyy",
+      "short_date_pattern": "ddd M/d/yyyy",
+      "kind": "Day",
+      "anchor": "2026-11-06",
+      "title": "Friday, 6 November 2026"
+    }
+  ]
+}

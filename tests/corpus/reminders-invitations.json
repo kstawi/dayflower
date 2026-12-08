@@ -1,0 +1,4430 @@
+{
+  "cases": [
+    {
+      "name": "test: announces new unanswered invitations once",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test: answered, past and own events are not announced",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "answered",
+          "uid": "answered@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "past",
+          "uid": "past@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-01T10:00:00+01:00",
+          "end": "2026-11-01T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "own",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|answered",
+        "google:1|me@example.com|past",
+        "google:1|primary|own"
+      ],
+      "open": [
+        "false",
+        "false",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1,
+            2
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test: a repeating invitation with occurrences ahead is announced",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly",
+          "uid": "weekly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-01T10:00:00+02:00",
+          "end": "2026-10-01T11:00:00+02:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-10-01T08:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|weekly"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        "2026-11-12T10:00:00+01:00 2026-11-12T11:00:00+01:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|weekly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test: a repeating invitation whose rule can't be read is not announced",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "broken",
+          "uid": "broken@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-01T10:00:00+02:00",
+          "end": "2026-10-01T11:00:00+02:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=SOMETIMES"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "fine",
+          "uid": "fine@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-10-01T08:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|broken",
+        "google:1|me@example.com|fine"
+      ],
+      "open": [
+        "false",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|fine"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test: a newly added account is remembered without announcing",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:2",
+          "calendar": "me@example.com",
+          "id": "old",
+          "uid": "old@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:2",
+          "calendar": "me@example.com",
+          "id": "new",
+          "uid": "new@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-11T10:00:00+01:00",
+          "end": "2026-11-11T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:2|me@example.com|old",
+        "google:2|me@example.com|new"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "announced": [],
+          "known": [
+            "google:2|me@example.com|old"
+          ],
+          "seeded": [
+            "google:1",
+            "google:2"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:2|me@example.com|new",
+            "google:2|me@example.com|old"
+          ],
+          "seeded": [
+            "google:1",
+            "google:2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test: a meeting on two accounts is announced once",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "same@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:2",
+          "calendar": "me@example.com",
+          "id": "b",
+          "uid": "same@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1",
+        "google:2"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:2|me@example.com|b"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:2|me@example.com|b"
+          ],
+          "seeded": [
+            "google:1",
+            "google:2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test: an invitation answered and then reset is announced again",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:1|me@example.com|a"
+      ],
+      "open": [
+        "true",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: each answer",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "needs",
+          "uid": "needs@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "accepted",
+          "uid": "accepted@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "tentative",
+          "uid": "tentative@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "Tentative",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "declined",
+          "uid": "declined@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|needs",
+        "google:1|me@example.com|accepted",
+        "google:1|me@example.com|tentative",
+        "google:1|me@example.com|declined"
+      ],
+      "open": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|needs"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: who organises it",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "mine",
+          "uid": "mine@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": true,
+          "self_response": "NeedsAction",
+          "self_is_organizer": true,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "organiser marked as me only",
+          "uid": "organiser marked as me only@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": true,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "attendee marked as organiser only",
+          "uid": "attendee marked as organiser only@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": true,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "not invited",
+          "uid": "not invited@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "no organiser",
+          "uid": "no organiser@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|mine",
+        "google:1|me@example.com|organiser marked as me only",
+        "google:1|me@example.com|attendee marked as organiser only",
+        "google:1|me@example.com|not invited",
+        "google:1|me@example.com|no organiser"
+      ],
+      "open": [
+        "false",
+        "true",
+        "false",
+        "false",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1,
+            4
+          ],
+          "known": [
+            "google:1|me@example.com|no organiser",
+            "google:1|me@example.com|organiser marked as me only"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: cancelled",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "cancelled",
+          "uid": "cancelled@google.com",
+          "status": "Cancelled",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "tentative",
+          "uid": "tentative@google.com",
+          "status": "Tentative",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|cancelled",
+        "google:1|me@example.com|tentative"
+      ],
+      "open": [
+        "false",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|tentative"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: special kinds",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "default",
+          "uid": "default@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "away",
+          "uid": "away@google.com",
+          "status": "Confirmed",
+          "kind": "OutOfOffice",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "focus",
+          "uid": "focus@google.com",
+          "status": "Confirmed",
+          "kind": "FocusTime",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "where",
+          "uid": "where@google.com",
+          "status": "Confirmed",
+          "kind": "WorkingLocation",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "birthday",
+          "uid": "birthday@google.com",
+          "status": "Confirmed",
+          "kind": "Birthday",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "gmail",
+          "uid": "gmail@google.com",
+          "status": "Confirmed",
+          "kind": "FromGmail",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|default",
+        "google:1|me@example.com|away",
+        "google:1|me@example.com|focus",
+        "google:1|me@example.com|where",
+        "google:1|me@example.com|birthday",
+        "google:1|me@example.com|gmail"
+      ],
+      "open": [
+        "true",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|default"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: a changed occurrence isn't announced on its own",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly_20261110T090000Z",
+          "uid": "weekly_20261110T090000Z@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "recurring_event_id": "weekly",
+          "original_start": "2026-11-10T10:00:00+01:00",
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|weekly_20261110T090000Z"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: the end of a one-off event",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ends now",
+          "uid": "ends now@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T11:00:00+01:00",
+          "end": "2026-11-06T12:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ends a second later",
+          "uid": "ends a second later@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T11:00:00+01:00",
+          "end": "2026-11-06T12:00:01+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "under way",
+          "uid": "under way@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T11:00:00+01:00",
+          "end": "2026-11-06T13:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ends now elsewhere",
+          "uid": "ends now elsewhere@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-06T05:00:00-05:00",
+          "end": "2026-11-06T06:00:00-05:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|ends now",
+        "google:1|me@example.com|ends a second later",
+        "google:1|me@example.com|under way",
+        "google:1|me@example.com|ends now elsewhere"
+      ],
+      "open": [
+        "false",
+        "true",
+        "true",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1,
+            2
+          ],
+          "known": [
+            "google:1|me@example.com|ends a second later",
+            "google:1|me@example.com|under way"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: a whole day, a second before its latest end",
+      "now": "2026-11-06T13:59:59Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "day",
+          "uid": "day@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-05",
+          "end": "2026-11-06",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|day"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|day"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open: a whole day, at its latest end",
+      "now": "2026-11-06T14:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "day",
+          "uid": "day@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-05",
+          "end": "2026-11-06",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|day"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "series: ended by UNTIL",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "until",
+          "uid": "until@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-09-01T10:00:00+02:00",
+          "end": "2026-09-01T11:00:00+02:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;UNTIL=20261001T000000Z"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-09-01T08:00:00Z +02:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|until"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "series: the first occurrence more than a year away",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "later",
+          "uid": "later@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2027-11-07T10:00:00+01:00",
+          "end": "2027-11-07T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2027-11-07T09:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|later"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "series: the first occurrence exactly a year away",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "year",
+          "uid": "year@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2027-11-06T12:00:00+01:00",
+          "end": "2027-11-06T13:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|year"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "series: the first occurrence a second within the year",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "just",
+          "uid": "just@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2027-11-06T11:59:59+01:00",
+          "end": "2027-11-06T12:59:59+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2027-11-06T10:59:59Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|just"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        "2027-11-06T11:59:59+01:00 2027-11-06T12:59:59+01:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|just"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "series: an occurrence under way",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "twice",
+          "uid": "twice@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-05T11:30:00+01:00",
+          "end": "2026-11-05T12:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=2"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "once",
+          "uid": "once@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-05T11:30:00+01:00",
+          "end": "2026-11-05T12:30:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=DAILY;COUNT=1"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-05T10:30:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-05T10:30:00Z +01:00:00",
+        "Europe/Warsaw 2026-11-06T11:00:00Z +01:00:00",
+        "Europe/Warsaw 2027-11-06T11:00:00Z +01:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|twice",
+        "google:1|me@example.com|once"
+      ],
+      "open": [
+        "true",
+        "false"
+      ],
+      "ahead": [
+        "2026-11-06T11:30:00+01:00 2026-11-06T12:30:00+01:00",
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|twice"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "series: whole days",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-02",
+          "end": "2026-11-03",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "past days",
+          "uid": "past days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-26",
+          "end": "2026-10-27",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=2"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|days",
+        "google:1|me@example.com|past days"
+      ],
+      "open": [
+        "true",
+        "false"
+      ],
+      "ahead": [
+        "2026-11-09 2026-11-10",
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|days"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "series: in New York",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "six",
+          "uid": "six@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-01T10:00:00-04:00",
+          "end": "2026-10-01T11:00:00-04:00",
+          "zone": "America/New_York",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=6"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "seven",
+          "uid": "seven@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-10-01T10:00:00-04:00",
+          "end": "2026-10-01T11:00:00-04:00",
+          "zone": "America/New_York",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;COUNT=7"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "America/New_York 2026-10-01T14:00:00Z -04:00:00",
+        "America/New_York 2026-11-06T11:00:00Z -05:00:00",
+        "America/New_York 2027-11-06T11:00:00Z -04:00:00",
+        "America/New_York 2026-10-01T14:00:00Z -04:00:00",
+        "America/New_York 2026-11-06T11:00:00Z -05:00:00",
+        "America/New_York 2027-11-06T11:00:00Z -04:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|six",
+        "google:1|me@example.com|seven"
+      ],
+      "open": [
+        "false",
+        "true"
+      ],
+      "ahead": [
+        null,
+        "2026-11-12T10:00:00-05:00 2026-11-12T11:00:00-05:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|seven"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: from 29 February, ahead of UTC",
+      "now": "2028-02-29T02:00:00+05:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "outside",
+          "uid": "outside@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2029-02-28T00:00:00Z",
+          "end": "2029-02-28T01:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "inside",
+          "uid": "inside@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2029-02-27T20:00:00Z",
+          "end": "2029-02-27T21:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 2029-02-28T00:00:00Z +00:00:00",
+        "Etc/UTC 2028-02-28T21:00:00Z +00:00:00",
+        "Etc/UTC 2029-02-27T21:00:00Z +00:00:00",
+        "Etc/UTC 2029-02-27T20:00:00Z +00:00:00",
+        "Etc/UTC 2028-02-28T21:00:00Z +00:00:00",
+        "Etc/UTC 2029-02-27T21:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|outside",
+        "google:1|me@example.com|inside"
+      ],
+      "open": [
+        "false",
+        "true"
+      ],
+      "ahead": [
+        null,
+        "2029-02-27T20:00:00+00:00 2029-02-27T21:00:00+00:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|inside"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: to 29 February, behind UTC",
+      "now": "2028-02-28T22:00:00-05:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "outside",
+          "uid": "outside@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2029-03-01T03:00:00Z",
+          "end": "2029-03-01T04:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "inside",
+          "uid": "inside@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2029-02-28T12:00:00Z",
+          "end": "2029-02-28T13:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 2029-03-01T03:00:00Z +00:00:00",
+        "Etc/UTC 2028-02-29T03:00:00Z +00:00:00",
+        "Etc/UTC 2029-03-01T03:00:00Z +00:00:00",
+        "Etc/UTC 2029-02-28T12:00:00Z +00:00:00",
+        "Etc/UTC 2028-02-29T03:00:00Z +00:00:00",
+        "Etc/UTC 2029-03-01T03:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|outside",
+        "google:1|me@example.com|inside"
+      ],
+      "open": [
+        "false",
+        "true"
+      ],
+      "ahead": [
+        null,
+        "2029-02-28T12:00:00+00:00 2029-02-28T13:00:00+00:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|inside"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: a year from now runs past jiff's last moment",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly",
+          "uid": "weekly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "once",
+          "uid": "once@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-01-04T10:00:00Z",
+          "end": "9999-01-04T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|weekly",
+        "google:1|me@example.com|once"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        "9999-01-05T10:00:00+00:00 9999-01-05T11:00:00+00:00",
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|once",
+            "google:1|me@example.com|weekly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: a year from now past jiff's last moment, series that have ended",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ended",
+          "uid": "ended@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;UNTIL=99981215T000000Z"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "never",
+          "uid": "never@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;UNTIL=20261001T000000Z"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|ended",
+        "google:1|me@example.com|never"
+      ],
+      "open": [
+        "false",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: a year from now past jiff's last moment, whole days",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01",
+          "end": "9998-12-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ended days",
+          "uid": "ended days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01",
+          "end": "9998-12-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;UNTIL=99981215"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|days",
+        "google:1|me@example.com|ended days"
+      ],
+      "open": [
+        "false",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: the only occurrence ahead is past jiff's last moment",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "yearly",
+          "uid": "yearly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-30T23:00:00Z",
+          "end": "9998-12-30T23:30:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-30T23:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|yearly"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        "9999-12-30T23:00:00+00:00 9999-12-30T23:30:00+00:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|yearly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: the only occurrence ahead ends past jiff's last moment",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "yearly",
+          "uid": "yearly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-30T21:30:00Z",
+          "end": "9998-12-30T22:30:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-30T21:30:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|yearly"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        "9999-12-30T21:30:00+00:00 9999-12-30T22:30:00+00:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|yearly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: whole days, the year ahead just past jiff's last moment",
+      "now": "9998-12-30T22:30:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01",
+          "end": "9998-12-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|days"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: the only occurrence ahead at jiff's last whole second",
+      "now": "9998-12-30T22:00:01Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "yearly",
+          "uid": "yearly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-30T22:00:00Z",
+          "end": "9998-12-30T22:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-30T22:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-30T22:00:01Z +00:00:00",
+        "Etc/UTC 9999-12-30T22:00:01Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|yearly"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        "9999-12-30T22:00:00+00:00 9999-12-30T22:00:00+00:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|yearly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: a weekly whole day in late December 9999, which C# loses",
+      "now": "9998-12-29T00:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-12-29",
+          "end": "9999-12-30",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|days"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: a year from now in 9999 on the clock, past it in UTC",
+      "now": "9998-12-31T23:00:00-05:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly",
+          "uid": "weekly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "once",
+          "uid": "once@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-01-04T10:00:00Z",
+          "end": "9999-01-04T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9999-01-01T04:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|weekly",
+        "google:1|me@example.com|once"
+      ],
+      "open": [
+        "ArgumentOutOfRangeException",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ],
+          "error": "ArgumentOutOfRangeException"
+        }
+      ]
+    },
+    {
+      "name": "year: a year from now within jiff's range, whole days",
+      "now": "9998-12-29T00:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01",
+          "end": "9998-12-02",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly",
+          "uid": "weekly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-01T10:00:00Z",
+          "end": "9998-12-01T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-01T10:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-29T00:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-29T00:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|days",
+        "google:1|me@example.com|weekly"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        "9998-12-29 9998-12-30",
+        "9998-12-29T10:00:00+00:00 9998-12-29T11:00:00+00:00"
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0,
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|days",
+            "google:1|me@example.com|weekly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "year: now in the last year",
+      "now": "9999-03-01T00:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly",
+          "uid": "weekly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-01-04T10:00:00Z",
+          "end": "9999-01-04T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "once",
+          "uid": "once@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9999-03-04T10:00:00Z",
+          "end": "9999-03-04T11:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [
+        "google:1|me@example.com|kept"
+      ],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9999-01-04T10:00:00Z +00:00:00",
+        "Etc/UTC 9999-03-01T00:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|weekly",
+        "google:1|me@example.com|once"
+      ],
+      "open": [
+        "ArgumentOutOfRangeException",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ],
+          "error": "ArgumentOutOfRangeException"
+        },
+        {
+          "events": [
+            1,
+            0
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "known": [
+            "google:1|me@example.com|once"
+          ],
+          "seeded": [
+            "google:1"
+          ],
+          "error": "ArgumentOutOfRangeException"
+        }
+      ]
+    },
+    {
+      "name": "year: now on the first day",
+      "now": "0001-01-01T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "weekly",
+          "uid": "weekly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T13:00:00Z",
+          "end": "0001-01-01T14:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "long",
+          "uid": "long@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01T13:00:00Z",
+          "end": "0001-01-02T14:00:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 0001-01-01T13:00:00Z +00:00:00",
+        "Etc/UTC 0001-01-01T12:00:00Z +00:00:00",
+        "Etc/UTC 0002-01-01T12:00:00Z +00:00:00",
+        "Etc/UTC 0001-01-01T13:00:00Z +00:00:00",
+        "Etc/UTC 0001-01-01T12:00:00Z +00:00:00",
+        "Etc/UTC 0002-01-01T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|weekly",
+        "google:1|me@example.com|long"
+      ],
+      "open": [
+        "true",
+        "false"
+      ],
+      "ahead": [
+        "0001-01-01T13:00:00+00:00 0001-01-01T14:00:00+00:00",
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|weekly"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: by start, ties in the order given",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "t1",
+          "uid": "t1@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "d",
+          "uid": "d@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10",
+          "end": "2026-11-11",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "t2",
+          "uid": "t2@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T09:00:00Z",
+          "end": "2026-11-10T10:00:00Z",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "t0",
+          "uid": "t0@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-08T10:00:00+01:00",
+          "end": "2026-11-08T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "d0",
+          "uid": "d0@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-09",
+          "end": "2026-11-10",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|t1",
+        "google:1|me@example.com|d",
+        "google:1|me@example.com|t2",
+        "google:1|me@example.com|t0",
+        "google:1|me@example.com|d0"
+      ],
+      "open": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            3,
+            4,
+            1,
+            0,
+            2
+          ],
+          "known": [
+            "google:1|me@example.com|d",
+            "google:1|me@example.com|d0",
+            "google:1|me@example.com|t0",
+            "google:1|me@example.com|t1",
+            "google:1|me@example.com|t2"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: copies with one UID but different starts, the first given wins",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "late",
+          "uid": "same@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-12T10:00:00+01:00",
+          "end": "2026-11-12T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:2",
+          "calendar": "me@example.com",
+          "id": "early",
+          "uid": "same@example.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1",
+        "google:2"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|late",
+        "google:2|me@example.com|early"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|late",
+            "google:2|me@example.com|early"
+          ],
+          "seeded": [
+            "google:1",
+            "google:2"
+          ]
+        },
+        {
+          "events": [
+            1,
+            0
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "announced": [],
+          "known": [
+            "google:1|me@example.com|late",
+            "google:2|me@example.com|early"
+          ],
+          "seeded": [
+            "google:1",
+            "google:2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: empty UIDs count as one",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "b",
+          "uid": "",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:1|me@example.com|b"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:1|me@example.com|b"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: a UID equal to another invitation's key",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "b",
+          "uid": "google:1|me@example.com|a",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:1|me@example.com|b"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:1|me@example.com|b"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: without UIDs, by key",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "b",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:1|me@example.com|b"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0,
+            1
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:1|me@example.com|b"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: a whole day from the year 1",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ancient",
+          "uid": "ancient@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01",
+          "end": "2027-01-01",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|ancient"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|ancient"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: a whole day from the year 1 beside another",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ancient",
+          "uid": "ancient@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01",
+          "end": "2027-01-01",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:1|me@example.com|ancient"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ],
+          "error": "ArgumentOutOfRangeException"
+        }
+      ]
+    },
+    {
+      "name": "announce: a whole day from the year 1 in an account not seen yet",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:2",
+          "calendar": "me@example.com",
+          "id": "ancient",
+          "uid": "ancient@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01",
+          "end": "2027-01-01",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:2|me@example.com|ancient"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:2|me@example.com|ancient"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            1
+          ],
+          "synced": [
+            "google:1",
+            "google:2"
+          ],
+          "announced": [],
+          "known": [
+            "google:2|me@example.com|ancient"
+          ],
+          "seeded": [
+            "google:1",
+            "google:2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "announce: a whole day from the year 1 already known",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ancient",
+          "uid": "ancient@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0001-01-01",
+          "end": "2027-01-01",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [
+        "google:1|me@example.com|ancient"
+      ],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|ancient"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [
+            "google:1|me@example.com|ancient"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state: accounts are compared exactly",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "Google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state: every open invitation is known, from accounts not seeded too",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:2",
+          "calendar": "me@example.com",
+          "id": "b",
+          "uid": "b@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "c",
+          "uid": "c@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [
+        "google:1|me@example.com|c",
+        "google:1|me@example.com|gone"
+      ],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:2|me@example.com|b",
+        "google:1|me@example.com|c"
+      ],
+      "open": [
+        "true",
+        "true",
+        "false"
+      ],
+      "ahead": [
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1,
+            2
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:2|me@example.com|b"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state: seeded accounts are replaced by the synced ones",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:3",
+          "calendar": "me@example.com",
+          "id": "b",
+          "uid": "b@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:3",
+          "calendar": "me@example.com",
+          "id": "c",
+          "uid": "c@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1",
+        "google:3"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:3|me@example.com|b",
+        "google:3|me@example.com|c"
+      ],
+      "open": [
+        "true",
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:3|me@example.com|b"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1",
+            "google:3"
+          ],
+          "announced": [],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:3|me@example.com|b"
+          ],
+          "seeded": [
+            "google:1",
+            "google:3"
+          ]
+        },
+        {
+          "events": [
+            0,
+            1,
+            2
+          ],
+          "synced": [
+            "google:1",
+            "google:3"
+          ],
+          "announced": [
+            2
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:3|me@example.com|b",
+            "google:3|me@example.com|c"
+          ],
+          "seeded": [
+            "google:1",
+            "google:3"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state: the same invitation twice",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2026-11-10T10:00:00+01:00",
+          "end": "2026-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:1|me@example.com|a"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state: nothing to look at",
+      "now": "2026-11-06T12:00:00+01:00",
+      "events": [],
+      "known": [
+        "google:1|me@example.com|a"
+      ],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [],
+      "open": [],
+      "ahead": [],
+      "steps": [
+        {
+          "events": [],
+          "synced": [],
+          "announced": [],
+          "known": [],
+          "seeded": []
+        }
+      ]
+    },
+    {
+      "name": "twin: announce: a whole day from the year 1 beside another, 400 years later",
+      "now": "2426-11-06T12:00:00+01:00",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "a",
+          "uid": "a@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "2426-11-10T10:00:00+01:00",
+          "end": "2426-11-10T11:00:00+01:00",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        },
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "ancient",
+          "uid": "ancient@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "0401-01-01",
+          "end": "2427-01-01",
+          "zone": "Europe/Warsaw",
+          "recurrence": [],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|a",
+        "google:1|me@example.com|ancient"
+      ],
+      "open": [
+        "true",
+        "true"
+      ],
+      "ahead": [
+        null,
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            1,
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|a",
+            "google:1|me@example.com|ancient"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "twin: year: a weekly whole day in late December 9999, which C# loses, 400 years earlier",
+      "now": "9598-12-29T00:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "days",
+          "uid": "days@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9599-12-29",
+          "end": "9599-12-30",
+          "zone": "Europe/Warsaw",
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [],
+      "keys": [
+        "google:1|me@example.com|days"
+      ],
+      "open": [
+        "true"
+      ],
+      "ahead": [
+        "9599-12-29 9599-12-30"
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [
+            0
+          ],
+          "known": [
+            "google:1|me@example.com|days"
+          ],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "twin: year: the only occurrence ahead is past jiff's last moment, ending a second before it",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "yearly",
+          "uid": "yearly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-30T23:00:00Z",
+          "end": "9998-12-30T23:30:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY;UNTIL=99991230T225959Z"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-30T23:00:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|yearly"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "twin: year: the only occurrence ahead ends past jiff's last moment, ending a second before it",
+      "now": "9998-12-31T12:00:00Z",
+      "events": [
+        {
+          "account": "google:1",
+          "calendar": "me@example.com",
+          "id": "yearly",
+          "uid": "yearly@google.com",
+          "status": "Confirmed",
+          "kind": "Default",
+          "start": "9998-12-30T21:30:00Z",
+          "end": "9998-12-30T22:30:00Z",
+          "zone": "Etc/UTC",
+          "recurrence": [
+            "RRULE:FREQ=YEARLY;UNTIL=99991230T212959Z"
+          ],
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "use_default": true,
+          "reminders": []
+        }
+      ],
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "offsets": [
+        "Etc/UTC 9998-12-30T21:30:00Z +00:00:00",
+        "Etc/UTC 9998-12-31T12:00:00Z +00:00:00",
+        "Etc/UTC 9999-12-31T12:00:00Z +00:00:00"
+      ],
+      "keys": [
+        "google:1|me@example.com|yearly"
+      ],
+      "open": [
+        "false"
+      ],
+      "ahead": [
+        null
+      ],
+      "steps": [
+        {
+          "events": [
+            0
+          ],
+          "synced": [
+            "google:1"
+          ],
+          "announced": [],
+          "known": [],
+          "seeded": [
+            "google:1"
+          ]
+        }
+      ]
+    }
+  ]
+}

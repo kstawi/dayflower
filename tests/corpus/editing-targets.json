@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "a one-off event",
+      "has_recurrence": false,
+      "calendar_id": "team@example.com",
+      "is_repeating": false
+    },
+    {
+      "name": "a series",
+      "has_recurrence": true,
+      "calendar_id": "team@example.com",
+      "is_repeating": true,
+      "series_id": "event1"
+    },
+    {
+      "name": "a changed occurrence",
+      "has_recurrence": false,
+      "recurring_event_id": "series1",
+      "calendar_id": "team@example.com",
+      "is_repeating": true,
+      "series_id": "series1"
+    },
+    {
+      "name": "a series that also names a series",
+      "has_recurrence": true,
+      "recurring_event_id": "series1",
+      "calendar_id": "team@example.com",
+      "is_repeating": true,
+      "series_id": "event1"
+    }
+  ]
+}

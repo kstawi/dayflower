@@ -1,0 +1,2029 @@
+{
+  "cases": [
+    {
+      "name": "entity: quot",
+      "text": "x&quot;y",
+      "decoded": "x\"y"
+    },
+    {
+      "name": "entity: amp",
+      "text": "x&amp;y",
+      "decoded": "x&y"
+    },
+    {
+      "name": "entity: apos",
+      "text": "x&apos;y",
+      "decoded": "x'y"
+    },
+    {
+      "name": "entity: lt",
+      "text": "x&lt;y",
+      "decoded": "x<y"
+    },
+    {
+      "name": "entity: gt",
+      "text": "x&gt;y",
+      "decoded": "x>y"
+    },
+    {
+      "name": "entity: nbsp",
+      "text": "x&nbsp;y",
+      "decoded": "x\u00A0y"
+    },
+    {
+      "name": "entity: iexcl",
+      "text": "x&iexcl;y",
+      "decoded": "x¡y"
+    },
+    {
+      "name": "entity: cent",
+      "text": "x&cent;y",
+      "decoded": "x¢y"
+    },
+    {
+      "name": "entity: pound",
+      "text": "x&pound;y",
+      "decoded": "x£y"
+    },
+    {
+      "name": "entity: curren",
+      "text": "x&curren;y",
+      "decoded": "x¤y"
+    },
+    {
+      "name": "entity: yen",
+      "text": "x&yen;y",
+      "decoded": "x¥y"
+    },
+    {
+      "name": "entity: brvbar",
+      "text": "x&brvbar;y",
+      "decoded": "x¦y"
+    },
+    {
+      "name": "entity: sect",
+      "text": "x&sect;y",
+      "decoded": "x§y"
+    },
+    {
+      "name": "entity: uml",
+      "text": "x&uml;y",
+      "decoded": "x¨y"
+    },
+    {
+      "name": "entity: copy",
+      "text": "x&copy;y",
+      "decoded": "x©y"
+    },
+    {
+      "name": "entity: ordf",
+      "text": "x&ordf;y",
+      "decoded": "xªy"
+    },
+    {
+      "name": "entity: laquo",
+      "text": "x&laquo;y",
+      "decoded": "x«y"
+    },
+    {
+      "name": "entity: not",
+      "text": "x&not;y",
+      "decoded": "x¬y"
+    },
+    {
+      "name": "entity: shy",
+      "text": "x&shy;y",
+      "decoded": "x­y"
+    },
+    {
+      "name": "entity: reg",
+      "text": "x&reg;y",
+      "decoded": "x®y"
+    },
+    {
+      "name": "entity: macr",
+      "text": "x&macr;y",
+      "decoded": "x¯y"
+    },
+    {
+      "name": "entity: deg",
+      "text": "x&deg;y",
+      "decoded": "x°y"
+    },
+    {
+      "name": "entity: plusmn",
+      "text": "x&plusmn;y",
+      "decoded": "x±y"
+    },
+    {
+      "name": "entity: sup2",
+      "text": "x&sup2;y",
+      "decoded": "x²y"
+    },
+    {
+      "name": "entity: sup3",
+      "text": "x&sup3;y",
+      "decoded": "x³y"
+    },
+    {
+      "name": "entity: acute",
+      "text": "x&acute;y",
+      "decoded": "x´y"
+    },
+    {
+      "name": "entity: micro",
+      "text": "x&micro;y",
+      "decoded": "xµy"
+    },
+    {
+      "name": "entity: para",
+      "text": "x&para;y",
+      "decoded": "x¶y"
+    },
+    {
+      "name": "entity: middot",
+      "text": "x&middot;y",
+      "decoded": "x·y"
+    },
+    {
+      "name": "entity: cedil",
+      "text": "x&cedil;y",
+      "decoded": "x¸y"
+    },
+    {
+      "name": "entity: sup1",
+      "text": "x&sup1;y",
+      "decoded": "x¹y"
+    },
+    {
+      "name": "entity: ordm",
+      "text": "x&ordm;y",
+      "decoded": "xºy"
+    },
+    {
+      "name": "entity: raquo",
+      "text": "x&raquo;y",
+      "decoded": "x»y"
+    },
+    {
+      "name": "entity: frac14",
+      "text": "x&frac14;y",
+      "decoded": "x¼y"
+    },
+    {
+      "name": "entity: frac12",
+      "text": "x&frac12;y",
+      "decoded": "x½y"
+    },
+    {
+      "name": "entity: frac34",
+      "text": "x&frac34;y",
+      "decoded": "x¾y"
+    },
+    {
+      "name": "entity: iquest",
+      "text": "x&iquest;y",
+      "decoded": "x¿y"
+    },
+    {
+      "name": "entity: Agrave",
+      "text": "x&Agrave;y",
+      "decoded": "xÀy"
+    },
+    {
+      "name": "entity: Aacute",
+      "text": "x&Aacute;y",
+      "decoded": "xÁy"
+    },
+    {
+      "name": "entity: Acirc",
+      "text": "x&Acirc;y",
+      "decoded": "xÂy"
+    },
+    {
+      "name": "entity: Atilde",
+      "text": "x&Atilde;y",
+      "decoded": "xÃy"
+    },
+    {
+      "name": "entity: Auml",
+      "text": "x&Auml;y",
+      "decoded": "xÄy"
+    },
+    {
+      "name": "entity: Aring",
+      "text": "x&Aring;y",
+      "decoded": "xÅy"
+    },
+    {
+      "name": "entity: AElig",
+      "text": "x&AElig;y",
+      "decoded": "xÆy"
+    },
+    {
+      "name": "entity: Ccedil",
+      "text": "x&Ccedil;y",
+      "decoded": "xÇy"
+    },
+    {
+      "name": "entity: Egrave",
+      "text": "x&Egrave;y",
+      "decoded": "xÈy"
+    },
+    {
+      "name": "entity: Eacute",
+      "text": "x&Eacute;y",
+      "decoded": "xÉy"
+    },
+    {
+      "name": "entity: Ecirc",
+      "text": "x&Ecirc;y",
+      "decoded": "xÊy"
+    },
+    {
+      "name": "entity: Euml",
+      "text": "x&Euml;y",
+      "decoded": "xËy"
+    },
+    {
+      "name": "entity: Igrave",
+      "text": "x&Igrave;y",
+      "decoded": "xÌy"
+    },
+    {
+      "name": "entity: Iacute",
+      "text": "x&Iacute;y",
+      "decoded": "xÍy"
+    },
+    {
+      "name": "entity: Icirc",
+      "text": "x&Icirc;y",
+      "decoded": "xÎy"
+    },
+    {
+      "name": "entity: Iuml",
+      "text": "x&Iuml;y",
+      "decoded": "xÏy"
+    },
+    {
+      "name": "entity: ETH",
+      "text": "x&ETH;y",
+      "decoded": "xÐy"
+    },
+    {
+      "name": "entity: Ntilde",
+      "text": "x&Ntilde;y",
+      "decoded": "xÑy"
+    },
+    {
+      "name": "entity: Ograve",
+      "text": "x&Ograve;y",
+      "decoded": "xÒy"
+    },
+    {
+      "name": "entity: Oacute",
+      "text": "x&Oacute;y",
+      "decoded": "xÓy"
+    },
+    {
+      "name": "entity: Ocirc",
+      "text": "x&Ocirc;y",
+      "decoded": "xÔy"
+    },
+    {
+      "name": "entity: Otilde",
+      "text": "x&Otilde;y",
+      "decoded": "xÕy"
+    },
+    {
+      "name": "entity: Ouml",
+      "text": "x&Ouml;y",
+      "decoded": "xÖy"
+    },
+    {
+      "name": "entity: times",
+      "text": "x&times;y",
+      "decoded": "x×y"
+    },
+    {
+      "name": "entity: Oslash",
+      "text": "x&Oslash;y",
+      "decoded": "xØy"
+    },
+    {
+      "name": "entity: Ugrave",
+      "text": "x&Ugrave;y",
+      "decoded": "xÙy"
+    },
+    {
+      "name": "entity: Uacute",
+      "text": "x&Uacute;y",
+      "decoded": "xÚy"
+    },
+    {
+      "name": "entity: Ucirc",
+      "text": "x&Ucirc;y",
+      "decoded": "xÛy"
+    },
+    {
+      "name": "entity: Uuml",
+      "text": "x&Uuml;y",
+      "decoded": "xÜy"
+    },
+    {
+      "name": "entity: Yacute",
+      "text": "x&Yacute;y",
+      "decoded": "xÝy"
+    },
+    {
+      "name": "entity: THORN",
+      "text": "x&THORN;y",
+      "decoded": "xÞy"
+    },
+    {
+      "name": "entity: szlig",
+      "text": "x&szlig;y",
+      "decoded": "xßy"
+    },
+    {
+      "name": "entity: agrave",
+      "text": "x&agrave;y",
+      "decoded": "xày"
+    },
+    {
+      "name": "entity: aacute",
+      "text": "x&aacute;y",
+      "decoded": "xáy"
+    },
+    {
+      "name": "entity: acirc",
+      "text": "x&acirc;y",
+      "decoded": "xây"
+    },
+    {
+      "name": "entity: atilde",
+      "text": "x&atilde;y",
+      "decoded": "xãy"
+    },
+    {
+      "name": "entity: auml",
+      "text": "x&auml;y",
+      "decoded": "xäy"
+    },
+    {
+      "name": "entity: aring",
+      "text": "x&aring;y",
+      "decoded": "xåy"
+    },
+    {
+      "name": "entity: aelig",
+      "text": "x&aelig;y",
+      "decoded": "xæy"
+    },
+    {
+      "name": "entity: ccedil",
+      "text": "x&ccedil;y",
+      "decoded": "xçy"
+    },
+    {
+      "name": "entity: egrave",
+      "text": "x&egrave;y",
+      "decoded": "xèy"
+    },
+    {
+      "name": "entity: eacute",
+      "text": "x&eacute;y",
+      "decoded": "xéy"
+    },
+    {
+      "name": "entity: ecirc",
+      "text": "x&ecirc;y",
+      "decoded": "xêy"
+    },
+    {
+      "name": "entity: euml",
+      "text": "x&euml;y",
+      "decoded": "xëy"
+    },
+    {
+      "name": "entity: igrave",
+      "text": "x&igrave;y",
+      "decoded": "xìy"
+    },
+    {
+      "name": "entity: iacute",
+      "text": "x&iacute;y",
+      "decoded": "xíy"
+    },
+    {
+      "name": "entity: icirc",
+      "text": "x&icirc;y",
+      "decoded": "xîy"
+    },
+    {
+      "name": "entity: iuml",
+      "text": "x&iuml;y",
+      "decoded": "xïy"
+    },
+    {
+      "name": "entity: eth",
+      "text": "x&eth;y",
+      "decoded": "xðy"
+    },
+    {
+      "name": "entity: ntilde",
+      "text": "x&ntilde;y",
+      "decoded": "xñy"
+    },
+    {
+      "name": "entity: ograve",
+      "text": "x&ograve;y",
+      "decoded": "xòy"
+    },
+    {
+      "name": "entity: oacute",
+      "text": "x&oacute;y",
+      "decoded": "xóy"
+    },
+    {
+      "name": "entity: ocirc",
+      "text": "x&ocirc;y",
+      "decoded": "xôy"
+    },
+    {
+      "name": "entity: otilde",
+      "text": "x&otilde;y",
+      "decoded": "xõy"
+    },
+    {
+      "name": "entity: ouml",
+      "text": "x&ouml;y",
+      "decoded": "xöy"
+    },
+    {
+      "name": "entity: divide",
+      "text": "x&divide;y",
+      "decoded": "x÷y"
+    },
+    {
+      "name": "entity: oslash",
+      "text": "x&oslash;y",
+      "decoded": "xøy"
+    },
+    {
+      "name": "entity: ugrave",
+      "text": "x&ugrave;y",
+      "decoded": "xùy"
+    },
+    {
+      "name": "entity: uacute",
+      "text": "x&uacute;y",
+      "decoded": "xúy"
+    },
+    {
+      "name": "entity: ucirc",
+      "text": "x&ucirc;y",
+      "decoded": "xûy"
+    },
+    {
+      "name": "entity: uuml",
+      "text": "x&uuml;y",
+      "decoded": "xüy"
+    },
+    {
+      "name": "entity: yacute",
+      "text": "x&yacute;y",
+      "decoded": "xýy"
+    },
+    {
+      "name": "entity: thorn",
+      "text": "x&thorn;y",
+      "decoded": "xþy"
+    },
+    {
+      "name": "entity: yuml",
+      "text": "x&yuml;y",
+      "decoded": "xÿy"
+    },
+    {
+      "name": "entity: OElig",
+      "text": "x&OElig;y",
+      "decoded": "xŒy"
+    },
+    {
+      "name": "entity: oelig",
+      "text": "x&oelig;y",
+      "decoded": "xœy"
+    },
+    {
+      "name": "entity: Scaron",
+      "text": "x&Scaron;y",
+      "decoded": "xŠy"
+    },
+    {
+      "name": "entity: scaron",
+      "text": "x&scaron;y",
+      "decoded": "xšy"
+    },
+    {
+      "name": "entity: Yuml",
+      "text": "x&Yuml;y",
+      "decoded": "xŸy"
+    },
+    {
+      "name": "entity: fnof",
+      "text": "x&fnof;y",
+      "decoded": "xƒy"
+    },
+    {
+      "name": "entity: circ",
+      "text": "x&circ;y",
+      "decoded": "xˆy"
+    },
+    {
+      "name": "entity: tilde",
+      "text": "x&tilde;y",
+      "decoded": "x˜y"
+    },
+    {
+      "name": "entity: Alpha",
+      "text": "x&Alpha;y",
+      "decoded": "xΑy"
+    },
+    {
+      "name": "entity: Beta",
+      "text": "x&Beta;y",
+      "decoded": "xΒy"
+    },
+    {
+      "name": "entity: Gamma",
+      "text": "x&Gamma;y",
+      "decoded": "xΓy"
+    },
+    {
+      "name": "entity: Delta",
+      "text": "x&Delta;y",
+      "decoded": "xΔy"
+    },
+    {
+      "name": "entity: Epsilon",
+      "text": "x&Epsilon;y",
+      "decoded": "xΕy"
+    },
+    {
+      "name": "entity: Zeta",
+      "text": "x&Zeta;y",
+      "decoded": "xΖy"
+    },
+    {
+      "name": "entity: Eta",
+      "text": "x&Eta;y",
+      "decoded": "xΗy"
+    },
+    {
+      "name": "entity: Theta",
+      "text": "x&Theta;y",
+      "decoded": "xΘy"
+    },
+    {
+      "name": "entity: Iota",
+      "text": "x&Iota;y",
+      "decoded": "xΙy"
+    },
+    {
+      "name": "entity: Kappa",
+      "text": "x&Kappa;y",
+      "decoded": "xΚy"
+    },
+    {
+      "name": "entity: Lambda",
+      "text": "x&Lambda;y",
+      "decoded": "xΛy"
+    },
+    {
+      "name": "entity: Mu",
+      "text": "x&Mu;y",
+      "decoded": "xΜy"
+    },
+    {
+      "name": "entity: Nu",
+      "text": "x&Nu;y",
+      "decoded": "xΝy"
+    },
+    {
+      "name": "entity: Xi",
+      "text": "x&Xi;y",
+      "decoded": "xΞy"
+    },
+    {
+      "name": "entity: Omicron",
+      "text": "x&Omicron;y",
+      "decoded": "xΟy"
+    },
+    {
+      "name": "entity: Pi",
+      "text": "x&Pi;y",
+      "decoded": "xΠy"
+    },
+    {
+      "name": "entity: Rho",
+      "text": "x&Rho;y",
+      "decoded": "xΡy"
+    },
+    {
+      "name": "entity: Sigma",
+      "text": "x&Sigma;y",
+      "decoded": "xΣy"
+    },
+    {
+      "name": "entity: Tau",
+      "text": "x&Tau;y",
+      "decoded": "xΤy"
+    },
+    {
+      "name": "entity: Upsilon",
+      "text": "x&Upsilon;y",
+      "decoded": "xΥy"
+    },
+    {
+      "name": "entity: Phi",
+      "text": "x&Phi;y",
+      "decoded": "xΦy"
+    },
+    {
+      "name": "entity: Chi",
+      "text": "x&Chi;y",
+      "decoded": "xΧy"
+    },
+    {
+      "name": "entity: Psi",
+      "text": "x&Psi;y",
+      "decoded": "xΨy"
+    },
+    {
+      "name": "entity: Omega",
+      "text": "x&Omega;y",
+      "decoded": "xΩy"
+    },
+    {
+      "name": "entity: alpha",
+      "text": "x&alpha;y",
+      "decoded": "xαy"
+    },
+    {
+      "name": "entity: beta",
+      "text": "x&beta;y",
+      "decoded": "xβy"
+    },
+    {
+      "name": "entity: gamma",
+      "text": "x&gamma;y",
+      "decoded": "xγy"
+    },
+    {
+      "name": "entity: delta",
+      "text": "x&delta;y",
+      "decoded": "xδy"
+    },
+    {
+      "name": "entity: epsilon",
+      "text": "x&epsilon;y",
+      "decoded": "xεy"
+    },
+    {
+      "name": "entity: zeta",
+      "text": "x&zeta;y",
+      "decoded": "xζy"
+    },
+    {
+      "name": "entity: eta",
+      "text": "x&eta;y",
+      "decoded": "xηy"
+    },
+    {
+      "name": "entity: theta",
+      "text": "x&theta;y",
+      "decoded": "xθy"
+    },
+    {
+      "name": "entity: iota",
+      "text": "x&iota;y",
+      "decoded": "xιy"
+    },
+    {
+      "name": "entity: kappa",
+      "text": "x&kappa;y",
+      "decoded": "xκy"
+    },
+    {
+      "name": "entity: lambda",
+      "text": "x&lambda;y",
+      "decoded": "xλy"
+    },
+    {
+      "name": "entity: mu",
+      "text": "x&mu;y",
+      "decoded": "xμy"
+    },
+    {
+      "name": "entity: nu",
+      "text": "x&nu;y",
+      "decoded": "xνy"
+    },
+    {
+      "name": "entity: xi",
+      "text": "x&xi;y",
+      "decoded": "xξy"
+    },
+    {
+      "name": "entity: omicron",
+      "text": "x&omicron;y",
+      "decoded": "xοy"
+    },
+    {
+      "name": "entity: pi",
+      "text": "x&pi;y",
+      "decoded": "xπy"
+    },
+    {
+      "name": "entity: rho",
+      "text": "x&rho;y",
+      "decoded": "xρy"
+    },
+    {
+      "name": "entity: sigmaf",
+      "text": "x&sigmaf;y",
+      "decoded": "xςy"
+    },
+    {
+      "name": "entity: sigma",
+      "text": "x&sigma;y",
+      "decoded": "xσy"
+    },
+    {
+      "name": "entity: tau",
+      "text": "x&tau;y",
+      "decoded": "xτy"
+    },
+    {
+      "name": "entity: upsilon",
+      "text": "x&upsilon;y",
+      "decoded": "xυy"
+    },
+    {
+      "name": "entity: phi",
+      "text": "x&phi;y",
+      "decoded": "xφy"
+    },
+    {
+      "name": "entity: chi",
+      "text": "x&chi;y",
+      "decoded": "xχy"
+    },
+    {
+      "name": "entity: psi",
+      "text": "x&psi;y",
+      "decoded": "xψy"
+    },
+    {
+      "name": "entity: omega",
+      "text": "x&omega;y",
+      "decoded": "xωy"
+    },
+    {
+      "name": "entity: thetasym",
+      "text": "x&thetasym;y",
+      "decoded": "xϑy"
+    },
+    {
+      "name": "entity: upsih",
+      "text": "x&upsih;y",
+      "decoded": "xϒy"
+    },
+    {
+      "name": "entity: piv",
+      "text": "x&piv;y",
+      "decoded": "xϖy"
+    },
+    {
+      "name": "entity: ensp",
+      "text": "x&ensp;y",
+      "decoded": "x\u2002y"
+    },
+    {
+      "name": "entity: emsp",
+      "text": "x&emsp;y",
+      "decoded": "x\u2003y"
+    },
+    {
+      "name": "entity: thinsp",
+      "text": "x&thinsp;y",
+      "decoded": "x\u2009y"
+    },
+    {
+      "name": "entity: zwnj",
+      "text": "x&zwnj;y",
+      "decoded": "x‌y"
+    },
+    {
+      "name": "entity: zwj",
+      "text": "x&zwj;y",
+      "decoded": "x‍y"
+    },
+    {
+      "name": "entity: lrm",
+      "text": "x&lrm;y",
+      "decoded": "x‎y"
+    },
+    {
+      "name": "entity: rlm",
+      "text": "x&rlm;y",
+      "decoded": "x‏y"
+    },
+    {
+      "name": "entity: ndash",
+      "text": "x&ndash;y",
+      "decoded": "x–y"
+    },
+    {
+      "name": "entity: mdash",
+      "text": "x&mdash;y",
+      "decoded": "x—y"
+    },
+    {
+      "name": "entity: lsquo",
+      "text": "x&lsquo;y",
+      "decoded": "x‘y"
+    },
+    {
+      "name": "entity: rsquo",
+      "text": "x&rsquo;y",
+      "decoded": "x’y"
+    },
+    {
+      "name": "entity: sbquo",
+      "text": "x&sbquo;y",
+      "decoded": "x‚y"
+    },
+    {
+      "name": "entity: ldquo",
+      "text": "x&ldquo;y",
+      "decoded": "x“y"
+    },
+    {
+      "name": "entity: rdquo",
+      "text": "x&rdquo;y",
+      "decoded": "x”y"
+    },
+    {
+      "name": "entity: bdquo",
+      "text": "x&bdquo;y",
+      "decoded": "x„y"
+    },
+    {
+      "name": "entity: dagger",
+      "text": "x&dagger;y",
+      "decoded": "x†y"
+    },
+    {
+      "name": "entity: Dagger",
+      "text": "x&Dagger;y",
+      "decoded": "x‡y"
+    },
+    {
+      "name": "entity: bull",
+      "text": "x&bull;y",
+      "decoded": "x•y"
+    },
+    {
+      "name": "entity: hellip",
+      "text": "x&hellip;y",
+      "decoded": "x…y"
+    },
+    {
+      "name": "entity: permil",
+      "text": "x&permil;y",
+      "decoded": "x‰y"
+    },
+    {
+      "name": "entity: prime",
+      "text": "x&prime;y",
+      "decoded": "x′y"
+    },
+    {
+      "name": "entity: Prime",
+      "text": "x&Prime;y",
+      "decoded": "x″y"
+    },
+    {
+      "name": "entity: lsaquo",
+      "text": "x&lsaquo;y",
+      "decoded": "x‹y"
+    },
+    {
+      "name": "entity: rsaquo",
+      "text": "x&rsaquo;y",
+      "decoded": "x›y"
+    },
+    {
+      "name": "entity: oline",
+      "text": "x&oline;y",
+      "decoded": "x‾y"
+    },
+    {
+      "name": "entity: frasl",
+      "text": "x&frasl;y",
+      "decoded": "x⁄y"
+    },
+    {
+      "name": "entity: euro",
+      "text": "x&euro;y",
+      "decoded": "x€y"
+    },
+    {
+      "name": "entity: image",
+      "text": "x&image;y",
+      "decoded": "xℑy"
+    },
+    {
+      "name": "entity: weierp",
+      "text": "x&weierp;y",
+      "decoded": "x℘y"
+    },
+    {
+      "name": "entity: real",
+      "text": "x&real;y",
+      "decoded": "xℜy"
+    },
+    {
+      "name": "entity: trade",
+      "text": "x&trade;y",
+      "decoded": "x™y"
+    },
+    {
+      "name": "entity: alefsym",
+      "text": "x&alefsym;y",
+      "decoded": "xℵy"
+    },
+    {
+      "name": "entity: larr",
+      "text": "x&larr;y",
+      "decoded": "x←y"
+    },
+    {
+      "name": "entity: uarr",
+      "text": "x&uarr;y",
+      "decoded": "x↑y"
+    },
+    {
+      "name": "entity: rarr",
+      "text": "x&rarr;y",
+      "decoded": "x→y"
+    },
+    {
+      "name": "entity: darr",
+      "text": "x&darr;y",
+      "decoded": "x↓y"
+    },
+    {
+      "name": "entity: harr",
+      "text": "x&harr;y",
+      "decoded": "x↔y"
+    },
+    {
+      "name": "entity: crarr",
+      "text": "x&crarr;y",
+      "decoded": "x↵y"
+    },
+    {
+      "name": "entity: lArr",
+      "text": "x&lArr;y",
+      "decoded": "x⇐y"
+    },
+    {
+      "name": "entity: uArr",
+      "text": "x&uArr;y",
+      "decoded": "x⇑y"
+    },
+    {
+      "name": "entity: rArr",
+      "text": "x&rArr;y",
+      "decoded": "x⇒y"
+    },
+    {
+      "name": "entity: dArr",
+      "text": "x&dArr;y",
+      "decoded": "x⇓y"
+    },
+    {
+      "name": "entity: hArr",
+      "text": "x&hArr;y",
+      "decoded": "x⇔y"
+    },
+    {
+      "name": "entity: forall",
+      "text": "x&forall;y",
+      "decoded": "x∀y"
+    },
+    {
+      "name": "entity: part",
+      "text": "x&part;y",
+      "decoded": "x∂y"
+    },
+    {
+      "name": "entity: exist",
+      "text": "x&exist;y",
+      "decoded": "x∃y"
+    },
+    {
+      "name": "entity: empty",
+      "text": "x&empty;y",
+      "decoded": "x∅y"
+    },
+    {
+      "name": "entity: nabla",
+      "text": "x&nabla;y",
+      "decoded": "x∇y"
+    },
+    {
+      "name": "entity: isin",
+      "text": "x&isin;y",
+      "decoded": "x∈y"
+    },
+    {
+      "name": "entity: notin",
+      "text": "x&notin;y",
+      "decoded": "x∉y"
+    },
+    {
+      "name": "entity: ni",
+      "text": "x&ni;y",
+      "decoded": "x∋y"
+    },
+    {
+      "name": "entity: prod",
+      "text": "x&prod;y",
+      "decoded": "x∏y"
+    },
+    {
+      "name": "entity: sum",
+      "text": "x&sum;y",
+      "decoded": "x∑y"
+    },
+    {
+      "name": "entity: minus",
+      "text": "x&minus;y",
+      "decoded": "x−y"
+    },
+    {
+      "name": "entity: lowast",
+      "text": "x&lowast;y",
+      "decoded": "x∗y"
+    },
+    {
+      "name": "entity: radic",
+      "text": "x&radic;y",
+      "decoded": "x√y"
+    },
+    {
+      "name": "entity: prop",
+      "text": "x&prop;y",
+      "decoded": "x∝y"
+    },
+    {
+      "name": "entity: infin",
+      "text": "x&infin;y",
+      "decoded": "x∞y"
+    },
+    {
+      "name": "entity: ang",
+      "text": "x&ang;y",
+      "decoded": "x∠y"
+    },
+    {
+      "name": "entity: and",
+      "text": "x&and;y",
+      "decoded": "x∧y"
+    },
+    {
+      "name": "entity: or",
+      "text": "x&or;y",
+      "decoded": "x∨y"
+    },
+    {
+      "name": "entity: cap",
+      "text": "x&cap;y",
+      "decoded": "x∩y"
+    },
+    {
+      "name": "entity: cup",
+      "text": "x&cup;y",
+      "decoded": "x∪y"
+    },
+    {
+      "name": "entity: int",
+      "text": "x&int;y",
+      "decoded": "x∫y"
+    },
+    {
+      "name": "entity: there4",
+      "text": "x&there4;y",
+      "decoded": "x∴y"
+    },
+    {
+      "name": "entity: sim",
+      "text": "x&sim;y",
+      "decoded": "x∼y"
+    },
+    {
+      "name": "entity: cong",
+      "text": "x&cong;y",
+      "decoded": "x≅y"
+    },
+    {
+      "name": "entity: asymp",
+      "text": "x&asymp;y",
+      "decoded": "x≈y"
+    },
+    {
+      "name": "entity: ne",
+      "text": "x&ne;y",
+      "decoded": "x≠y"
+    },
+    {
+      "name": "entity: equiv",
+      "text": "x&equiv;y",
+      "decoded": "x≡y"
+    },
+    {
+      "name": "entity: le",
+      "text": "x&le;y",
+      "decoded": "x≤y"
+    },
+    {
+      "name": "entity: ge",
+      "text": "x&ge;y",
+      "decoded": "x≥y"
+    },
+    {
+      "name": "entity: sub",
+      "text": "x&sub;y",
+      "decoded": "x⊂y"
+    },
+    {
+      "name": "entity: sup",
+      "text": "x&sup;y",
+      "decoded": "x⊃y"
+    },
+    {
+      "name": "entity: nsub",
+      "text": "x&nsub;y",
+      "decoded": "x⊄y"
+    },
+    {
+      "name": "entity: sube",
+      "text": "x&sube;y",
+      "decoded": "x⊆y"
+    },
+    {
+      "name": "entity: supe",
+      "text": "x&supe;y",
+      "decoded": "x⊇y"
+    },
+    {
+      "name": "entity: oplus",
+      "text": "x&oplus;y",
+      "decoded": "x⊕y"
+    },
+    {
+      "name": "entity: otimes",
+      "text": "x&otimes;y",
+      "decoded": "x⊗y"
+    },
+    {
+      "name": "entity: perp",
+      "text": "x&perp;y",
+      "decoded": "x⊥y"
+    },
+    {
+      "name": "entity: sdot",
+      "text": "x&sdot;y",
+      "decoded": "x⋅y"
+    },
+    {
+      "name": "entity: lceil",
+      "text": "x&lceil;y",
+      "decoded": "x⌈y"
+    },
+    {
+      "name": "entity: rceil",
+      "text": "x&rceil;y",
+      "decoded": "x⌉y"
+    },
+    {
+      "name": "entity: lfloor",
+      "text": "x&lfloor;y",
+      "decoded": "x⌊y"
+    },
+    {
+      "name": "entity: rfloor",
+      "text": "x&rfloor;y",
+      "decoded": "x⌋y"
+    },
+    {
+      "name": "entity: lang",
+      "text": "x&lang;y",
+      "decoded": "x〈y"
+    },
+    {
+      "name": "entity: rang",
+      "text": "x&rang;y",
+      "decoded": "x〉y"
+    },
+    {
+      "name": "entity: loz",
+      "text": "x&loz;y",
+      "decoded": "x◊y"
+    },
+    {
+      "name": "entity: spades",
+      "text": "x&spades;y",
+      "decoded": "x♠y"
+    },
+    {
+      "name": "entity: clubs",
+      "text": "x&clubs;y",
+      "decoded": "x♣y"
+    },
+    {
+      "name": "entity: hearts",
+      "text": "x&hearts;y",
+      "decoded": "x♥y"
+    },
+    {
+      "name": "entity: diams",
+      "text": "x&diams;y",
+      "decoded": "x♦y"
+    },
+    {
+      "name": "not an entity: NewLine",
+      "text": "x&NewLine;y",
+      "decoded": "x&NewLine;y"
+    },
+    {
+      "name": "not an entity: Tab",
+      "text": "x&Tab;y",
+      "decoded": "x&Tab;y"
+    },
+    {
+      "name": "not an entity: excl",
+      "text": "x&excl;y",
+      "decoded": "x&excl;y"
+    },
+    {
+      "name": "not an entity: num",
+      "text": "x&num;y",
+      "decoded": "x&num;y"
+    },
+    {
+      "name": "not an entity: dollar",
+      "text": "x&dollar;y",
+      "decoded": "x&dollar;y"
+    },
+    {
+      "name": "not an entity: percnt",
+      "text": "x&percnt;y",
+      "decoded": "x&percnt;y"
+    },
+    {
+      "name": "not an entity: lpar",
+      "text": "x&lpar;y",
+      "decoded": "x&lpar;y"
+    },
+    {
+      "name": "not an entity: rpar",
+      "text": "x&rpar;y",
+      "decoded": "x&rpar;y"
+    },
+    {
+      "name": "not an entity: ast",
+      "text": "x&ast;y",
+      "decoded": "x&ast;y"
+    },
+    {
+      "name": "not an entity: plus",
+      "text": "x&plus;y",
+      "decoded": "x&plus;y"
+    },
+    {
+      "name": "not an entity: comma",
+      "text": "x&comma;y",
+      "decoded": "x&comma;y"
+    },
+    {
+      "name": "not an entity: period",
+      "text": "x&period;y",
+      "decoded": "x&period;y"
+    },
+    {
+      "name": "not an entity: sol",
+      "text": "x&sol;y",
+      "decoded": "x&sol;y"
+    },
+    {
+      "name": "not an entity: colon",
+      "text": "x&colon;y",
+      "decoded": "x&colon;y"
+    },
+    {
+      "name": "not an entity: semi",
+      "text": "x&semi;y",
+      "decoded": "x&semi;y"
+    },
+    {
+      "name": "not an entity: equals",
+      "text": "x&equals;y",
+      "decoded": "x&equals;y"
+    },
+    {
+      "name": "not an entity: quest",
+      "text": "x&quest;y",
+      "decoded": "x&quest;y"
+    },
+    {
+      "name": "not an entity: commat",
+      "text": "x&commat;y",
+      "decoded": "x&commat;y"
+    },
+    {
+      "name": "not an entity: lbrack",
+      "text": "x&lbrack;y",
+      "decoded": "x&lbrack;y"
+    },
+    {
+      "name": "not an entity: bsol",
+      "text": "x&bsol;y",
+      "decoded": "x&bsol;y"
+    },
+    {
+      "name": "not an entity: rbrack",
+      "text": "x&rbrack;y",
+      "decoded": "x&rbrack;y"
+    },
+    {
+      "name": "not an entity: Hat",
+      "text": "x&Hat;y",
+      "decoded": "x&Hat;y"
+    },
+    {
+      "name": "not an entity: lowbar",
+      "text": "x&lowbar;y",
+      "decoded": "x&lowbar;y"
+    },
+    {
+      "name": "not an entity: grave",
+      "text": "x&grave;y",
+      "decoded": "x&grave;y"
+    },
+    {
+      "name": "not an entity: lbrace",
+      "text": "x&lbrace;y",
+      "decoded": "x&lbrace;y"
+    },
+    {
+      "name": "not an entity: vert",
+      "text": "x&vert;y",
+      "decoded": "x&vert;y"
+    },
+    {
+      "name": "not an entity: rbrace",
+      "text": "x&rbrace;y",
+      "decoded": "x&rbrace;y"
+    },
+    {
+      "name": "not an entity: check",
+      "text": "x&check;y",
+      "decoded": "x&check;y"
+    },
+    {
+      "name": "not an entity: cross",
+      "text": "x&cross;y",
+      "decoded": "x&cross;y"
+    },
+    {
+      "name": "not an entity: star",
+      "text": "x&star;y",
+      "decoded": "x&star;y"
+    },
+    {
+      "name": "not an entity: bigstar",
+      "text": "x&bigstar;y",
+      "decoded": "x&bigstar;y"
+    },
+    {
+      "name": "not an entity: hyphen",
+      "text": "x&hyphen;y",
+      "decoded": "x&hyphen;y"
+    },
+    {
+      "name": "not an entity: dash",
+      "text": "x&dash;y",
+      "decoded": "x&dash;y"
+    },
+    {
+      "name": "not an entity: AMP",
+      "text": "x&AMP;y",
+      "decoded": "x&AMP;y"
+    },
+    {
+      "name": "not an entity: Amp",
+      "text": "x&Amp;y",
+      "decoded": "x&Amp;y"
+    },
+    {
+      "name": "not an entity: QUOT",
+      "text": "x&QUOT;y",
+      "decoded": "x&QUOT;y"
+    },
+    {
+      "name": "not an entity: LT",
+      "text": "x&LT;y",
+      "decoded": "x&LT;y"
+    },
+    {
+      "name": "not an entity: GT",
+      "text": "x&GT;y",
+      "decoded": "x&GT;y"
+    },
+    {
+      "name": "not an entity: COPY",
+      "text": "x&COPY;y",
+      "decoded": "x&COPY;y"
+    },
+    {
+      "name": "not an entity: REG",
+      "text": "x&REG;y",
+      "decoded": "x&REG;y"
+    },
+    {
+      "name": "not an entity: TRADE",
+      "text": "x&TRADE;y",
+      "decoded": "x&TRADE;y"
+    },
+    {
+      "name": "not an entity: NBSP",
+      "text": "x&NBSP;y",
+      "decoded": "x&NBSP;y"
+    },
+    {
+      "name": "not an entity: Nbsp",
+      "text": "x&Nbsp;y",
+      "decoded": "x&Nbsp;y"
+    },
+    {
+      "name": "not an entity: EURO",
+      "text": "x&EURO;y",
+      "decoded": "x&EURO;y"
+    },
+    {
+      "name": "not an entity: foo",
+      "text": "x&foo;y",
+      "decoded": "x&foo;y"
+    },
+    {
+      "name": "no ampersand",
+      "text": "plain text, no entities",
+      "decoded": "plain text, no entities"
+    },
+    {
+      "name": "empty",
+      "text": "",
+      "decoded": ""
+    },
+    {
+      "name": "only an ampersand",
+      "text": "&",
+      "decoded": "&"
+    },
+    {
+      "name": "ampersand at the end",
+      "text": "Tom &",
+      "decoded": "Tom &"
+    },
+    {
+      "name": "ampersand between spaces",
+      "text": "Tom & Jerry",
+      "decoded": "Tom & Jerry"
+    },
+    {
+      "name": "no semicolon",
+      "text": "Tom &amp Jerry",
+      "decoded": "Tom &amp Jerry"
+    },
+    {
+      "name": "no semicolon at the end",
+      "text": "&amp",
+      "decoded": "&amp"
+    },
+    {
+      "name": "another ampersand before the semicolon",
+      "text": "&amp&lt;",
+      "decoded": "&amp<"
+    },
+    {
+      "name": "two ampersands",
+      "text": "&&amp;",
+      "decoded": "&&"
+    },
+    {
+      "name": "three ampersands and a semicolon",
+      "text": "&&&;",
+      "decoded": "&&&;"
+    },
+    {
+      "name": "empty name",
+      "text": "&;",
+      "decoded": "&;"
+    },
+    {
+      "name": "hash alone",
+      "text": "&#;",
+      "decoded": "&#;"
+    },
+    {
+      "name": "decoded once only",
+      "text": "&amp;lt;",
+      "decoded": "&lt;"
+    },
+    {
+      "name": "a decoded ampersand doesn't start a name",
+      "text": "&#38;amp;",
+      "decoded": "&amp;"
+    },
+    {
+      "name": "extra semicolon",
+      "text": "&amp;;",
+      "decoded": "&;"
+    },
+    {
+      "name": "back to back",
+      "text": "&lt;&gt;&amp;&quot;&apos;",
+      "decoded": "<>&\"'"
+    },
+    {
+      "name": "nine letters",
+      "text": "&thetasymx;",
+      "decoded": "&thetasymx;"
+    },
+    {
+      "name": "a NUL before the name",
+      "text": "&\u0000amp;",
+      "decoded": "&"
+    },
+    {
+      "name": "NULs before the name, eight characters in all",
+      "text": "&\u0000\u0000\u0000\u0000\u0000amp;",
+      "decoded": "&"
+    },
+    {
+      "name": "NULs before the name, nine characters in all",
+      "text": "&\u0000\u0000\u0000\u0000\u0000\u0000amp;",
+      "decoded": "&\u0000\u0000\u0000\u0000\u0000\u0000amp;"
+    },
+    {
+      "name": "a NUL after the name",
+      "text": "&amp\u0000;",
+      "decoded": "&amp\u0000;"
+    },
+    {
+      "name": "a letter past U+00FF in the name",
+      "text": "&ąmp;",
+      "decoded": "&ąmp;"
+    },
+    {
+      "name": "a Latin-1 letter in the name",
+      "text": "&ämp;",
+      "decoded": "&ämp;"
+    },
+    {
+      "name": "an emoji as the name",
+      "text": "&\uD83D\uDE00;",
+      "decoded": "&\uD83D\uDE00;"
+    },
+    {
+      "name": "capitals and small letters are different names",
+      "text": "&Eacute;&eacute;",
+      "decoded": "Éé"
+    },
+    {
+      "name": "text around, in Polish",
+      "text": "Zażółć &amp; gęślą jaźń",
+      "decoded": "Zażółć & gęślą jaźń"
+    },
+    {
+      "name": "emoji around",
+      "text": "\uD83D\uDE00&amp;\uD83D\uDE00",
+      "decoded": "\uD83D\uDE00&\uD83D\uDE00"
+    },
+    {
+      "name": "a description",
+      "text": "<b>Tom &amp; Jerry</b> &mdash; caf&eacute; &euro;10&nbsp;each",
+      "decoded": "<b>Tom & Jerry</b> — café €10\u00A0each"
+    },
+    {
+      "name": "escaped HTML",
+      "text": "&lt;a href=&quot;https://example.com/?a=1&amp;b=2&quot;&gt;",
+      "decoded": "<a href=\"https://example.com/?a=1&b=2\">"
+    },
+    {
+      "name": "decimal",
+      "text": "&#65;",
+      "decoded": "A"
+    },
+    {
+      "name": "decimal with leading zeros",
+      "text": "&#0000065;",
+      "decoded": "A"
+    },
+    {
+      "name": "decimal with thirty leading zeros",
+      "text": "&#00000000000000000000000000000065;",
+      "decoded": "A"
+    },
+    {
+      "name": "hex, small x",
+      "text": "&#x41;",
+      "decoded": "A"
+    },
+    {
+      "name": "hex, capital X",
+      "text": "&#X41;",
+      "decoded": "A"
+    },
+    {
+      "name": "hex, small digits",
+      "text": "&#xe5;",
+      "decoded": "å"
+    },
+    {
+      "name": "hex, capital digits",
+      "text": "&#xE5;",
+      "decoded": "å"
+    },
+    {
+      "name": "hex with leading zeros",
+      "text": "&#x0000000041;",
+      "decoded": "A"
+    },
+    {
+      "name": "plus sign",
+      "text": "&#+65;",
+      "decoded": "A"
+    },
+    {
+      "name": "minus zero",
+      "text": "&#-0;",
+      "decoded": "\u0000"
+    },
+    {
+      "name": "minus zeros",
+      "text": "&#-000;",
+      "decoded": "\u0000"
+    },
+    {
+      "name": "minus sign",
+      "text": "&#-65;",
+      "decoded": "&#-65;"
+    },
+    {
+      "name": "two signs",
+      "text": "&#+-65;",
+      "decoded": "&#+-65;"
+    },
+    {
+      "name": "two minus signs on zero",
+      "text": "&#--0;",
+      "decoded": "&#--0;"
+    },
+    {
+      "name": "space before",
+      "text": "&# 65;",
+      "decoded": "A"
+    },
+    {
+      "name": "space after",
+      "text": "&#65 ;",
+      "decoded": "A"
+    },
+    {
+      "name": "tab before, newline after",
+      "text": "&#\t65\n;",
+      "decoded": "A"
+    },
+    {
+      "name": "vertical tab, form feed and carriage return around",
+      "text": "&#\u000B\f\r65\r\f\u000B;",
+      "decoded": "A"
+    },
+    {
+      "name": "space before the sign",
+      "text": "&# +65;",
+      "decoded": "A"
+    },
+    {
+      "name": "space after the sign",
+      "text": "&#+ 65;",
+      "decoded": "&#+ 65;"
+    },
+    {
+      "name": "no-break space before",
+      "text": "&#\u00A065;",
+      "decoded": "&#\u00A065;"
+    },
+    {
+      "name": "ideographic space before",
+      "text": "&#\u300065;",
+      "decoded": "&#\u300065;"
+    },
+    {
+      "name": "a NUL after",
+      "text": "&#65\u0000;",
+      "decoded": "A"
+    },
+    {
+      "name": "NULs after",
+      "text": "&#65\u0000\u0000\u0000;",
+      "decoded": "A"
+    },
+    {
+      "name": "space then NUL after",
+      "text": "&#65 \u0000;",
+      "decoded": "A"
+    },
+    {
+      "name": "NUL then space after",
+      "text": "&#65\u0000 ;",
+      "decoded": "&#65\u0000 ;"
+    },
+    {
+      "name": "NUL before",
+      "text": "&#\u000065;",
+      "decoded": "&#\u000065;"
+    },
+    {
+      "name": "NUL between digits",
+      "text": "&#6\u00005;",
+      "decoded": "&#6\u00005;"
+    },
+    {
+      "name": "hex, a NUL after",
+      "text": "&#x41\u0000;",
+      "decoded": "A"
+    },
+    {
+      "name": "hex, space before",
+      "text": "&#x 41;",
+      "decoded": "&#x 41;"
+    },
+    {
+      "name": "hex, space after",
+      "text": "&#x41 ;",
+      "decoded": "&#x41 ;"
+    },
+    {
+      "name": "hex, plus sign",
+      "text": "&#x+41;",
+      "decoded": "&#x+41;"
+    },
+    {
+      "name": "hex, minus sign",
+      "text": "&#x-41;",
+      "decoded": "&#x-41;"
+    },
+    {
+      "name": "hex with 0x",
+      "text": "&#x0x41;",
+      "decoded": "&#x0x41;"
+    },
+    {
+      "name": "decimal with 0x",
+      "text": "&#0x41;",
+      "decoded": "&#0x41;"
+    },
+    {
+      "name": "hex, no digits",
+      "text": "&#x;",
+      "decoded": "&#x;"
+    },
+    {
+      "name": "hex, capital X, no digits",
+      "text": "&#X;",
+      "decoded": "&#X;"
+    },
+    {
+      "name": "plus sign alone",
+      "text": "&#+;",
+      "decoded": "&#+;"
+    },
+    {
+      "name": "minus sign alone",
+      "text": "&#-;",
+      "decoded": "&#-;"
+    },
+    {
+      "name": "space alone",
+      "text": "&# ;",
+      "decoded": "&# ;"
+    },
+    {
+      "name": "a letter",
+      "text": "&#a;",
+      "decoded": "&#a;"
+    },
+    {
+      "name": "digits then a letter",
+      "text": "&#65a;",
+      "decoded": "&#65a;"
+    },
+    {
+      "name": "hex, not a hex digit",
+      "text": "&#xg;",
+      "decoded": "&#xg;"
+    },
+    {
+      "name": "hex digits then not a hex digit",
+      "text": "&#x41g;",
+      "decoded": "&#x41g;"
+    },
+    {
+      "name": "Arabic-Indic digits",
+      "text": "&#٦٥;",
+      "decoded": "&#٦٥;"
+    },
+    {
+      "name": "fullwidth digits",
+      "text": "&#６５;",
+      "decoded": "&#６５;"
+    },
+    {
+      "name": "zero",
+      "text": "&#0;",
+      "decoded": "\u0000"
+    },
+    {
+      "name": "hex zero",
+      "text": "&#x0;",
+      "decoded": "\u0000"
+    },
+    {
+      "name": "tab",
+      "text": "&#9;",
+      "decoded": "\t"
+    },
+    {
+      "name": "newline",
+      "text": "&#10;",
+      "decoded": "\n"
+    },
+    {
+      "name": "carriage return",
+      "text": "&#13;",
+      "decoded": "\r"
+    },
+    {
+      "name": "C1 control, not remapped as Windows-1252",
+      "text": "&#128;",
+      "decoded": "\u0080"
+    },
+    {
+      "name": "no-break space",
+      "text": "&#160;",
+      "decoded": "\u00A0"
+    },
+    {
+      "name": "last before the surrogates",
+      "text": "&#xD7FF;",
+      "decoded": "\uD7FF"
+    },
+    {
+      "name": "first surrogate",
+      "text": "&#xD800;",
+      "decoded": "&#xD800;"
+    },
+    {
+      "name": "last high surrogate",
+      "text": "&#xDBFF;",
+      "decoded": "&#xDBFF;"
+    },
+    {
+      "name": "first low surrogate",
+      "text": "&#xDC00;",
+      "decoded": "&#xDC00;"
+    },
+    {
+      "name": "last surrogate",
+      "text": "&#xDFFF;",
+      "decoded": "&#xDFFF;"
+    },
+    {
+      "name": "first after the surrogates",
+      "text": "&#xE000;",
+      "decoded": "\uE000"
+    },
+    {
+      "name": "noncharacter U+FFFE",
+      "text": "&#xFFFE;",
+      "decoded": "\uFFFE"
+    },
+    {
+      "name": "U+FFFF",
+      "text": "&#xFFFF;",
+      "decoded": "\uFFFF"
+    },
+    {
+      "name": "first past U+FFFF",
+      "text": "&#x10000;",
+      "decoded": "\uD800\uDC00"
+    },
+    {
+      "name": "emoji in hex",
+      "text": "&#x1F600;",
+      "decoded": "\uD83D\uDE00"
+    },
+    {
+      "name": "emoji in decimal",
+      "text": "&#128512;",
+      "decoded": "\uD83D\uDE00"
+    },
+    {
+      "name": "last code point",
+      "text": "&#x10FFFF;",
+      "decoded": "\uDBFF\uDFFF"
+    },
+    {
+      "name": "past the last code point",
+      "text": "&#x110000;",
+      "decoded": "&#x110000;"
+    },
+    {
+      "name": "past the last code point, decimal",
+      "text": "&#1114112;",
+      "decoded": "&#1114112;"
+    },
+    {
+      "name": "largest uint",
+      "text": "&#4294967295;",
+      "decoded": "&#4294967295;"
+    },
+    {
+      "name": "past the largest uint",
+      "text": "&#4294967296;",
+      "decoded": "&#4294967296;"
+    },
+    {
+      "name": "hex, largest uint",
+      "text": "&#xFFFFFFFF;",
+      "decoded": "&#xFFFFFFFF;"
+    },
+    {
+      "name": "hex, past the largest uint",
+      "text": "&#x100000000;",
+      "decoded": "&#x100000000;"
+    },
+    {
+      "name": "hex, largest uint after leading zeros",
+      "text": "&#x00000000FFFFFFFF;",
+      "decoded": "&#x00000000FFFFFFFF;"
+    },
+    {
+      "name": "a surrogate pair as two decimals",
+      "text": "&#55357;&#56832;",
+      "decoded": "&#55357;&#56832;"
+    },
+    {
+      "name": "a surrogate pair as two hex numbers",
+      "text": "&#xD83D;&#xDE00;",
+      "decoded": "&#xD83D;&#xDE00;"
+    },
+    {
+      "name": "number without a semicolon",
+      "text": "&#65",
+      "decoded": "&#65"
+    },
+    {
+      "name": "hex without a semicolon",
+      "text": "&#x41",
+      "decoded": "&#x41"
+    },
+    {
+      "name": "an ampersand inside the number",
+      "text": "&#6&5;",
+      "decoded": "&#6&5;"
+    },
+    {
+      "name": "number then text",
+      "text": "&#65;BC",
+      "decoded": "ABC"
+    }
+  ]
+}

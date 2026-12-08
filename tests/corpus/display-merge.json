@@ -1,0 +1,1138 @@
+{
+  "cases": [
+    {
+      "name": "test: same meeting on two accounts shows once with both copies",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "test: organiser's copy wins",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": true,
+          "self_response": "Accepted",
+          "self_is_organizer": true,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "test: ties go to the earlier account",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "test: different meetings and events without a uid stay apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "a@example.com",
+          "organizer_is_self": false,
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "b@example.com",
+          "organizer_is_self": false,
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w2",
+          "id": "m",
+          "uid": "",
+          "organizer_is_self": false,
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w3",
+          "id": "m",
+          "uid": "",
+          "organizer_is_self": false,
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "test: occurrences of one series stay apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s",
+          "uid": "series@example.com",
+          "self_is_organizer": false,
+          "start": "2026-11-02T09:00:00+01:00",
+          "end": "2026-11-02T09:15:00+01:00",
+          "original_start": "2026-11-02T09:00:00+01:00"
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s",
+          "uid": "series@example.com",
+          "self_is_organizer": false,
+          "start": "2026-11-03T09:00:00+01:00",
+          "end": "2026-11-03T09:15:00+01:00",
+          "original_start": "2026-11-03T09:00:00+01:00"
+        },
+        {
+          "account": "google:1",
+          "calendar": "primary",
+          "id": "s",
+          "uid": "series@example.com",
+          "self_is_organizer": false,
+          "start": "2026-11-04T09:00:00+01:00",
+          "end": "2026-11-04T09:15:00+01:00",
+          "original_start": "2026-11-04T09:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "rank: needs action beats declined",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "rank: tentative beats needs action",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Tentative",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "rank: no self attendee counts as accepted",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "rank: organiser by the organiser's own flag",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": true,
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "rank: organiser by the self attendee's flag only",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Declined",
+          "self_is_organizer": true,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "rank: no organiser at all",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "self_response": "Tentative",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0"
+      ]
+    },
+    {
+      "name": "rank: seven copies, worst first",
+      "account_order": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "occurrences": [
+        {
+          "account": "a",
+          "calendar": "a",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Declined",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "b",
+          "calendar": "b",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "NeedsAction",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "c",
+          "calendar": "c",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Tentative",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "d",
+          "calendar": "d",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "e",
+          "calendar": "e",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "f",
+          "calendar": "f",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": true,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "g",
+          "calendar": "g",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": true,
+          "self_response": "Declined",
+          "self_is_organizer": true,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "5 6 3 4 2 1 0"
+      ]
+    },
+    {
+      "name": "rank: equal copies on one account keep their order",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w1",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w2",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w3",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0 1 2"
+      ]
+    },
+    {
+      "name": "rank: an unknown account comes after the known ones",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "other",
+          "calendar": "o",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "another",
+          "calendar": "a",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "1 0 2"
+      ]
+    },
+    {
+      "name": "uid: the same instant written with another offset",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T09:00:00Z",
+          "end": "2026-11-06T10:00:00Z"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0 1"
+      ]
+    },
+    {
+      "name": "uid: a moved copy matches by its original start",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T12:00:00+01:00",
+          "end": "2026-11-06T13:00:00+01:00",
+          "original_start": "2026-11-06T10:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0 1"
+      ]
+    },
+    {
+      "name": "uid: a copy moved to another copy's time doesn't match it",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00",
+          "original_start": "2026-11-06T09:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "uid: different times stay apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:30:00+01:00",
+          "end": "2026-11-06T11:30:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "uid: compared with case",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "Meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "uid: all-day copies",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        }
+      ],
+      "groups": [
+        "0 1"
+      ]
+    },
+    {
+      "name": "uid: all-day and timed at midnight UTC stay apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "meeting@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T00:00:00Z",
+          "end": "2026-11-07T00:00:00Z"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "no uid: the same event twice on one calendar merges",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Tentative",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0 1"
+      ]
+    },
+    {
+      "name": "no uid: empty and missing uids count the same",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0 1"
+      ]
+    },
+    {
+      "name": "no uid: the same event ID on two calendars stays apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w2",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "no uid: the same calendar and event ID on two accounts stays apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "personal",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "no uid: two event IDs on one calendar at one start stay apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m1",
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m2",
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "no uid: one event ID at two starts stays apart",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T12:00:00+01:00",
+          "end": "2026-11-06T13:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "no uid: compared by start, not original start",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00",
+          "original_start": "2026-11-06T09:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "0 1"
+      ]
+    },
+    {
+      "name": "groups in the order they first appear",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "x@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "y@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "x@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "work",
+          "calendar": "w",
+          "id": "m",
+          "uid": "z@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        },
+        {
+          "account": "personal",
+          "calendar": "p",
+          "id": "m",
+          "uid": "y@example.com",
+          "organizer_is_self": false,
+          "self_response": "Accepted",
+          "self_is_organizer": false,
+          "start": "2026-11-06T10:00:00+01:00",
+          "end": "2026-11-06T11:00:00+01:00"
+        }
+      ],
+      "groups": [
+        "2 0",
+        "4 1",
+        "3"
+      ]
+    },
+    {
+      "name": "none",
+      "account_order": [
+        "personal",
+        "work"
+      ],
+      "occurrences": [],
+      "groups": []
+    }
+  ]
+}

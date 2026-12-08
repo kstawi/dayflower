@@ -1,0 +1,1436 @@
+{
+  "cases": [
+    {
+      "name": "test: RRULE:FREQ=DAILY",
+      "line": "RRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Monday",
+          "Wednesday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "line": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 2,
+        "days": [
+          "Friday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=MONTHLY",
+      "line": "RRULE:FREQ=MONTHLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": -1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=YEARLY",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Yearly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=YEARLY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=DAILY;COUNT=10",
+      "line": "RRULE:FREQ=DAILY;COUNT=10",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "count": 10
+      },
+      "rewritten": "RRULE:FREQ=DAILY;COUNT=10",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Friday"
+        ],
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "test: RRULE:FREQ=WEEKLY;WKST=SU;BYDAY=FR",
+      "line": "RRULE:FREQ=WEEKLY;WKST=SU;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Friday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: left alone: RRULE:FREQ=MONTHLY;BYSETPOS=-1;BYDAY=MO,TU,WE,TH,FR",
+      "line": "RRULE:FREQ=MONTHLY;BYSETPOS=-1;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: left alone: RRULE:FREQ=MONTHLY;BYMONTHDAY=15",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTHDAY=15",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: left alone: RRULE:FREQ=HOURLY",
+      "line": "RRULE:FREQ=HOURLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: left alone: RRULE:FREQ=MONTHLY;BYDAY=2MO",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=2MO",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: lowercase",
+      "line": "rrule:freq=weekly;byday=mo;count=3",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Monday"
+        ],
+        "count": 3
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=3",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: no RRULE: prefix",
+      "line": "FREQ=DAILY;COUNT=3",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "count": 3
+      },
+      "rewritten": "RRULE:FREQ=DAILY;COUNT=3",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: an empty part",
+      "line": "RRULE:FREQ=DAILY;;COUNT=3",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "count": 3
+      },
+      "rewritten": "RRULE:FREQ=DAILY;COUNT=3",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: a part without =",
+      "line": "RRULE:FREQ=DAILY;COUNT",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: a part with two =",
+      "line": "RRULE:FREQ=DAILY;COUNT=3=4",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: an empty name",
+      "line": "RRULE:FREQ=DAILY;=3",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: a name with a space",
+      "line": "RRULE:FREQ=DAILY; COUNT=3",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: an unknown part",
+      "line": "RRULE:FREQ=DAILY;X-NAME=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: BYHOUR",
+      "line": "RRULE:FREQ=DAILY;BYHOUR=9",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: WKST with any value",
+      "line": "RRULE:FREQ=WEEKLY;WKST=XX",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: no FREQ",
+      "line": "RRULE:COUNT=3",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: an EXRULE line",
+      "line": "EXRULE:FREQ=DAILY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: every minute",
+      "line": "RRULE:FREQ=MINUTELY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "casing: dotless i stays as it is",
+      "line": "RRULE:FREQ=DAıLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "casing: dotted capital I stays as it is",
+      "line": "RRULE:FREQ=DAİLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "casing: long s becomes S",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=ſU",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Sunday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=SU",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "casing: a name given twice in two cases",
+      "line": "RRULE:FREQ=DAILY;freq=daily",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "error": "ArgumentException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "casing: non-ASCII names equal once upper-cased",
+      "line": "RRULE:FREQ=DAILY;Xé=1;XÉ=2",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "error": "ArgumentException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "repeated: COUNT twice",
+      "line": "RRULE:FREQ=DAILY;COUNT=1;COUNT=2",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "error": "ArgumentException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with zero",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=0",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with minus one",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=-1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with a plus sign",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=+2",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 2,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY;INTERVAL=2",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with a leading space",
+      "line": "RRULE:FREQ=DAILY;INTERVAL= 2",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 2,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY;INTERVAL=2",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with a trailing tab",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=2\t",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 2,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY;INTERVAL=2",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with a leading zero",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=02",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 2,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY;INTERVAL=2",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with a trailing NUL",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=2\u0000",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 2,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY;INTERVAL=2",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with NUL then a space",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=2\u0000 ",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with the largest int",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=2147483647",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 2147483647,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY;INTERVAL=2147483647",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with past the largest int",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=2147483648",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with an Arabic-Indic digit",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=٢",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with a no-break space",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=\u00A02",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with a decimal point",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=1.0",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: INTERVAL with minus zero",
+      "line": "RRULE:FREQ=DAILY;INTERVAL=-0",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: COUNT=0",
+      "line": "RRULE:FREQ=DAILY;COUNT=0",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: COUNT=1",
+      "line": "RRULE:FREQ=DAILY;COUNT=1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "count": 1
+      },
+      "rewritten": "RRULE:FREQ=DAILY;COUNT=1",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: COUNT=+5",
+      "line": "RRULE:FREQ=DAILY;COUNT=+5",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "count": 5
+      },
+      "rewritten": "RRULE:FREQ=DAILY;COUNT=5",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "number: COUNT=-1",
+      "line": "RRULE:FREQ=DAILY;COUNT=-1",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "count and until: both are kept",
+      "line": "RRULE:FREQ=DAILY;COUNT=3;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "count": 3,
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;COUNT=3",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "weekly: an empty day",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=MO,,WE",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "weekly: an empty BYDAY",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "weekly: a numbered day",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=1MO",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "weekly: a day given twice",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR,FR,MO",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Monday",
+          "Friday",
+          "Friday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=MO,FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "weekly: all seven days",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH,FR,SA",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "weekly: Sunday before Monday",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=SU,MO",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Monday",
+          "Sunday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=MO,SU",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: a plus sign",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=+1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: a leading zero",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=01FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: a leading space",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY= 1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: a trailing space",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR ",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: the fourth Friday",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=4FR",
+      "start": "2026-11-27T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 4
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=4FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-27T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: the fifth Friday",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=5FR",
+      "start": "2026-10-30T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-10-30T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: the last Friday at the month end",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-10-30T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": -1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=-1FR",
+      "offsets": [
+        "Europe/Warsaw 2026-10-30T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: week zero",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=0FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: the second to last",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=-2FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: two days",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR,3FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: no number",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: a euro sign as the day",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1€",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: a euro sign as the number",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=€FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "monthly: another weekday than the start's",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1TH",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "daily: BYDAY",
+      "line": "RRULE:FREQ=DAILY;BYDAY=FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "yearly: BYDAY",
+      "line": "RRULE:FREQ=YEARLY;BYDAY=1FR",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "by part: the start's day of the month",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTHDAY=6",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "by part: the start's day with a leading zero",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTHDAY=06",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "by part: the start's month and day",
+      "line": "RRULE:FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=6",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Yearly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=YEARLY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "by part: another month",
+      "line": "RRULE:FREQ=YEARLY;BYMONTH=12",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "by part: daily on the start's day of the month",
+      "line": "RRULE:FREQ=DAILY;BYMONTHDAY=6",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=DAILY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "by part: weekly in the start's month",
+      "line": "RRULE:FREQ=WEEKLY;BYMONTH=11",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "by part: monthly in the start's month",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTH=11",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: a date",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261218T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "until: a UTC time",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261218T225959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261218T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "until: a UTC time that is the next day in Warsaw",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261218T233000Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-19"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261219T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:30:00Z +01:00",
+        "Europe/Warsaw 2026-12-19T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "until: a time without Z is read as UTC",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261218T233000",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-19"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261219T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:30:00Z +01:00",
+        "Europe/Warsaw 2026-12-19T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "until: lowercase t and z",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261218t225959z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=20261218T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 2026-12-18T22:59:59Z +01:00",
+        "Europe/Warsaw 2026-12-18T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "until: in summer time",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20260701T223000Z",
+      "start": "2026-06-05T10:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "2026-07-02"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=20260702T215959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-06-05T08:00:00Z +02:00",
+        "Europe/Warsaw 2026-07-01T22:30:00Z +02:00",
+        "Europe/Warsaw 2026-07-02T23:59:59 +02:00"
+      ]
+    },
+    {
+      "name": "until: 30 February",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20260230",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: year zero",
+      "line": "RRULE:FREQ=DAILY;UNTIL=00000101",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: seven digits",
+      "line": "RRULE:FREQ=DAILY;UNTIL=2026121",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: a leading space",
+      "line": "RRULE:FREQ=DAILY;UNTIL= 20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: fractions of a second",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261218T225959.5Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: second 60",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261231T235960Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: hour 24",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20261231T240000Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "until: a UTC time on an all-day start",
+      "line": "RRULE:FREQ=WEEKLY;UNTIL=20261218T233000Z",
+      "start": "2026-11-06",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218"
+    },
+    {
+      "name": "until: a UTC time on a start without a zone",
+      "line": "RRULE:FREQ=WEEKLY;UNTIL=20261218T233000Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z"
+    },
+    {
+      "name": "until: a UTC time with an unknown zone",
+      "line": "RRULE:FREQ=WEEKLY;UNTIL=20261218T233000Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Mars/Olympus",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [],
+        "until": "2026-12-18"
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218T225959Z",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
+    },
+    {
+      "name": "range: the last second .NET has, read in Warsaw",
+      "line": "RRULE:FREQ=DAILY;UNTIL=99991231T235959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "9999-12-31"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=99991231T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 9999-12-31T23:59:59Z +01:00",
+        "Europe/Warsaw 9999-12-31T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "range: the last hour jiff has, read in Warsaw",
+      "line": "RRULE:FREQ=DAILY;UNTIL=99991230T215959Z",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "9999-12-30"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=99991230T225959Z",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00",
+        "Europe/Warsaw 9999-12-30T21:59:59Z +01:00",
+        "Europe/Warsaw 9999-12-30T23:59:59 +01:00"
+      ]
+    },
+    {
+      "name": "range: 9999-12-31 for a start without a zone, behind UTC",
+      "line": "RRULE:FREQ=DAILY;UNTIL=99991231",
+      "start": "2026-11-06T09:00:00-05:00",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "9999-12-31"
+      },
+      "rewritten": "throws ArgumentOutOfRangeException"
+    },
+    {
+      "name": "zone data: the first second .NET has, read in New York",
+      "line": "RRULE:FREQ=DAILY;UNTIL=00010101T000000Z",
+      "start": "2026-11-06T09:00:00-05:00",
+      "time_zone": "America/New_York",
+      "rule": {
+        "frequency": "Daily",
+        "interval": 1,
+        "days": [],
+        "until": "0001-01-01"
+      },
+      "rewritten": "RRULE:FREQ=DAILY;UNTIL=00010102T045959Z",
+      "offsets": [
+        "America/New_York 2026-11-06T14:00:00Z -05:00",
+        "America/New_York 0001-01-01T00:00:00Z -05:00",
+        "America/New_York 0001-01-01T23:59:59 -05:00"
+      ]
+    },
+    {
+      "name": "range: a start whose local day is before .NET's first, its day of the month",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1",
+      "start": "0001-01-01T03:00:00Z",
+      "time_zone": "Etc/GMT+5",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY",
+      "offsets": [
+        "Etc/GMT+5 0001-01-01T03:00:00Z -05:00"
+      ]
+    },
+    {
+      "name": "start: all day",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+      "start": "2026-11-06",
+      "rule": {
+        "frequency": "Weekly",
+        "interval": 1,
+        "days": [
+          "Friday"
+        ]
+      },
+      "rewritten": "RRULE:FREQ=WEEKLY;BYDAY=FR"
+    },
+    {
+      "name": "start: the next day in Warsaw",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1SA",
+      "start": "2026-11-06T23:30:00Z",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1SA",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T23:30:00Z +01:00"
+      ]
+    },
+    {
+      "name": "start: the next day in Warsaw, its day of the month",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTHDAY=7",
+      "start": "2026-11-06T23:30:00Z",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T23:30:00Z +01:00"
+      ]
+    },
+    {
+      "name": "start: the same instant without a zone",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T23:30:00Z",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR"
+    },
+    {
+      "name": "start: the same instant with an unknown zone",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T23:30:00Z",
+      "time_zone": "Mars/Olympus",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
+    },
+    {
+      "name": "start: New York evening, already Saturday in UTC",
+      "line": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "start": "2026-11-06T22:00:00-05:00",
+      "time_zone": "America/New_York",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": [],
+        "week_of_month": 1
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY;BYDAY=1FR",
+      "offsets": [
+        "America/New_York 2026-11-07T03:00:00Z -05:00"
+      ]
+    },
+    {
+      "name": "month end: the 31st",
+      "line": "RRULE:FREQ=MONTHLY;BYMONTHDAY=31",
+      "start": "2027-01-31T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "rule": {
+        "frequency": "Monthly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=MONTHLY",
+      "offsets": [
+        "Europe/Warsaw 2027-01-31T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "month end: 29 February",
+      "line": "RRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=29",
+      "start": "2028-02-29",
+      "rule": {
+        "frequency": "Yearly",
+        "interval": 1,
+        "days": []
+      },
+      "rewritten": "RRULE:FREQ=YEARLY"
+    }
+  ]
+}

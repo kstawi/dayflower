@@ -1,0 +1,3098 @@
+{
+  "cases": [
+    {
+      "name": "test: weekly meeting keeps its local time across the October clock change",
+      "start": "2026-10-19T09:00:00+02:00",
+      "end": "2026-10-19T09:30:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE"
+      ],
+      "from": "2026-10-19T00:00:00Z",
+      "to": "2026-11-02T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-19T09:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-19T09:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-21T09:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-21T09:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-28T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-28T09:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "test: excluded dates are skipped",
+      "start": "2026-11-06T09:00:00+01:00",
+      "end": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE;TZID=Europe/Warsaw:20261108T090000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-07T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-07T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-10T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-10T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "test: until in UTC ends the series",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261116T225959Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "test: yearly all-day event repeats on its date",
+      "start": "2020-03-15",
+      "end": "2020-03-16",
+      "recurrence": [
+        "RRULE:FREQ=YEARLY"
+      ],
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-15",
+          "end": "2026-03-16"
+        }
+      ]
+    },
+    {
+      "name": "test: last Friday of the month",
+      "start": "2026-10-30T14:00:00+01:00",
+      "end": "2026-10-30T15:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYDAY=-1FR"
+      ],
+      "from": "2026-10-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-30T14:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-30T15:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-27T14:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-27T15:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-12-25T14:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-12-25T15:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "test: occurrence that started before the range but is still going is included",
+      "start": "2026-11-01T23:00:00Z",
+      "end": "2026-11-02T01:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-05T00:00:00Z",
+      "to": "2026-11-06T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-04T23:00:00+00:00 [UTC]",
+          "end": "2026-11-05T01:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "2026-11-05T23:00:00+00:00 [UTC]",
+          "end": "2026-11-06T01:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "test: infinite series is limited to the range",
+      "start": "2020-01-01T08:00:00+01:00",
+      "end": "2020-01-01T08:15:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-08T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-01T08:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-01T08:15:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T08:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T08:15:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T08:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T08:15:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-04T08:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T08:15:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-05T08:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T08:15:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-06T08:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T08:15:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-07T08:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-07T08:15:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "test: event without recurrence has no occurrences",
+      "start": "2026-11-06T09:00:00+01:00",
+      "end": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "dst: start time that doesn't exist on the spring change",
+      "start": "2026-03-26T02:30:00+01:00",
+      "end": "2026-03-26T03:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "from": "2026-03-25T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-26T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-26T03:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-27T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-27T03:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-28T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-28T03:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T03:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T04:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-30T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-30T03:00:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: start time that happens twice on the autumn change",
+      "start": "2026-10-22T02:30:00+02:00",
+      "end": "2026-10-22T03:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "from": "2026-10-20T00:00:00Z",
+      "to": "2026-10-31T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-22T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-22T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-23T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-23T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T03:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: New York weekly across the March change",
+      "start": "2026-03-02T09:00:00-05:00",
+      "end": "2026-03-02T10:00:00-05:00",
+      "time_zone": "America/New_York",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3"
+      ],
+      "from": "2026-03-01T00:00:00Z",
+      "to": "2026-03-20T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-02T09:00:00-05:00 [America/New_York]",
+          "end": "2026-03-02T10:00:00-05:00 [America/New_York]"
+        },
+        {
+          "start": "2026-03-09T09:00:00-04:00 [America/New_York]",
+          "end": "2026-03-09T10:00:00-04:00 [America/New_York]"
+        },
+        {
+          "start": "2026-03-16T09:00:00-04:00 [America/New_York]",
+          "end": "2026-03-16T10:00:00-04:00 [America/New_York]"
+        }
+      ]
+    },
+    {
+      "name": "dst: New York weekly across the November change",
+      "start": "2026-10-26T18:00:00-04:00",
+      "end": "2026-10-26T19:00:00-04:00",
+      "time_zone": "America/New_York",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3"
+      ],
+      "from": "2026-10-25T00:00:00Z",
+      "to": "2026-11-15T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-26T18:00:00-04:00 [America/New_York]",
+          "end": "2026-10-26T19:00:00-04:00 [America/New_York]"
+        },
+        {
+          "start": "2026-11-02T18:00:00-05:00 [America/New_York]",
+          "end": "2026-11-02T19:00:00-05:00 [America/New_York]"
+        },
+        {
+          "start": "2026-11-09T18:00:00-05:00 [America/New_York]",
+          "end": "2026-11-09T19:00:00-05:00 [America/New_York]"
+        }
+      ]
+    },
+    {
+      "name": "dst: overnight event in Warsaw across the October change",
+      "start": "2026-10-23T23:00:00+02:00",
+      "end": "2026-10-24T01:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=4"
+      ],
+      "from": "2026-10-22T00:00:00Z",
+      "to": "2026-10-28T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-23T23:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T01:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T23:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T01:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T23:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T01:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T23:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-27T01:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: New York every third day until a UTC moment",
+      "start": "2026-02-27T08:00:00-05:00",
+      "end": "2026-02-27T08:30:00-05:00",
+      "time_zone": "America/New_York",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;INTERVAL=3;UNTIL=20260315T130000Z"
+      ],
+      "from": "2026-02-25T00:00:00Z",
+      "to": "2026-03-31T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-02-27T08:00:00-05:00 [America/New_York]",
+          "end": "2026-02-27T08:30:00-05:00 [America/New_York]"
+        },
+        {
+          "start": "2026-03-02T08:00:00-05:00 [America/New_York]",
+          "end": "2026-03-02T08:30:00-05:00 [America/New_York]"
+        },
+        {
+          "start": "2026-03-05T08:00:00-05:00 [America/New_York]",
+          "end": "2026-03-05T08:30:00-05:00 [America/New_York]"
+        },
+        {
+          "start": "2026-03-08T08:00:00-04:00 [America/New_York]",
+          "end": "2026-03-08T08:30:00-04:00 [America/New_York]"
+        },
+        {
+          "start": "2026-03-11T08:00:00-04:00 [America/New_York]",
+          "end": "2026-03-11T08:30:00-04:00 [America/New_York]"
+        },
+        {
+          "start": "2026-03-14T08:00:00-04:00 [America/New_York]",
+          "end": "2026-03-14T08:30:00-04:00 [America/New_York]"
+        }
+      ]
+    },
+    {
+      "name": "zone: Kolkata, half-hour offset, every other day",
+      "start": "2026-11-01T09:30:00+05:30",
+      "end": "2026-11-01T10:00:00+05:30",
+      "time_zone": "Asia/Kolkata",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;INTERVAL=2;COUNT=4"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-01T09:30:00+05:30 [Asia/Kolkata]",
+          "end": "2026-11-01T10:00:00+05:30 [Asia/Kolkata]"
+        },
+        {
+          "start": "2026-11-03T09:30:00+05:30 [Asia/Kolkata]",
+          "end": "2026-11-03T10:00:00+05:30 [Asia/Kolkata]"
+        },
+        {
+          "start": "2026-11-05T09:30:00+05:30 [Asia/Kolkata]",
+          "end": "2026-11-05T10:00:00+05:30 [Asia/Kolkata]"
+        },
+        {
+          "start": "2026-11-07T09:30:00+05:30 [Asia/Kolkata]",
+          "end": "2026-11-07T10:00:00+05:30 [Asia/Kolkata]"
+        }
+      ]
+    },
+    {
+      "name": "zone: Tokyo on the 31st skips shorter months",
+      "start": "2026-01-31T10:00:00+09:00",
+      "end": "2026-01-31T11:00:00+09:00",
+      "time_zone": "Asia/Tokyo",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;COUNT=6"
+      ],
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-01-31T10:00:00+09:00 [Asia/Tokyo]",
+          "end": "2026-01-31T11:00:00+09:00 [Asia/Tokyo]"
+        },
+        {
+          "start": "2026-03-31T10:00:00+09:00 [Asia/Tokyo]",
+          "end": "2026-03-31T11:00:00+09:00 [Asia/Tokyo]"
+        },
+        {
+          "start": "2026-05-31T10:00:00+09:00 [Asia/Tokyo]",
+          "end": "2026-05-31T11:00:00+09:00 [Asia/Tokyo]"
+        },
+        {
+          "start": "2026-07-31T10:00:00+09:00 [Asia/Tokyo]",
+          "end": "2026-07-31T11:00:00+09:00 [Asia/Tokyo]"
+        },
+        {
+          "start": "2026-08-31T10:00:00+09:00 [Asia/Tokyo]",
+          "end": "2026-08-31T11:00:00+09:00 [Asia/Tokyo]"
+        },
+        {
+          "start": "2026-10-31T10:00:00+09:00 [Asia/Tokyo]",
+          "end": "2026-10-31T11:00:00+09:00 [Asia/Tokyo]"
+        }
+      ]
+    },
+    {
+      "name": "zone: unknown time zone name",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T11:00:00+01:00",
+      "time_zone": "Mars/Olympus",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=3"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+00:00 [Mars/Olympus]",
+          "end": "2026-11-02T10:00:00+00:00 [Mars/Olympus]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+00:00 [Mars/Olympus]",
+          "end": "2026-11-03T10:00:00+00:00 [Mars/Olympus]"
+        },
+        {
+          "start": "2026-11-04T09:00:00+00:00 [Mars/Olympus]",
+          "end": "2026-11-04T10:00:00+00:00 [Mars/Olympus]"
+        }
+      ]
+    },
+    {
+      "name": "zone: no time zone",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T11:00:00+01:00",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=3"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+00:00",
+          "end": "2026-11-02T10:00:00+00:00"
+        },
+        {
+          "start": "2026-11-03T09:00:00+00:00",
+          "end": "2026-11-03T10:00:00+00:00"
+        },
+        {
+          "start": "2026-11-04T09:00:00+00:00",
+          "end": "2026-11-04T10:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "until: local time without Z",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261116T150000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: a date on a timed series",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261116"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: one second before the last start",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261116T135959Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: a zoneless time that is after the last start in UTC but before it in local time",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261116T143000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: local time on a series without a time zone",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261116T140000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T14:00:00+00:00",
+          "end": "2026-11-02T15:00:00+00:00"
+        },
+        {
+          "start": "2026-11-09T14:00:00+00:00",
+          "end": "2026-11-09T15:00:00+00:00"
+        },
+        {
+          "start": "2026-11-16T14:00:00+00:00",
+          "end": "2026-11-16T15:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "until: local time with an unknown time zone",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Mars/Olympus",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261116T140000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T14:00:00+00:00 [Mars/Olympus]",
+          "end": "2026-11-02T15:00:00+00:00 [Mars/Olympus]"
+        },
+        {
+          "start": "2026-11-09T14:00:00+00:00 [Mars/Olympus]",
+          "end": "2026-11-09T15:00:00+00:00 [Mars/Olympus]"
+        },
+        {
+          "start": "2026-11-16T14:00:00+00:00 [Mars/Olympus]",
+          "end": "2026-11-16T15:00:00+00:00 [Mars/Olympus]"
+        }
+      ]
+    },
+    {
+      "name": "until: the last second of 30 December 9999 in UTC, past jiff's last moment",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=99991230T235959Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-23T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-23T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-30T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-30T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: local time late on 30 December 9999, past jiff's last moment",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=99991230T235959"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-23T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-23T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-30T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-30T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: 30 December 9999 on an all-day series",
+      "start": "2026-11-03",
+      "end": "2026-11-04",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=99991230"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-03",
+          "end": "2026-11-04"
+        },
+        {
+          "start": "2026-11-10",
+          "end": "2026-11-11"
+        },
+        {
+          "start": "2026-11-17",
+          "end": "2026-11-18"
+        },
+        {
+          "start": "2026-11-24",
+          "end": "2026-11-25"
+        },
+        {
+          "start": "2026-12-01",
+          "end": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "until: the last second of 9999 in UTC",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=99991231T235959Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "until: the last second of 9999 as local time",
+      "start": "2026-11-02T15:00:00+01:00",
+      "end": "2026-11-02T16:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=99991231T235959"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "until: the last day of 9999 on an all-day series",
+      "start": "2026-11-03",
+      "end": "2026-11-04",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;UNTIL=99991231"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "until: a UTC time late in 9999, before jiff's last moment",
+      "start": "9999-12-20T10:00:00Z",
+      "end": "9999-12-20T11:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;UNTIL=99991228T100000Z"
+      ],
+      "from": "9999-12-19T00:00:00Z",
+      "to": "9999-12-30T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "9999-12-20T10:00:00+00:00 [UTC]",
+          "end": "9999-12-20T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-21T10:00:00+00:00 [UTC]",
+          "end": "9999-12-21T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-22T10:00:00+00:00 [UTC]",
+          "end": "9999-12-22T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-23T10:00:00+00:00 [UTC]",
+          "end": "9999-12-23T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-24T10:00:00+00:00 [UTC]",
+          "end": "9999-12-24T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-25T10:00:00+00:00 [UTC]",
+          "end": "9999-12-25T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-26T10:00:00+00:00 [UTC]",
+          "end": "9999-12-26T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-27T10:00:00+00:00 [UTC]",
+          "end": "9999-12-27T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-28T10:00:00+00:00 [UTC]",
+          "end": "9999-12-28T11:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "until: a UTC moment on an all-day series",
+      "start": "2026-11-03",
+      "end": "2026-11-04",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261124T000000Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-03",
+          "end": "2026-11-04"
+        },
+        {
+          "start": "2026-11-05",
+          "end": "2026-11-06"
+        },
+        {
+          "start": "2026-11-10",
+          "end": "2026-11-11"
+        },
+        {
+          "start": "2026-11-12",
+          "end": "2026-11-13"
+        },
+        {
+          "start": "2026-11-17",
+          "end": "2026-11-18"
+        },
+        {
+          "start": "2026-11-19",
+          "end": "2026-11-20"
+        },
+        {
+          "start": "2026-11-24",
+          "end": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "name": "all-day: Tuesdays and Thursdays until a date",
+      "start": "2026-11-03",
+      "end": "2026-11-04",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20261124"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-03",
+          "end": "2026-11-04"
+        },
+        {
+          "start": "2026-11-05",
+          "end": "2026-11-06"
+        },
+        {
+          "start": "2026-11-10",
+          "end": "2026-11-11"
+        },
+        {
+          "start": "2026-11-12",
+          "end": "2026-11-13"
+        },
+        {
+          "start": "2026-11-17",
+          "end": "2026-11-18"
+        },
+        {
+          "start": "2026-11-19",
+          "end": "2026-11-20"
+        },
+        {
+          "start": "2026-11-24",
+          "end": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "name": "all-day: three-day event that started before the range",
+      "start": "2026-11-06",
+      "end": "2026-11-09",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=4"
+      ],
+      "from": "2026-11-08T00:00:00Z",
+      "to": "2026-11-30T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-06",
+          "end": "2026-11-09"
+        },
+        {
+          "start": "2026-11-13",
+          "end": "2026-11-16"
+        },
+        {
+          "start": "2026-11-20",
+          "end": "2026-11-23"
+        },
+        {
+          "start": "2026-11-27",
+          "end": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "name": "all-day: leap day",
+      "start": "2024-02-29",
+      "end": "2024-03-01",
+      "recurrence": [
+        "RRULE:FREQ=YEARLY"
+      ],
+      "from": "2025-01-01T00:00:00Z",
+      "to": "2033-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2028-02-29",
+          "end": "2028-03-01"
+        },
+        {
+          "start": "2032-02-29",
+          "end": "2032-03-01"
+        }
+      ]
+    },
+    {
+      "name": "all-day: second Tuesday of the month",
+      "start": "2026-11-10",
+      "end": "2026-11-11",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYDAY=2TU;COUNT=4"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-06-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-10",
+          "end": "2026-11-11"
+        },
+        {
+          "start": "2026-12-08",
+          "end": "2026-12-09"
+        },
+        {
+          "start": "2027-01-12",
+          "end": "2027-01-13"
+        },
+        {
+          "start": "2027-02-09",
+          "end": "2027-02-10"
+        }
+      ]
+    },
+    {
+      "name": "all-day: a day that ends 10 hours into the range still counts",
+      "start": "2026-11-05",
+      "end": "2026-11-06",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=1"
+      ],
+      "from": "2026-11-06T10:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-05",
+          "end": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "name": "all-day: a day that ends 15 hours before the range doesn't",
+      "start": "2026-11-05",
+      "end": "2026-11-06",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=1"
+      ],
+      "from": "2026-11-06T15:00:00Z",
+      "to": "2026-11-07T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "exdate: written in UTC",
+      "start": "2026-11-06T09:00:00+01:00",
+      "end": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE:20261108T080000Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-07T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-07T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-10T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-10T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "exdate: several in one line",
+      "start": "2026-11-06T09:00:00+01:00",
+      "end": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE;TZID=Europe/Warsaw:20261107T090000,20261109T090000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-08T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-08T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-10T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-10T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "exdate: all-day",
+      "start": "2026-11-06",
+      "end": "2026-11-07",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE;VALUE=DATE:20261108"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-06",
+          "end": "2026-11-07"
+        },
+        {
+          "start": "2026-11-07",
+          "end": "2026-11-08"
+        },
+        {
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        },
+        {
+          "start": "2026-11-10",
+          "end": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "name": "exdate: local time without a zone on a series with one",
+      "start": "2026-11-06T09:00:00+01:00",
+      "end": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE:20261108T090000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-07T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-07T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-08T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-08T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-10T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-10T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "exdate: local time on a series without a zone",
+      "start": "2026-11-06T09:00:00+01:00",
+      "end": "2026-11-06T10:00:00+01:00",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE:20261108T080000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-06T08:00:00+00:00",
+          "end": "2026-11-06T09:00:00+00:00"
+        },
+        {
+          "start": "2026-11-07T08:00:00+00:00",
+          "end": "2026-11-07T09:00:00+00:00"
+        },
+        {
+          "start": "2026-11-09T08:00:00+00:00",
+          "end": "2026-11-09T09:00:00+00:00"
+        },
+        {
+          "start": "2026-11-10T08:00:00+00:00",
+          "end": "2026-11-10T09:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "rdate: local time without a zone on a series with one",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3",
+        "RDATE:20261105T090000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-05T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T11:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rdate: an extra timed occurrence",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3",
+        "RDATE;TZID=Europe/Warsaw:20261105T090000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rdate: an extra all-day occurrence",
+      "start": "2026-11-02",
+      "end": "2026-11-03",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3",
+        "RDATE;VALUE=DATE:20261111"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02",
+          "end": "2026-11-03"
+        },
+        {
+          "start": "2026-11-09",
+          "end": "2026-11-10"
+        },
+        {
+          "start": "2026-11-11",
+          "end": "2026-11-12"
+        },
+        {
+          "start": "2026-11-16",
+          "end": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "name": "rule: last weekday of the month",
+      "start": "2026-11-30T09:00:00+01:00",
+      "end": "2026-11-30T09:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1;COUNT=4"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-04-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-30T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-30T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-12-31T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-12-31T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2027-01-29T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2027-01-29T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2027-02-26T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2027-02-26T09:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: every other week on Sunday and Monday, weeks starting on Sunday",
+      "start": "2026-11-01T10:00:00+01:00",
+      "end": "2026-11-01T11:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=SU,MO;WKST=SU;COUNT=6"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-01T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-01T11:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T11:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-15T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-15T11:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T11:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-29T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-29T11:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-30T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-30T11:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: fourth Thursday of November",
+      "start": "2026-11-26T12:00:00-05:00",
+      "end": "2026-11-26T15:00:00-05:00",
+      "time_zone": "America/New_York",
+      "recurrence": [
+        "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=4TH;COUNT=3"
+      ],
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2030-01-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-26T12:00:00-05:00 [America/New_York]",
+          "end": "2026-11-26T15:00:00-05:00 [America/New_York]"
+        },
+        {
+          "start": "2027-11-25T12:00:00-05:00 [America/New_York]",
+          "end": "2027-11-25T15:00:00-05:00 [America/New_York]"
+        },
+        {
+          "start": "2028-11-23T12:00:00-05:00 [America/New_York]",
+          "end": "2028-11-23T15:00:00-05:00 [America/New_York]"
+        }
+      ]
+    },
+    {
+      "name": "rule: last day of the month",
+      "start": "2026-10-31T17:00:00+01:00",
+      "end": "2026-10-31T17:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=-1;COUNT=5"
+      ],
+      "from": "2026-10-01T00:00:00Z",
+      "to": "2027-03-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-31T17:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-31T17:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-30T17:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-30T17:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-12-31T17:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-12-31T17:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2027-01-31T17:00:00+01:00 [Europe/Warsaw]",
+          "end": "2027-01-31T17:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2027-02-28T17:00:00+01:00 [Europe/Warsaw]",
+          "end": "2027-02-28T17:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: start on a day the rule doesn't pick",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=TU;COUNT=3"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-10T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-10T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-17T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-17T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: spaces around the line",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "  RRULE:FREQ=DAILY;COUNT=2  "
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: can't be read",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T10:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=SOMETIMES"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: occurrence ending exactly where the range starts",
+      "start": "2026-11-02T10:00:00Z",
+      "end": "2026-11-02T11:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-03T11:00:00Z",
+      "to": "2026-11-04T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "range: zero-length occurrence exactly where the range starts",
+      "start": "2026-11-02T10:00:00Z",
+      "end": "2026-11-02T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-03T10:00:00Z",
+      "to": "2026-11-04T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-03T10:00:00+00:00 [UTC]",
+          "end": "2026-11-03T10:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "range: occurrence starting exactly where the range ends",
+      "start": "2026-11-02T10:00:00Z",
+      "end": "2026-11-02T11:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-03T00:00:00Z",
+      "to": "2026-11-03T10:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "limit: hourly for a year stops at 5,000 occurrences",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-01T00:30:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY"
+      ],
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2027-01-01T00:00:00Z",
+      "count": 5000,
+      "first": {
+        "start": "2026-01-01T00:00:00+00:00 [UTC]",
+        "end": "2026-01-01T00:30:00+00:00 [UTC]"
+      },
+      "last": {
+        "start": "2026-07-28T07:00:00+00:00 [UTC]",
+        "end": "2026-07-28T07:30:00+00:00 [UTC]"
+      }
+    },
+    {
+      "name": "limit: a rule running past the last representable date",
+      "start": "9999-12-25T10:00:00Z",
+      "end": "9999-12-25T11:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "9999-12-20T00:00:00Z",
+      "to": "9999-12-31T23:00:00Z",
+      "occurrences": [
+        {
+          "start": "9999-12-25T10:00:00+00:00 [UTC]",
+          "end": "9999-12-25T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-26T10:00:00+00:00 [UTC]",
+          "end": "9999-12-26T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-27T10:00:00+00:00 [UTC]",
+          "end": "9999-12-27T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-28T10:00:00+00:00 [UTC]",
+          "end": "9999-12-28T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-29T10:00:00+00:00 [UTC]",
+          "end": "9999-12-29T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-30T10:00:00+00:00 [UTC]",
+          "end": "9999-12-30T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-31T10:00:00+00:00 [UTC]",
+          "end": "9999-12-31T11:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "limit: a zero-length occurrence at jiff's last moment, in a range running past it",
+      "start": "9999-12-29T22:00:00Z",
+      "end": "9999-12-29T22:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "9999-12-29T00:00:00Z",
+      "to": "9999-12-31T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "9999-12-29T22:00:00+00:00 [UTC]",
+          "end": "9999-12-29T22:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "9999-12-30T22:00:00+00:00 [UTC]",
+          "end": "9999-12-30T22:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "limit: daily in Kolkata into 31 December 9999 on its clock, before jiff's last moment",
+      "start": "9999-12-28T01:00:00+05:30",
+      "end": "9999-12-28T02:00:00+05:30",
+      "time_zone": "Asia/Kolkata",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "9999-12-27T00:00:00Z",
+      "to": "9999-12-30T21:00:00Z",
+      "occurrences": [
+        {
+          "start": "9999-12-28T01:00:00+05:30 [Asia/Kolkata]",
+          "end": "9999-12-28T02:00:00+05:30 [Asia/Kolkata]"
+        },
+        {
+          "start": "9999-12-29T01:00:00+05:30 [Asia/Kolkata]",
+          "end": "9999-12-29T02:00:00+05:30 [Asia/Kolkata]"
+        },
+        {
+          "start": "9999-12-30T01:00:00+05:30 [Asia/Kolkata]",
+          "end": "9999-12-30T02:00:00+05:30 [Asia/Kolkata]"
+        },
+        {
+          "start": "9999-12-31T01:00:00+05:30 [Asia/Kolkata]",
+          "end": "9999-12-31T02:00:00+05:30 [Asia/Kolkata]"
+        }
+      ]
+    },
+    {
+      "name": "zone data: daily in Vancouver across 1 November 2026",
+      "start": "2026-10-29T09:00:00-07:00",
+      "end": "2026-10-29T09:30:00-07:00",
+      "time_zone": "America/Vancouver",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=6"
+      ],
+      "from": "2026-10-28T00:00:00Z",
+      "to": "2026-11-04T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-29T09:00:00-07:00 [America/Vancouver]",
+          "end": "2026-10-29T09:30:00-07:00 [America/Vancouver]"
+        },
+        {
+          "start": "2026-10-30T09:00:00-07:00 [America/Vancouver]",
+          "end": "2026-10-30T09:30:00-07:00 [America/Vancouver]"
+        },
+        {
+          "start": "2026-10-31T09:00:00-07:00 [America/Vancouver]",
+          "end": "2026-10-31T09:30:00-07:00 [America/Vancouver]"
+        },
+        {
+          "start": "2026-11-01T09:00:00-08:00 [America/Vancouver]",
+          "end": "2026-11-01T09:30:00-08:00 [America/Vancouver]"
+        },
+        {
+          "start": "2026-11-02T09:00:00-08:00 [America/Vancouver]",
+          "end": "2026-11-02T09:30:00-08:00 [America/Vancouver]"
+        },
+        {
+          "start": "2026-11-03T09:00:00-08:00 [America/Vancouver]",
+          "end": "2026-11-03T09:30:00-08:00 [America/Vancouver]"
+        }
+      ]
+    },
+    {
+      "name": "range: an end half a second after an occurrence starts",
+      "start": "2026-11-02T09:00:00Z",
+      "end": "2026-11-02T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-04T09:00:00.5Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+00:00 [UTC]",
+          "end": "2026-11-02T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+00:00 [UTC]",
+          "end": "2026-11-03T10:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "range: a start half a second after an occurrence ends",
+      "start": "2026-11-02T09:00:00Z",
+      "end": "2026-11-02T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-03T10:00:00.5Z",
+      "to": "2026-11-06T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-04T09:00:00+00:00 [UTC]",
+          "end": "2026-11-04T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "2026-11-05T09:00:00+00:00 [UTC]",
+          "end": "2026-11-05T10:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "range: a series starting at a fraction of a second",
+      "start": "2026-11-02T09:00:00.25Z",
+      "end": "2026-11-02T10:00:00.75Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-05T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+00:00 [UTC]",
+          "end": "2026-11-02T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+00:00 [UTC]",
+          "end": "2026-11-03T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "2026-11-04T09:00:00+00:00 [UTC]",
+          "end": "2026-11-04T10:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "range: an all-day search starting before the year 1",
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-02T00:00:00Z",
+      "to": "0001-01-10T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day search ending after 9999-12-31",
+      "start": "9999-12-20",
+      "end": "9999-12-21",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "9999-12-25T00:00:00Z",
+      "to": "9999-12-30T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day search ending on 9999-12-31",
+      "start": "9999-12-20",
+      "end": "9999-12-21",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "9999-12-25T00:00:00Z",
+      "to": "9999-12-29T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "9999-12-24",
+          "end": "9999-12-25"
+        },
+        {
+          "start": "9999-12-25",
+          "end": "9999-12-26"
+        },
+        {
+          "start": "9999-12-26",
+          "end": "9999-12-27"
+        },
+        {
+          "start": "9999-12-27",
+          "end": "9999-12-28"
+        },
+        {
+          "start": "9999-12-28",
+          "end": "9999-12-29"
+        },
+        {
+          "start": "9999-12-29",
+          "end": "9999-12-30"
+        }
+      ]
+    },
+    {
+      "name": "range: a timed search starting before the year 1",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-02T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T12:00:00Z",
+      "to": "0001-01-05T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a timed search starting at the year 1",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-02T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-02T12:00:00Z",
+      "to": "0001-01-05T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a day-long event, searched from where two lengths back is the year 1",
+      "start": "0001-01-03T10:00:00Z",
+      "end": "0001-01-04T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-03T00:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-03T10:00:00+00:00 [UTC]",
+          "end": "0001-01-04T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-04T10:00:00+00:00 [UTC]",
+          "end": "0001-01-05T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-05T10:00:00+00:00 [UTC]",
+          "end": "0001-01-06T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-06T10:00:00+00:00 [UTC]",
+          "end": "0001-01-07T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-07T10:00:00+00:00 [UTC]",
+          "end": "0001-01-08T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-08T10:00:00+00:00 [UTC]",
+          "end": "0001-01-09T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-09T10:00:00+00:00 [UTC]",
+          "end": "0001-01-10T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-10T10:00:00+00:00 [UTC]",
+          "end": "0001-01-11T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-11T10:00:00+00:00 [UTC]",
+          "end": "0001-01-12T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-12T10:00:00+00:00 [UTC]",
+          "end": "0001-01-13T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-13T10:00:00+00:00 [UTC]",
+          "end": "0001-01-14T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-14T10:00:00+00:00 [UTC]",
+          "end": "0001-01-15T10:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "range: a day-long event, searched from a second later than that",
+      "start": "0001-01-03T10:00:00Z",
+      "end": "0001-01-04T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-02T23:59:59Z",
+      "to": "0001-01-15T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an hour-long event, searched from where two lengths back is the year 1",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-01T11:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T02:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-01T10:00:00+00:00 [UTC]",
+          "end": "0001-01-01T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-02T10:00:00+00:00 [UTC]",
+          "end": "0001-01-02T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-03T10:00:00+00:00 [UTC]",
+          "end": "0001-01-03T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-04T10:00:00+00:00 [UTC]",
+          "end": "0001-01-04T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-05T10:00:00+00:00 [UTC]",
+          "end": "0001-01-05T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-06T10:00:00+00:00 [UTC]",
+          "end": "0001-01-06T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-07T10:00:00+00:00 [UTC]",
+          "end": "0001-01-07T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-08T10:00:00+00:00 [UTC]",
+          "end": "0001-01-08T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-09T10:00:00+00:00 [UTC]",
+          "end": "0001-01-09T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-10T10:00:00+00:00 [UTC]",
+          "end": "0001-01-10T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-11T10:00:00+00:00 [UTC]",
+          "end": "0001-01-11T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-12T10:00:00+00:00 [UTC]",
+          "end": "0001-01-12T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-13T10:00:00+00:00 [UTC]",
+          "end": "0001-01-13T11:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-14T10:00:00+00:00 [UTC]",
+          "end": "0001-01-14T11:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "range: an hour-long event, searched from a second later than that",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-01T11:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T01:59:59Z",
+      "to": "0001-01-15T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a series that starts before the year 1 on its own clock, its look back there before the year 1",
+      "start": "0001-01-01T04:30:00Z",
+      "end": "0001-01-01T06:30:00Z",
+      "time_zone": "Etc/GMT+5",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+      ],
+      "from": "0001-01-01T08:30:00Z",
+      "to": "0001-03-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-31T00:00:00-05:00 [Etc/GMT+5]",
+          "end": "0001-01-31T01:30:00-05:00 [Etc/GMT+5]"
+        }
+      ]
+    },
+    {
+      "name": "range: a series that starts before the year 1 on its own clock, 400 years later",
+      "start": "0401-01-01T04:30:00Z",
+      "end": "0401-01-01T06:30:00Z",
+      "time_zone": "Etc/GMT+5",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+      ],
+      "from": "0401-01-01T08:30:00Z",
+      "to": "0401-03-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0401-01-31T23:30:00-05:00 [Etc/GMT+5]",
+          "end": "0401-02-01T01:30:00-05:00 [Etc/GMT+5]"
+        }
+      ]
+    },
+    {
+      "name": "range: a zero-length event searched from the year 1",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-01T10:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T00:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-01T10:00:00+00:00 [UTC]",
+          "end": "0001-01-01T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-02T10:00:00+00:00 [UTC]",
+          "end": "0001-01-02T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-03T10:00:00+00:00 [UTC]",
+          "end": "0001-01-03T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-04T10:00:00+00:00 [UTC]",
+          "end": "0001-01-04T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-05T10:00:00+00:00 [UTC]",
+          "end": "0001-01-05T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-06T10:00:00+00:00 [UTC]",
+          "end": "0001-01-06T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-07T10:00:00+00:00 [UTC]",
+          "end": "0001-01-07T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-08T10:00:00+00:00 [UTC]",
+          "end": "0001-01-08T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-09T10:00:00+00:00 [UTC]",
+          "end": "0001-01-09T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-10T10:00:00+00:00 [UTC]",
+          "end": "0001-01-10T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-11T10:00:00+00:00 [UTC]",
+          "end": "0001-01-11T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-12T10:00:00+00:00 [UTC]",
+          "end": "0001-01-12T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-13T10:00:00+00:00 [UTC]",
+          "end": "0001-01-13T10:00:00+00:00 [UTC]"
+        },
+        {
+          "start": "0001-01-14T10:00:00+00:00 [UTC]",
+          "end": "0001-01-14T10:00:00+00:00 [UTC]"
+        }
+      ]
+    },
+    {
+      "name": "range: an all-day event, searched from where the search start less its length is the year 1",
+      "start": "0001-01-05",
+      "end": "0001-01-06",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-04T00:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-05",
+          "end": "0001-01-06"
+        },
+        {
+          "start": "0001-01-06",
+          "end": "0001-01-07"
+        },
+        {
+          "start": "0001-01-07",
+          "end": "0001-01-08"
+        },
+        {
+          "start": "0001-01-08",
+          "end": "0001-01-09"
+        },
+        {
+          "start": "0001-01-09",
+          "end": "0001-01-10"
+        },
+        {
+          "start": "0001-01-10",
+          "end": "0001-01-11"
+        },
+        {
+          "start": "0001-01-11",
+          "end": "0001-01-12"
+        },
+        {
+          "start": "0001-01-12",
+          "end": "0001-01-13"
+        },
+        {
+          "start": "0001-01-13",
+          "end": "0001-01-14"
+        },
+        {
+          "start": "0001-01-14",
+          "end": "0001-01-15"
+        },
+        {
+          "start": "0001-01-15",
+          "end": "0001-01-16"
+        }
+      ]
+    },
+    {
+      "name": "range: an all-day event, searched from a day later than that",
+      "start": "0001-01-05",
+      "end": "0001-01-06",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-03T00:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a three-day event, searched from where the search start less its length is the year 1",
+      "start": "0001-01-05",
+      "end": "0001-01-08",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-08T00:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-05",
+          "end": "0001-01-08"
+        },
+        {
+          "start": "0001-01-06",
+          "end": "0001-01-09"
+        },
+        {
+          "start": "0001-01-07",
+          "end": "0001-01-10"
+        },
+        {
+          "start": "0001-01-08",
+          "end": "0001-01-11"
+        },
+        {
+          "start": "0001-01-09",
+          "end": "0001-01-12"
+        },
+        {
+          "start": "0001-01-10",
+          "end": "0001-01-13"
+        },
+        {
+          "start": "0001-01-11",
+          "end": "0001-01-14"
+        },
+        {
+          "start": "0001-01-12",
+          "end": "0001-01-15"
+        },
+        {
+          "start": "0001-01-13",
+          "end": "0001-01-16"
+        },
+        {
+          "start": "0001-01-14",
+          "end": "0001-01-17"
+        },
+        {
+          "start": "0001-01-15",
+          "end": "0001-01-18"
+        }
+      ]
+    },
+    {
+      "name": "range: a three-day event, searched from two days later than that",
+      "start": "0001-01-05",
+      "end": "0001-01-08",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-06T00:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a daily series in a zone 12 hours behind UTC, searched near the year 1",
+      "start": "0001-01-02T09:59:59Z",
+      "end": "0001-01-02T10:59:59Z",
+      "time_zone": "Etc/GMT+12",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T09:59:59Z",
+      "to": "0001-01-05T09:59:59Z",
+      "error": "InvalidOperationException"
+    },
+    {
+      "name": "range: a daily series in a zone 5 hours behind UTC, searched near the year 1",
+      "start": "0001-01-02T04:00:00-01:00",
+      "end": "0001-01-02T05:00:00-01:00",
+      "time_zone": "Etc/GMT+5",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-01T05:00:00Z",
+      "to": "0001-01-07T05:00:00Z",
+      "error": "InvalidOperationException"
+    },
+    {
+      "name": "range: an all-day series with only an added date, searched near the year 1",
+      "start": "0001-01-07",
+      "end": "0001-01-09",
+      "recurrence": [
+        "RDATE;VALUE=DATE:00010103"
+      ],
+      "from": "0001-01-05T10:00:00Z",
+      "to": "0001-01-12T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-03",
+          "end": "0001-01-05"
+        },
+        {
+          "start": "0001-01-07",
+          "end": "0001-01-09"
+        }
+      ]
+    },
+    {
+      "name": "range: a timed series with only an excluded date, searched near the year 1",
+      "start": "0001-01-03T10:00:00-01:00",
+      "end": "0001-01-04T16:00:00-01:00",
+      "recurrence": [
+        "EXDATE:00010104T100000Z"
+      ],
+      "from": "0001-01-02T11:00:00Z",
+      "to": "0001-01-06T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-03T11:00:00+00:00",
+          "end": "0001-01-04T17:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "range: a zero-day all-day event searched near the year 1",
+      "start": "0001-01-05",
+      "end": "0001-01-05",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "0001-01-03T00:00:00Z",
+      "to": "0001-01-15T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "0001-01-05",
+          "end": "0001-01-05"
+        },
+        {
+          "start": "0001-01-06",
+          "end": "0001-01-06"
+        },
+        {
+          "start": "0001-01-07",
+          "end": "0001-01-07"
+        },
+        {
+          "start": "0001-01-08",
+          "end": "0001-01-08"
+        },
+        {
+          "start": "0001-01-09",
+          "end": "0001-01-09"
+        },
+        {
+          "start": "0001-01-10",
+          "end": "0001-01-10"
+        },
+        {
+          "start": "0001-01-11",
+          "end": "0001-01-11"
+        },
+        {
+          "start": "0001-01-12",
+          "end": "0001-01-12"
+        },
+        {
+          "start": "0001-01-13",
+          "end": "0001-01-13"
+        },
+        {
+          "start": "0001-01-14",
+          "end": "0001-01-14"
+        },
+        {
+          "start": "0001-01-15",
+          "end": "0001-01-15"
+        }
+      ]
+    },
+    {
+      "name": "length: a weekly series ending an hour before it starts",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a weekly series ending a second before it starts",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:59:59+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a weekly series ending half a second before it starts, a second in whole seconds",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:59:59.5+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a weekly series ending exactly when it starts",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "length: an all-day series ending the day before it starts",
+      "start": "2026-11-02",
+      "end": "2026-11-01",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-20T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a series ending before it starts, with only an added date",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RDATE:20261105T090000Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a series ending before it starts, searched before its first occurrence",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-10-01T00:00:00Z",
+      "to": "2026-10-05T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "length: a series ending before it starts, in an empty range",
+      "start": "2026-11-02T10:00:00+01:00",
+      "end": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY"
+      ],
+      "from": "2026-11-10T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "limit: an empty range",
+      "start": "2026-11-02T10:00:00Z",
+      "end": "2026-11-02T11:00:00Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "from": "2026-11-05T00:00:00Z",
+      "to": "2026-11-05T00:00:00Z",
+      "occurrences": []
+    },
+    {
+      "name": "dst: occurrence that runs across the autumn change",
+      "start": "2026-10-23T01:30:00+02:00",
+      "end": "2026-10-23T03:30:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=4"
+      ],
+      "from": "2026-10-22T00:00:00Z",
+      "to": "2026-10-28T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-23T01:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-23T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T01:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T01:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T01:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T03:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: occurrence that runs across the spring change",
+      "start": "2026-03-27T01:30:00+01:00",
+      "end": "2026-03-27T03:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=4"
+      ],
+      "from": "2026-03-26T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-27T01:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-27T03:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-28T01:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-28T03:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T01:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-29T04:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-30T01:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-30T03:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: the first occurrence runs across the autumn change",
+      "start": "2026-10-25T01:30:00+02:00",
+      "end": "2026-10-25T03:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=3"
+      ],
+      "from": "2026-10-24T00:00:00Z",
+      "to": "2026-10-29T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-25T01:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T03:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T01:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T04:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-27T01:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-27T04:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "zone: the end is in another zone, whose clocks change on another day",
+      "start": "2026-10-19T15:00:00+02:00",
+      "end": "2026-10-19T10:00:00-04:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=4"
+      ],
+      "from": "2026-10-18T00:00:00Z",
+      "to": "2026-11-15T00:00:00Z",
+      "end_time_zone": "America/New_York",
+      "occurrences": [
+        {
+          "start": "2026-10-19T15:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-19T16:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T16:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T15:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T16:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: a zoneless time in the skipped spring hour",
+      "start": "2026-03-27T03:15:00+01:00",
+      "end": "2026-03-27T03:45:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;UNTIL=20260329T023000"
+      ],
+      "from": "2026-03-26T00:00:00Z",
+      "to": "2026-04-02T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-27T03:15:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-27T03:45:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-28T03:15:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-28T03:45:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: a zoneless time in the repeated autumn hour",
+      "start": "2026-10-23T02:45:00+02:00",
+      "end": "2026-10-23T03:15:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;UNTIL=20261025T024000"
+      ],
+      "from": "2026-10-22T00:00:00Z",
+      "to": "2026-10-29T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-23T02:45:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-23T03:15:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T02:45:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:15:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: a lowercase line",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "rrule:freq=daily;count=2"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "zone: an old alias of a zone name",
+      "start": "2026-11-02T09:00:00-05:00",
+      "end": "2026-11-02T10:00:00-05:00",
+      "time_zone": "US/Eastern",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=2"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00-05:00 [US/Eastern]",
+          "end": "2026-11-02T10:00:00-05:00 [US/Eastern]"
+        },
+        {
+          "start": "2026-11-03T09:00:00-05:00 [US/Eastern]",
+          "end": "2026-11-03T10:00:00-05:00 [US/Eastern]"
+        }
+      ]
+    },
+    {
+      "name": "dst: hourly in Warsaw across the spring change",
+      "start": "2026-03-29T00:00:00+01:00",
+      "end": "2026-03-29T00:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;COUNT=5"
+      ],
+      "from": "2026-03-28T00:00:00Z",
+      "to": "2026-03-30T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-29T00:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-29T00:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T01:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-29T01:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T03:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T04:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T04:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T05:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T05:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: hourly in Warsaw across the autumn change",
+      "start": "2026-10-25T00:00:00+02:00",
+      "end": "2026-10-25T00:30:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;COUNT=5"
+      ],
+      "from": "2026-10-24T00:00:00Z",
+      "to": "2026-10-26T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-25T00:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T00:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T01:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T01:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: every two hours in Warsaw across the spring change",
+      "start": "2026-03-29T00:00:00+01:00",
+      "end": "2026-03-29T00:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;INTERVAL=2;COUNT=4"
+      ],
+      "from": "2026-03-28T00:00:00Z",
+      "to": "2026-03-30T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-29T00:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-29T00:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T03:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T05:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T05:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T07:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T07:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "dst: every two hours in Warsaw across the autumn change",
+      "start": "2026-10-25T00:00:00+02:00",
+      "end": "2026-10-25T00:30:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;INTERVAL=2;COUNT=4"
+      ],
+      "from": "2026-10-24T00:00:00Z",
+      "to": "2026-10-26T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-25T00:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T00:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T03:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-25T03:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T05:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-25T05:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "sub-daily: hourly at chosen hours in Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;BYHOUR=9,10,11;COUNT=6"
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-04T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T11:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T11:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T09:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T10:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T11:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T11:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "sub-daily: hourly at chosen hours in Warsaw across the autumn change",
+      "start": "2026-10-24T01:00:00+02:00",
+      "end": "2026-10-24T01:30:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;BYHOUR=1,2,3;COUNT=9"
+      ],
+      "from": "2026-10-23T00:00:00Z",
+      "to": "2026-10-27T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-24T01:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T01:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T02:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T03:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T01:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T01:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "sub-daily: hourly on Mondays from local midnight in Warsaw",
+      "start": "2026-11-02T00:00:00+01:00",
+      "end": "2026-11-02T00:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;BYDAY=MO;COUNT=3"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-10T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T00:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T00:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T01:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T01:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-02T02:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T02:30:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: an exception rule (EXRULE)",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10",
+        "EXRULE:FREQ=WEEKLY;BYDAY=SA,SU"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-16T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-03T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-03T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-04T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-04T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-06T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-06T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-10T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-10T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-11T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-11T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: a line that isn't a rule or a date, beside a rule",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3",
+        "X-SOMETHING:value"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-11-16T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "rule: both COUNT and UNTIL",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=3;UNTIL=20261110T000000Z"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "exdate: a value that can't be read",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3",
+        "EXDATE:not-a-date"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-09T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-09T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-16T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-16T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "exdate: an unknown time zone",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=3",
+        "EXDATE;TZID=Mars/Olympus_Mons:20261109T090000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "rdate: added dates and no rule",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RDATE;TZID=Europe/Warsaw:20261105T090000,20261112T090000"
+      ],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-11-02T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-02T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-05T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-05T10:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-11-12T09:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-11-12T10:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "sub-daily: hourly at chosen hours in Warsaw across the spring change",
+      "start": "2026-03-28T01:00:00+01:00",
+      "end": "2026-03-28T01:30:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=HOURLY;BYHOUR=1,2,3;COUNT=8"
+      ],
+      "from": "2026-03-27T00:00:00Z",
+      "to": "2026-03-31T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-03-28T01:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-28T01:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-28T02:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-28T02:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-28T03:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-28T03:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T01:00:00+01:00 [Europe/Warsaw]",
+          "end": "2026-03-29T01:30:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-29T03:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-29T03:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-30T01:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-30T01:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-30T02:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-30T02:30:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-03-30T03:00:00+02:00 [Europe/Warsaw]",
+          "end": "2026-03-30T03:30:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "exdate: a UTC time on the first pass of the repeated autumn hour",
+      "start": "2026-10-23T02:30:00+02:00",
+      "end": "2026-10-23T03:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE:20261025T003000Z"
+      ],
+      "from": "2026-10-22T00:00:00Z",
+      "to": "2026-10-29T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-23T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-23T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T03:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-27T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-27T03:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "exdate: a UTC time on the second pass of the repeated autumn hour",
+      "start": "2026-10-23T02:30:00+02:00",
+      "end": "2026-10-23T03:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "EXDATE:20261025T013000Z"
+      ],
+      "from": "2026-10-22T00:00:00Z",
+      "to": "2026-10-29T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-23T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-23T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-26T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-26T03:00:00+01:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-27T02:30:00+01:00 [Europe/Warsaw]",
+          "end": "2026-10-27T03:00:00+01:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "until: a UTC time between the two passes of the repeated autumn hour",
+      "start": "2026-10-23T02:30:00+02:00",
+      "end": "2026-10-23T03:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;UNTIL=20261025T010000Z"
+      ],
+      "from": "2026-10-22T00:00:00Z",
+      "to": "2026-10-29T00:00:00Z",
+      "occurrences": [
+        {
+          "start": "2026-10-23T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-23T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-24T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-24T03:00:00+02:00 [Europe/Warsaw]"
+        },
+        {
+          "start": "2026-10-25T02:30:00+02:00 [Europe/Warsaw]",
+          "end": "2026-10-25T02:00:00+02:00 [Europe/Warsaw]"
+        }
+      ]
+    },
+    {
+      "name": "limit: every minute since years before the range",
+      "start": "2020-01-01T00:00:00Z",
+      "end": "2020-01-01T00:00:30Z",
+      "time_zone": "UTC",
+      "recurrence": [
+        "RRULE:FREQ=MINUTELY"
+      ],
+      "from": "2026-11-02T00:00:00Z",
+      "to": "2026-11-02T02:00:00Z",
+      "count": 120,
+      "first": {
+        "start": "2026-11-02T00:00:00+00:00 [UTC]",
+        "end": "2026-11-02T00:00:30+00:00 [UTC]"
+      },
+      "last": {
+        "start": "2026-11-02T01:59:00+00:00 [UTC]",
+        "end": "2026-11-02T01:59:30+00:00 [UTC]"
+      }
+    },
+    {
+      "name": "limit: a rule that never matches",
+      "start": "2026-02-01T09:00:00+01:00",
+      "end": "2026-02-01T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "recurrence": [
+        "RRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=30"
+      ],
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2030-01-01T00:00:00Z",
+      "occurrences": []
+    }
+  ]
+}

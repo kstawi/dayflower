@@ -7,3 +7,23 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 publish.workspace = true
+
+[dependencies]
+# Dates, times and IANA time zones. The zone data is compiled in (tzdb-bundle-always), so results are the same on
+# every machine, Linux CI included.
+jiff = { version = "1.1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# Steps through RRULE and EXRULE patterns, as Ical.Net does in the C# app (docs/RUST-PORT.md, risk 1). It brings
+# chrono and chrono-tz, but is only given wall-clock times written as UTC, so their frozen zone data goes unused.
+rrule = "0.14"
+# .NET's Regex, where Core uses one (HTML text and meeting links). Already in the lock through rrule.
+regex = "1"
+# Unicode normalisation (NFC for meeting-link hosts as .NET's Uri does, FormD for search as .NET's Normalize does).
+# Already in the lock through Slint's build-time crates; here it ships in the app.
+icu_normalizer = { version = "2", default-features = false, features = ["compiled_data"] }
+# Log events with named fields (the sync engine's, say); the app chooses where they go. Already in the lock through
+# Slint.
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+# Reads the golden files in tests/corpus.
+serde_json = "1"

@@ -1,0 +1,333 @@
+{
+  "cases": [
+    {
+      "query": "new y",
+      "limit": 12,
+      "names": [
+        "New York"
+      ]
+    },
+    {
+      "query": "san",
+      "limit": 12,
+      "names": [
+        "San Diego",
+        "San Francisco",
+        "Santiago"
+      ]
+    },
+    {
+      "query": "krakow",
+      "limit": 12,
+      "names": [
+        "Kraków"
+      ]
+    },
+    {
+      "query": "japan",
+      "limit": 12,
+      "names": [
+        "Osaka",
+        "Tokyo"
+      ]
+    },
+    {
+      "query": "york",
+      "limit": 12,
+      "names": [
+        "New York"
+      ]
+    },
+    {
+      "query": "poland",
+      "limit": 12,
+      "names": [
+        "Gdańsk",
+        "Kraków",
+        "Łódź",
+        "Poznań",
+        "Warsaw",
+        "Wrocław"
+      ]
+    },
+    {
+      "query": "lodz",
+      "limit": 12,
+      "names": [
+        "Łódź"
+      ]
+    },
+    {
+      "query": "Łódź",
+      "limit": 12,
+      "names": [
+        "Łódź"
+      ]
+    },
+    {
+      "query": "sao",
+      "limit": 12,
+      "names": [
+        "São Paulo"
+      ]
+    },
+    {
+      "query": "são",
+      "limit": 12,
+      "names": [
+        "São Paulo"
+      ]
+    },
+    {
+      "query": "reykjavik",
+      "limit": 12,
+      "names": [
+        "Reykjavík"
+      ]
+    },
+    {
+      "query": "bogota",
+      "limit": 12,
+      "names": [
+        "Bogotá"
+      ]
+    },
+    {
+      "query": "gdansk",
+      "limit": 12,
+      "names": [
+        "Gdańsk"
+      ]
+    },
+    {
+      "query": "wroclaw",
+      "limit": 12,
+      "names": [
+        "Wrocław"
+      ]
+    },
+    {
+      "query": "İstanbul",
+      "limit": 12,
+      "names": [
+        "Istanbul"
+      ]
+    },
+    {
+      "query": "ISTANBUL",
+      "limit": 12,
+      "names": [
+        "Istanbul"
+      ]
+    },
+    {
+      "query": "türkiye",
+      "limit": 12,
+      "names": [
+        "Istanbul"
+      ]
+    },
+    {
+      "query": "turkiye",
+      "limit": 12,
+      "names": [
+        "Istanbul"
+      ]
+    },
+    {
+      "query": "united",
+      "limit": 12,
+      "names": [
+        "Abu Dhabi",
+        "Anchorage",
+        "Atlanta",
+        "Austin",
+        "Boston",
+        "Chicago",
+        "Dallas",
+        "Denver",
+        "Detroit",
+        "Dubai",
+        "Edinburgh",
+        "Honolulu"
+      ]
+    },
+    {
+      "query": "united",
+      "limit": 3,
+      "names": [
+        "Abu Dhabi",
+        "Anchorage",
+        "Atlanta"
+      ]
+    },
+    {
+      "query": "united",
+      "limit": 50,
+      "names": [
+        "Abu Dhabi",
+        "Anchorage",
+        "Atlanta",
+        "Austin",
+        "Boston",
+        "Chicago",
+        "Dallas",
+        "Denver",
+        "Detroit",
+        "Dubai",
+        "Edinburgh",
+        "Honolulu",
+        "Houston",
+        "Las Vegas",
+        "London",
+        "Los Angeles",
+        "Manchester",
+        "Miami",
+        "Minneapolis",
+        "New York",
+        "Phoenix",
+        "Portland",
+        "Salt Lake City",
+        "San Diego",
+        "San Francisco",
+        "Seattle",
+        "Washington"
+      ]
+    },
+    {
+      "query": "united kingdom",
+      "limit": 12,
+      "names": [
+        "Edinburgh",
+        "London",
+        "Manchester"
+      ]
+    },
+    {
+      "query": "kingdom united",
+      "limit": 12,
+      "names": [
+        "Edinburgh",
+        "London",
+        "Manchester"
+      ]
+    },
+    {
+      "query": "new york",
+      "limit": 12,
+      "names": [
+        "New York"
+      ]
+    },
+    {
+      "query": "york new",
+      "limit": 12,
+      "names": [
+        "New York"
+      ]
+    },
+    {
+      "query": "south",
+      "limit": 12,
+      "names": [
+        "Cape Town",
+        "Johannesburg",
+        "Seoul"
+      ]
+    },
+    {
+      "query": "st",
+      "limit": 12,
+      "names": [
+        "Stockholm",
+        "Anchorage",
+        "Atlanta",
+        "Austin",
+        "Boston",
+        "Chicago",
+        "Dallas",
+        "Denver",
+        "Detroit",
+        "Honolulu",
+        "Houston",
+        "Las Vegas"
+      ]
+    },
+    {
+      "query": "a",
+      "limit": 12,
+      "names": [
+        "Abu Dhabi",
+        "Adelaide",
+        "Amsterdam",
+        "Anchorage",
+        "Athens",
+        "Atlanta",
+        "Auckland",
+        "Austin",
+        "Brisbane",
+        "Buenos Aires",
+        "Cape Town",
+        "Darwin"
+      ]
+    },
+    {
+      "query": "ho chi",
+      "limit": 12,
+      "names": [
+        "Ho Chi Minh City",
+        "Hong Kong"
+      ]
+    },
+    {
+      "query": "UTC",
+      "limit": 12,
+      "names": [
+        "UTC"
+      ]
+    },
+    {
+      "query": "coordinated",
+      "limit": 12,
+      "names": [
+        "UTC"
+      ]
+    },
+    {
+      "query": "kyiv",
+      "limit": 12,
+      "names": [
+        "Kyiv"
+      ]
+    },
+    {
+      "query": "zurich",
+      "limit": 12,
+      "names": [
+        "Zurich"
+      ]
+    },
+    {
+      "query": "cape",
+      "limit": 12,
+      "names": [
+        "Cape Town"
+      ]
+    },
+    {
+      "query": "zz",
+      "limit": 12,
+      "names": []
+    },
+    {
+      "query": "",
+      "limit": 12,
+      "names": []
+    },
+    {
+      "query": "   ",
+      "limit": 12,
+      "names": []
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "a": "Team@Example.com",
+      "b": "team@example.COM",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "primary",
+      "b": "PRIMARY",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "zażółć gęślą jaźń",
+      "b": "ZAŻÓŁĆ GĘŚLĄ JAŹŃ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "straße",
+      "b": "STRASSE",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "straße",
+      "b": "STRAẞE",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "İstanbul",
+      "b": "istanbul",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "ıi",
+      "b": "II",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "Σίσυφος",
+      "b": "ΣΊΣΥΦΟΣ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "ς",
+      "b": "Σ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "µ",
+      "b": "Μ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "K",
+      "b": "k",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "K",
+      "b": "K",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "ǅ",
+      "b": "ǆ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "ǅ",
+      "b": "Ǆ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "ſ",
+      "b": "s",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "ﬀ",
+      "b": "FF",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "Привет",
+      "b": "ПРИВЕТ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "Ǉ",
+      "b": "ǉ",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "\uD801\uDC28",
+      "b": "\uD801\uDC00",
+      "equal_ignoring_case": true
+    },
+    {
+      "a": "a",
+      "b": "ab",
+      "equal_ignoring_case": false
+    },
+    {
+      "a": "",
+      "b": "",
+      "equal_ignoring_case": true
+    }
+  ]
+}

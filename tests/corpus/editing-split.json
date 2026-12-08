@@ -1,0 +1,894 @@
+{
+  "cases": [
+    {
+      "name": "test: original series ends just before the split",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=20",
+        "EXDATE;TZID=Europe/Warsaw:20261111T090000"
+      ],
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:30:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20261116T075959Z",
+        "EXDATE;TZID=Europe/Warsaw:20261111T090000"
+      ],
+      "occurrences_before": 3,
+      "continue_after": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=17",
+        "EXDATE;TZID=Europe/Warsaw:20261111T090000"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: all-day series ends the day before",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;UNTIL=20270101"
+      ],
+      "occurrence_start": "2026-11-20",
+      "start": "2026-11-01",
+      "end": "2026-11-02",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261119"
+      ],
+      "occurrences_before": 19,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;UNTIL=20270101"
+      ]
+    },
+    {
+      "name": "test: new series gets the remaining count",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=7"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: a rule without COUNT keeps going",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=FR"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "end_before": [
+        "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=WEEKLY;BYDAY=FR"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: occurrences before the split are counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 4,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=6"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "test: none come before the first",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261102T075959Z"
+      ],
+      "occurrences_before": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "count: a split before the series starts",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-10-30T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261030T075959Z"
+      ],
+      "occurrences_before": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-10-30T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "count: a split after a COUNT series has ended",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-20T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261120T075959Z"
+      ],
+      "occurrences_before": 10,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-20T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "count: COUNT=0",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=0"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "count: a leading zero",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=010"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=7"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "dst: weekly, split after the autumn change",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=20"
+      ],
+      "occurrence_start": "2026-11-02T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-10-05T09:00:00+02:00",
+      "end": "2026-10-05T09:30:00+02:00",
+      "end_before": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20261102T075959Z"
+      ],
+      "occurrences_before": 8,
+      "continue_after": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=12"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-10-05T07:00:00Z +02:00",
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "dst: weekly, split in summer time",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=20"
+      ],
+      "occurrence_start": "2026-10-12T09:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-10-05T09:00:00+02:00",
+      "end": "2026-10-05T09:30:00+02:00",
+      "end_before": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20261012T065959Z"
+      ],
+      "occurrences_before": 2,
+      "continue_after": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=18"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-10-05T07:00:00Z +02:00",
+        "Europe/Warsaw 2026-10-12T07:00:00Z +02:00"
+      ]
+    },
+    {
+      "name": "exdate: an excluded date before the split is not counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10",
+        "EXDATE;TZID=Europe/Warsaw:20261103T090000"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z",
+        "EXDATE;TZID=Europe/Warsaw:20261103T090000"
+      ],
+      "occurrences_before": 3,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=7",
+        "EXDATE;TZID=Europe/Warsaw:20261103T090000"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "rdate: an added date before the split is counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10",
+        "RDATE;TZID=Europe/Warsaw:20261104T150000"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z",
+        "RDATE;TZID=Europe/Warsaw:20261104T150000"
+      ],
+      "occurrences_before": 5,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5",
+        "RDATE;TZID=Europe/Warsaw:20261104T150000"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "limit: more than 5,000 occurrences before the split",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=9000"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2010-01-01T09:00:00+01:00",
+      "end": "2010-01-01T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 5000,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=4000"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2010-01-01T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "all-day: weekly, split at the fourth",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=6"
+      ],
+      "occurrence_start": "2026-11-23",
+      "start": "2026-11-02",
+      "end": "2026-11-03",
+      "end_before": [
+        "RRULE:FREQ=WEEKLY;UNTIL=20261122"
+      ],
+      "occurrences_before": 3,
+      "continue_after": [
+        "RRULE:FREQ=WEEKLY;COUNT=3"
+      ]
+    },
+    {
+      "name": "all-day: monthly on the 31st, split at 31 March",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+      ],
+      "occurrence_start": "2027-03-31",
+      "start": "2027-01-31",
+      "end": "2027-02-01",
+      "end_before": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;UNTIL=20270330"
+      ],
+      "occurrences_before": 1,
+      "continue_after": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31"
+      ]
+    },
+    {
+      "name": "month end: monthly on the 31st, split in May",
+      "recurrence": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;COUNT=5"
+      ],
+      "occurrence_start": "2027-05-31T09:00:00+02:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2027-01-31T09:00:00+01:00",
+      "end": "2027-01-31T09:30:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;UNTIL=20270531T065959Z"
+      ],
+      "occurrences_before": 2,
+      "continue_after": [
+        "RRULE:FREQ=MONTHLY;BYMONTHDAY=31;COUNT=3"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2027-01-31T08:00:00Z +01:00",
+        "Europe/Warsaw 2027-05-31T07:00:00Z +02:00"
+      ]
+    },
+    {
+      "name": "until: a date on a timed series becomes a UTC time",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;UNTIL=20270101"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 4,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;UNTIL=20270101"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: COUNT before FREQ is kept, and UNTIL added",
+      "recurrence": [
+        "RRULE:COUNT=20;FREQ=WEEKLY"
+      ],
+      "occurrence_start": "2026-11-16T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:30:00+01:00",
+      "end_before": [
+        "RRULE:COUNT=20;FREQ=WEEKLY;UNTIL=20261116T075959Z"
+      ],
+      "occurrences_before": 2,
+      "continue_after": [
+        "RRULE:COUNT=18;FREQ=WEEKLY"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-16T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: a lowercase line",
+      "recurrence": [
+        "rrule:freq=daily;count=10"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "rrule:freq=daily;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 4,
+      "continue_after": [
+        "rrule:freq=daily;COUNT=6"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: X-COUNT is rewritten too",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10;X-COUNT=4"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "end_before": [
+        "RRULE:FREQ=DAILY;X-COUNT=4;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=7;X-COUNT=7"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: a lowercase until is replaced",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;until=20270101"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;until=20270101"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: UNTIL with a dotted capital I",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;UNTİL=20270101"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTİL=20270101;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;UNTİL=20270101"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: until with a dotless i",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;untıl=20270101"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [
+        "RRULE:FREQ=DAILY;untıl=20270101;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;untıl=20270101"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: COUNT with a dotted capital I nearby",
+      "recurrence": [
+        "RRULE:FREQ=DAİLY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "end_before": [
+        "RRULE:FREQ=DAİLY;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAİLY;COUNT=7"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: two rules",
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=10",
+        "RRULE:FREQ=WEEKLY;BYDAY=FR;COUNT=4"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "end_before": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20261106T075959Z",
+        "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=7",
+        "RRULE:FREQ=WEEKLY;BYDAY=FR;COUNT=1"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: an EXRULE keeps its COUNT",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10",
+        "EXRULE:FREQ=WEEKLY;BYDAY=SA;COUNT=2"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z",
+        "EXRULE:FREQ=WEEKLY;BYDAY=SA;COUNT=2"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=7",
+        "EXRULE:FREQ=WEEKLY;BYDAY=SA;COUNT=2"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: no rule",
+      "recurrence": [
+        "RDATE;TZID=Europe/Warsaw:20261110T090000"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [
+        "RDATE;TZID=Europe/Warsaw:20261110T090000"
+      ],
+      "continue_after": [
+        "RDATE;TZID=Europe/Warsaw:20261110T090000"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: no lines",
+      "recurrence": [],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [],
+      "continue_after": [],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "text: a trailing semicolon",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [
+        "RRULE:FREQ=DAILY;;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "time: fractions of a second are dropped from UNTIL",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00.5+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 0,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "error: a rule with both COUNT and UNTIL can't be expanded",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10;UNTIL=20261201"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "error: COUNT in Arabic-Indic digits",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=١٠"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "error": "ContinueAfter: FormatException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "error: COUNT past the largest int",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=99999999999"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "given": 3,
+      "error": "ContinueAfter: OverflowException",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "time: the occurrence written in UTC",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-06T08:00:00Z",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 4,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=6"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "time: the occurrence half a second after its slot",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00.5+01:00",
+      "time_zone": "Europe/Warsaw",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 4,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=6"
+      ],
+      "offsets": [
+        "Europe/Warsaw 2026-11-02T08:00:00Z +01:00",
+        "Europe/Warsaw 2026-11-06T08:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "zone: no time zone",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 4,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=6"
+      ]
+    },
+    {
+      "name": "zone: an unknown time zone",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=10"
+      ],
+      "occurrence_start": "2026-11-06T09:00:00+01:00",
+      "time_zone": "Mars/Olympus",
+      "start": "2026-11-02T09:00:00+01:00",
+      "end": "2026-11-02T09:15:00+01:00",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=20261106T075959Z"
+      ],
+      "occurrences_before": 4,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=6"
+      ],
+      "offsets": [
+        "Mars/Olympus unknown"
+      ]
+    },
+    {
+      "name": "range: an all-day occurrence on .NET's first day",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "occurrence_start": "0001-01-01",
+      "given": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "error": "EndBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an occurrence at .NET's first second",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "occurrence_start": "0001-01-01T00:00:00Z",
+      "given": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "error": "EndBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an occurrence half a second after .NET's first second",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "occurrence_start": "0001-01-01T00:00:00.5Z",
+      "given": 0,
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "error": "EndBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an occurrence a second after .NET's first second",
+      "recurrence": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ],
+      "occurrence_start": "0001-01-01T00:00:01Z",
+      "given": 0,
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=00010101T000000Z"
+      ],
+      "continue_after": [
+        "RRULE:FREQ=DAILY;COUNT=5"
+      ]
+    },
+    {
+      "name": "range: a series on .NET's first day, counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "0001-01-05T10:00:00Z",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-01T11:00:00Z",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: a series on .NET's second day, counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "0001-01-05T10:00:00Z",
+      "start": "0001-01-02T10:00:00Z",
+      "end": "0001-01-02T11:00:00Z",
+      "end_before": [
+        "RRULE:FREQ=DAILY;UNTIL=00010105T095959Z"
+      ],
+      "occurrences_before": 3,
+      "continue_after": [
+        "RRULE:FREQ=DAILY"
+      ]
+    },
+    {
+      "name": "range: an all-day series on .NET's first day, counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "0001-01-05",
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day series on .NET's second day, counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "0001-01-05",
+      "start": "0001-01-02",
+      "end": "0001-01-03",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day series on .NET's third day, counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "0001-01-05",
+      "start": "0001-01-03",
+      "end": "0001-01-04",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day series on .NET's fourth day, counted",
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "occurrence_start": "0001-01-06",
+      "start": "0001-01-04",
+      "end": "0001-01-05",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day occurrence on .NET's first day, before its series",
+      "recurrence": [
+        "RRULE:FREQ=DAILY",
+        "RDATE;VALUE=DATE:00010101"
+      ],
+      "occurrence_start": "0001-01-01",
+      "start": "0001-01-05",
+      "end": "0001-01-06",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an event without recurrence on .NET's first day, counted",
+      "recurrence": [],
+      "occurrence_start": "0001-01-05T10:00:00Z",
+      "start": "0001-01-01T10:00:00Z",
+      "end": "0001-01-01T11:00:00Z",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day event without recurrence on .NET's first day, counted",
+      "recurrence": [],
+      "occurrence_start": "0001-01-05",
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    },
+    {
+      "name": "range: an all-day event without recurrence on .NET's second day, counted",
+      "recurrence": [],
+      "occurrence_start": "0001-01-05",
+      "start": "0001-01-02",
+      "end": "0001-01-03",
+      "error": "OccurrencesBefore: ArgumentOutOfRangeException"
+    }
+  ]
+}
