@@ -302,3 +302,11 @@ Dated changes to this contract and why.
 - 2026-12-08, decided by the project owner: the year-9999 rule above covers occurrences of any repeat rule that
   Ical.Net loses there, not only yearly ones (it also loses weekly all-day occurrences in late December 9999). Each
   such case is written out as decided.
+- 2026-12-08, decided by the project owner: the year-1 rule above also covers search results C# gets wrong without
+  throwing, because a time it reads internally falls before .NET's first moment: it leaves out a repeating event whose
+  look back runs before the year 1, and gives a series that starts before the year 1 on its own clock a zero-length
+  occurrence at the wrong time. The Rust port gives the real results. Each such case is written out as decided.
+- 2026-12-08, decided by the project owner: when search looks ahead and its window ends at jiff's last moment, the Rust
+  port shows what it finds before that, as for any window; a series whose next occurrence lies past jiff's last moment
+  then shows its last past occurrence, where C# shows the next one (an error would also hit searches where C# shows
+  the past occurrence too, since the Rust port can't tell an occurrence past its end exists).
