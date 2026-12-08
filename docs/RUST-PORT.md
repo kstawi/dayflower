@@ -319,3 +319,14 @@ Dated changes to this contract and why.
   30 December.
 - 2026-12-08, decided by the project owner: invitations follow the look-ahead rule above. The year ahead ends at jiff's
   last moment, and an invitation whose only occurrence ahead lies past it isn't open, where C# announces it.
+- 2026-12-08, decided by the project owner, for the sync engine and what it talks to:
+  - the Rust app talks to providers and the cache with plain calls that wait for their answer, run on a background
+    thread, not async tasks. The interfaces are ordinary traits, Core has no async runtime, and cancelling is a shared
+    flag the provider checks, so a request already sent finishes or times out first (C# can drop it at once);
+  - step 2 defines only the parts of `ICalendarProvider`, `ICalendarConnection`, `ICalendarStore` and `ISecretProtector`
+    that the sync engine uses; the rest come with the code that implements and tests them, in steps 3 (cache) and 4
+    (Google), and `crates/dayflower-core/PORTING.md` lists them as coming there;
+  - the engine is checked against call traces recorded from the C# engine run against scripted stand-ins
+    (`tests/corpus/sync.json`): every call to the cache, the connection, the secret protector and the clock, in order,
+    with its arguments and the answer or exception, and each step's report or escaping exception. The Rust test
+    answers the same calls with the recorded answers. The 8 C# tests are ported too.

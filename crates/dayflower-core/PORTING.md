@@ -4,9 +4,9 @@ Step 2 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md). This file is the ledger 
 which C# items and tests have a Rust counterpart, which golden files check them, and every difference that was decided
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
-Status: the model, repeating events, calendar periods and headings, the display maths, meeting links, editing,
-reminders and search are ported. The sync engine, with the provider, storage and security interfaces, comes last,
-after its golden files.
+Status: all of `Dayflower.Core` is ported: the model, repeating events, calendar periods and headings, the display
+maths, meeting links, editing, reminders, search and the sync engine, with the parts of the provider, storage and
+security interfaces the engine uses. Their other parts come in steps 3 and 4 (below).
 
 ## Items
 
@@ -45,7 +45,19 @@ after its golden files.
 | `Display/City`, `Cities.All` | `display::cities` | |
 | `Display/Cities.Find` | `display::cities::{find, DEFAULT_LIMIT, invariant_order}` | Uses Search's folding. Takes the order of names from the caller, where C# sorts with the user's culture (decided 2026-12-07); `invariant_order` is .NET's invariant order, the one the app starts with. Returns an error for a query holding U+FFFE, where C# throws. |
 | `Search/EventSearchIndex` | `search::EventSearchIndex::{new, len, is_empty, find}`, `DEFAULT_LIMIT`, `FindError` | `new` returns `InvalidUnicode` and `find` `FindError::InvalidUnicode` for text holding U+FFFE, which .NET's normaliser refuses. `find` returns `FindError::OutOfRange` where a look ahead or back (60 days, then 730) runs past 9999 on now's clock or in UTC, or before the year 1 in UTC, as C# throws; a clock behind UTC at the year 1 gives results (decided 2026-12-08), and a window ends at jiff's last moment (decided 2026-12-07 and 08). |
+| `Sync/SyncEngine`, `SyncOutcome`, `AccountSyncResult`, `SyncReport` | `sync::{SyncEngine, SyncOutcome, AccountSyncResult, SyncReport, SyncError}` | Its calls wait for their answers, so it runs on a background thread (decided 2026-12-08). `sync_all` and `sync_account` take a `CancellationToken` and return `SyncError` where C# throws: the cache failing outside a calendar, a sign-in that can't be decrypted, cancelling, an unknown account. It takes `&mut self`, one owner at a time, where C# keeps its six-hour marks in a concurrent dictionary. `new` panics on two providers with one ID, where `ToDictionary` throws. The clock is a closure (C#'s `TimeProvider`), and log events go through `tracing` (their wording may differ, section 2). |
+| `Providers/ICalendarProvider` (`Id`, `Connect`), `ICalendarConnection` (`GetCalendarChangesAsync`, `GetEventChangesAsync`), `CalendarListChanges`, `EventChange`, `EventChangeSet`, `AccountSignInRequiredException`, `SyncTokenExpiredException` | `providers::{CalendarProvider, CalendarConnection, CalendarListChanges, EventChange, EventUpdate, EventChangeSet, ProviderError, CancellationToken}` | Traits whose calls wait for their answers (decided 2026-12-08). The exceptions a connection throws are `ProviderError`'s variants, a time-out (`TaskCanceledException` with nothing cancelled) its own. An `EventChange`'s event and payload are one `Option<EventUpdate>`. `connect` can't fail; C#'s only builds objects. |
+| `Storage/ICalendarStore`, the nine members the sync engine uses | `storage::{CalendarStore, StoreError}` | `calendars` takes one account; the form for every account comes with step 3. |
+| `Security/ISecretProtector.Unprotect` | `security::{SecretProtector, SecretError}` | |
 | The folding and word splitting `EventSearchIndex` and `Cities.Find` share | `search::{fold, words}`, with .NET's table of marks in `src/search/unicode.rs` | NFD as .NET's normaliser does it, then .NET's nonspacing marks dropped and lower-cased invariantly; words split on .NET's white space. |
+
+Coming with step 4, the Google provider (decided 2026-12-08): `ICalendarProvider`'s `IsConfigured`, `SignInAsync`,
+`ParseEvent` and `EventColor`, with `NewAccount`; `ICalendarConnection`'s `GetOccurrencesAsync`,
+`GetExpandedEventsAsync`, `RevokeAsync`, `CreateEventAsync`, `UpdateEventAsync`, `DeleteEventAsync`, `RespondAsync`
+and `GetFreeBusyAsync`, with `FreeBusy`; and `MissingPermissionsException`. With step 3, the cache:
+`ICalendarStore`'s `SaveAccountAsync`, `RemoveAccountAsync`, `SetCalendarVisibleAsync`, `ApplyLocalChangesAsync`,
+`GetEventsAsync`, `GetEventAsync`, `GetOccurrenceOverridesAsync`, `GetStatsAsync` and `GetCalendarsAsync` for every
+account, with `StoredEvent` and `CacheStats`; and `ISecretProtector.Protect`.
 
 ### Repeating events
 
@@ -110,6 +122,7 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/reminders-plan.json` | `ReminderPlanner.Plan`, and `Due` on some of its plans | 87, 6 of them twins | `tests/corpus_reminders.rs` | 87 / 0 (12 decided) |
 | `tests/corpus/reminders-due.json` | `ReminderPlanner.Due` | 11 | `tests/corpus_reminders.rs` | 11 / 0 |
 | `tests/corpus/reminders-invitations.json` | `InvitationWatch.IsOpen` and `FindNew`, step by step | 54, 4 of them twins | `tests/corpus_reminders.rs` | 54 / 0 (4 decided) |
+| `tests/corpus/sync.json` | `SyncEngine` against scripted stand-ins: every call to the cache, the connections, the protector and the clock, with its answer, and each step's report or exception | 42 (60 steps) | `tests/corpus_sync.rs` | 42 / 0 (60 steps, every call compared) |
 | `tests/corpus/meetings-find.json` | `MeetingLinkDetector.Find` | 190 | `tests/corpus_meetings.rs` | 182 / 0 (8 decided) |
 | `tests/corpus/meetings-recognize.json` | `Recognize`, and `ForAccount` for 8 e-mails on 2 Meet links | 118 | `tests/corpus_meetings.rs` | 117 / 0 (1 decided) |
 | `tests/corpus/meetings-uri.json` | .NET's `Uri`, through `Find`'s conference data, each also under a solution name with "Meet" in it | 413 | `tests/corpus_meetings.rs` | 826 / 0 |
@@ -123,7 +136,7 @@ only in the zones each test names as known to be behind in Windows' data.
 ## C# tests
 
 167 test cases in `Dayflower.Core.Tests`, by the C# test runner's count, where each row of a `[Theory]` counts as one.
-Ported so far: 159, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
+Ported: all 167, as Rust tests with the C# name in snake case; a `[Theory]` becomes one test that runs its rows as a
 table.
 
 | C# (`tests/Dayflower.Core.Tests`) | Rust (`crates/dayflower-core/tests`) |
@@ -140,6 +153,7 @@ table.
 | `InvitationWatchTests` (in `SearchAndClockTests.cs`): all 7 | `invitation_watch.rs` |
 | `WorldClockTests` (in `SearchAndClockTests.cs`): 4 of 5; `Every_city_has_a_time_zone_windows_knows` becomes `every_citys_time_zone_is_known_to_jiff` | `display_world_clock.rs`. `Cities_are_found_by_the_start_of_their_name_or_country` is in `search_cities.rs`. |
 | `EventSearchTests` (in `SearchAndClockTests.cs`): all 6 | `search_event_search_index.rs` |
+| `SyncEngineTests`: all 8 | `sync_engine.rs`, with the same stand-ins |
 
 Rust only:
 - `time_range_edges.rs` (3 tests): the ends of jiff's range, and fractions of a second in repeating events, which the
@@ -243,6 +257,13 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
   "until" shows the year is judged on Gregorian years.
 - Search: a query or event text holding U+FFFE fails, as .NET's normaliser throws. A look back that runs before the
   year 1 in UTC itself fails, as in C# (three golden cases).
+- Sync: a saved sign-in that can't be decrypted, or the cache failing while reading the accounts or a sign-in or
+  while marking that one is needed, stops the sync of every account. A lost connection, a rejected sign-in or a
+  time-out while syncing one calendar stops its whole account (Offline or NeedsSignIn, no counts, no sync time),
+  though the calendars before it were saved. A calendar whose token expires again on its full sync fails and is tried
+  again next time. One whose token keeps expiring is downloaded again at most every six hours and counts as synced in
+  between; the six-hour mark is set before its events are saved, so a failed save is skipped for six hours too.
+  `sync_account` syncs an account whatever its state.
 - Reminders: after `find_new`, the seeded accounts are the accounts synced, replacing the old ones (C#'s comment says
   they are added; its code replaces them). An all-day event using its calendar's defaults gets no reminders, as Google
   doesn't share its all-day defaults.
@@ -286,7 +307,7 @@ Run on 2026-12-08, Windows x64:
 
 - The Windows job's commands from `.github/workflows/rust.yml`: `cargo fmt --all --check`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and the ARM64 build all pass. In
-  `dayflower-core`, 174 tests pass, the ported C# tests, the golden-file tests and the Rust-only ones; the golden-file
+  `dayflower-core`, 183 tests pass, the ported C# tests, the golden-file tests and the Rust-only ones; the golden-file
   tests report the counts in the table above.
 - Each golden-file test was seen failing on deliberate breaks. Recurrence: nine, of `recurrence.rs` and of the
   hand-written `DECIDED` lists, each caught by the cases it should be. Resolve: without the final sort, 4 of 11
@@ -297,6 +318,9 @@ Run on 2026-12-08, Windows x64:
   caught. Casing: 177 code points differed before .NET's exceptions were added. HTML decoding: six breaks, among them
   an extra entity name. Display: 33 breaks across its modules, and dropping any part of the merge key without a UID.
   Recurrence's whole-second and range rules: the golden cases differed before each change.
+- The sync engine: its golden test was seen failing on six breaks (the six-hour mark set after the save, a refresh at
+  exactly six hours, a time-out failing the account, a lost connection failing only its calendar, a rejected sign-in
+  not saved, `sync_account` skipping accounts that need to sign in), and its ported tests on two.
 - Search passed four reviews (the owner approved the fourth), which fuzzed it against the real C# code (folding over
   800,000 texts, city search over 100,000 queries, and searches at normal dates and at both ends of the dates)
   and injected wrong decisions. The fourth review's attacks on the twin checks (two 9999-end mutants of the look
