@@ -4844,6 +4844,1652 @@
       ]
     },
     {
+      "name": "cancel: events that arrive after quitting aren't saved",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "team-event"
+                ],
+                "next": "team-1"
+              },
+              "cancelled": true
+            },
+            {
+              "call": "store.apply_event_changes google:1 team full=true changes=[team-event] next=team-1",
+              "throws": "TaskCanceledException",
+              "message": "A task was canceled."
+            }
+          ],
+          "result": {
+            "throws": "TaskCanceledException",
+            "message": "A task was canceled."
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel: a calendar list that arrives after quitting isn't saved",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              },
+              "cancelled": true
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "throws": "TaskCanceledException",
+              "message": "A task was canceled."
+            }
+          ],
+          "result": {
+            "throws": "TaskCanceledException",
+            "message": "A task was canceled."
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel: no connection while quitting reports offline",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "cancelled": true,
+              "throws": "HttpRequestException",
+              "message": "No route to host"
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Offline",
+                "calendars_synced": 0,
+                "events_changed": 0,
+                "failed_calendars": [],
+                "error": "No route to host"
+              }
+            ],
+            "events_changed": 0,
+            "is_offline": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel: another failure while quitting fails the account",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "cancelled": true,
+              "throws": "InvalidOperationException",
+              "message": "Bad Request"
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Failed",
+                "calendars_synced": 0,
+                "events_changed": 0,
+                "failed_calendars": [],
+                "error": "Bad Request"
+              }
+            ],
+            "events_changed": 0,
+            "is_offline": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel: a rejected sign-in while quitting isn't saved",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "cancelled": true,
+              "throws": "AccountSignInRequiredException",
+              "message": "invalid_grant"
+            },
+            {
+              "call": "store.set_account_state google:1 NeedsSignIn",
+              "throws": "TaskCanceledException",
+              "message": "A task was canceled."
+            }
+          ],
+          "result": {
+            "throws": "TaskCanceledException",
+            "message": "A task was canceled."
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel: no connection while quitting in the first of two accounts stops at the second",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                },
+                {
+                  "id": "google:2",
+                  "provider_id": "fake",
+                  "email": "you@example.com",
+                  "sort_order": 1,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "cancelled": true,
+              "throws": "HttpRequestException",
+              "message": "No route to host"
+            },
+            {
+              "call": "store.account_secret google:2",
+              "throws": "TaskCanceledException",
+              "message": "A task was canceled."
+            }
+          ],
+          "result": {
+            "throws": "TaskCanceledException",
+            "message": "A task was canceled."
+          }
+        }
+      ]
+    },
+    {
+      "name": "list: no connection on the whole list after an expired token",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "team-event"
+                ],
+                "next": "team-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 team full=true changes=[team-event] next=team-1",
+              "answer": null
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "answer": null
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Synced",
+                "calendars_synced": 2,
+                "events_changed": 2,
+                "failed_calendars": [],
+                "error": null
+              }
+            ],
+            "events_changed": 2,
+            "is_offline": false
+          }
+        },
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": "2026-11-06T12:00:00Z"
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": "list-1"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=list-1",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "throws": "HttpRequestException",
+              "message": "No route to host"
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Offline",
+                "calendars_synced": 0,
+                "events_changed": 0,
+                "failed_calendars": [],
+                "error": "No route to host"
+              }
+            ],
+            "events_changed": 0,
+            "is_offline": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "list: quitting during the whole list after an expired token",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "team-event"
+                ],
+                "next": "team-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 team full=true changes=[team-event] next=team-1",
+              "answer": null
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "answer": null
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Synced",
+                "calendars_synced": 2,
+                "events_changed": 2,
+                "failed_calendars": [],
+                "error": null
+              }
+            ],
+            "events_changed": 2,
+            "is_offline": false
+          }
+        },
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": "2026-11-06T12:00:00Z"
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": "list-1"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=list-1",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "cancelled": true,
+              "throws": "OperationCanceledException",
+              "message": "The operation was canceled."
+            }
+          ],
+          "result": {
+            "throws": "OperationCanceledException",
+            "message": "The operation was canceled."
+          }
+        }
+      ]
+    },
+    {
+      "name": "list: an expired token reported for the whole list",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Failed",
+                "calendars_synced": 0,
+                "events_changed": 0,
+                "failed_calendars": [],
+                "error": "410 Gone"
+              }
+            ],
+            "events_changed": 0,
+            "is_offline": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "token: no connection on every event after an expired token",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "team-event"
+                ],
+                "next": "team-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 team full=true changes=[team-event] next=team-1",
+              "answer": null
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "answer": null
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Synced",
+                "calendars_synced": 2,
+                "events_changed": 2,
+                "failed_calendars": [],
+                "error": null
+              }
+            ],
+            "events_changed": 2,
+            "is_offline": false
+          }
+        },
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": "2026-11-06T12:00:00Z"
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": "list-1"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=list-1",
+              "answer": {
+                "full": false,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=false changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": "primary-1"
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=primary-1",
+              "answer": {
+                "full": false,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=false changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": "team-1"
+            },
+            {
+              "call": "connection.event_changes google:1 team token=team-1",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "throws": "HttpRequestException",
+              "message": "No route to host"
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Offline",
+                "calendars_synced": 0,
+                "events_changed": 0,
+                "failed_calendars": [],
+                "error": "No route to host"
+              }
+            ],
+            "events_changed": 0,
+            "is_offline": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "token: a rejected sign-in on every event after an expired token",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "team-event"
+                ],
+                "next": "team-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 team full=true changes=[team-event] next=team-1",
+              "answer": null
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "answer": null
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Synced",
+                "calendars_synced": 2,
+                "events_changed": 2,
+                "failed_calendars": [],
+                "error": null
+              }
+            ],
+            "events_changed": 2,
+            "is_offline": false
+          }
+        },
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": "2026-11-06T12:00:00Z"
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": "list-1"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=list-1",
+              "answer": {
+                "full": false,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=false changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": "primary-1"
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=primary-1",
+              "answer": {
+                "full": false,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=false changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": "team-1"
+            },
+            {
+              "call": "connection.event_changes google:1 team token=team-1",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "throws": "AccountSignInRequiredException",
+              "message": "invalid_grant"
+            },
+            {
+              "call": "store.set_account_state google:1 NeedsSignIn",
+              "answer": null
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "NeedsSignIn",
+                "calendars_synced": 0,
+                "events_changed": 0,
+                "failed_calendars": [],
+                "error": "invalid_grant"
+              }
+            ],
+            "events_changed": 0,
+            "is_offline": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "token: quitting during every event after an expired token",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "team-event"
+                ],
+                "next": "team-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 team full=true changes=[team-event] next=team-1",
+              "answer": null
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "answer": null
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Synced",
+                "calendars_synced": 2,
+                "events_changed": 2,
+                "failed_calendars": [],
+                "error": null
+              }
+            ],
+            "events_changed": 2,
+            "is_offline": false
+          }
+        },
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": "2026-11-06T12:00:00Z"
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": "list-1"
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=list-1",
+              "answer": {
+                "full": false,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=false changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": "primary-1"
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=primary-1",
+              "answer": {
+                "full": false,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=false changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": "team-1"
+            },
+            {
+              "call": "connection.event_changes google:1 team token=team-1",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "cancelled": true,
+              "throws": "OperationCanceledException",
+              "message": "The operation was canceled."
+            }
+          ],
+          "result": {
+            "throws": "OperationCanceledException",
+            "message": "The operation was canceled."
+          }
+        }
+      ]
+    },
+    {
+      "name": "token: an expired token reported for every event",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "throws": "SyncTokenExpiredException",
+              "message": "410 Gone"
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "answer": null
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "PartlySynced",
+                "calendars_synced": 1,
+                "events_changed": 1,
+                "failed_calendars": [
+                  "team"
+                ],
+                "error": null
+              }
+            ],
+            "events_changed": 1,
+            "is_offline": false
+          }
+        }
+      ]
+    },
+    {
       "name": "account: an unknown provider fails the account",
       "providers": [
         "fake"
@@ -5338,6 +6984,189 @@
             ],
             "events_changed": 0,
             "is_offline": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "store: reading the list token fails the account",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "throws": "StoreFailure",
+              "message": "database is locked"
+            }
+          ],
+          "result": {
+            "accounts": [
+              {
+                "account_id": "google:1",
+                "outcome": "Failed",
+                "calendars_synced": 0,
+                "events_changed": 0,
+                "failed_calendars": [],
+                "error": "database is locked"
+              }
+            ],
+            "events_changed": 0,
+            "is_offline": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "store: reading the second account's sign-in fails",
+      "providers": [
+        "fake"
+      ],
+      "steps": [
+        {
+          "action": "sync_all",
+          "calls": [
+            {
+              "call": "store.accounts",
+              "answer": [
+                {
+                  "id": "google:1",
+                  "provider_id": "fake",
+                  "email": "me@example.com",
+                  "sort_order": 0,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                },
+                {
+                  "id": "google:2",
+                  "provider_id": "fake",
+                  "email": "you@example.com",
+                  "sort_order": 1,
+                  "state": "Ok",
+                  "last_synced_utc": null
+                }
+              ]
+            },
+            {
+              "call": "store.account_secret google:1",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "protector.unprotect refresh-token",
+              "answer": "refresh-token"
+            },
+            {
+              "call": "provider.connect fake google:1 refresh-token",
+              "answer": null
+            },
+            {
+              "call": "store.calendar_list_sync_token google:1",
+              "answer": null
+            },
+            {
+              "call": "connection.calendar_changes google:1 token=-",
+              "answer": {
+                "full": true,
+                "changed": [
+                  "primary",
+                  "team"
+                ],
+                "removed": [],
+                "next": "list-1"
+              }
+            },
+            {
+              "call": "store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1",
+              "answer": null
+            },
+            {
+              "call": "store.calendars google:1",
+              "answer": [
+                "primary",
+                "team"
+              ]
+            },
+            {
+              "call": "store.event_sync_token google:1 primary",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 primary token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "primary-event"
+                ],
+                "next": "primary-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 primary full=true changes=[primary-event] next=primary-1",
+              "answer": null
+            },
+            {
+              "call": "store.event_sync_token google:1 team",
+              "answer": null
+            },
+            {
+              "call": "connection.event_changes google:1 team token=-",
+              "answer": {
+                "full": true,
+                "changes": [
+                  "team-event"
+                ],
+                "next": "team-1"
+              }
+            },
+            {
+              "call": "store.apply_event_changes google:1 team full=true changes=[team-event] next=team-1",
+              "answer": null
+            },
+            {
+              "call": "clock",
+              "answer": "2026-11-06T12:00:00Z"
+            },
+            {
+              "call": "store.set_account_synced google:1 2026-11-06T12:00:00Z",
+              "answer": null
+            },
+            {
+              "call": "store.account_secret google:2",
+              "throws": "StoreFailure",
+              "message": "database is locked"
+            }
+          ],
+          "result": {
+            "throws": "StoreFailure",
+            "message": "database is locked"
           }
         }
       ]

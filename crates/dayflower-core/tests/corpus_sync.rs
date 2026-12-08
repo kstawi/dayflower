@@ -27,11 +27,13 @@ use serde_json::{Value, json};
 
 const CORPUS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/corpus/sync.json");
 
-/// The calls C# made in the step being replayed, in order.
+/// The calls C# made in the step being replayed, in order, and the sync's token, which a call cancels where C#'s
+/// did (the app quitting while it ran).
 #[derive(Default)]
 struct Recording {
     step: String,
     calls: VecDeque<Value>,
+    cancel: CancellationToken,
 }
 
 type Shared = Arc<Mutex<Recording>>;
@@ -51,6 +53,9 @@ fn answer(recording: &Shared, call: &str) -> Result<Value, (String, String, bool
         recorded, call,
         "{step}: C# made the first call, Rust the second"
     );
+    if next["cancelled"] == true {
+        recording.cancel.cancel();
+    }
     match next.get("throws") {
         Some(kind) => Err((
             kind.as_str().unwrap().to_owned(),
@@ -264,15 +269,9 @@ struct ReplayConnection {
     recording: Shared,
 }
 
-/// A connection's exception as the error the Rust provider gives for it. Where C# cancelled the sync's token first, so
-/// does this one: the engine tells a time-out from cancelling by the token, as C# does.
-fn provider_error(
-    (kind, message, cancelled): (String, String, bool),
-    cancel: &CancellationToken,
-) -> ProviderError {
-    if cancelled {
-        cancel.cancel();
-    }
+/// A connection's exception as the error the Rust provider gives for it, by its type alone: the engine tells a time-out
+/// from cancelling by the token, which `answer` has cancelled where C#'s was.
+fn provider_error((kind, message, _): (String, String, bool)) -> ProviderError {
     match kind.as_str() {
         "AccountSignInRequiredException" => ProviderError::SignInRequired(message),
         "HttpRequestException" => ProviderError::Offline(message),
@@ -288,14 +287,14 @@ impl CalendarConnection for ReplayConnection {
     fn calendar_changes(
         &self,
         sync_token: Option<&str>,
-        cancel: &CancellationToken,
+        _cancel: &CancellationToken,
     ) -> Result<CalendarListChanges, ProviderError> {
         let call = format!(
             "connection.calendar_changes {} token={}",
             self.account,
             token(sync_token)
         );
-        let answer = answer(&self.recording, &call).map_err(|e| provider_error(e, cancel))?;
+        let answer = answer(&self.recording, &call).map_err(provider_error)?;
         Ok(CalendarListChanges {
             is_full_sync: answer["full"].as_bool().unwrap(),
             changed: texts(&answer["changed"])
@@ -311,14 +310,14 @@ impl CalendarConnection for ReplayConnection {
         &self,
         calendar_id: &str,
         sync_token: Option<&str>,
-        cancel: &CancellationToken,
+        _cancel: &CancellationToken,
     ) -> Result<EventChangeSet, ProviderError> {
         let call = format!(
             "connection.event_changes {} {calendar_id} token={}",
             self.account,
             token(sync_token)
         );
-        let answer = answer(&self.recording, &call).map_err(|e| provider_error(e, cancel))?;
+        let answer = answer(&self.recording, &call).map_err(provider_error)?;
         let epoch = Timestamp::UNIX_EPOCH.to_zoned_datetime(TimeZone::UTC);
         let change = |id: String| match id.strip_prefix('-') {
             Some(removed) => EventChange {
@@ -418,7 +417,7 @@ fn replay(case: &Value) -> Vec<String> {
                 .unwrap()
         },
     );
-    let cancel = CancellationToken::new();
+    let cancel = recording.lock().unwrap().cancel.clone();
 
     let mut differences = Vec::new();
     for (index, step) in case["steps"].as_array().unwrap().iter().enumerate() {
@@ -435,10 +434,18 @@ fn replay(case: &Value) -> Vec<String> {
                 .map(|r| account_json(&r)),
         };
         let got = got.unwrap_or_else(|e| error_json(&e));
-        let left = recording.lock().unwrap().calls.len();
-        if left > 0 {
+        let mut left: Vec<Value> = recording.lock().unwrap().calls.drain(..).collect();
+        // C#'s cache refuses a call once the token is cancelled; Rust's engine checks the token instead of making it.
+        if let [call] = left.as_slice()
+            && call["call"].as_str().unwrap().starts_with("store.")
+            && call["throws"] == "TaskCanceledException"
+        {
+            left.clear();
+        }
+        if !left.is_empty() {
             differences.push(format!(
-                "{name}, step {index}: Rust stopped with {left} of C#'s calls still to make"
+                "{name}, step {index}: Rust stopped with {} of C#'s calls still to make",
+                left.len()
             ));
         }
         let want = csharp_result(&step["result"]);

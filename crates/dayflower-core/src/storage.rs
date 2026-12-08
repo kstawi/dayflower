@@ -18,6 +18,7 @@ use crate::providers::{CalendarListChanges, EventChangeSet};
 ///
 /// Every method returns [`StoreError`] when the cache can't be read or written.
 pub trait CalendarStore: Send + Sync {
+    /// Every account, in the order the user put them in (`sort_order`): accounts are synced and listed in it.
     fn accounts(&self) -> Result<Vec<AccountRecord>, StoreError>;
 
     /// An account's saved sign-in, as the secret protector encrypted it.
@@ -27,7 +28,8 @@ pub trait CalendarStore: Send + Sync {
 
     fn set_account_synced(&self, account_id: &str, synced: Timestamp) -> Result<(), StoreError>;
 
-    /// One account's calendars.
+    /// One account's calendars, its primary calendar first, then by name ignoring case: they are synced, and their
+    /// failures listed, in this order.
     fn calendars(&self, account_id: &str) -> Result<Vec<CalendarRecord>, StoreError>;
 
     fn calendar_list_sync_token(&self, account_id: &str) -> Result<Option<String>, StoreError>;

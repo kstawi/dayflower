@@ -147,6 +147,64 @@ internal static partial class Corpus
             w => w.Fail("connection.calendar_changes google:1 token=-", new TaskCanceledException(), cancels: true),
             All());
 
+        // An answer that arrives after quitting: the cache refuses it, as the real one does once the token is cancelled.
+        Add("cancel: events that arrive after quitting aren't saved",
+            w => w.CancelAfter("connection.event_changes google:1 team token=-"), All());
+        Add("cancel: a calendar list that arrives after quitting isn't saved",
+            w => w.CancelAfter("connection.calendar_changes google:1 token=-"), All());
+        Add("cancel: no connection while quitting reports offline",
+            w => w.Fail("connection.calendar_changes google:1 token=-", new HttpRequestException("No route to host"), cancels: true),
+            All());
+        Add("cancel: another failure while quitting fails the account",
+            w => w.Fail("connection.calendar_changes google:1 token=-", new InvalidOperationException("Bad Request"), cancels: true),
+            All());
+        Add("cancel: a rejected sign-in while quitting isn't saved",
+            w => w.Fail("connection.calendar_changes google:1 token=-", new AccountSignInRequiredException("invalid_grant"), cancels: true),
+            All());
+        Add("cancel: no connection while quitting in the first of two accounts stops at the second",
+            w =>
+            {
+                w.AddAccount("google:2", "fake", "you@example.com", "other-token");
+                w.Fail("connection.calendar_changes google:1 token=-", new HttpRequestException("No route to host"), cancels: true);
+            },
+            All());
+
+        // The full download after an expired token, failing.
+        Add("list: no connection on the whole list after an expired token", null,
+            All(), All(w =>
+            {
+                w.Connection().ExpiredListTokens.Add("list-1");
+                w.Fail("connection.calendar_changes google:1 token=-", new HttpRequestException("No route to host"));
+            }));
+        Add("list: quitting during the whole list after an expired token", null,
+            All(), All(w =>
+            {
+                w.Connection().ExpiredListTokens.Add("list-1");
+                w.Fail("connection.calendar_changes google:1 token=-", new OperationCanceledException(), cancels: true);
+            }));
+        Add("list: an expired token reported for the whole list",
+            w => w.Fail("connection.calendar_changes google:1 token=-", new SyncTokenExpiredException("410 Gone")), All());
+        Add("token: no connection on every event after an expired token", null,
+            All(), All(w =>
+            {
+                w.Connection().ExpiredTokens.Add("team-1");
+                w.Fail("connection.event_changes google:1 team token=-", new HttpRequestException("No route to host"));
+            }));
+        Add("token: a rejected sign-in on every event after an expired token", null,
+            All(), All(w =>
+            {
+                w.Connection().ExpiredTokens.Add("team-1");
+                w.Fail("connection.event_changes google:1 team token=-", new AccountSignInRequiredException("invalid_grant"));
+            }));
+        Add("token: quitting during every event after an expired token", null,
+            All(), All(w =>
+            {
+                w.Connection().ExpiredTokens.Add("team-1");
+                w.Fail("connection.event_changes google:1 team token=-", new OperationCanceledException(), cancels: true);
+            }));
+        Add("token: an expired token reported for every event",
+            w => w.Fail("connection.event_changes google:1 team token=-", new SyncTokenExpiredException("410 Gone")), All());
+
         // Before connecting.
         Add("account: an unknown provider fails the account", w => w.Store.SetProvider(SyncAccount, "other"), All());
         Add("account: no saved sign-in asks to sign in", w => w.Store.Secrets.Remove(SyncAccount), All());
@@ -174,6 +232,15 @@ internal static partial class Corpus
         }, All());
         Add("store: saving the calendar list fails the account",
             w => w.Fail("store.apply_calendar_changes google:1 full=true changed=[primary,team] removed=[] next=list-1", new StoreFailure("disk full")),
+            All());
+        Add("store: reading the list token fails the account",
+            w => w.Fail("store.calendar_list_sync_token google:1", new StoreFailure("database is locked")), All());
+        Add("store: reading the second account's sign-in fails",
+            w =>
+            {
+                w.AddAccount("google:2", "fake", "you@example.com", "other-token");
+                w.Fail("store.account_secret google:2", new StoreFailure("database is locked"));
+            },
             All());
         Add("store: reading the calendars fails the account",
             w => w.Fail("store.calendars google:1", new StoreFailure("database is locked")), All());
@@ -220,6 +287,7 @@ internal static partial class Corpus
     private sealed class SyncWorld
     {
         private readonly Dictionary<string, (Exception Error, bool Cancels)> _failures = [];
+        private readonly HashSet<string> _cancelAfter = [];
         private readonly Dictionary<string, SyncConnection> _connections = [];
         private SyncEngine? _engine;
 
@@ -263,13 +331,25 @@ internal static partial class Corpus
 
         public void Fail(string call, Exception error, bool cancels = false) => _failures[call] = (error, cancels);
 
-        /// <summary>Records a call, then throws its scripted failure, or returns <paramref name="answer"/>'s value.</summary>
-        public T Answer<T>(string call, Func<T> answer, Func<T, JsonNode?> show)
+        /// <summary>The call answers, but the token is cancelled while it does, as when the app quits then.</summary>
+        public void CancelAfter(string call) => _cancelAfter.Add(call);
+
+        /// <summary>
+        /// Records a call, then throws its scripted failure, or returns <paramref name="answer"/>'s value. With
+        /// <paramref name="refusesWhenCancelled"/>, it throws <see cref="TaskCanceledException"/> once the token is
+        /// cancelled, as the real cache's SQLite commands do.
+        /// </summary>
+        public T Answer<T>(string call, Func<T> answer, Func<T, JsonNode?> show, bool refusesWhenCancelled = false)
         {
             var entry = new JsonObject { ["call"] = call };
             Calls.Add(entry);
             try
             {
+                if (refusesWhenCancelled && Cancel.IsCancellationRequested)
+                {
+                    throw new TaskCanceledException();
+                }
+
                 if (_failures.TryGetValue(call, out var failure))
                 {
                     if (failure.Cancels)
@@ -283,6 +363,12 @@ internal static partial class Corpus
 
                 var value = answer();
                 entry["answer"] = show(value);
+                if (_cancelAfter.Contains(call))
+                {
+                    Cancel.Cancel();
+                    entry["cancelled"] = true;
+                }
+
                 return value;
             }
             catch (Exception ex)
@@ -293,11 +379,17 @@ internal static partial class Corpus
             }
         }
 
-        public void Answer(string call, Action action) => Answer<object?>(call, () =>
+        public void Answer(string call, Action action, bool refusesWhenCancelled = false) => Answer<object?>(call, () =>
         {
             action();
             return null;
-        }, _ => null);
+        }, _ => null, refusesWhenCancelled);
+
+        /// <summary>A call to the cache, which refuses it once the token is cancelled.</summary>
+        public T Cache<T>(string call, Func<T> answer, Func<T, JsonNode?> show) =>
+            Answer(call, answer, show, refusesWhenCancelled: true);
+
+        public void Cache(string call, Action action) => Answer(call, action, refusesWhenCancelled: true);
 
         public JsonObject Run(string action)
         {
@@ -357,7 +449,7 @@ internal static partial class Corpus
         public void SetProvider(string account, string provider) => Update(account, a => a with { ProviderId = provider });
 
         public Task<IReadOnlyList<AccountRecord>> GetAccountsAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult(world.Answer<IReadOnlyList<AccountRecord>>("store.accounts", () => Accounts.ToList(), accounts =>
+            Task.FromResult(world.Cache<IReadOnlyList<AccountRecord>>("store.accounts", () => Accounts.ToList(), accounts =>
                 new JsonArray(accounts.Select(a => (JsonNode)new JsonObject
                 {
                     ["id"] = a.Id,
@@ -369,28 +461,28 @@ internal static partial class Corpus
                 }).ToArray())));
 
         public Task<byte[]?> GetAccountSecretAsync(string accountId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(world.Answer("store.account_secret " + accountId, () => Secrets.GetValueOrDefault(accountId),
+            Task.FromResult(world.Cache("store.account_secret " + accountId, () => Secrets.GetValueOrDefault(accountId),
                 secret => secret is null ? null : (JsonNode)Encoding.UTF8.GetString(secret)));
 
         public Task SetAccountStateAsync(string accountId, AccountState state, CancellationToken cancellationToken = default)
         {
-            world.Answer($"store.set_account_state {accountId} {state}", () => SetState(accountId, state));
+            world.Cache($"store.set_account_state {accountId} {state}", () => SetState(accountId, state));
             return Task.CompletedTask;
         }
 
         public Task SetAccountSyncedAsync(string accountId, DateTimeOffset syncedUtc, CancellationToken cancellationToken = default)
         {
-            world.Answer($"store.set_account_synced {accountId} {SyncTime(syncedUtc)}",
+            world.Cache($"store.set_account_synced {accountId} {SyncTime(syncedUtc)}",
                 () => Update(accountId, a => a with { LastSyncedUtc = syncedUtc }));
             return Task.CompletedTask;
         }
 
         public Task<IReadOnlyList<CalendarRecord>> GetCalendarsAsync(string? accountId = null, CancellationToken cancellationToken = default) =>
-            Task.FromResult(world.Answer<IReadOnlyList<CalendarRecord>>("store.calendars " + accountId,
+            Task.FromResult(world.Cache<IReadOnlyList<CalendarRecord>>("store.calendars " + accountId,
                 () => Calendars.Where(c => c.AccountId == accountId).ToList(), calendars => SyncList(calendars.Select(c => c.Id))));
 
         public Task<string?> GetCalendarListSyncTokenAsync(string accountId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(world.Answer("store.calendar_list_sync_token " + accountId, () => _listTokens.GetValueOrDefault(accountId),
+            Task.FromResult(world.Cache("store.calendar_list_sync_token " + accountId, () => _listTokens.GetValueOrDefault(accountId),
                 token => token is null ? null : (JsonNode)token));
 
         public Task ApplyCalendarChangesAsync(string accountId, CalendarListChanges changes, CancellationToken cancellationToken = default)
@@ -398,7 +490,7 @@ internal static partial class Corpus
             string call = $"store.apply_calendar_changes {accountId} full={(changes.IsFullSync ? "true" : "false")} " +
                           $"changed=[{string.Join(',', changes.Changed.Select(c => c.Id))}] " +
                           $"removed=[{string.Join(',', changes.RemovedIds)}] next={SyncToken(changes.NextSyncToken)}";
-            world.Answer(call, () =>
+            world.Cache(call, () =>
             {
                 Calendars.RemoveAll(c => c.AccountId == accountId
                                          && (changes.IsFullSync || changes.Changed.Any(n => n.Id == c.Id) || changes.RemovedIds.Contains(c.Id)));
@@ -409,7 +501,7 @@ internal static partial class Corpus
         }
 
         public Task<string?> GetEventSyncTokenAsync(string accountId, string calendarId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(world.Answer($"store.event_sync_token {accountId} {calendarId}",
+            Task.FromResult(world.Cache($"store.event_sync_token {accountId} {calendarId}",
                 () => _eventTokens.GetValueOrDefault((accountId, calendarId)), token => token is null ? null : (JsonNode)token));
 
         public Task ApplyEventChangesAsync(string accountId, string calendarId, EventChangeSet changes, CancellationToken cancellationToken = default)
@@ -417,7 +509,7 @@ internal static partial class Corpus
             string call = $"store.apply_event_changes {accountId} {calendarId} full={(changes.IsFullSync ? "true" : "false")} " +
                           $"changes=[{string.Join(',', changes.Changes.Select(c => (c.IsRemoved ? "-" : "") + c.EventId))}] " +
                           $"next={SyncToken(changes.NextSyncToken)}";
-            world.Answer(call, () => _eventTokens[(accountId, calendarId)] = changes.NextSyncToken);
+            world.Cache(call, () => _eventTokens[(accountId, calendarId)] = changes.NextSyncToken);
             return Task.CompletedTask;
         }
 

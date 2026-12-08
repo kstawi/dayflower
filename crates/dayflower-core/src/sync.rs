@@ -74,7 +74,7 @@ impl SyncReport {
     }
 }
 
-/// Why a sync stopped without a report, where C#'s throws.
+/// Why a sync stopped without a report, where C# throws.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SyncError {
     /// `sync_account` was given an account the cache doesn't have.
@@ -150,6 +150,7 @@ impl SyncEngine {
     /// [`SyncError::Cancelled`].
     pub fn sync_all(&mut self, cancel: &CancellationToken) -> Result<SyncReport, SyncError> {
         let mut accounts = Vec::new();
+        proceed(cancel)?;
         for account in self.store.accounts().map_err(SyncError::Store)? {
             if account.state == AccountState::Ok {
                 accounts.push(self.sync_account_record(&account, cancel)?);
@@ -168,6 +169,7 @@ impl SyncEngine {
         account_id: &str,
         cancel: &CancellationToken,
     ) -> Result<AccountSyncResult, SyncError> {
+        proceed(cancel)?;
         let account = self
             .store
             .accounts()
@@ -188,7 +190,9 @@ impl SyncEngine {
             let error = format!("Unknown provider {}.", account.provider_id);
             return Ok(AccountSyncResult::stopped(id, SyncOutcome::Failed, error));
         };
+        proceed(cancel)?;
         let Some(secret) = self.store.account_secret(id).map_err(SyncError::Store)? else {
+            proceed(cancel)?;
             self.store
                 .set_account_state(id, AccountState::NeedsSignIn)
                 .map_err(SyncError::Store)?;
@@ -209,6 +213,7 @@ impl SyncEngine {
             Ok(result) => Ok(result),
             Err(Stop::SignIn(message)) => {
                 warn!(account = id, error = %message, "the account needs to sign in again");
+                proceed(cancel)?;
                 self.store
                     .set_account_state(id, AccountState::NeedsSignIn)
                     .map_err(SyncError::Store)?;
@@ -245,6 +250,7 @@ impl SyncEngine {
         self.sync_calendar_list(connection, account_id, cancel)?;
 
         let (mut synced, mut changed, mut failed) = (0, 0, Vec::new());
+        proceed(cancel)?;
         for calendar in self.store.calendars(account_id)? {
             match self.sync_calendar(connection, account_id, &calendar.id, cancel) {
                 Ok(count) => {
@@ -260,6 +266,7 @@ impl SyncEngine {
             }
         }
 
+        proceed(cancel)?;
         self.store.set_account_synced(account_id, (self.clock)())?;
         info!(
             account = account_id,
@@ -288,6 +295,7 @@ impl SyncEngine {
         account_id: &str,
         cancel: &CancellationToken,
     ) -> Result<(), Stop> {
+        proceed(cancel)?;
         let token = self.store.calendar_list_sync_token(account_id)?;
         let changes = match connection.calendar_changes(token.as_deref(), cancel) {
             Err(ProviderError::SyncTokenExpired(_)) => {
@@ -299,6 +307,7 @@ impl SyncEngine {
             }
             changes => changes?,
         };
+        proceed(cancel)?;
         self.store.apply_calendar_changes(account_id, &changes)?;
         Ok(())
     }
@@ -311,6 +320,7 @@ impl SyncEngine {
         calendar_id: &str,
         cancel: &CancellationToken,
     ) -> Result<usize, Stop> {
+        proceed(cancel)?;
         let token = self.store.event_sync_token(account_id, calendar_id)?;
         let changes: EventChangeSet =
             match connection.event_changes(calendar_id, token.as_deref(), cancel) {
@@ -338,9 +348,34 @@ impl SyncEngine {
                 }
                 changes => changes?,
             };
+        proceed(cancel)?;
         self.store
             .apply_event_changes(account_id, calendar_id, &changes)?;
         Ok(changes.changes.len())
+    }
+}
+
+/// The sync was cancelled: once its token is set, nothing more is read from or saved to the cache, as C#'s cache
+/// refuses every command then (decided 2026-12-08), so an answer that arrives after quitting isn't saved.
+struct Cancelled;
+
+fn proceed(cancel: &CancellationToken) -> Result<(), Cancelled> {
+    if cancel.is_cancelled() {
+        Err(Cancelled)
+    } else {
+        Ok(())
+    }
+}
+
+impl From<Cancelled> for SyncError {
+    fn from(_: Cancelled) -> Self {
+        Self::Cancelled
+    }
+}
+
+impl From<Cancelled> for Stop {
+    fn from(_: Cancelled) -> Self {
+        Self::Cancelled
     }
 }
 

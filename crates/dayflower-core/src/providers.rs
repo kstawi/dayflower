@@ -43,14 +43,22 @@ pub trait CalendarProvider: Send + Sync {
     fn connect(&self, account_id: &str, secret: &str) -> Box<dyn CalendarConnection>;
 }
 
-/// API access for one signed-in account.
+/// API access for one signed-in account. The app keeps one per account and uses it from background threads, so it is
+/// `Send + Sync`.
 ///
-/// Which error a call gives: [`ProviderError::Cancelled`] when it stopped because `cancel` was set before it had an
-/// answer; [`ProviderError::TimedOut`] when no answer came in time (the engine counts it as cancelling when `cancel`
-/// is set by then, as C# does); [`ProviderError::Offline`] when the provider can't be reached;
-/// [`ProviderError::SignInRequired`] when it refuses the saved sign-in; [`ProviderError::SyncTokenExpired`] when the
-/// sync token is too old; and [`ProviderError::Other`] for anything else.
-pub trait CalendarConnection {
+/// Which error a call gives, as C#'s Google provider throws them:
+/// - [`ProviderError::Cancelled`] when it stopped because `cancel` was set before it had an answer, a retry's wait cut
+///   short included;
+/// - [`ProviderError::TimedOut`] when no answer came in time; the engine counts it as cancelling when `cancel` is set
+///   by then, as C# does;
+/// - [`ProviderError::Offline`] for any failure of the HTTP exchange itself (C#'s `HttpRequestException`): no
+///   network, a name that doesn't resolve, a refused or dropped connection, a TLS failure, and the same while renewing
+///   the sign-in's access token;
+/// - [`ProviderError::SignInRequired`] when the provider refuses the saved sign-in, as Google does with `invalid_grant`
+///   or with a 401 after the access token was renewed once;
+/// - [`ProviderError::SyncTokenExpired`] when the provider says a sync token that was sent is too old (Google's 410);
+/// - [`ProviderError::Other`] for anything else it refuses or fails at.
+pub trait CalendarConnection: Send + Sync {
     /// Calendar-list changes since `sync_token`, or the whole list when it's `None`.
     ///
     /// # Errors
