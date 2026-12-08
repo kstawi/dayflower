@@ -29,9 +29,9 @@ use dayflower_core::model::{
     Attendee, AttendeeResponse, CalendarEvent, EventKey, EventPerson, EventStatus,
 };
 use dayflower_core::search::{DEFAULT_LIMIT, EventSearchIndex, FindError, fold, words};
-use jiff::Timestamp;
-use jiff::civil::DateTime;
+use jiff::civil::{Date, DateTime};
 use jiff::tz::TimeZone;
+use jiff::{SignedDuration, Timestamp};
 use serde_json::Value;
 
 /// A search case the project owner decided should differ from the C# output (docs/RUST-PORT.md, section 8).
@@ -724,7 +724,7 @@ fn shift_years(time: &str, years: i32) -> String {
 }
 
 /// The case's events with every time moved by whole years.
-fn shifted_events(case: &Value, years: i32) -> Value {
+fn shifted_events(case: &Value, years: i32) -> Result<Value, String> {
     let mut events = case["events"].clone();
     for event in events.as_array_mut().unwrap() {
         for field in ["start", "end", "original_start"] {
@@ -732,12 +732,23 @@ fn shifted_events(case: &Value, years: i32) -> Value {
                 event[field] = Value::from(shift_years(time, years));
             }
         }
-        assert!(
-            !event["recurrence"].to_string().contains("UNTIL"),
-            "an UNTIL would need moving too"
-        );
+        // Only dashed dates are moved, so a rule holding a date (UNTIL, EXDATE, RDATE) can't be twinned this way.
+        let dated = event["recurrence"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|line| {
+                let line = line.as_str().unwrap();
+                !line.starts_with("RRULE:") || line.contains("UNTIL=")
+            });
+        if dated {
+            return Err(
+                "its events' rules hold dates (UNTIL, EXDATE or RDATE), which a twin years away can't move"
+                    .to_owned(),
+            );
+        }
     }
-    events
+    Ok(events)
 }
 
 /// `find`'s answer as `csharp_find` writes it, every time in its rows moved by whole years. Where a row's time is in a
@@ -798,7 +809,7 @@ fn is_twin(case: &Value, twin: &Value, kind: Twin) -> Result<(), String> {
         }
         Twin::Utc => Err("its twin's now isn't the same moment in UTC".to_owned()),
         Twin::Years(years) if text(twin, "now") == shift_years(text(case, "now"), years) => {
-            same_events(&shifted_events(case, years))
+            same_events(&shifted_events(case, years)?)
         }
         Twin::Years(years) => Err(format!("its twin's now isn't {years} years away")),
         Twin::Until if twin_now == now => {
@@ -829,6 +840,188 @@ fn is_twin(case: &Value, twin: &Value, kind: Twin) -> Result<(), String> {
     }
 }
 
+const NEAR: i64 = 60;
+const FAR: i64 = 730;
+
+/// The result rows of an answer, "account/calendar/id | start | end | original start"; none where it threw.
+fn rows(answer: &str) -> Vec<&str> {
+    answer
+        .lines()
+        .skip(1)
+        .filter(|row| !row.starts_with("find: ") && !row.starts_with("new: "))
+        .collect()
+}
+
+/// A row's event, "account/calendar/id", and its start or end (1 or 2) without its zone.
+fn row_part(row: &str, field: usize) -> &str {
+    let part = row.split(" | ").nth(field).unwrap();
+    part.split(" [").next().unwrap()
+}
+
+/// The earliest moment a written start can be, as a UTC wall clock: an instant, or a day 14 hours before its midnight
+/// in UTC (where its earliest zone starts it).
+fn earliest(time: &str) -> DateTime {
+    match time.parse::<Timestamp>() {
+        Ok(instant) => TimeZone::UTC.to_datetime(instant),
+        Err(_) => match time.parse::<Date>().ok().filter(|_| time.len() == 10) {
+            Some(day) => day
+                .to_datetime(jiff::civil::Time::midnight())
+                .checked_sub(SignedDuration::from_hours(14))
+                .unwrap_or(DateTime::MIN),
+            None => {
+                let (clock, offset) = time.split_at(19);
+                let clock: DateTime = clock.parse().unwrap();
+                let sign = if offset.starts_with('-') { 1 } else { -1 };
+                let (hours, minutes) = offset[1..].split_once(':').unwrap();
+                let shift = SignedDuration::from_mins(
+                    sign * (hours.parse::<i64>().unwrap() * 60 + minutes.parse::<i64>().unwrap()),
+                );
+                clock.checked_add(shift).unwrap_or(DateTime::MAX)
+            }
+        },
+    }
+}
+
+/// Whether a written start or end is past jiff's last moment: an all-day 31 December 9999, or an instant jiff can't
+/// hold.
+fn past_jiffs_end(time: &str) -> bool {
+    if time.len() == 10 {
+        time == "9999-12-31"
+    } else {
+        time.parse::<Timestamp>().is_err()
+            && earliest(time) > TimeZone::UTC.to_datetime(Timestamp::MAX)
+    }
+}
+
+/// Whether `now` moved by `days` stays within .NET's dates on now's clock and in UTC, as `DateTimeOffset` checks.
+fn within_dotnet(now: &jiff::ZonedDateTime, days: i64) -> bool {
+    let by = SignedDuration::from_hours(days * 24);
+    let moved = |clock: DateTime| clock.checked_add(by).is_ok_and(|t| t.year() >= 1);
+    moved(now.datetime()) && moved(TimeZone::UTC.to_datetime(now.timestamp()))
+}
+
+/// Checks what the twin can't see: that the edge behind the decision is the one its ruling covers, not one Rust keeps
+/// as C# has it.
+/// - Lost in 9999 (a twin 400 years earlier): C#'s 60 days ahead stay within .NET's dates on both clocks, so C# did
+///   search them, and every row Rust adds starts before the end of the days ahead C# could search (730 where those stay
+///   within .NET's dates too). C#'s throw where they run past 9999 is kept.
+/// - Before the year 1 with a twin 400 years later: every past occurrence of a repeating event Rust shows comes from a
+///   look back that stays from the year 1 in UTC, where Rust keeps C#'s throw.
+/// - Past jiff's end (an UNTIL twin): the series the twin ends is one C# shows past jiff's end, in this answer or, for
+///   a limited search, in the same search recorded without the limit.
+fn cause_holds(
+    case: &Value,
+    cases: &[Value],
+    twin: &Value,
+    kind: Twin,
+    rust: &str,
+) -> Result<(), String> {
+    let now = at(text(case, "now"));
+    let csharp = csharp_find(case);
+    match kind {
+        Twin::Years(years) if years < 0 => {
+            if !within_dotnet(&now, NEAR) {
+                return Err(
+                    "C#'s 60 days ahead run past 9999 on now's clock or in UTC, a throw Rust keeps"
+                        .to_owned(),
+                );
+            }
+            let reach = if within_dotnet(&now, FAR) { FAR } else { NEAR };
+            let end = TimeZone::UTC
+                .to_datetime(now.timestamp())
+                .checked_add(SignedDuration::from_hours(reach * 24))
+                .unwrap_or(DateTime::MAX);
+            let ours = rows(&csharp);
+            if rows(rust)
+                .iter()
+                .filter(|row| !ours.contains(row))
+                .any(|row| earliest(row_part(row, 1)) >= end)
+            {
+                return Err(format!(
+                    "a row Rust adds starts past the {reach} days ahead C# could search"
+                ));
+            }
+            Ok(())
+        }
+        Twin::Years(_) => {
+            let repeating: Vec<String> = case["events"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(event)
+                .filter(|e| e.is_series() || e.recurring_event_id.is_some())
+                .map(|e| {
+                    format!(
+                        "{}/{}/{}",
+                        e.key.account_id, e.key.calendar_id, e.key.event_id
+                    )
+                })
+                .collect();
+            let now_utc = TimeZone::UTC.to_datetime(now.timestamp());
+            for row in rows(rust) {
+                let event = row.split(" | ").next().unwrap();
+                if !repeating.iter().any(|key| key == event) || earliest(row_part(row, 2)) > now_utc
+                {
+                    continue;
+                }
+                let near_start = now_utc
+                    .checked_sub(SignedDuration::from_hours(NEAR * 24))
+                    .ok();
+                let back = if near_start.is_some_and(|start| earliest(row_part(row, 1)) >= start) {
+                    NEAR
+                } else {
+                    FAR
+                };
+                if !within_dotnet(&now, -back) {
+                    return Err(format!(
+                        "{event} is shown as a past occurrence, from a look back of {back} days before the year 1 in \
+                         UTC, a throw Rust keeps"
+                    ));
+                }
+            }
+            Ok(())
+        }
+        Twin::Until => {
+            let unlimited = cases.iter().find(|other| {
+                other.get("limit").is_none()
+                    && !text(other, "name").starts_with("twin: ")
+                    && ["now", "query", "events"]
+                        .iter()
+                        .all(|f| other[*f] == case[*f])
+            });
+            let answers = [Some(csharp.clone()), unlimited.map(csharp_find)];
+            let past: Vec<&str> = answers
+                .iter()
+                .flatten()
+                .flat_map(|answer| rows(answer))
+                .filter(|row| past_jiffs_end(row_part(row, 1)) || past_jiffs_end(row_part(row, 2)))
+                .map(|row| row.split(" | ").next().unwrap())
+                .collect();
+            for (ours, theirs) in case["events"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .zip(twin["events"].as_array().unwrap())
+            {
+                if ours != theirs {
+                    let e = event(ours);
+                    let key = format!(
+                        "{}/{}/{}",
+                        e.key.account_id, e.key.calendar_id, e.key.event_id
+                    );
+                    if !past.contains(&key.as_str()) {
+                        return Err(format!(
+                            "its twin ends {key}, which C# doesn't show past jiff's end"
+                        ));
+                    }
+                }
+            }
+            Ok(())
+        }
+        Twin::Utc => Ok(()),
+    }
+}
+
 /// Checks a decision against its twin: the twin is the case recorded as its ruling says, and C#'s answer for the twin,
 /// moved back, is the Rust answer the decision writes out. An error says what doesn't hold.
 fn check_twin(case: &Value, cases: &[Value], why: Why, rust: &str) -> Result<(), String> {
@@ -839,6 +1032,7 @@ fn check_twin(case: &Value, cases: &[Value], why: Why, rust: &str) -> Result<(),
         .find(|c| c["name"] == name)
         .ok_or("its twin isn't recorded")?;
     is_twin(case, twin, kind)?;
+    cause_holds(case, cases, twin, kind, rust)?;
     let twin_answer = csharp_find(twin);
     if let Twin::Until = kind
         && twin_answer == csharp_find(case)
@@ -902,6 +1096,30 @@ fn every_recorded_search_finds_the_same_as_in_csharp() {
         }
     }
     report("search-find.json", cases.len(), &differences, decided, 21);
+}
+
+/// The cause checks read rows' times in every form the answers write them: an instant jiff holds, one past its last
+/// moment, and a whole day.
+#[test]
+fn the_cause_checks_read_every_time() {
+    let utc = |t: &str| TimeZone::UTC.to_datetime(t.parse::<Timestamp>().unwrap());
+    assert_eq!(
+        earliest("2026-11-06T09:00:00+01:00"),
+        utc("2026-11-06T08:00:00Z")
+    );
+    assert_eq!(
+        earliest("9999-12-31T01:45:00+14:00"),
+        utc("9999-12-30T11:45:00Z")
+    );
+    assert_eq!(
+        earliest("9999-12-31T00:30:00+00:00"),
+        jiff::civil::date(9999, 12, 31).at(0, 30, 0, 0)
+    );
+    assert_eq!(earliest("2026-11-06"), utc("2026-11-05T10:00:00Z"));
+    assert!(past_jiffs_end("9999-12-31T00:30:00+00:00"));
+    assert!(past_jiffs_end("9999-12-31"));
+    assert!(!past_jiffs_end("9999-12-31T01:45:00+14:00"));
+    assert!(!past_jiffs_end("9999-12-30"));
 }
 
 // ---- Cities.Find ----------------------------------------------------------------------------------------------
