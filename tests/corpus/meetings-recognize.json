@@ -27,8 +27,8 @@
           "uri": "https://meet.google.com/abc-defg-hij?hs=122&authuser=0"
         },
         {
-          "email": "kacper@example.com",
-          "uri": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=kacper%40example.com"
+          "email": "person@example.com",
+          "uri": "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=person%40example.com"
         },
         {
           "email": " team.lead+cal@example.com ",
@@ -97,7 +97,7 @@
           "uri": "https://:pw@meet.google.com/abc-defg-hij"
         },
         {
-          "email": "kacper@example.com",
+          "email": "person@example.com",
           "error": "Invalid URI: The username:password construct is badly formed."
         },
         {

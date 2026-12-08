@@ -26,7 +26,7 @@ internal static partial class Corpus
     private const string Someone = "someone@example.com";
 
     private static readonly string?[] Emails =
-        [null, "", " \t", "kacper@example.com", " team.lead+cal@example.com ", "zażółć@example.com", "a&authuser=1@example.com", "ä b@example.com"];
+        [null, "", " \t", "person@example.com", " team.lead+cal@example.com ", "zażółć@example.com", "a&authuser=1@example.com", "ä b@example.com"];
 
     private sealed record EntryPointCase(string Type, string Uri);
 

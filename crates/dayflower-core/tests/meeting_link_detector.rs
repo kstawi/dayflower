@@ -360,19 +360,19 @@ fn first_meeting_link_in_the_description_wins_and_trailing_punctuation_is_droppe
     assert_eq!(link.uri.as_str(), "https://zoom.us/j/333444555");
 }
 
-/// The C# test compares `Uri.ToString()`, "https://meet.google.com/abc-defg-hij?hs=122&authuser=kacper%40example.com".
+/// The C# test compares `Uri.ToString()`, "https://meet.google.com/abc-defg-hij?hs=122&authuser=person%40example.com".
 /// What the app opens is the rebuilt address's original text, which `UriBuilder` writes with the port; the port
-/// compares that instead (decided on 2026-12-07).
+/// compares that instead (decided on 2026-12-07). The address is a neutral one in place of the C# test's own.
 #[test]
 fn meet_opens_as_the_given_account() {
     let link =
         meetings::recognize("https://meet.google.com/abc-defg-hij?hs=122&authuser=0").unwrap();
 
     assert_eq!(
-        link.for_account(Some("kacper@example.com"))
+        link.for_account(Some("person@example.com"))
             .unwrap()
             .as_str(),
-        "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=kacper%40example.com"
+        "https://meet.google.com:443/abc-defg-hij?hs=122&authuser=person%40example.com"
     );
     assert_eq!(link.for_account(None).unwrap(), link.uri);
 }
@@ -382,7 +382,7 @@ fn other_services_ignore_the_account() {
     let link = meetings::recognize("https://zoom.us/j/123?pwd=x").unwrap();
 
     assert_eq!(
-        link.for_account(Some("kacper@example.com")).unwrap(),
+        link.for_account(Some("person@example.com")).unwrap(),
         link.uri
     );
 }
