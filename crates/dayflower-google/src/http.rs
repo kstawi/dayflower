@@ -88,6 +88,13 @@ impl Environment {
     }
 }
 
+/// An answer's text as .NET's `ReadAsStringAsync` reads UTF-8: bytes that aren't UTF-8 replaced, and a byte-order mark
+/// at the start dropped.
+pub(crate) fn answer_text(body: &[u8]) -> String {
+    let text = String::from_utf8_lossy(body);
+    text.strip_prefix('\u{feff}').unwrap_or(&text).to_owned()
+}
+
 /// Sleeps for `duration` in short steps, stopping early when `cancel` is set (C#'s `Task.Delay` with a token).
 ///
 /// # Errors

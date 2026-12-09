@@ -428,7 +428,8 @@ internal static partial class Corpus
         Event("a start with neither a date nor a time falls back", """{"id":"a","start":{},"originalStartTime":{"date":"2026-11-07"},"end":{}}""");
         Event("an ID that isn't text", """{"id":5,"start":{"date":"2026-11-06"}}""");
         Event("deeply nested unknown fields (64 levels)", "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\":" + new string('[', 63) + new string(']', 63) + "}");
-        foreach (string fraction in new[] { "12345665", "12345675", "00000005", "00000015", "00000025", "99999995", "000000049999999", "1234567499999999", "123456750000001" })
+        foreach (string fraction in new[] { "12345665", "12345675", "00000005", "00000015", "00000025", "99999995", "000000049999999", "1234567499999999", "123456750000001",
+                                             "27564045", "80243325", "56956805", "53227205", "46033365", "54833655", "77328485", "51335905", "26272185" })
         {
             Event("a time with the decimals ." + fraction, "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00." + fraction + "Z\"}}");
         }
@@ -450,6 +451,14 @@ internal static partial class Corpus
         Event("a leap second", """{"id":"a","start":{"dateTime":"2026-12-31T23:59:60Z"}}""");
         Event("a time past the end of 9999 in UTC", """{"id":"a","start":{"dateTime":"9999-12-31T23:00:00-05:00"}}""");
         Event("a time before the year 1 in UTC", """{"id":"a","start":{"dateTime":"0001-01-01T01:00:00+05:00"}}""");
+        Event("a wide character where the seconds are", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:€0Z"}}""");
+        Event("a wide character in the updated time", """{"id":"a","start":{"date":"2026-11-06"},"updated":"2026-11-06T09:00:0🎉Z"}""");
+        Event("a time with a leading space", """{"id":"a","start":{"dateTime":" 2026-11-06T09:00:00Z"}}""");
+        Event("a time with a decimal comma", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00,5Z"}}""");
+        Event("an offset of hours alone", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00+01"}}""");
+        Event("a property name with a broken escape, after the fields read", """{"id":"a","start":{"date":"2026-11-06"},"\ud800":1}""");
+        Event("a property name with a broken escape, before the fields read", """{"\ud800":1,"id":"a","start":{"date":"2026-11-06"}}""");
+        Event("a form feed between values", "{\"id\":\"a\",\f\"start\":{\"date\":\"2026-11-06\"}}");
         Event("a time that isn't a time", """{"id":"a","start":{"dateTime":"soon"}}""");
         Event("an updated time that isn't a time", """{"id":"a","start":{"date":"2026-11-06"},"updated":"yesterday"}""");
         Event("minutes with decimals", """{"id":"a","start":{"date":"2026-11-06"},"reminders":{"overrides":[{"method":"popup","minutes":10.5}]}}""");
@@ -596,6 +605,10 @@ internal static partial class Corpus
         Build("no guests at all", new JsonObject { ["guests"] = new JsonArray() }, GOneOff);
         Build("a current attendee with a property name that can't be read", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
               """{"attendees":[{"email":"a@example.com","\ud800":1}]}""");
+        Build("a changed attendee with a property twice", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com", ["optional"] = true }) },
+              """{"attendees":[{"email":"a@example.com","comment":"x","comment":"y"}]}""");
+        Build("an untouched attendee with a property twice", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
+              """{"attendees":[{"email":"me@example.com","self":true,"n":1.50,"n":2},{"email":"a@example.com"}]}""");
         Build("current attendees without addresses or as a non-list",
               new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
               """{"attendees":[{"displayName":"No address"},{"email":"b@example.com","self":"true"}]}""");
@@ -662,6 +675,9 @@ internal static partial class Corpus
                      """{"id":"s","etag":"\"e\"","summary":"S\u00e9rie <b>","start":{"dateTime":"2026-11-05T09:00:00+01:00","timeZone":"Europe/Warsaw"},"end":{"dateTime":"2026-11-05T09:30:00+01:00","timeZone":"Europe/Warsaw"},"recurrence":["RRULE:FREQ=DAILY"],"x-custom":{"n":1.50,"big":12345678901234567890,"e":1E+2,"neg":-0,"list":[true,null]},"locked":true,"privateCopy":false,"attendees":[{"email":"me@example.com","self":true}],"conferenceData":{"conferenceId":"abc"}}""",
                      GAt("2026-11-10T10:00:00+01:00"), GAt("2026-11-10T10:30:00+01:00"), ["RRULE:FREQ=DAILY"],
                      new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "new@example.com" }), ["meet"] = true });
+        Continuation("a split keeping an unknown field with a property twice",
+                     """{"id":"s","start":{"date":"2026-11-02"},"end":{"date":"2026-11-03"},"recurrence":["RRULE:FREQ=DAILY"],"x":{"n":1,"n":2}}""",
+                     GDay("2026-11-05"), GDay("2026-11-06"), ["RRULE:FREQ=DAILY"], new JsonObject());
         Continuation("a split of an all-day series", GAllDaySeries, GDay("2027-03-14"), GDay("2027-03-15"), ["RRULE:FREQ=YEARLY"], new JsonObject());
 
         TargetId("a one-off is its own ID", GLunch());
@@ -871,6 +887,13 @@ internal static partial class Corpus
                 .On("/events?", 200, """{"items":[],"nextSyncToken":"s"}""")
                 .Do(Events(calendar: "team #1/a+b@group.calendar.google.com"))
                 .Do(Events("x", calendar: "zażółć ~._-!*'()")),
+            new GExchange("events: an answer starting with a byte-order mark").Token()
+                .On("/events?", 200, "\uFEFF" + """{"items":[{"id":"a","start":{"date":"2026-11-06"}}],"nextSyncToken":"s"}""").Do(Events()),
+            new GExchange("api: a rate limit with a byte-order mark").Token()
+                .On("users/me/calendarList", 403, "\uFEFF" + Error(403, "Rate Limit Exceeded", "rateLimitExceeded"))
+                .On("users/me/calendarList", 200, """{"items":[],"nextSyncToken":"s"}""").Do(Calendars()),
+            new GExchange("token: invalid_grant with a byte-order mark")
+                .On("oauth2.googleapis.com/token", 400, "\uFEFF" + """{"error":"invalid_grant"}""").Do(Calendars()),
             new GExchange("events: no items and no token").Token()
                 .On("/events?", 200, "{}").Do(Events()),
 
@@ -1122,6 +1145,14 @@ internal static partial class Corpus
                 .On("events/series_20261119T080000Z?", 200, Echo("series_20261119T080000Z"))
                 .On("events/series_20261119T080000Z", 200, """{"id":"series_20261119T080000Z","attendees":[{"email":"me@example.com","self":true}]}""")
                 .Do(GOp("respond", ("target", GThirdOccurrence()), ("scope", "ThisEvent"), ("response", "NeedsAction"), ("comment", null))),
+            new GExchange("respond: the user's own answer with a property twice").Token()
+                .On("events/lunch?", 200, Echo("lunch"))
+                .On("events/lunch", 200, """{"id":"lunch","attendees":[{"email":"me@example.com","self":true,"comment":"a","comment":"b"}]}""")
+                .Do(GOp("respond", ("target", GLunch()), ("scope", "ThisEvent"), ("response", "Accepted"), ("comment", "ok"))),
+            new GExchange("respond: another guest with a property twice").Token()
+                .On("events/lunch?", 200, Echo("lunch"))
+                .On("events/lunch", 200, """{"id":"lunch","attendees":[{"email":"me@example.com","self":true},{"email":"b@example.com","email":"c@example.com","n":1.50,"n":2}]}""")
+                .Do(GOp("respond", ("target", GLunch()), ("scope", "ThisEvent"), ("response", "Accepted"), ("comment", "ok"))),
             new GExchange("respond: accepted, an event without guests").Token()
                 .On("events/lunch?", 200, Echo("lunch"))
                 .On("events/lunch", 200, """{"id":"lunch"}""")
@@ -1452,6 +1483,8 @@ internal static partial class Corpus
         yield return GSignIn("sign-in: the code is refused", null, ["GET /?code=c&state={state} HTTP/1.1"], 400, """{"error":"invalid_grant"}""");
         yield return GSignIn("sign-in: a subject that is null", null, ["GET /?code=c&state={state} HTTP/1.1"], 200,
                              SignInTokenAnswer(idToken: "eyJhbGciOiJSUzI1NiJ9." + Convert.ToBase64String(Encoding.UTF8.GetBytes("""{"sub":null,"email":"z@example.com"}""")).TrimEnd('=').Replace('+', '-').Replace('/', '_') + ".sig"));
+        yield return GSignIn("sign-in: an access token that is null", null, ["GET /?code=c&state={state} HTTP/1.1"], 200,
+                             ((Func<string>)(() => { var a = JsonNode.Parse(SignInTokenAnswer())!; a["access_token"] = null; return a.ToJsonString(); }))());
         yield return GSignIn("sign-in: no scope in the answer", null, ["GET /?code=c&state={state} HTTP/1.1"], 200,
                              """{"access_token":"a","refresh_token":"r","id_token":"x.e30.y"}""");
     }

@@ -11,7 +11,7 @@ use std::time::Duration;
 use dayflower_core::providers::{CancellationToken, ProviderError};
 use tracing::info;
 
-use crate::http::{Environment, Request};
+use crate::http::{Environment, Request, answer_text};
 use crate::json::{self, Object};
 use crate::oauth::TokenSource;
 
@@ -82,7 +82,7 @@ impl Api {
                     .as_deref()
                     .map(|j| ("application/json; charset=utf-8", j.as_bytes())),
             })?;
-            let text = String::from_utf8_lossy(&response.body).into_owned();
+            let text = answer_text(&response.body);
             if (200..300).contains(&response.status) {
                 if text.is_empty() {
                     return Ok(None);

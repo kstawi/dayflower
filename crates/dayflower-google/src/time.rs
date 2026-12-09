@@ -6,8 +6,8 @@
 //!
 //! Google writes times in RFC 3339. C# reads them with `DateTimeOffset.Parse`, which also takes many shapes Google
 //! never sends; those are refused here (decided 2026-12-09), and what Google sends is read as C# reads it: lower-case
-//! `t` and `z` and a space between date and time too, decimals rounded half up to .NET's 100-nanosecond ticks, and
-//! the moment in UTC between the years 1 and 9999.
+//! `t` and `z` and a space between date and time too, decimals turned into .NET's 100-nanosecond ticks as .NET does
+//! it, and the moment in UTC between the years 1 and 9999.
 
 use jiff::civil::{Date, DateTime};
 use jiff::tz::{Offset, TimeZone};
@@ -42,6 +42,10 @@ pub(crate) fn parse_moment(value: &str) -> Result<ZonedDateTime, Unreadable> {
             "The string '{value}' was not recognized as a valid DateTime."
         ))
     };
+    // Every shape Google sends is ASCII, and the byte positions below assume it.
+    if !value.is_ascii() {
+        return Err(unreadable());
+    }
     let date = parse_date(value.get(..10).ok_or_else(unreadable)?).map_err(|_| unreadable())?;
     let rest = &value[10..];
     let bytes = rest.as_bytes();
@@ -57,22 +61,24 @@ pub(crate) fn parse_moment(value: &str) -> Result<ZonedDateTime, Unreadable> {
     let second = small(&rest[7..9]).ok_or_else(unreadable)?;
     let mut rest = &rest[9..];
 
-    // .NET keeps seven decimals and rounds on the eighth.
+    // .NET adds the decimals up as a binary fraction, a tenth smaller each time, and rounds the ticks it makes to the
+    // nearest, halves to even (`DateTimeParse.ParseFraction`, then `Math.Round`). The same steps on the same doubles
+    // give the same ticks.
     let mut ticks = 0_i64;
     if let Some(decimals) = rest.strip_prefix('.') {
         let count = decimals.bytes().take_while(u8::is_ascii_digit).count();
         if count == 0 {
             return Err(unreadable());
         }
-        for (i, digit) in decimals[..count].bytes().enumerate() {
-            let digit = i64::from(digit - b'0');
-            match i {
-                0..7 => ticks = ticks * 10 + digit,
-                7 if digit >= 5 => ticks += 1,
-                _ => break,
-            }
+        let (mut fraction, mut base) = (0.0_f64, 0.1_f64);
+        for digit in decimals[..count].bytes() {
+            fraction += f64::from(digit - b'0') * base;
+            base *= 0.1;
         }
-        ticks *= 10_i64.pow(7 - u32::try_from(count.min(7)).unwrap_or(7));
+        // At most 10 million, so the conversion is exact.
+        #[allow(clippy::cast_possible_truncation)]
+        let rounded = (fraction * 10_000_000.0).round_ties_even() as i64;
+        ticks = rounded;
         rest = &decimals[count..];
     }
 
@@ -155,7 +161,12 @@ mod tests {
     }
 
     #[test]
-    fn decimals_round_half_up_to_ticks() {
+    fn decimals_become_ticks_as_dotnet_makes_them() {
+        // A binary sum rounded halves to even, not the decimal digits rounded half up.
+        assert_eq!(
+            read("2026-11-06T09:00:00.27564045Z").as_deref(),
+            Some("2026-11-06T09:00:00.2756404Z +00")
+        );
         assert_eq!(
             read("2026-11-06T09:00:00.12345665Z").as_deref(),
             Some("2026-11-06T09:00:00.1234567Z +00")
@@ -185,6 +196,8 @@ mod tests {
             "2026-11-06T09:00Z",
             "2026-11-06T09:00:00+0100",
             "2026-11-06T09:00:00+15:00",
+            "2026-11-06T09:00:\u{20ac}0Z",
+            "2026-11-06T09:00:0\u{e9}",
             "2026-11-06T24:00:00Z",
             "2026-12-31T23:59:60Z",
             "2026-11-06T09:00:00.Z",

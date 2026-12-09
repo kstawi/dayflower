@@ -19,7 +19,7 @@ use dayflower_core::providers::{CancellationToken, ProviderError};
 use jiff::{SignedDuration, Timestamp};
 use sha2::{Digest, Sha256};
 
-use crate::http::{Environment, Request};
+use crate::http::{Environment, Request, answer_text};
 use crate::json::{self, Value};
 
 const AUTHORIZATION_ENDPOINT: &str = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -340,7 +340,7 @@ impl OAuthClient {
                 content: Some(("application/x-www-form-urlencoded", body.as_bytes())),
             })
             .map_err(ProviderError::from)?;
-        let text = String::from_utf8_lossy(&response.body).into_owned();
+        let text = answer_text(&response.body);
         if (200..300).contains(&response.status) {
             json::parse(&text).map_err(other)?;
             return Ok(text);
@@ -383,6 +383,10 @@ impl TokenSource {
         }
         // One renewal at a time; a panic elsewhere leaves at worst a token to renew again.
         let mut current = self.current.lock().unwrap_or_else(PoisonError::into_inner);
+        // C# waits for its turn with the token, so a call cancelled meanwhile stops here too.
+        if cancel.is_cancelled() {
+            return Err(ProviderError::Cancelled);
+        }
         let stale = match &*current {
             Some(token) => token
                 .expires

@@ -205,6 +205,36 @@
       }
     },
     {
+      "name": "a changed attendee with a property twice",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com",
+            "optional": true
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"comment\":\"x\",\"comment\":\"y\"}]}",
+      "throws": {
+        "type": "ArgumentException",
+        "message": "An item with the same key has already been added. Key: comment (Parameter 'key')"
+      }
+    },
+    {
+      "name": "an untouched attendee with a property twice",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"n\":1.50,\"n\":2},{\"email\":\"a@example.com\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"n\":1.50,\"n\":2},{\"email\":\"a@example.com\"}]}"
+    },
+    {
       "name": "current attendees without addresses or as a non-list",
       "kind": "build",
       "edit": {
@@ -507,6 +537,22 @@
         "meet": true
       },
       "body": "{\"summary\":\"S\\u00E9rie \\u003Cb\\u003E\",\"start\":{\"dateTime\":\"2026-11-10T10:00:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"end\":{\"dateTime\":\"2026-11-10T10:30:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x-custom\":{\"n\":1.50,\"big\":12345678901234567890,\"e\":1E+2,\"neg\":-0,\"list\":[true,null]},\"attendees\":[{\"email\":\"me@example.com\",\"self\":true},{\"email\":\"new@example.com\"}],\"conferenceData\":{\"conferenceId\":\"abc\"}}"
+    },
+    {
+      "name": "a split keeping an unknown field with a property twice",
+      "kind": "continuation",
+      "series": "{\"id\":\"s\",\"start\":{\"date\":\"2026-11-02\"},\"end\":{\"date\":\"2026-11-03\"},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x\":{\"n\":1,\"n\":2}}",
+      "start": {
+        "date": "2026-11-05"
+      },
+      "end": {
+        "date": "2026-11-06"
+      },
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "edit": {},
+      "body": "{\"start\":{\"date\":\"2026-11-05\",\"dateTime\":null,\"timeZone\":null},\"end\":{\"date\":\"2026-11-06\",\"dateTime\":null,\"timeZone\":null},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x\":{\"n\":1,\"n\":2}}"
     },
     {
       "name": "a split of an all-day series",

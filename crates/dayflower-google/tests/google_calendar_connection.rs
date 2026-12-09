@@ -319,3 +319,73 @@ fn a_call_already_cancelled_sends_nothing() {
     );
     assert!(http.requests.lock().unwrap().is_empty());
 }
+
+/// Rust only: a call cancelled while another renews the access token stops when its turn comes, as C#'s wait for the
+/// token's lock does, instead of sending its request.
+#[test]
+fn a_call_cancelled_while_another_renews_sends_nothing() {
+    use std::sync::Mutex;
+    use std::sync::mpsc;
+    use std::thread;
+    use std::time::Duration;
+
+    /// The scripted Google, its token endpoint slow and saying when it starts.
+    struct SlowRenewal {
+        inner: Arc<FakeHttp>,
+        renewing: Mutex<Option<mpsc::Sender<()>>>,
+    }
+
+    impl dayflower_google::Http for SlowRenewal {
+        fn send(
+            &self,
+            request: &dayflower_google::Request<'_>,
+        ) -> Result<dayflower_google::Response, dayflower_google::HttpError> {
+            if request.url.contains(TOKEN_URL) {
+                if let Some(started) = self.renewing.lock().unwrap().take() {
+                    started.send(()).unwrap();
+                }
+                thread::sleep(Duration::from_millis(400));
+            }
+            self.inner.send(request)
+        }
+    }
+
+    let fake = http();
+    fake.on("calendarList", 200, r#"{"items":[],"nextSyncToken":"s"}"#);
+    let (started, renewing) = mpsc::channel();
+    let mut env = common::environment(
+        fake.clone(),
+        common::Clock::new(),
+        Arc::new(Mutex::new(Vec::new())),
+        Arc::new(|_: &str| Ok(())),
+    );
+    env.http = Arc::new(SlowRenewal {
+        inner: fake.clone(),
+        renewing: Mutex::new(Some(started)),
+    });
+    let provider = dayflower_google::GoogleCalendarProvider::new(
+        Some(dayflower_google::GoogleOAuthSettings {
+            client_id: "client-id".to_owned(),
+            client_secret: "client-secret".to_owned(),
+        }),
+        env,
+    );
+    let connection: Arc<dyn CalendarConnection> =
+        Arc::from(provider.connect("google:1", "refresh-1"));
+
+    let first = connection.clone();
+    let renewal =
+        thread::spawn(move || first.calendar_changes(Some("first"), &CancellationToken::new()));
+    renewing.recv().unwrap();
+    let cancel = CancellationToken::new();
+    let waiting = {
+        let (second, cancel) = (connection.clone(), cancel.clone());
+        thread::spawn(move || second.calendar_changes(Some("second"), &cancel))
+    };
+    thread::sleep(Duration::from_millis(100));
+    cancel.cancel();
+
+    assert!(renewal.join().unwrap().is_ok());
+    assert_eq!(waiting.join().unwrap(), Err(ProviderError::Cancelled));
+    assert!(urls_containing(&fake, "syncToken=second").is_empty());
+}

@@ -3305,6 +3305,402 @@
       }
     },
     {
+      "name": "a time with the decimals .27564045",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.27564045Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.2756404+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.2756404+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .80243325",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.80243325Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.8024332+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.8024332+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .56956805",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.56956805Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.5695680+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.5695680+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .53227205",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.53227205Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.5322720+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.5322720+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .46033365",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.46033365Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.4603336+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.4603336+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .54833655",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.54833655Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.5483365+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.5483365+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .77328485",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.77328485Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.7732848+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.7732848+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .51335905",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.51335905Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.5133590+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.5133590+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with the decimals .26272185",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00.26272185Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.2627218+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.2627218+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
       "name": "an offset of -00:00",
       "kind": "event",
       "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00-00:00\"}}",
@@ -3574,6 +3970,183 @@
       "throws": {
         "type": "FormatException",
         "message": "The UTC representation of the date '0001-01-01T01:00:00+05:00' falls outside the year range 1-9999."
+      }
+    },
+    {
+      "name": "a wide character where the seconds are",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:€0Z\"}}",
+      "throws": {
+        "type": "FormatException",
+        "message": "String '2026-11-06T09:00:€0Z' was not recognized as a valid DateTime."
+      }
+    },
+    {
+      "name": "a wide character in the updated time",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"updated\":\"2026-11-06T09:00:0\uD83C\uDF89Z\"}",
+      "throws": {
+        "type": "FormatException",
+        "message": "String '2026-11-06T09:00:0\uD83C\uDF89Z' was not recognized as a valid DateTime."
+      }
+    },
+    {
+      "name": "a time with a leading space",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\" 2026-11-06T09:00:00Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.0000000+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.0000000+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a time with a decimal comma",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00,5Z\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.5000000+00:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.5000000+00:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "an offset of hours alone",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"dateTime\":\"2026-11-06T09:00:00+01\"}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "at": "2026-11-06T09:00:00.0000000+01:00",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-06T09:00:00.0000000+01:00",
+          "zone": null
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a property name with a broken escape, after the fields read",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"\\ud800\":1}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate."
+      }
+    },
+    {
+      "name": "a property name with a broken escape, before the fields read",
+      "kind": "event",
+      "payload": "{\"\\ud800\":1,\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate."
+      }
+    },
+    {
+      "name": "a form feed between values",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\f\"start\":{\"date\":\"2026-11-06\"}}",
+      "throws": {
+        "type": "JsonReaderException",
+        "message": "'0x0C' is an invalid start of a property name. Expected a '\"'. LineNumber: 0 | BytePositionInLine: 10."
       }
     },
     {

@@ -1736,6 +1736,186 @@
       ]
     },
     {
+      "name": "events: an answer starting with a byte-order mark",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "\uFEFF{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextSyncToken\":\"s\"}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": null,
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "api: a rate limit with a byte-order mark",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 403,
+          "body": "\uFEFF{\"error\":{\"code\":403,\"message\":\"Rate Limit Exceeded\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"rateLimitExceeded\",\"message\":\"Rate Limit Exceeded\"}]}}"
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 200,
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changed": [],
+            "removed": [],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "token: invalid_grant with a byte-order mark",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 400,
+          "body": "\uFEFF{\"error\":\"invalid_grant\"}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "throws": {
+            "type": "AccountSignInRequiredException",
+            "message": "Google rejected the saved sign-in (invalid_grant)."
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
       "name": "events: no items and no token",
       "script": [
         {
@@ -6873,6 +7053,180 @@
               "authorization": "Bearer access-1",
               "content_type": "application/json; charset=utf-8",
               "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"responseStatus\":\"needsAction\"}]}"
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "respond: the user's own answer with a property twice",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+        },
+        {
+          "fragment": "events/lunch?",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+        },
+        {
+          "fragment": "events/lunch",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"comment\":\"a\",\"comment\":\"b\"}]}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "respond",
+            "target": {
+              "event": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+              "original_start": null,
+              "occurrence_start": {
+                "at": "2026-11-10T12:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              },
+              "occurrence_end": {
+                "at": "2026-11-10T13:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              }
+            },
+            "scope": "ThisEvent",
+            "response": "Accepted",
+            "comment": "ok"
+          },
+          "throws": {
+            "type": "ArgumentException",
+            "message": "An item with the same key has already been added. Key: comment (Parameter 'key')"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events/lunch",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "respond: another guest with a property twice",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+        },
+        {
+          "fragment": "events/lunch?",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+        },
+        {
+          "fragment": "events/lunch",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true},{\"email\":\"b@example.com\",\"email\":\"c@example.com\",\"n\":1.50,\"n\":2}]}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "respond",
+            "target": {
+              "event": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+              "original_start": null,
+              "occurrence_start": {
+                "at": "2026-11-10T12:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              },
+              "occurrence_end": {
+                "at": "2026-11-10T13:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              }
+            },
+            "scope": "ThisEvent",
+            "response": "Accepted",
+            "comment": "ok"
+          },
+          "result": [
+            {
+              "id": "lunch",
+              "event": {
+                "account_id": "google:1",
+                "calendar_id": "me@example.com",
+                "event_id": "lunch",
+                "ical_uid": null,
+                "status": "Confirmed",
+                "summary": "Saved",
+                "location": null,
+                "description": null,
+                "start": {
+                  "at": "2026-11-19T09:00:00.0000000+01:00",
+                  "zone": null
+                },
+                "end": {
+                  "at": "2026-11-19T09:30:00.0000000+01:00",
+                  "zone": null
+                },
+                "recurrence": [],
+                "recurring_event_id": null,
+                "original_start": null,
+                "organizer": null,
+                "attendees": [],
+                "reminders": {
+                  "use_default": true,
+                  "overrides": []
+                },
+                "conference": null,
+                "hangout_link": null,
+                "color_id": null,
+                "is_busy": true,
+                "visibility": "Default",
+                "kind": "Default",
+                "web_link": null,
+                "updated": null,
+                "guests_can_modify": false,
+                "guests_can_invite_others": true,
+                "guests_can_see_other_guests": true,
+                "workspace": null
+              },
+              "payload": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+            }
+          ],
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events/lunch",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "PATCH",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events/lunch?sendUpdates=all",
+              "authorization": "Bearer access-1",
+              "content_type": "application/json; charset=utf-8",
+              "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"responseStatus\":\"accepted\",\"comment\":\"ok\"},{\"email\":\"b@example.com\",\"email\":\"c@example.com\",\"n\":1.50,\"n\":2}]}"
             }
           ],
           "waits": []

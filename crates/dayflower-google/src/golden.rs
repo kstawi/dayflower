@@ -32,18 +32,41 @@ const ACCOUNT: &str = "google:1";
 const CALENDAR: &str = "me@example.com";
 
 /// OAuth cases where C# reads what Google never sends and Rust refuses it (decided 2026-12-09): a `null` subject, from
-/// which C# would make the account ID "google:".
-const REFUSED_OAUTH: [&str; 2] = ["a subject that is null", "sign-in: a subject that is null"];
+/// which C# would make the account ID "google:", and a `null` access token.
+const REFUSED_OAUTH: [&str; 3] = [
+    "a subject that is null",
+    "sign-in: a subject that is null",
+    "sign-in: an access token that is null",
+];
 
 /// Where C# reads what Google never sends and Rust refuses it (decided 2026-12-09), or where the time is past the
 /// last instant the Rust app's dates hold (decided 2026-12-07). Rust may only refuse these, never read them
 /// differently.
-const REFUSED: [&str; 4] = [
+const REFUSED: [&str; 7] = [
     "the last moment of 9999",
     "a time without an offset",
     "a time without seconds",
     "an offset without a colon",
+    "a time with a leading space",
+    "a time with a decimal comma",
+    "an offset of hours alone",
 ];
+
+/// Bodies C# writes and Rust refuses (decided 2026-12-09): an object Google never sends, with a property twice, that
+/// C# sends back as it came.
+const REFUSED_WRITES: [&str; 2] = [
+    "an untouched attendee with a property twice",
+    "a split keeping an unknown field with a property twice",
+];
+
+/// Whether `decided` holds each of `refused` once, in any order.
+fn each_once(decided: &[String], refused: &[&str]) -> bool {
+    let mut decided: Vec<&str> = decided.iter().map(String::as_str).collect();
+    let mut refused = refused.to_vec();
+    decided.sort_unstable();
+    refused.sort_unstable();
+    decided == refused
+}
 
 /// A result as `{"Ok": ...}` or `{"Err": ...}`.
 fn outcome(result: Result<Value, String>) -> Value {
@@ -124,14 +147,15 @@ fn every_recorded_payload_reads_as_in_csharp() {
         differences.len(),
         decided.len()
     );
-    assert!(compared >= 130, "only {compared} cases");
+    assert!(compared >= 148, "only {compared} cases");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
-    assert_eq!(decided, REFUSED, "each decided case is used, once");
+    assert!(each_once(&decided, &REFUSED), "decided: {decided:?}");
 }
 
 #[test]
 fn every_recorded_body_is_written_as_in_csharp() {
     let mut compared = 0;
+    let mut decided = Vec::new();
     let mut differences = Vec::new();
     for case in cases("google-writes.json") {
         compared += 1;
@@ -191,16 +215,20 @@ fn every_recorded_body_is_written_as_in_csharp() {
             }
             other => panic!("{name}: unknown kind {other}"),
         };
-        if got != json!({ "Ok": want }) {
+        if got.get("Err").is_some() && REFUSED_WRITES.contains(&name) && want.is_string() {
+            decided.push(name.to_owned());
+        } else if got != json!({ "Ok": want }) {
             differences.push(format!("{name}\n  C#:   {want}\n  Rust: {got}"));
         }
     }
     println!(
-        "google-writes: {compared} cases compared, {} different",
-        differences.len()
+        "google-writes: {compared} cases compared, {} different, {} decided",
+        differences.len(),
+        decided.len()
     );
-    assert!(compared >= 50, "only {compared} cases");
+    assert!(compared >= 56, "only {compared} cases");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
+    assert!(each_once(&decided, &REFUSED_WRITES), "decided: {decided:?}");
 }
 
 fn quiet_environment(http: Arc<FakeHttp>) -> crate::Environment {
@@ -278,9 +306,9 @@ fn every_recorded_oauth_case_goes_as_in_csharp() {
         differences.len(),
         decided.len()
     );
-    assert!(compared >= 58, "only {compared} cases");
+    assert!(compared >= 59, "only {compared} cases");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
-    assert_eq!(decided, REFUSED_OAUTH, "each decided case is used, once");
+    assert!(each_once(&decided, &REFUSED_OAUTH), "decided: {decided:?}");
 }
 
 /// The browser's side of a sign-in: the address it was sent to, and a thread sending the case's requests to the

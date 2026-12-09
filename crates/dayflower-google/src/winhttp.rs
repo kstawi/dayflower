@@ -13,9 +13,11 @@ use std::time::Duration;
 use windows::Win32::Networking::WinHttp::{
     ERROR_WINHTTP_TIMEOUT, INTERNET_DEFAULT_HTTP_PORT, INTERNET_DEFAULT_HTTPS_PORT,
     WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_FLAG_SECURE, WINHTTP_OPEN_REQUEST_FLAGS,
+    WINHTTP_OPTION_REDIRECT_POLICY, WINHTTP_OPTION_REDIRECT_POLICY_NEVER,
     WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE, WinHttpCloseHandle, WinHttpConnect,
     WinHttpOpen, WinHttpOpenRequest, WinHttpQueryDataAvailable, WinHttpQueryHeaders,
-    WinHttpReadData, WinHttpReceiveResponse, WinHttpSendRequest, WinHttpSetTimeouts,
+    WinHttpReadData, WinHttpReceiveResponse, WinHttpSendRequest, WinHttpSetOption,
+    WinHttpSetTimeouts,
 };
 use windows::core::{Error, HRESULT, HSTRING, PCWSTR};
 
@@ -92,6 +94,18 @@ impl WinHttp {
         let ms = i32::try_from(timeout.as_millis()).unwrap_or(i32::MAX);
         // SAFETY: a session handle WinHTTP just opened.
         unsafe { WinHttpSetTimeouts(session.0, ms, ms, ms, ms) }.map_err(|e| failure(&e))?;
+        // Redirects aren't followed: WinHTTP would send the access token on to another address, where .NET drops it.
+        // Google's API doesn't redirect, so an answer of 3xx is an error of the call (decided 2026-12-09).
+        let never = WINHTTP_OPTION_REDIRECT_POLICY_NEVER.to_ne_bytes();
+        // SAFETY: a session handle WinHTTP just opened; the option's value is the 4-byte number it reads.
+        unsafe {
+            WinHttpSetOption(
+                Some(session.0.cast_const()),
+                WINHTTP_OPTION_REDIRECT_POLICY,
+                Some(&never),
+            )
+        }
+        .map_err(|e| failure(&e))?;
         Ok(Self { session })
     }
 }
@@ -247,6 +261,43 @@ mod tests {
     use std::thread;
 
     use super::*;
+
+    /// A redirect comes back as it is: the access token never reaches the address it points to.
+    #[test]
+    fn redirects_are_not_followed() {
+        let elsewhere = TcpListener::bind("127.0.0.1:0").unwrap();
+        let other_port = elsewhere.local_addr().unwrap().port();
+        elsewhere.set_nonblocking(true).unwrap();
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = server.local_addr().unwrap().port();
+        let answer = thread::spawn(move || {
+            let (mut stream, _) = server.accept().unwrap();
+            let mut buffer = [0; 4096];
+            let mut seen = Vec::new();
+            while !String::from_utf8_lossy(&seen).contains("\r\n\r\n") {
+                let read = stream.read(&mut buffer).unwrap();
+                seen.extend_from_slice(&buffer[..read]);
+            }
+            let head = format!(
+                "HTTP/1.1 307 Temporary Redirect\r\nLocation: http://127.0.0.1:{other_port}/stolen\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            );
+            stream.write_all(head.as_bytes()).unwrap();
+        });
+
+        let http = WinHttp::new("Dayflower/test", Duration::from_secs(10)).unwrap();
+        let response = http
+            .send(&Request {
+                method: "GET",
+                url: &format!("http://127.0.0.1:{port}/calendar/v3/users/me/calendarList"),
+                authorization: Some("Bearer access-1"),
+                content: None,
+            })
+            .unwrap();
+        answer.join().unwrap();
+
+        assert_eq!(response.status, 307);
+        assert!(elsewhere.accept().is_err(), "the redirect was followed");
+    }
 
     /// One exchange with a server on this PC: what WinHTTP sent, and what it made of the answer.
     #[test]

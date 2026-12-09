@@ -26,11 +26,12 @@ use jiff::Timestamp;
 use serde_json::{Value, json};
 
 /// Where C# reads what Google never sends and Rust refuses it (decided 2026-12-09): a removed calendar without an ID
-/// (C# keeps a null one), and a `null` access token (C# sends a bare "Bearer"). Rust may only fail there, so the
-/// rest of the conversation isn't compared.
-const REFUSED: [&str; 2] = [
+/// (C# keeps a null one), a `null` access token (C# sends a bare "Bearer"), and another guest with a property twice
+/// (C# sends it back as it came). Rust may only fail there; its requests until then are C#'s.
+const REFUSED: [&str; 3] = [
     "calendar list: a removed entry without an ID",
     "token: an access token that is null",
+    "respond: another guest with a property twice",
 ];
 
 fn changes(list: &[EventChange]) -> Value {
@@ -185,6 +186,21 @@ fn every_recorded_exchange_goes_as_in_csharp() {
                 (Ok(result), None) => *result == step["result"],
                 (Err(error), Some(thrown)) => same_error(thrown, error),
                 (Err(ProviderError::Other(_)), None) if REFUSED.contains(&name) => {
+                    let sent = http.requests.lock().unwrap()[requests_before..].to_vec();
+                    let csharp = step["requests"].as_array().unwrap();
+                    if sent.len() > csharp.len()
+                        || sent.iter().zip(csharp).any(|(r, c)| {
+                            let mut r = r.clone();
+                            if let Some(body) = r["body"].as_str() {
+                                r["body"] = json!(body_text(body));
+                            }
+                            r != *c
+                        })
+                    {
+                        differences.push(format!(
+                            "{name}, step {index}: requests before the refusal differ"
+                        ));
+                    }
                     decided.push(name.to_owned());
                     continue;
                 }
@@ -227,7 +243,10 @@ fn every_recorded_exchange_goes_as_in_csharp() {
         differences.len(),
         decided.len()
     );
-    assert!(compared >= 90, "only {compared} conversations");
+    assert!(compared >= 95, "only {compared} conversations");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
-    assert_eq!(decided, REFUSED, "each decided case is used, once");
+    decided.sort_unstable();
+    let mut refused = REFUSED.to_vec();
+    refused.sort_unstable();
+    assert_eq!(decided, refused, "each decided case is used, once");
 }

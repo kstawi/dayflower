@@ -91,15 +91,21 @@ impl<'a> Value<'a> {
 
     /// `TryGetProperty`: the last property with the name, `None` without one, and an error when this isn't an
     /// object.
+    ///
+    /// Like `JsonDocument`, it looks from the last property back and decodes each name it passes, so a name with a
+    /// broken escape on the way is an error.
     pub(crate) fn get(&self, name: &str) -> Result<Option<&Value<'a>>, Unreadable> {
-        match &self.kind {
-            Kind::Object(properties) => Ok(properties
-                .iter()
-                .rev()
-                .find(|(key, _)| key.as_deref() == Some(name))
-                .map(|(_, value)| value)),
-            _ => Err(self.wrong_kind("Object")),
+        let Kind::Object(properties) = &self.kind else {
+            return Err(self.wrong_kind("Object"));
+        };
+        for (key, value) in properties.iter().rev() {
+            match key.as_deref() {
+                Some(key) if key == name => return Ok(Some(value)),
+                Some(_) => {}
+                None => return Err(broken_text()),
+            }
         }
+        Ok(None)
     }
 
     /// The C# mappers' `Str`: a property's text when it's text, `None` when it's missing or something else.
@@ -131,8 +137,7 @@ impl<'a> Value<'a> {
     }
 
     fn text(&self) -> Result<String, Unreadable> {
-        decode(&self.raw[1..self.raw.len() - 1])
-            .ok_or_else(|| Unreadable("Cannot read invalid UTF-16 JSON text as string.".to_owned()))
+        decode(&self.raw[1..self.raw.len() - 1]).ok_or_else(broken_text)
     }
 
     /// `EnumerateArray()`.
@@ -152,6 +157,10 @@ impl<'a> Value<'a> {
             _ => Err(self.wrong_kind("Number")),
         }
     }
+}
+
+fn broken_text() -> Unreadable {
+    Unreadable("Cannot read invalid UTF-16 JSON text as string.".to_owned())
 }
 
 /// Reads JSON text as `JsonDocument.Parse` does.
@@ -499,11 +508,16 @@ pub(crate) fn copy(value: &Value<'_>) -> Result<Node, Unreadable> {
         Kind::String => Node::Text(value.text()?),
         Kind::Array(items) => Node::Array(items.iter().map(copy).collect::<Result<_, _>>()?),
         Kind::Object(properties) => {
+            // C# copies an object it changes property by property and throws on a name it meets twice; one it leaves
+            // alone it sends back as it came, twice over. Refusing both is what the 2026-12-09 decision allows.
             let mut object = Object::new();
             for (name, item) in properties {
-                let name = name
-                    .as_deref()
-                    .ok_or_else(|| Unreadable("A property's name can't be read.".to_owned()))?;
+                let name = name.as_deref().ok_or_else(broken_text)?;
+                if object.0.iter().any(|(known, _)| known == name) {
+                    return Err(Unreadable(format!(
+                        "An item with the same key has already been added. Key: {name}"
+                    )));
+                }
                 object.set(name, copy(item)?);
             }
             Node::Object(object)

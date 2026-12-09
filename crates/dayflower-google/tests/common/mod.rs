@@ -192,7 +192,8 @@ pub fn same_error(thrown: &Value, got: &ProviderError) -> bool {
         }
         // C#'s own error kinds for answers it can't use, which reach the caller as any other failure.
         (
-            "FormatException"
+            "ArgumentException"
+            | "FormatException"
             | "InvalidOperationException"
             | "JsonReaderException"
             | "KeyNotFoundException"
