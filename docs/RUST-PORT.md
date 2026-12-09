@@ -360,3 +360,7 @@ Dated changes to this contract and why.
   to the proxy, the user's own Windows sign-in, a user name or password beyond ASCII) fails the requests that would
   go through it, and a value .NET reads in a way not followed (an IP address written as one number, a host with a
   path, a leading space and the like) fails every request. Each refused case is in the Google crate's `PORTING.md`.
+- 2026-12-09, decided by the project owner: a proxy from Windows' own settings (set by hand, detected or set by a
+  script) that asks for the user's Windows sign-in (NTLM or Negotiate) gets it, as Windows' connection gives it by
+  itself to a proxy it takes for a local one. The C# app never sends it, so it can't get through such a proxy. A
+  proxy from the environment variables never gets it, as in the C# app.

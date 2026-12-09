@@ -89,6 +89,9 @@ Each is dated in the plan's section 8.
   fail in both.
 - 2026-12-07, the Rust app's dates end late on 30 December 9999 (jiff's last instant): a time after that is refused.
   One case, "the last moment of 9999".
+- 2026-12-09, a proxy from Windows' settings that asks for the user's Windows sign-in (NTLM or Negotiate) and looks
+  local gets it, as WinHTTP gives it by itself (decided by the owner); .NET's HttpClient never sends it, so the C# app
+  fails behind such a proxy. A proxy from the environment never gets it, as in C#.
 - 2026-12-09, headers the HTTP code adds itself: the user agent's version text, WinHTTP's keep-alive and the like.
   Method, address, the access token, the content type and the body are compared, the body word for word.
 - 2026-12-08, cancelling: a request already sent finishes or times out; the loopback receiver checks the flag every
@@ -126,12 +129,9 @@ answer labelled `"UTF-8"` or with no character set, as C# does; each has a golde
 
 ## Follow-ups
 
-- Open for the owner: with a proxy from Windows' settings (set by hand, detected or set by a script), WinHTTP signs
-  in with the user's Windows account when the proxy asks for NTLM or Negotiate and looks local; .NET's HttpClient
-  never does, so the C# app fails behind such a proxy. Known from: WinHTTP seen doing it for a proxy named
-  `localhost` or `127.0.0.1` from the environment (not yet for one from Windows' settings, which this PC has none
-  of); .NET read from its source (no proxy credentials unless the app sets them) and run only with a proxy from the
-  environment. The Rust app does as WinHTTP does until the owner decides.
+- A proxy from Windows' settings that asks for the user's Windows sign-in is untested here (this PC has none): the
+  owner's decision below rests on WinHTTP seen signing in to a proxy named `localhost` or `127.0.0.1` from the
+  environment before that was turned off, and on .NET's source and a run with a proxy from the environment.
 - The golden files can't check the real web: WinHTTP is checked only against a server and a stand-in proxy on this
   PC. Its first run against Google, behind a proxy and with Google's real answers, is step 5's live checks on a test
   account. A Basic sign-in, Digest's first answer, and that no Windows sign-in goes to an NTLM or Negotiate proxy

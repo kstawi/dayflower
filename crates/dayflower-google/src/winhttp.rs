@@ -99,7 +99,8 @@ impl WinHttp {
         proxy: ProxySetting,
     ) -> Result<Self, HttpError> {
         let agent = HSTRING::from(user_agent);
-        // A proxy from the environment is set on each request that goes through it; the rest go direct.
+        // A proxy from the environment is set on each request that goes through it; the rest go direct. With
+        // Windows' settings, WinHTTP's own sign-in with the user's Windows account stays (decided 2026-12-09).
         let access = if proxy == ProxySetting::System {
             WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY
         } else {
