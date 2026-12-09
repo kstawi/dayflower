@@ -26,12 +26,14 @@ use jiff::Timestamp;
 use serde_json::{Value, json};
 
 /// Where C# reads what Google never sends and Rust refuses it (decided 2026-12-09): a removed calendar without an ID
-/// (C# keeps a null one), a `null` access token (C# sends a bare "Bearer"), and another guest with a property twice
-/// (C# sends it back as it came). Rust may only fail there; its requests until then are C#'s.
-const REFUSED: [&str; 3] = [
+/// (C# keeps a null one), a `null` access token (C# sends a bare "Bearer"), another guest with a property twice (C#
+/// sends it back as it came), and an answer in another character set (C# decodes it in that set). Rust may only fail
+/// there; its requests and waits until then are C#'s.
+const REFUSED: [&str; 4] = [
     "calendar list: a removed entry without an ID",
     "token: an access token that is null",
     "respond: another guest with a property twice",
+    "events: an answer labelled ISO-8859-1",
 ];
 
 fn changes(list: &[EventChange]) -> Value {
@@ -199,6 +201,15 @@ fn every_recorded_exchange_goes_as_in_csharp() {
                     {
                         differences.push(format!(
                             "{name}, step {index}: requests before the refusal differ"
+                        ));
+                    }
+                    let waited = waits.lock().unwrap()[waits_before..].to_vec();
+                    let csharp_waits = step["waits"].as_array().unwrap();
+                    if waited.len() > csharp_waits.len()
+                        || !same_waits(&json!(csharp_waits[..waited.len()]), &waited)
+                    {
+                        differences.push(format!(
+                            "{name}, step {index}: waits before the refusal differ"
                         ));
                     }
                     decided.push(name.to_owned());

@@ -340,7 +340,7 @@ impl OAuthClient {
                 content: Some(("application/x-www-form-urlencoded", body.as_bytes())),
             })
             .map_err(ProviderError::from)?;
-        let text = answer_text(&response.body);
+        let text = answer_text(&response)?;
         if (200..300).contains(&response.status) {
             json::parse(&text).map_err(other)?;
             return Ok(text);
@@ -773,10 +773,12 @@ mod tests {
                 Some(answer) => Response {
                     status: 200,
                     body: answer.clone().into_bytes(),
+                    content_type: Some("application/json; charset=utf-8".to_owned()),
                 },
                 None => Response {
                     status: 404,
                     body: Vec::new(),
+                    content_type: None,
                 },
             })
         }

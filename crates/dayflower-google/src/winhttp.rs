@@ -14,10 +14,10 @@ use windows::Win32::Networking::WinHttp::{
     ERROR_WINHTTP_TIMEOUT, INTERNET_DEFAULT_HTTP_PORT, INTERNET_DEFAULT_HTTPS_PORT,
     WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_FLAG_SECURE, WINHTTP_OPEN_REQUEST_FLAGS,
     WINHTTP_OPTION_REDIRECT_POLICY, WINHTTP_OPTION_REDIRECT_POLICY_NEVER,
-    WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE, WinHttpCloseHandle, WinHttpConnect,
-    WinHttpOpen, WinHttpOpenRequest, WinHttpQueryDataAvailable, WinHttpQueryHeaders,
-    WinHttpReadData, WinHttpReceiveResponse, WinHttpSendRequest, WinHttpSetOption,
-    WinHttpSetTimeouts,
+    WINHTTP_QUERY_CONTENT_TYPE, WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE,
+    WinHttpCloseHandle, WinHttpConnect, WinHttpOpen, WinHttpOpenRequest, WinHttpQueryDataAvailable,
+    WinHttpQueryHeaders, WinHttpReadData, WinHttpReceiveResponse, WinHttpSendRequest,
+    WinHttpSetOption, WinHttpSetTimeouts,
 };
 use windows::core::{Error, HRESULT, HSTRING, PCWSTR};
 
@@ -216,6 +216,7 @@ impl Http for WinHttp {
             )
         }
         .map_err(|e| failure(&e))?;
+        let content_type = content_type(&handle);
 
         let mut body = Vec::new();
         loop {
@@ -250,8 +251,45 @@ impl Http for WinHttp {
                 HttpError::Offline(format!("Google answered with status {status}."))
             })?,
             body,
+            content_type,
         })
     }
+}
+
+/// The answer's `Content-Type` header, or `None` without one.
+fn content_type(handle: &Handle) -> Option<String> {
+    let mut size = 0_u32;
+    // SAFETY: the answer has arrived; without a buffer WinHTTP only writes the header's length, in bytes, into `size`
+    // (and fails, which is expected here).
+    let _ = unsafe {
+        WinHttpQueryHeaders(
+            handle.0,
+            WINHTTP_QUERY_CONTENT_TYPE,
+            PCWSTR::null(),
+            None,
+            &raw mut size,
+            ptr::null_mut(),
+        )
+    };
+    if size == 0 {
+        return None;
+    }
+    let mut text = vec![0_u16; (size as usize).div_ceil(2)];
+    // SAFETY: `text` holds at least `size` bytes, the length WinHTTP asked for; it writes the header there and its
+    // length, without the closing null, into `size`.
+    unsafe {
+        WinHttpQueryHeaders(
+            handle.0,
+            WINHTTP_QUERY_CONTENT_TYPE,
+            PCWSTR::null(),
+            Some(text.as_mut_ptr().cast::<c_void>()),
+            &raw mut size,
+            ptr::null_mut(),
+        )
+    }
+    .ok()?;
+    text.truncate(size as usize / 2);
+    Some(String::from_utf16_lossy(&text))
 }
 
 #[cfg(test)]
@@ -314,7 +352,7 @@ mod tests {
                 seen.extend_from_slice(&buffer[..read]);
             }
             stream
-                .write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 7\r\nConnection: close\r\n\r\nnothing")
+                .write_all(b"HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=us-ascii\r\nContent-Length: 7\r\nConnection: close\r\n\r\nnothing")
                 .unwrap();
             String::from_utf8(seen).unwrap()
         });
@@ -335,7 +373,8 @@ mod tests {
             response,
             Response {
                 status: 404,
-                body: b"nothing".to_vec()
+                body: b"nothing".to_vec(),
+                content_type: Some("text/plain; charset=us-ascii".to_owned()),
             }
         );
         let request = answer.join().unwrap();

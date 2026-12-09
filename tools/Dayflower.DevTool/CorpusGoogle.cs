@@ -458,6 +458,18 @@ internal static partial class Corpus
         Event("an offset of hours alone", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00+01"}}""");
         Event("a property name with a broken escape, after the fields read", """{"id":"a","start":{"date":"2026-11-06"},"\ud800":1}""");
         Event("a property name with a broken escape, before the fields read", """{"\ud800":1,"id":"a","start":{"date":"2026-11-06"}}""");
+        Event("a broken property name iud800", """{"id":"a","start":{"date":"2026-11-06"},"i\ud800":1}""");
+        Event("a broken property name orgud800z", """{"id":"a","start":{"date":"2026-11-06"},"org\ud800z":1}""");
+        Event("a broken property name sud800", """{"id":"a","start":{"date":"2026-11-06"},"s\ud800":1}""");
+        Event("a broken property name oud800", """{"id":"a","start":{"date":"2026-11-06"},"o\ud800":1}""");
+        Event("a broken property name orgud800", """{"id":"a","start":{"date":"2026-11-06"},"org\ud800":1}""");
+        Event("a broken property name idud800", """{"id":"a","start":{"date":"2026-11-06"},"id\ud800":1}""");
+        Event("a broken property name orgzzzzzzzzud800", """{"id":"a","start":{"date":"2026-11-06"},"orgzzzzzzzz\ud800":1}""");
+        Event("a broken property name qud800", """{"id":"a","start":{"date":"2026-11-06"},"q\ud800":1}""");
+        Event("a broken property name xud800", """{"id":"a","start":{"date":"2026-11-06"},"x\ud800":1}""");
+        Event("a broken property name zzzzudc00", """{"id":"a","start":{"date":"2026-11-06"},"zzzz\udc00":1}""");
+        Event("a broken property name inside the start", """{"id":"a","start":{"date":"2026-11-06","x\ud800":1}}""");
+        CalendarEntry("a calendar with a broken property name", """{"id":"a","summary":"A","x\ud800":1}""");
         Event("a form feed between values", "{\"id\":\"a\",\f\"start\":{\"date\":\"2026-11-06\"}}");
         Event("a time that isn't a time", """{"id":"a","start":{"dateTime":"soon"}}""");
         Event("an updated time that isn't a time", """{"id":"a","start":{"date":"2026-11-06"},"updated":"yesterday"}""");
@@ -609,6 +621,8 @@ internal static partial class Corpus
               """{"attendees":[{"email":"a@example.com","comment":"x","comment":"y"}]}""");
         Build("an untouched attendee with a property twice", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
               """{"attendees":[{"email":"me@example.com","self":true,"n":1.50,"n":2},{"email":"a@example.com"}]}""");
+        Build("a current event with a broken property name", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
+              """{"attendees":[{"email":"a@example.com"}],"x\ud800":1}""");
         Build("current attendees without addresses or as a non-list",
               new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
               """{"attendees":[{"displayName":"No address"},{"email":"b@example.com","self":"true"}]}""");
@@ -710,13 +724,20 @@ internal static partial class Corpus
     {
         public string Name { get; } = name;
 
-        public List<(string Fragment, int Status, string Body)> Script { get; } = [];
+        public List<(string Fragment, int Status, string Body, string? ContentType)> Script { get; } = [];
 
         public List<JsonObject> Ops { get; } = [];
 
         public GExchange On(string fragment, int status, string body)
         {
-            Script.Add((fragment, status, body));
+            Script.Add((fragment, status, body, null));
+            return this;
+        }
+
+        /// <summary>An answer labelled with its own content type, its text sent as UTF-8.</summary>
+        public GExchange OnLabelled(string fragment, int status, string body, string contentType)
+        {
+            Script.Add((fragment, status, body, contentType));
             return this;
         }
 
@@ -735,20 +756,20 @@ internal static partial class Corpus
     /// </summary>
     private sealed class GFakeHttp : HttpMessageHandler
     {
-        private readonly List<(string Fragment, Queue<(int Status, string Body)> Answers)> _routes = [];
+        private readonly List<(string Fragment, Queue<(int Status, string Body, string? ContentType)> Answers)> _routes = [];
 
-        public GFakeHttp(IEnumerable<(string Fragment, int Status, string Body)> script)
+        public GFakeHttp(IEnumerable<(string Fragment, int Status, string Body, string? ContentType)> script)
         {
-            foreach (var (fragment, status, body) in script)
+            foreach (var (fragment, status, body, contentType) in script)
             {
                 var route = _routes.FirstOrDefault(r => r.Fragment == fragment);
                 if (route.Answers is null)
                 {
-                    route = (fragment, new Queue<(int, string)>());
+                    route = (fragment, new Queue<(int, string, string?)>());
                     _routes.Add(route);
                 }
 
-                route.Answers.Enqueue((status, body));
+                route.Answers.Enqueue((status, body, contentType));
             }
         }
 
@@ -771,8 +792,11 @@ internal static partial class Corpus
             {
                 if (url.Contains(fragment, StringComparison.Ordinal) && answers.Count > 0)
                 {
-                    var (status, text) = answers.Count > 1 ? answers.Dequeue() : answers.Peek();
-                    return new HttpResponseMessage((HttpStatusCode)status) { Content = new StringContent(text, Encoding.UTF8, "application/json") };
+                    var (status, text, contentType) = answers.Count > 1 ? answers.Dequeue() : answers.Peek();
+                    HttpContent content = contentType is null
+                        ? new StringContent(text, Encoding.UTF8, "application/json")
+                        : new ByteArrayContent(Encoding.UTF8.GetBytes(text)) { Headers = { { "Content-Type", contentType } } };
+                    return new HttpResponseMessage((HttpStatusCode)status) { Content = content };
                 }
             }
 
@@ -894,6 +918,21 @@ internal static partial class Corpus
                 .On("users/me/calendarList", 200, """{"items":[],"nextSyncToken":"s"}""").Do(Calendars()),
             new GExchange("token: invalid_grant with a byte-order mark")
                 .On("oauth2.googleapis.com/token", 400, "\uFEFF" + """{"error":"invalid_grant"}""").Do(Calendars()),
+            new GExchange("events: an item with a broken property name beside a good one").Token()
+                .On("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"},"x\ud800":1},{"id":"b","start":{"date":"2026-11-07"}}],"nextSyncToken":"s"}""").Do(Events()),
+            new GExchange("api: a rate limit with a broken property name").Token()
+                .On("users/me/calendarList", 403, """{"error":{"code":403,"message":"Rate","errors":[{"reason":"rateLimitExceeded"}],"x\ud800":1}}""")
+                .On("users/me/calendarList", 200, """{"items":[],"nextSyncToken":"s"}""").Do(Calendars()),
+            new GExchange("token: invalid_grant with a broken property name")
+                .On("oauth2.googleapis.com/token", 400, """{"error":"invalid_grant","x\ud800":1}""").Do(Calendars()),
+            new GExchange("events: an answer labelled ISO-8859-1").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"},"summary":"Café"}],"nextSyncToken":"s"}""", "application/json; charset=iso-8859-1").Do(Events()),
+            new GExchange("events: an answer labelled with a character set that doesn't exist").Token()
+                .OnLabelled("/events?", 200, """{"items":[],"nextSyncToken":"s"}""", "application/json; charset=foo").Do(Events()),
+            new GExchange("events: an answer labelled UTF-8 in capitals and quotes").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"}}],"nextSyncToken":"s"}""", "application/json; charset=\"UTF-8\"").Do(Events()),
+            new GExchange("events: an answer without a character set").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"}}],"nextSyncToken":"s"}""", "application/json").Do(Events()),
             new GExchange("events: no items and no token").Token()
                 .On("/events?", 200, "{}").Do(Events()),
 
@@ -1250,7 +1289,7 @@ internal static partial class Corpus
             ["name"] = exchange.Name,
             ["script"] = new JsonArray(exchange.Script.Select(s => (JsonNode)new JsonObject
             {
-                ["fragment"] = s.Fragment, ["status"] = s.Status, ["body"] = s.Body,
+                ["fragment"] = s.Fragment, ["status"] = s.Status, ["body"] = s.Body, ["content_type"] = s.ContentType,
             }).ToArray()),
             ["steps"] = steps,
         };
@@ -1411,6 +1450,7 @@ internal static partial class Corpus
         IdToken("a payload that isn't JSON", "a." + Convert.ToBase64String(Encoding.UTF8.GetBytes("not json")).TrimEnd('=') + ".c");
         IdToken("standard Base64 letters", "a.eyJzdWIiOiI/Pz4+In0.c");
         IdToken("unused bits at the end", "a.eyJzdWIiOiIxIn1.c");
+        IdToken("a broken property name nobody reads", Jwt("""{"sub":"1","x\ud800":1}"""));
         IdToken("a subject that is null", Jwt("""{"sub":null,"email":"a@example.com"}"""));
 
         Scopes("everything", "openid", "email", "profile", GoogleOAuthSettings.CalendarListReadOnlyScope, GoogleOAuthSettings.EventsScope, GoogleOAuthSettings.EventsFreeBusyScope);
@@ -1491,7 +1531,7 @@ internal static partial class Corpus
 
     private static JsonObject GSignIn(string name, string? hint, string[] browser, int tokenStatus, string tokenAnswer)
     {
-        var http = new GFakeHttp([("oauth2.googleapis.com/token", tokenStatus, tokenAnswer)]);
+        var http = new GFakeHttp([("oauth2.googleapis.com/token", tokenStatus, tokenAnswer, null)]);
         var oauth = new GoogleOAuthClient(new GoogleOAuthSettings("client-id", "client-secret"), new HttpClient(http), new GClock());
         string? authUrl = null;
         var pages = new List<string>();

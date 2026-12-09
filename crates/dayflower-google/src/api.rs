@@ -82,7 +82,7 @@ impl Api {
                     .as_deref()
                     .map(|j| ("application/json; charset=utf-8", j.as_bytes())),
             })?;
-            let text = answer_text(&response.body);
+            let text = answer_text(&response)?;
             if (200..300).contains(&response.status) {
                 if text.is_empty() {
                     return Ok(None);

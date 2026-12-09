@@ -235,6 +235,19 @@
       "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"n\":1.50,\"n\":2},{\"email\":\"a@example.com\"}]}"
     },
     {
+      "name": "a current event with a broken property name",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\"}],\"x\\ud800\":1}",
+      "body": "{\"attendees\":[{\"email\":\"a@example.com\"}]}"
+    },
+    {
       "name": "current attendees without addresses or as a non-list",
       "kind": "build",
       "edit": {

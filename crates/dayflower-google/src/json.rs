@@ -53,8 +53,17 @@ pub(crate) enum Kind<'a> {
     Number,
     String,
     Array(Vec<Value<'a>>),
-    /// Properties in order; a name whose escapes are broken is `None` and matches no lookup.
-    Object(Vec<(Option<String>, Value<'a>)>),
+    /// Properties in order.
+    Object(Vec<(Name<'a>, Value<'a>)>),
+}
+
+/// A property's name.
+#[derive(Debug, Clone)]
+pub(crate) struct Name<'a> {
+    /// As written, without its quotes.
+    pub(crate) raw: &'a str,
+    /// Decoded, or `None` when an escape in it leaves half of a UTF-16 pair.
+    pub(crate) text: Option<String>,
 }
 
 impl<'a> Value<'a> {
@@ -92,17 +101,30 @@ impl<'a> Value<'a> {
     /// `TryGetProperty`: the last property with the name, `None` without one, and an error when this isn't an
     /// object.
     ///
-    /// Like `JsonDocument`, it looks from the last property back and decodes each name it passes, so a name with a
-    /// broken escape on the way is an error.
+    /// Like `JsonDocument.TryGetNamedPropertyValue`, it looks from the last property back, and decodes a name with
+    /// escapes only where it could be the one asked for: longer as written, with the name asked for longer than the
+    /// text before its first escape, and that text the same. A broken escape is an error there, and skipped anywhere
+    /// else.
     pub(crate) fn get(&self, name: &str) -> Result<Option<&Value<'a>>, Unreadable> {
         let Kind::Object(properties) = &self.kind else {
             return Err(self.wrong_kind("Object"));
         };
         for (key, value) in properties.iter().rev() {
-            match key.as_deref() {
-                Some(key) if key == name => return Ok(Some(value)),
-                Some(_) => {}
-                None => return Err(broken_text()),
+            let Some(first) = key.raw.find('\\') else {
+                if key.raw == name {
+                    return Ok(Some(value));
+                }
+                continue;
+            };
+            if key.raw.len() > name.len()
+                && name.len() > first
+                && key.raw.as_bytes()[..first] == name.as_bytes()[..first]
+            {
+                match &key.text {
+                    Some(text) if text == name => return Ok(Some(value)),
+                    Some(_) => {}
+                    None => return Err(broken_text()),
+                }
             }
         }
         Ok(None)
@@ -348,7 +370,11 @@ impl<'a> Reader<'a> {
             }
             let start = self.at;
             self.string()?;
-            let name = decode(&self.text[start + 1..self.at - 1]);
+            let raw = &self.text[start + 1..self.at - 1];
+            let name = Name {
+                raw,
+                text: decode(raw),
+            };
             self.space();
             if self.peek() != Some(b':') {
                 return Err(self.fail("a property without its colon"));
@@ -512,7 +538,7 @@ pub(crate) fn copy(value: &Value<'_>) -> Result<Node, Unreadable> {
             // alone it sends back as it came, twice over. Refusing both is what the 2026-12-09 decision allows.
             let mut object = Object::new();
             for (name, item) in properties {
-                let name = name.as_deref().ok_or_else(broken_text)?;
+                let name = name.text.as_deref().ok_or_else(broken_text)?;
                 if object.0.iter().any(|(known, _)| known == name) {
                     return Err(Unreadable(format!(
                         "An item with the same key has already been added. Key: {name}"

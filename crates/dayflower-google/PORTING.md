@@ -20,8 +20,8 @@ and that headers the HTTP code adds itself may differ (section 8).
 | `GoogleCalendarConnection` | `GoogleCalendarConnection` (`connection.rs`) | Every call as C# makes it, in C#'s order, with its addresses escaped as `Uri.EscapeDataString` does. |
 | `GoogleEventMapper`, `GoogleCalendarMapper` | `map_event`, `map_calendar`, `is_removed_calendar` (`mapping.rs`) | Each field read in C#'s order with `JsonElement`'s rules, so an error comes where C#'s exception does. |
 | `GoogleEventWriter` | `build`, `continuation_of`, `time` (`writer.rs`) | Properties set in C#'s order, which is the order they're sent in. |
-| System.Text.Json's `JsonDocument`, `JsonElement` and `JsonNode`, and `ReadAsStringAsync` | `json.rs`, `http::answer_text` | Strict RFC 8259 text, at most 64 levels; a lookup searches from the last property back, the last of two same-named ones winning, and fails on a name with a broken escape it passes, as `JsonDocument` does; text decoded only when read; numbers copied from Google sent back exactly as written; text escaped as .NET's default encoder does (upper-case `\uXXXX`, `+`, `<`, `>`, `&`, `'`, `"` and `` ` `` escaped). An answer's bytes that aren't UTF-8 are replaced and a leading byte-order mark dropped, as `ReadAsStringAsync` does. |
-| `DateTimeOffset.Parse`, `DateOnly.ParseExact` and the formats C# writes | `time.rs` | RFC 3339 as Google writes it; decimals made into .NET's 100-nanosecond ticks as .NET does it (a binary sum, a tenth smaller each digit, then rounded halves to even), which differs from rounding the digits half up for about one fraction in five beyond seven decimals; see the decided differences for the rest. |
+| System.Text.Json's `JsonDocument`, `JsonElement` and `JsonNode`, and `ReadAsStringAsync` | `json.rs`, `http::answer_text` | Strict RFC 8259 text, at most 64 levels; a lookup searches from the last property back, the last of two same-named ones winning, and decodes a name with escapes only where `JsonDocument` does (longer as written than the name asked for, which is longer than the text before its first escape, and that text the same), failing there on a broken escape and skipping it anywhere else; text decoded only when read; numbers copied from Google sent back exactly as written; text escaped as .NET's default encoder does (upper-case `\uXXXX`, `+`, `<`, `>`, `&`, `'`, `"` and `` ` `` escaped). An answer's bytes that aren't UTF-8 are replaced and a leading byte-order mark dropped, as `ReadAsStringAsync` does; an answer labelled with a character set other than UTF-8 is refused. |
+| `DateTimeOffset.Parse`, `DateOnly.ParseExact` and the formats C# writes | `time.rs` | RFC 3339 as Google writes it; decimals made into .NET's 100-nanosecond ticks as .NET does it (a binary sum, a tenth smaller each digit, then rounded halves to even), which differs from rounding the digits half up mostly at exact ties on the eighth digit; see the decided differences for the rest. |
 | `HttpClient` | `Http`, `Request`, `Response`, `HttpError` (`http.rs`); `WinHttp` (`winhttp.rs`, Windows only) | WinHTTP with Windows' automatic proxy settings and its certificate store; each step of a request given the timeout the app sets; redirects never followed, since WinHTTP would send the access token on where .NET drops it (Google's API doesn't redirect; a 3xx is an error of the call). C#'s HttpClient has its own HTTP code over sockets, with the same Windows proxy settings and Windows' TLS and certificates; it also reads the `HTTPS_PROXY` and `HTTP_PROXY` environment variables first, which WinHTTP doesn't. |
 
 ## Golden files
@@ -32,10 +32,10 @@ the recorder and the tests and named in place of their values.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/google-events.json` | What the event and calendar mappers make of payloads: Google's recorded answers, every field, and shapes Google never sends | 148 | `src/golden.rs` | 148 / 0 (7 decided) |
-| `tests/corpus/google-writes.json` | The writer's insert and patch bodies, word for word, a split's new series, instance IDs and an occurrence's slot | 56 | `src/golden.rs` | 56 / 0 (2 decided) |
-| `tests/corpus/google-oauth.json` | The authorization address, PKCE challenges, ID tokens, granted scopes, loopback request lines, and 16 sign-ins through the real loopback receiver (the pages the browser gets, the token request, the outcome) | 59 | `src/golden.rs` | 59 / 0 (3 decided) |
-| `tests/corpus/google-http.json` | Conversations with a scripted Google: each request (method, address, token, content type, body), the waits between retries, and the result or error, for sync, Google's own expansion, renewals, retries, edits of every scope, answers, free/busy and revoking | 95 (101 calls) | `tests/corpus_google_http.rs` | 95 / 0 (3 decided) |
+| `tests/corpus/google-events.json` | What the event and calendar mappers make of payloads: Google's recorded answers, every field, and shapes Google never sends | 160 | `src/golden.rs` | 160 / 0 (7 decided) |
+| `tests/corpus/google-writes.json` | The writer's insert and patch bodies, word for word, a split's new series, instance IDs and an occurrence's slot | 57 | `src/golden.rs` | 57 / 0 (2 decided) |
+| `tests/corpus/google-oauth.json` | The authorization address, PKCE challenges, ID tokens, granted scopes, loopback request lines, and 16 sign-ins through the real loopback receiver (the pages the browser gets, the token request, the outcome) | 60 | `src/golden.rs` | 60 / 0 (3 decided) |
+| `tests/corpus/google-http.json` | Conversations with a scripted Google: each request (method, address, token, content type, body), the waits between retries, and the result or error, for sync, Google's own expansion, renewals, retries, edits of every scope, answers, free/busy and revoking, answers labelled with other character sets | 102 (108 calls) | `tests/corpus_google_http.rs` | 102 / 0 (4 decided) |
 
 ## C# tests
 
@@ -70,14 +70,16 @@ Each is dated in the plan's section 8.
   - an object with a property twice that C# sends back untouched, twice over: an attendee kept as it is, an unknown
     field of a split series, another guest when answering (`REFUSED_WRITES`, and `REFUSED` in
     `tests/corpus_google_http.rs`); one C# changes, it can't copy either;
-  - a removed calendar entry without an ID (C# keeps a null one) and a renewal's access token given as `null` (C#
-    sends a bare "Bearer") (`REFUSED` in `tests/corpus_google_http.rs`).
+  - a removed calendar entry without an ID (C# keeps a null one), a renewal's access token given as `null` (C#
+    sends a bare "Bearer"), and an answer labelled with another character set, such as ISO-8859-1, which C# decodes
+    in that set (`REFUSED` in `tests/corpus_google_http.rs`).
 
-  Without a golden case, found by the review: more time shapes C# reads (a trailing space or tab, a space before
+  Without a golden case, found by the reviews: more time shapes C# reads (a trailing space or tab, a space before
   `Z`, `+1:00`, `+01:0`, `T 09:00`, a tab or no-break space between date and time, a trailing line break or NUL);
-  an ID token whose payload has bytes that aren't UTF-8 in a claim nobody reads; and a redirect (C# follows it,
-  without the token where it leads elsewhere). A non-ASCII character in a time, a property name with a broken escape,
-  a form feed between JSON values, and free/busy `calendars` that aren't an object fail in both.
+  an ID token whose payload has bytes that aren't UTF-8 in a claim nobody reads; an answer with a UTF-16 byte-order
+  mark and no character set, which C# decodes as UTF-16; and a redirect (C# follows it, without the token where it
+  leads elsewhere). A non-ASCII character in a time, a broken property name where C# decodes it, a form feed between
+  JSON values, a character set that doesn't exist, and free/busy `calendars` that aren't an object fail in both.
 - 2026-12-07, the Rust app's dates end late on 30 December 9999 (jiff's last instant): a time after that is refused.
   One case, "the last moment of 9999".
 - 2026-12-09, headers the HTTP code adds itself: the user agent's version text, WinHTTP's keep-alive and the like.
@@ -86,7 +88,8 @@ Each is dated in the plan's section 8.
   50 ms. A cancelled sign-in, in the browser or the app, is `ProviderError::Cancelled`.
 
 Rust reads a time with a space or a lower-case `t` or `z`, a date-time with more than seven decimals, Base64 with
-unused bits at its end, and an answer starting with a byte-order mark, as C# does; each has a golden case.
+unused bits at its end, an answer starting with a byte-order mark, a broken property name where C# skips it, and an
+answer labelled `"UTF-8"` or with no character set, as C# does; each has a golden case.
 
 Open for the owner: C#'s HttpClient takes a proxy from the `HTTPS_PROXY` or `HTTP_PROXY` environment variable before
 Windows' settings; WinHTTP ignores them (found 2026-12-09, after the network decision).
@@ -114,16 +117,21 @@ Windows' settings; WinHTTP ignores them (found 2026-12-09, after the network dec
 - Mac and Linux need their own `Http` later.
 - `GoogleOAuthSettings`, `NewAccount`, `Request` and the internal token types print their secrets when shown for
   debugging, as C#'s records do. Nothing logs them now; step 6, which adds the app's logging, should redact them.
-- The texts of .NET's own exceptions (a broken answer, a missing key) differ; they reach only the log, as do the
-  provider's warnings, now `tracing` events.
+- The texts of .NET's own exceptions (a broken answer, a missing key) differ from Rust's. The provider's warnings
+  reach only the log, now as `tracing` events, but C#'s edit dialog shows an unexpected error's text ("Something went
+  wrong", `EventEditService.cs:168`): the screens' step decides what the Rust app shows there.
+- `a_call_cancelled_while_another_renews_sends_nothing` relies on timing: under heavy load the second call may stop at
+  its first check instead of after the lock, and pass without exercising that check.
 
 ## Verification
 
 Run on 2026-12-09, Windows x64:
 
-- `cargo test -p dayflower-google --locked`: the four golden tests (263 cases and 101 calls, 0 different, 15
+- `cargo test -p dayflower-google --locked`: the four golden tests (277 cases and 108 calls, 0 different, 16
   decided), the 52 ported C# tests and 19 Rust-only tests pass.
-- The tests were seen failing on 66 breaks of the code, among them: the review's fixes (a non-ASCII time read by
+- The tests were seen failing on 70 breaks of the code, among them: the second review's fixes (any character set read
+  as UTF-8, no content type from WinHTTP, and the broken-name rule both ways: every broken name an error, and none);
+  the first review's fixes (a non-ASCII time read by
   position, decimals rounded half away from zero, broken names skipped in a lookup, a property twice copied, a
   byte-order mark kept, a form feed taken as white space, the cancel check after the token's lock, redirects
   followed), lower-case `t`, Base64's unused bits, a `null`
@@ -143,6 +151,9 @@ Run on 2026-12-09, Windows x64:
   a non-ASCII time, the rounding, broken property names, properties twice, a call cancelled during a renewal, the
   token sent on through a redirect, a leading byte-order mark), each fixed with a golden case or a test that failed
   before the fix, and the refusals listed above. 8 threads asking for a token at once renewed it once.
+- A second review the same day confirmed those fixes with about 3,500 time cases (0 different) and found two more:
+  the answer's character set was ignored, and the broken-name fix refused 26 cases C# reads (one turned "sign in
+  again" into a plain failure). Both are fixed with golden cases.
 - `build.rs` with made-up values, in a scratch crate with its own build folder: a local props file and environment
   variables both set gave the file's values; the variables alone gave theirs; neither, or only a client ID, gave no
   client. The made-up file was deleted afterwards.

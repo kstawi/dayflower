@@ -362,7 +362,13 @@ pub fn body_text(body: &str) -> String {
 /// contains and that has answers left answers, each answer once and the last one for good; anything else is a 404.
 /// Every request is kept as the recorder shows it.
 /// Answers by address fragment, in the order they were registered.
-type Routes = Vec<(String, VecDeque<(u16, String)>)>;
+type Routes = Vec<(String, VecDeque<Answer>)>;
+
+/// A scripted answer: status, body, and the content type when it isn't C#'s `StringContent` in UTF-8.
+type Answer = (u16, String, Option<String>);
+
+/// What C#'s `StringContent(text, Encoding.UTF8, "application/json")` labels its body with.
+pub const JSON_UTF8: &str = "application/json; charset=utf-8";
 
 #[derive(Default)]
 pub struct FakeHttp {
@@ -374,18 +380,24 @@ impl FakeHttp {
     pub fn new(script: &[Value]) -> Self {
         let fake = Self::default();
         for line in script {
-            fake.on(
+            fake.answer(
                 s(&line["fragment"]),
-                u16::try_from(line["status"].as_u64().unwrap()).unwrap(),
-                s(&line["body"]),
+                (
+                    u16::try_from(line["status"].as_u64().unwrap()).unwrap(),
+                    s(&line["body"]).to_owned(),
+                    line["content_type"].as_str().map(str::to_owned),
+                ),
             );
         }
         fake
     }
 
     pub fn on(&self, fragment: &str, status: u16, body: &str) {
+        self.answer(fragment, (status, body.to_owned(), None));
+    }
+
+    fn answer(&self, fragment: &str, answer: Answer) {
         let mut routes = self.routes.lock().unwrap();
-        let answer = (status, body.to_owned());
         match routes.iter_mut().find(|(f, _)| f == fragment) {
             Some((_, answers)) => answers.push_back(answer),
             None => routes.push((fragment.to_owned(), VecDeque::from([answer]))),
@@ -405,7 +417,7 @@ impl Http for FakeHttp {
         let mut routes = self.routes.lock().unwrap();
         for (fragment, answers) in routes.iter_mut() {
             if request.url.contains(fragment.as_str()) && !answers.is_empty() {
-                let (status, body) = if answers.len() > 1 {
+                let (status, body, content_type) = if answers.len() > 1 {
                     answers.pop_front().unwrap()
                 } else {
                     answers[0].clone()
@@ -413,12 +425,14 @@ impl Http for FakeHttp {
                 return Ok(Response {
                     status,
                     body: body.into_bytes(),
+                    content_type: Some(content_type.unwrap_or_else(|| JSON_UTF8.to_owned())),
                 });
             }
         }
         Ok(Response {
             status: 404,
             body: br#"{"error":{"code":404,"message":"No fake for this address"}}"#.to_vec(),
+            content_type: Some(JSON_UTF8.to_owned()),
         })
     }
 }

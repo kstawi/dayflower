@@ -4141,6 +4141,387 @@
       }
     },
     {
+      "name": "a broken property name iud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"i\\ud800\":1}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate."
+      }
+    },
+    {
+      "name": "a broken property name orgud800z",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"org\\ud800z\":1}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate."
+      }
+    },
+    {
+      "name": "a broken property name sud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"s\\ud800\":1}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate."
+      }
+    },
+    {
+      "name": "a broken property name oud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"o\\ud800\":1}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a broken property name orgud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"org\\ud800\":1}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a broken property name idud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"id\\ud800\":1}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a broken property name orgzzzzzzzzud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"orgzzzzzzzz\\ud800\":1}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a broken property name qud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"q\\ud800\":1}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a broken property name xud800",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\\ud800\":1}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a broken property name zzzzudc00",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"zzzz\\udc00\":1}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a broken property name inside the start",
+      "kind": "event",
+      "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\",\"x\\ud800\":1}}",
+      "result": {
+        "account_id": "google:1",
+        "calendar_id": "me@example.com",
+        "event_id": "a",
+        "ical_uid": null,
+        "status": "Confirmed",
+        "summary": null,
+        "location": null,
+        "description": null,
+        "start": {
+          "date": "2026-11-06"
+        },
+        "end": {
+          "date": "2026-11-06"
+        },
+        "recurrence": [],
+        "recurring_event_id": null,
+        "original_start": null,
+        "organizer": null,
+        "attendees": [],
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "conference": null,
+        "hangout_link": null,
+        "color_id": null,
+        "is_busy": true,
+        "visibility": "Default",
+        "kind": "Default",
+        "web_link": null,
+        "updated": null,
+        "guests_can_modify": false,
+        "guests_can_invite_others": true,
+        "guests_can_see_other_guests": true,
+        "workspace": null
+      }
+    },
+    {
+      "name": "a calendar with a broken property name",
+      "kind": "calendar",
+      "payload": "{\"id\":\"a\",\"summary\":\"A\",\"x\\ud800\":1}",
+      "removed": false,
+      "result": {
+        "account_id": "google:1",
+        "id": "a",
+        "name": "A",
+        "time_zone": null,
+        "background_color": null,
+        "foreground_color": null,
+        "access": "Reader",
+        "is_primary": false,
+        "is_visible": false,
+        "default_reminders": []
+      }
+    },
+    {
       "name": "a form feed between values",
       "kind": "event",
       "payload": "{\"id\":\"a\",\f\"start\":{\"date\":\"2026-11-06\"}}",

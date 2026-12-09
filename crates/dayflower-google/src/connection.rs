@@ -630,9 +630,11 @@ impl CalendarConnection for GoogleCalendarConnection {
         }) = root.get("calendars").map_err(other)?
         {
             for (name, person) in people {
+                // C# reads each name it enumerates, and throws on a broken one.
                 let name = name
+                    .text
                     .clone()
-                    .ok_or_else(|| other("A person's address can't be read."))?;
+                    .ok_or_else(|| other("Cannot read invalid UTF-16 JSON text as string."))?;
                 let unknown = match person.get("errors").map_err(other)? {
                     Some(errors) => !errors.items().map_err(other)?.is_empty(),
                     None => false,

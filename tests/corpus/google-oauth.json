@@ -192,6 +192,16 @@
       }
     },
     {
+      "name": "a broken property name nobody reads",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIiwieFx1ZDgwMCI6MX0.sig",
+      "result": {
+        "subject": "1",
+        "email": "",
+        "name": null
+      }
+    },
+    {
       "name": "a subject that is null",
       "kind": "id_token",
       "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOm51bGwsImVtYWlsIjoiYUBleGFtcGxlLmNvbSJ9.sig",

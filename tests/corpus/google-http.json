@@ -6,12 +6,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\n  \"kind\": \"calendar#calendarList\",\n  \"nextSyncToken\": \"list-sync-1\",\n  \"items\": [\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"me@example.com\",\n      \"summary\": \"me@example.com\",\n      \"timeZone\": \"Europe/Warsaw\",\n      \"colorId\": \"14\",\n      \"backgroundColor\": \"#039be5\",\n      \"foregroundColor\": \"#ffffff\",\n      \"selected\": true,\n      \"accessRole\": \"owner\",\n      \"defaultReminders\": [ { \"method\": \"popup\", \"minutes\": 10 } ],\n      \"primary\": true\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"team@group.calendar.google.com\",\n      \"summary\": \"Team calendar\",\n      \"summaryOverride\": \"Team\",\n      \"timeZone\": \"America/New_York\",\n      \"backgroundColor\": \"#7cb342\",\n      \"foregroundColor\": \"#000000\",\n      \"selected\": true,\n      \"accessRole\": \"writer\",\n      \"defaultReminders\": []\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"pl.polish#holiday@group.v.calendar.google.com\",\n      \"summary\": \"Holidays in Poland\",\n      \"timeZone\": \"Europe/Warsaw\",\n      \"backgroundColor\": \"#0b8043\",\n      \"foregroundColor\": \"#ffffff\",\n      \"accessRole\": \"reader\",\n      \"defaultReminders\": []\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"hidden@group.calendar.google.com\",\n      \"summary\": \"Hidden\",\n      \"hidden\": true,\n      \"accessRole\": \"reader\"\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"gone@group.calendar.google.com\",\n      \"deleted\": true\n    }\n  ]\n}\n"
+          "body": "{\n  \"kind\": \"calendar#calendarList\",\n  \"nextSyncToken\": \"list-sync-1\",\n  \"items\": [\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"me@example.com\",\n      \"summary\": \"me@example.com\",\n      \"timeZone\": \"Europe/Warsaw\",\n      \"colorId\": \"14\",\n      \"backgroundColor\": \"#039be5\",\n      \"foregroundColor\": \"#ffffff\",\n      \"selected\": true,\n      \"accessRole\": \"owner\",\n      \"defaultReminders\": [ { \"method\": \"popup\", \"minutes\": 10 } ],\n      \"primary\": true\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"team@group.calendar.google.com\",\n      \"summary\": \"Team calendar\",\n      \"summaryOverride\": \"Team\",\n      \"timeZone\": \"America/New_York\",\n      \"backgroundColor\": \"#7cb342\",\n      \"foregroundColor\": \"#000000\",\n      \"selected\": true,\n      \"accessRole\": \"writer\",\n      \"defaultReminders\": []\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"pl.polish#holiday@group.v.calendar.google.com\",\n      \"summary\": \"Holidays in Poland\",\n      \"timeZone\": \"Europe/Warsaw\",\n      \"backgroundColor\": \"#0b8043\",\n      \"foregroundColor\": \"#ffffff\",\n      \"accessRole\": \"reader\",\n      \"defaultReminders\": []\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"hidden@group.calendar.google.com\",\n      \"summary\": \"Hidden\",\n      \"hidden\": true,\n      \"accessRole\": \"reader\"\n    },\n    {\n      \"kind\": \"calendar#calendarListEntry\",\n      \"id\": \"gone@group.calendar.google.com\",\n      \"deleted\": true\n    }\n  ]\n}\n",
+          "content_type": null
         }
       ],
       "steps": [
@@ -97,17 +99,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "pageToken=p%2B2",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"b\",\"summary\":\"B\"}],\"nextSyncToken\":\"list-2\"}"
+          "body": "{\"items\":[{\"id\":\"b\",\"summary\":\"B\"}],\"nextSyncToken\":\"list-2\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"summary\":\"A\",\"accessRole\":\"owner\",\"primary\":true}],\"nextPageToken\":\"p+2\",\"nextSyncToken\":\"ignored\"}"
+          "body": "{\"items\":[{\"id\":\"a\",\"summary\":\"A\",\"accessRole\":\"owner\",\"primary\":true}],\"nextPageToken\":\"p+2\",\"nextSyncToken\":\"ignored\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -180,12 +185,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"deleted\":true}],\"nextSyncToken\":\"list-3\"}"
+          "body": "{\"items\":[{\"id\":\"a\",\"deleted\":true}],\"nextSyncToken\":\"list-3\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -228,12 +235,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[]}"
+          "body": "{\"items\":[]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -274,12 +283,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":{\"id\":\"a\"},\"nextSyncToken\":5}"
+          "body": "{\"items\":{\"id\":\"a\"},\"nextSyncToken\":5}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -320,12 +331,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\"},{\"summary\":\"no id\"}],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[{\"id\":\"a\"},{\"summary\":\"no id\"}],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -364,12 +377,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"defaultReminders\":[{\"minutes\":\"5\"}]}]}"
+          "body": "{\"items\":[{\"id\":\"a\",\"defaultReminders\":[{\"minutes\":\"5\"}]}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -408,12 +423,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "<html>Sorry</html>"
+          "body": "<html>Sorry</html>",
+          "content_type": null
         }
       ],
       "steps": [
@@ -452,12 +469,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"summary\":\"A\"},{\"deleted\":true}],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[{\"id\":\"a\",\"summary\":\"A\"},{\"deleted\":true}],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -513,12 +532,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "[]"
+          "body": "[]",
+          "content_type": null
         }
       ],
       "steps": [
@@ -557,12 +578,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\n  \"kind\": \"calendar#events\",\n  \"summary\": \"me@example.com\",\n  \"timeZone\": \"Europe/Warsaw\",\n  \"accessRole\": \"owner\",\n  \"defaultReminders\": [ { \"method\": \"popup\", \"minutes\": 10 } ],\n  \"nextSyncToken\": \"sync-abc\",\n  \"items\": [\n    {\n      \"kind\": \"calendar#event\",\n      \"etag\": \"\\\"3400000000000000\\\"\",\n      \"id\": \"meeting\",\n      \"status\": \"confirmed\",\n      \"htmlLink\": \"https://www.google.com/calendar/event?eid=bWVldGluZw\",\n      \"created\": \"2026-10-01T10:00:00.000Z\",\n      \"updated\": \"2026-10-02T11:30:00.000Z\",\n      \"summary\": \"Design review\",\n      \"description\": \"Agenda: <b>prototype</b>\",\n      \"location\": \"Room 4\",\n      \"colorId\": \"5\",\n      \"creator\": { \"email\": \"boss@example.com\" },\n      \"organizer\": { \"email\": \"boss@example.com\", \"displayName\": \"Boss\" },\n      \"start\": { \"dateTime\": \"2026-11-06T10:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-06T11:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"iCalUID\": \"meeting@google.com\",\n      \"sequence\": 0,\n      \"attendees\": [\n        { \"email\": \"boss@example.com\", \"displayName\": \"Boss\", \"organizer\": true, \"responseStatus\": \"accepted\" },\n        { \"email\": \"me@example.com\", \"self\": true, \"responseStatus\": \"needsAction\" },\n        { \"email\": \"room4@resource.example.com\", \"resource\": true, \"responseStatus\": \"accepted\" },\n        { \"email\": \"ana@example.com\", \"optional\": true, \"responseStatus\": \"tentative\", \"comment\": \"Might be late\" }\n      ],\n      \"hangoutLink\": \"https://meet.google.com/abc-defg-hij\",\n      \"conferenceData\": {\n        \"entryPoints\": [\n          { \"entryPointType\": \"video\", \"uri\": \"https://meet.google.com/abc-defg-hij\", \"label\": \"meet.google.com/abc-defg-hij\" },\n          { \"entryPointType\": \"phone\", \"uri\": \"tel:+48-22-000-0000\", \"label\": \"+48 22 000 0000\", \"pin\": \"123456789\" }\n        ],\n        \"conferenceSolution\": { \"key\": { \"type\": \"hangoutsMeet\" }, \"name\": \"Google Meet\" },\n        \"conferenceId\": \"abc-defg-hij\"\n      },\n      \"reminders\": { \"useDefault\": false, \"overrides\": [ { \"method\": \"popup\", \"minutes\": 5 }, { \"method\": \"email\", \"minutes\": 60 } ] },\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"allday\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Conference\",\n      \"start\": { \"date\": \"2026-11-09\" },\n      \"end\": { \"date\": \"2026-11-11\" },\n      \"transparency\": \"transparent\",\n      \"iCalUID\": \"allday@google.com\",\n      \"reminders\": { \"useDefault\": true },\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"series\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Standup\",\n      \"start\": { \"dateTime\": \"2026-11-02T09:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-02T09:15:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"recurrence\": [ \"EXDATE;TZID=Europe/Warsaw:20261125T090000\", \"RRULE:FREQ=WEEKLY;BYDAY=MO,WE\" ],\n      \"iCalUID\": \"series@google.com\",\n      \"reminders\": { \"useDefault\": true },\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"series_20261111T080000Z\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Standup (moved)\",\n      \"start\": { \"dateTime\": \"2026-11-11T11:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-11T11:15:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"recurringEventId\": \"series\",\n      \"originalStartTime\": { \"dateTime\": \"2026-11-11T09:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"iCalUID\": \"series@google.com\",\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"series_20261118T080000Z\",\n      \"status\": \"cancelled\",\n      \"recurringEventId\": \"series\",\n      \"originalStartTime\": { \"dateTime\": \"2026-11-18T09:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" }\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"ooo\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Out of office\",\n      \"visibility\": \"private\",\n      \"start\": { \"dateTime\": \"2026-11-20T00:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-21T00:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"eventType\": \"outOfOffice\",\n      \"outOfOfficeProperties\": { \"autoDeclineMode\": \"declineAllConflictingInvitations\", \"declineMessage\": \"Away\" }\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"deleted\",\n      \"status\": \"cancelled\"\n    }\n  ]\n}\n"
+          "body": "{\n  \"kind\": \"calendar#events\",\n  \"summary\": \"me@example.com\",\n  \"timeZone\": \"Europe/Warsaw\",\n  \"accessRole\": \"owner\",\n  \"defaultReminders\": [ { \"method\": \"popup\", \"minutes\": 10 } ],\n  \"nextSyncToken\": \"sync-abc\",\n  \"items\": [\n    {\n      \"kind\": \"calendar#event\",\n      \"etag\": \"\\\"3400000000000000\\\"\",\n      \"id\": \"meeting\",\n      \"status\": \"confirmed\",\n      \"htmlLink\": \"https://www.google.com/calendar/event?eid=bWVldGluZw\",\n      \"created\": \"2026-10-01T10:00:00.000Z\",\n      \"updated\": \"2026-10-02T11:30:00.000Z\",\n      \"summary\": \"Design review\",\n      \"description\": \"Agenda: <b>prototype</b>\",\n      \"location\": \"Room 4\",\n      \"colorId\": \"5\",\n      \"creator\": { \"email\": \"boss@example.com\" },\n      \"organizer\": { \"email\": \"boss@example.com\", \"displayName\": \"Boss\" },\n      \"start\": { \"dateTime\": \"2026-11-06T10:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-06T11:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"iCalUID\": \"meeting@google.com\",\n      \"sequence\": 0,\n      \"attendees\": [\n        { \"email\": \"boss@example.com\", \"displayName\": \"Boss\", \"organizer\": true, \"responseStatus\": \"accepted\" },\n        { \"email\": \"me@example.com\", \"self\": true, \"responseStatus\": \"needsAction\" },\n        { \"email\": \"room4@resource.example.com\", \"resource\": true, \"responseStatus\": \"accepted\" },\n        { \"email\": \"ana@example.com\", \"optional\": true, \"responseStatus\": \"tentative\", \"comment\": \"Might be late\" }\n      ],\n      \"hangoutLink\": \"https://meet.google.com/abc-defg-hij\",\n      \"conferenceData\": {\n        \"entryPoints\": [\n          { \"entryPointType\": \"video\", \"uri\": \"https://meet.google.com/abc-defg-hij\", \"label\": \"meet.google.com/abc-defg-hij\" },\n          { \"entryPointType\": \"phone\", \"uri\": \"tel:+48-22-000-0000\", \"label\": \"+48 22 000 0000\", \"pin\": \"123456789\" }\n        ],\n        \"conferenceSolution\": { \"key\": { \"type\": \"hangoutsMeet\" }, \"name\": \"Google Meet\" },\n        \"conferenceId\": \"abc-defg-hij\"\n      },\n      \"reminders\": { \"useDefault\": false, \"overrides\": [ { \"method\": \"popup\", \"minutes\": 5 }, { \"method\": \"email\", \"minutes\": 60 } ] },\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"allday\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Conference\",\n      \"start\": { \"date\": \"2026-11-09\" },\n      \"end\": { \"date\": \"2026-11-11\" },\n      \"transparency\": \"transparent\",\n      \"iCalUID\": \"allday@google.com\",\n      \"reminders\": { \"useDefault\": true },\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"series\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Standup\",\n      \"start\": { \"dateTime\": \"2026-11-02T09:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-02T09:15:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"recurrence\": [ \"EXDATE;TZID=Europe/Warsaw:20261125T090000\", \"RRULE:FREQ=WEEKLY;BYDAY=MO,WE\" ],\n      \"iCalUID\": \"series@google.com\",\n      \"reminders\": { \"useDefault\": true },\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"series_20261111T080000Z\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Standup (moved)\",\n      \"start\": { \"dateTime\": \"2026-11-11T11:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-11T11:15:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"recurringEventId\": \"series\",\n      \"originalStartTime\": { \"dateTime\": \"2026-11-11T09:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"iCalUID\": \"series@google.com\",\n      \"eventType\": \"default\"\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"series_20261118T080000Z\",\n      \"status\": \"cancelled\",\n      \"recurringEventId\": \"series\",\n      \"originalStartTime\": { \"dateTime\": \"2026-11-18T09:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" }\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"ooo\",\n      \"status\": \"confirmed\",\n      \"summary\": \"Out of office\",\n      \"visibility\": \"private\",\n      \"start\": { \"dateTime\": \"2026-11-20T00:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"end\": { \"dateTime\": \"2026-11-21T00:00:00+01:00\", \"timeZone\": \"Europe/Warsaw\" },\n      \"eventType\": \"outOfOffice\",\n      \"outOfOfficeProperties\": { \"autoDeclineMode\": \"declineAllConflictingInvitations\", \"declineMessage\": \"Away\" }\n    },\n    {\n      \"kind\": \"calendar#event\",\n      \"id\": \"deleted\",\n      \"status\": \"cancelled\"\n    }\n  ]\n}\n",
+          "content_type": null
         }
       ],
       "steps": [
@@ -947,17 +970,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "pageToken=p2",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"b\",\"start\":{\"date\":\"2026-11-07\"}}],\"nextSyncToken\":\"sync-2\"}"
+          "body": "{\"items\":[{\"id\":\"b\",\"start\":{\"date\":\"2026-11-07\"}}],\"nextSyncToken\":\"sync-2\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextPageToken\":\"p2\",\"nextSyncToken\":\"ignored\"}"
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextPageToken\":\"p2\",\"nextSyncToken\":\"ignored\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1088,12 +1114,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[\r\n  {\"id\":\"good\",\"start\":{\"date\":\"2026-11-06\"}},\r\n  {\"id\":\"no-start\"},\r\n  {\"start\":{\"date\":\"2026-11-06\"}},\r\n  {\"id\":\"bad-date\",\"start\":{\"date\":\"2026-02-30\"}},\r\n  {\"id\":\"bad-organizer\",\"start\":{\"date\":\"2026-11-06\"},\"organizer\":\"x\"},\r\n  {\"id\":\"bad-minutes\",\"start\":{\"date\":\"2026-11-06\"},\"reminders\":{\"overrides\":[{\"minutes\":1.5}]}},\r\n  {\"id\":\"bad-text\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"\\ud800\"},\r\n  {\"id\":\"good-2\",\"start\":{\"date\":\"2026-11-07\"}}],\r\n \"nextSyncToken\":\"sync-3\"}"
+          "body": "{\"items\":[\r\n  {\"id\":\"good\",\"start\":{\"date\":\"2026-11-06\"}},\r\n  {\"id\":\"no-start\"},\r\n  {\"start\":{\"date\":\"2026-11-06\"}},\r\n  {\"id\":\"bad-date\",\"start\":{\"date\":\"2026-02-30\"}},\r\n  {\"id\":\"bad-organizer\",\"start\":{\"date\":\"2026-11-06\"},\"organizer\":\"x\"},\r\n  {\"id\":\"bad-minutes\",\"start\":{\"date\":\"2026-11-06\"},\"reminders\":{\"overrides\":[{\"minutes\":1.5}]}},\r\n  {\"id\":\"bad-text\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"\\ud800\"},\r\n  {\"id\":\"good-2\",\"start\":{\"date\":\"2026-11-07\"}}],\r\n \"nextSyncToken\":\"sync-3\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1217,12 +1245,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"good\",\"start\":{\"date\":\"2026-11-06\"}},5],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[{\"id\":\"good\",\"start\":{\"date\":\"2026-11-06\"}},5],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1262,12 +1292,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}]}"
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1350,12 +1382,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}]}"
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1395,12 +1429,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"good\",\"start\":{\"date\":\"2026-11-06\"}},{\"id\":\"far\",\"start\":{\"dateTime\":\"9999-12-31T23:00:00-05:00\"}}],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[{\"id\":\"good\",\"start\":{\"date\":\"2026-11-06\"}},{\"id\":\"far\",\"start\":{\"dateTime\":\"9999-12-31T23:00:00-05:00\"}}],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1483,12 +1519,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[\r\n  {\"id\":\"gone\",\"status\":\"cancelled\"},\r\n  {\"id\":\"series_20261112T080000Z\",\"status\":\"cancelled\",\"recurringEventId\":\"series\",\"originalStartTime\":{\"dateTime\":\"2026-11-12T09:00:00+01:00\"}},\r\n  {\"id\":\"broken-cancel\",\"status\":\"cancelled\",\"recurringEventId\":\"series\"}],\r\n \"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[\r\n  {\"id\":\"gone\",\"status\":\"cancelled\"},\r\n  {\"id\":\"series_20261112T080000Z\",\"status\":\"cancelled\",\"recurringEventId\":\"series\",\"originalStartTime\":{\"dateTime\":\"2026-11-12T09:00:00+01:00\"}},\r\n  {\"id\":\"broken-cancel\",\"status\":\"cancelled\",\"recurringEventId\":\"series\"}],\r\n \"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1581,12 +1619,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 410,
-          "body": "{\"error\":{\"code\":410,\"message\":\"Sync token is no longer valid, a full sync is required.\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"fullSyncRequired\",\"message\":\"Sync token is no longer valid, a full sync is required.\"}]}}"
+          "body": "{\"error\":{\"code\":410,\"message\":\"Sync token is no longer valid, a full sync is required.\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"fullSyncRequired\",\"message\":\"Sync token is no longer valid, a full sync is required.\"}]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1626,12 +1666,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 410,
-          "body": "{\"error\":{\"code\":410,\"message\":\"Gone\"}}"
+          "body": "{\"error\":{\"code\":410,\"message\":\"Gone\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1673,12 +1715,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1741,12 +1785,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "\uFEFF{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextSyncToken\":\"s\"}"
+          "body": "\uFEFF{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1829,17 +1875,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 403,
-          "body": "\uFEFF{\"error\":{\"code\":403,\"message\":\"Rate Limit Exceeded\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"rateLimitExceeded\",\"message\":\"Rate Limit Exceeded\"}]}}"
+          "body": "\uFEFF{\"error\":{\"code\":403,\"message\":\"Rate Limit Exceeded\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"rateLimitExceeded\",\"message\":\"Rate Limit Exceeded\"}]}}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1889,7 +1938,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 400,
-          "body": "\uFEFF{\"error\":\"invalid_grant\"}"
+          "body": "\uFEFF{\"error\":\"invalid_grant\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1916,17 +1966,563 @@
       ]
     },
     {
+      "name": "events: an item with a broken property name beside a good one",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\\ud800\":1},{\"id\":\"b\",\"start\":{\"date\":\"2026-11-07\"}}],\"nextSyncToken\":\"s\"}",
+          "content_type": null
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": null,
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"x\\ud800\":1}"
+              },
+              {
+                "id": "b",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "b",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": null,
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-07"
+                  },
+                  "end": {
+                    "date": "2026-11-07"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"b\",\"start\":{\"date\":\"2026-11-07\"}}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "api: a rate limit with a broken property name",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 403,
+          "body": "{\"error\":{\"code\":403,\"message\":\"Rate\",\"errors\":[{\"reason\":\"rateLimitExceeded\"}],\"x\\ud800\":1}}",
+          "content_type": null
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 200,
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changed": [],
+            "removed": [],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "token: invalid_grant with a broken property name",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 400,
+          "body": "{\"error\":\"invalid_grant\",\"x\\ud800\":1}",
+          "content_type": null
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "throws": {
+            "type": "AccountSignInRequiredException",
+            "message": "Google rejected the saved sign-in (invalid_grant)."
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: an answer labelled ISO-8859-1",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; charset=iso-8859-1"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": "CafÃ©",
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"CafÃ©\"}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: an answer labelled with a character set that doesn't exist",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; charset=foo"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "throws": {
+            "type": "InvalidOperationException",
+            "message": "The character set provided in ContentType is invalid. Cannot read content as string using an invalid character set."
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: an answer labelled UTF-8 in capitals and quotes",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; charset=\"UTF-8\""
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": null,
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: an answer without a character set",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": null,
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
       "name": "events: no items and no token",
       "script": [
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{}"
+          "body": "{}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -1967,22 +2563,26 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-2\",\"expires_in\":3599}"
+          "body": "{\"access_token\":\"access-2\",\"expires_in\":3599}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 401,
-          "body": "{\"error\":{\"code\":401,\"message\":\"Invalid Credentials\"}}"
+          "body": "{\"error\":{\"code\":401,\"message\":\"Invalid Credentials\"}}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2037,22 +2637,26 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-2\",\"expires_in\":3599}"
+          "body": "{\"access_token\":\"access-2\",\"expires_in\":3599}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 401,
-          "body": "{\"error\":{\"code\":401,\"message\":\"Invalid Credentials\"}}"
+          "body": "{\"error\":{\"code\":401,\"message\":\"Invalid Credentials\"}}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 503,
-          "body": "{\"error\":{\"code\":503,\"message\":\"Backend Error\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"backendError\",\"message\":\"Backend Error\"}]}}"
+          "body": "{\"error\":{\"code\":503,\"message\":\"Backend Error\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"backendError\",\"message\":\"Backend Error\"}]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2132,12 +2736,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 401,
-          "body": "{\"error\":{\"code\":401,\"message\":\"Invalid Credentials\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"authError\",\"message\":\"Invalid Credentials\"}]}}"
+          "body": "{\"error\":{\"code\":401,\"message\":\"Invalid Credentials\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"authError\",\"message\":\"Invalid Credentials\"}]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2190,27 +2796,32 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 403,
-          "body": "{\"error\":{\"code\":403,\"message\":\"Rate Limit Exceeded\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"rateLimitExceeded\",\"message\":\"Rate Limit Exceeded\"}]}}"
+          "body": "{\"error\":{\"code\":403,\"message\":\"Rate Limit Exceeded\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"rateLimitExceeded\",\"message\":\"Rate Limit Exceeded\"}]}}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 403,
-          "body": "{\"error\":{\"code\":403,\"message\":\"User Rate Limit Exceeded\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"userRateLimitExceeded\",\"message\":\"User Rate Limit Exceeded\"}]}}"
+          "body": "{\"error\":{\"code\":403,\"message\":\"User Rate Limit Exceeded\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"userRateLimitExceeded\",\"message\":\"User Rate Limit Exceeded\"}]}}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 429,
-          "body": "{\"error\":{\"code\":429,\"message\":\"Too many\"}}"
+          "body": "{\"error\":{\"code\":429,\"message\":\"Too many\"}}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2276,12 +2887,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 503,
-          "body": "{\"error\":{\"code\":503,\"message\":\"Backend Error\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"backendError\",\"message\":\"Backend Error\"}]}}"
+          "body": "{\"error\":{\"code\":503,\"message\":\"Backend Error\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"backendError\",\"message\":\"Backend Error\"}]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2355,12 +2968,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 403,
-          "body": "{\"error\":{\"code\":403,\"message\":\"Forbidden\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"forbidden\",\"message\":\"Forbidden\"}]}}"
+          "body": "{\"error\":{\"code\":403,\"message\":\"Forbidden\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"forbidden\",\"message\":\"Forbidden\"}]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2401,12 +3016,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 400,
-          "body": "{\"error\":{\"code\":400,\"message\":\"Bad Request\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"invalid\",\"message\":\"Bad Request\"}]}}"
+          "body": "{\"error\":{\"code\":400,\"message\":\"Bad Request\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"invalid\",\"message\":\"Bad Request\"}]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2447,17 +3064,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 502,
-          "body": "<html>Bad gateway</html>"
+          "body": "<html>Bad gateway</html>",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 404,
-          "body": "Not here"
+          "body": "Not here",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2507,12 +3127,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 404,
-          "body": "{\"error\":{\"message\":5,\"errors\":[]}}"
+          "body": "{\"error\":{\"message\":5,\"errors\":[]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2553,12 +3175,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 409,
-          "body": "{\"error\":{\"errors\":[{\"domain\":\"x\"}]}}"
+          "body": "{\"error\":{\"errors\":[{\"domain\":\"x\"}]}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2599,12 +3223,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 418,
-          "body": "{\"error\":\"teapot\"}"
+          "body": "{\"error\":\"teapot\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2645,7 +3271,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 400,
-          "body": "{\"error\":\"invalid_grant\",\"error_description\":\"Token has been expired or revoked.\"}"
+          "body": "{\"error\":\"invalid_grant\",\"error_description\":\"Token has been expired or revoked.\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2677,7 +3304,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 401,
-          "body": "{\"error\":\"unauthorized_client\"}"
+          "body": "{\"error\":\"unauthorized_client\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2709,7 +3337,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 401,
-          "body": "{\"error\":\"invalid_client\"}"
+          "body": "{\"error\":\"invalid_client\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2741,7 +3370,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 500,
-          "body": "{\"error\":\"internal_failure\"}"
+          "body": "{\"error\":\"internal_failure\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2774,7 +3404,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 503,
-          "body": "Service Unavailable"
+          "body": "Service Unavailable",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2807,7 +3438,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 400,
-          "body": "{\"error\":{\"code\":5}}"
+          "body": "{\"error\":{\"code\":5}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2839,17 +3471,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-2\",\"expires_in\":3599}"
+          "body": "{\"access_token\":\"access-2\",\"expires_in\":3599}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -2953,17 +3588,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\"}"
+          "body": "{\"access_token\":\"access-1\"}",
+          "content_type": null
         },
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-2\",\"expires_in\":60}"
+          "body": "{\"access_token\":\"access-2\",\"expires_in\":60}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3096,7 +3734,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":\"3599\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":\"3599\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3128,12 +3767,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":null,\"expires_in\":3599}"
+          "body": "{\"access_token\":null,\"expires_in\":3599}",
+          "content_type": null
         },
         {
           "fragment": "users/me/calendarList",
           "status": 200,
-          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3174,7 +3815,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"expires_in\":3599}"
+          "body": "{\"expires_in\":3599}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3206,7 +3848,8 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "ok"
+          "body": "ok",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3238,17 +3881,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "pageToken=n2",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"series_20261126T080000Z\",\"recurringEventId\":\"series\",\"start\":{\"dateTime\":\"2026-11-26T09:00:00+01:00\"},\"originalStartTime\":{\"dateTime\":\"2026-11-26T09:00:00+01:00\"}}]}"
+          "body": "{\"items\":[{\"id\":\"series_20261126T080000Z\",\"recurringEventId\":\"series\",\"start\":{\"dateTime\":\"2026-11-26T09:00:00+01:00\"},\"originalStartTime\":{\"dateTime\":\"2026-11-26T09:00:00+01:00\"}}]}",
+          "content_type": null
         },
         {
           "fragment": "/instances?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"series_20261112T080000Z\",\"status\":\"cancelled\"},{\"id\":\"series_20261119T080000Z\",\"recurringEventId\":\"series\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"}}],\"nextPageToken\":\"n2\"}"
+          "body": "{\"items\":[{\"id\":\"series_20261112T080000Z\",\"status\":\"cancelled\"},{\"id\":\"series_20261119T080000Z\",\"recurringEventId\":\"series\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"}}],\"nextPageToken\":\"n2\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3376,12 +4022,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/instances?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"x\"}]}"
+          "body": "{\"items\":[{\"id\":\"x\"}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3423,12 +4071,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "singleEvents=true",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}},{\"id\":\"b\",\"status\":\"cancelled\"}]}"
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}},{\"id\":\"b\",\"status\":\"cancelled\"}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3504,7 +4154,8 @@
         {
           "fragment": "oauth2.googleapis.com/revoke",
           "status": 200,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3532,7 +4183,8 @@
         {
           "fragment": "oauth2.googleapis.com/revoke",
           "status": 400,
-          "body": "{\"error\":\"invalid_token\"}"
+          "body": "{\"error\":\"invalid_token\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3560,7 +4212,8 @@
         {
           "fragment": "oauth2.googleapis.com/revoke",
           "status": 503,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3591,12 +4244,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"new-id\",\"status\":\"confirmed\",\"summary\":\"Planning\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"new-id\",\"status\":\"confirmed\",\"summary\":\"Planning\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3698,12 +4353,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{ \"id\" : \"day\", \"start\" : { \"date\" : \"2026-11-20\" }, \"summary\": \"Café\" }"
+          "body": "{ \"id\" : \"day\", \"start\" : { \"date\" : \"2026-11-20\" }, \"summary\": \"Café\" }",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3791,12 +4448,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 500,
-          "body": "{\"error\":{\"code\":500,\"message\":\"Backend Error\"}}"
+          "body": "{\"error\":{\"code\":500,\"message\":\"Backend Error\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3841,17 +4500,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 429,
-          "body": "{\"error\":{\"code\":429,\"message\":\"Slow down\"}}"
+          "body": "{\"error\":{\"code\":429,\"message\":\"Slow down\"}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"new-id\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"new-id\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3944,12 +4606,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"summary\":\"x\"}"
+          "body": "{\"summary\":\"x\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -3992,12 +4656,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4040,12 +4706,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Late lunch\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Late lunch\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4141,17 +4809,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 500,
-          "body": "{\"error\":{\"code\":500,\"message\":\"Backend Error\"}}"
+          "body": "{\"error\":{\"code\":500,\"message\":\"Backend Error\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Late lunch\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Late lunch\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4256,17 +4927,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4377,17 +5051,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"start\":{\"date\":\"2026-11-10\"},\"conferenceData\":{\"conferenceId\":\"abc\"}}"
+          "body": "{\"id\":\"lunch\",\"start\":{\"date\":\"2026-11-10\"},\"conferenceData\":{\"conferenceId\":\"abc\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4490,17 +5167,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4603,12 +5283,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series_20261119T080000Z?",
           "status": 200,
-          "body": "{\"id\":\"series_20261119T080000Z\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series_20261119T080000Z\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4707,17 +5389,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4830,17 +5515,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -4946,22 +5634,26 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5117,22 +5809,26 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5298,22 +5994,26 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 400,
-          "body": "{\"error\":{\"code\":400,\"message\":\"Invalid\"}}"
+          "body": "{\"error\":{\"code\":400,\"message\":\"Invalid\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5380,27 +6080,32 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 403,
-          "body": "{\"error\":{\"code\":403,\"message\":\"Forbidden\"}}"
+          "body": "{\"error\":{\"code\":403,\"message\":\"Forbidden\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/continuation?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5481,27 +6186,32 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 404,
-          "body": "{\"error\":{\"code\":404,\"message\":\"Not Found\"}}"
+          "body": "{\"error\":{\"code\":404,\"message\":\"Not Found\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/continuation?",
           "status": 500,
-          "body": "{\"error\":{\"code\":500,\"message\":\"Backend Error\"}}"
+          "body": "{\"error\":{\"code\":500,\"message\":\"Backend Error\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5615,27 +6325,32 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 500,
-          "body": "{\"error\":{\"code\":500,\"message\":\"Backend error\"}}"
+          "body": "{\"error\":{\"code\":500,\"message\":\"Backend error\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/continuation?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5742,22 +6457,26 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         },
         {
           "fragment": "/events?sendUpdates",
           "status": 200,
-          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"continuation\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5913,12 +6632,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 410,
-          "body": "{\"error\":{\"code\":410,\"message\":\"Resource has been deleted\"}}"
+          "body": "{\"error\":{\"code\":410,\"message\":\"Resource has been deleted\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -5978,12 +6699,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6038,12 +6761,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series_20261119T080000Z?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6142,12 +6867,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series_20261119T080000Z?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6246,12 +6973,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/birthday_20270314?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6344,17 +7073,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6419,17 +7151,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 204,
-          "body": ""
+          "body": "",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6494,17 +7229,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}"
+          "body": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6607,12 +7345,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\"}"
+          "body": "{\"id\":\"lunch\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6667,12 +7407,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 410,
-          "body": "{\"error\":{\"code\":410,\"message\":\"Resource has been deleted\"}}"
+          "body": "{\"error\":{\"code\":410,\"message\":\"Resource has been deleted\"}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6726,17 +7468,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"responseStatus\":\"needsAction\",\"comment\":\"old\",\"additionalGuests\":1},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"responseStatus\":\"needsAction\",\"comment\":\"old\",\"additionalGuests\":1},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6837,17 +7582,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series?",
           "status": 200,
-          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series",
           "status": 200,
-          "body": "{\"id\":\"series\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"responseStatus\":\"accepted\",\"comment\":\"x\"},{\"email\":\"b@example.com\"}]}"
+          "body": "{\"id\":\"series\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"responseStatus\":\"accepted\",\"comment\":\"x\"},{\"email\":\"b@example.com\"}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -6951,17 +7699,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/series_20261119T080000Z?",
           "status": 200,
-          "body": "{\"id\":\"series_20261119T080000Z\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"series_20261119T080000Z\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/series_20261119T080000Z",
           "status": 200,
-          "body": "{\"id\":\"series_20261119T080000Z\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true}]}"
+          "body": "{\"id\":\"series_20261119T080000Z\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -7065,17 +7816,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"comment\":\"a\",\"comment\":\"b\"}]}"
+          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"comment\":\"a\",\"comment\":\"b\"}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -7128,17 +7882,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true},{\"email\":\"b@example.com\",\"email\":\"c@example.com\",\"n\":1.50,\"n\":2}]}"
+          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true},{\"email\":\"b@example.com\",\"email\":\"c@example.com\",\"n\":1.50,\"n\":2}]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -7239,17 +7996,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch?",
           "status": 200,
-          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}"
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
         },
         {
           "fragment": "events/lunch",
           "status": 200,
-          "body": "{\"id\":\"lunch\"}"
+          "body": "{\"id\":\"lunch\"}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -7350,12 +8110,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/freeBusy",
           "status": 200,
-          "body": "{\"kind\":\"calendar#freeBusy\",\"calendars\":{\r\n  \"anna@example.com\":{\"busy\":[{\"start\":\"2026-11-20T08:00:00Z\",\"end\":\"2026-11-20T09:00:00Z\"},{\"start\":\"2026-11-20T10:00:00.5+01:00\",\"end\":\"2026-11-20T11:00:00+01:00\"}]},\r\n  \"bob@example.com\":{\"errors\":[{\"domain\":\"calendar\",\"reason\":\"notFound\"}],\"busy\":[]},\r\n  \"carol@example.com\":{\"errors\":[]},\r\n  \"ANNA@example.com\":{\"busy\":[]}}}"
+          "body": "{\"kind\":\"calendar#freeBusy\",\"calendars\":{\r\n  \"anna@example.com\":{\"busy\":[{\"start\":\"2026-11-20T08:00:00Z\",\"end\":\"2026-11-20T09:00:00Z\"},{\"start\":\"2026-11-20T10:00:00.5+01:00\",\"end\":\"2026-11-20T11:00:00+01:00\"}]},\r\n  \"bob@example.com\":{\"errors\":[{\"domain\":\"calendar\",\"reason\":\"notFound\"}],\"busy\":[]},\r\n  \"carol@example.com\":{\"errors\":[]},\r\n  \"ANNA@example.com\":{\"busy\":[]}}}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -7413,12 +8175,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/freeBusy",
           "status": 200,
-          "body": "{\"calendars\":[]}"
+          "body": "{\"calendars\":[]}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -7459,12 +8223,14 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/freeBusy",
           "status": 200,
-          "body": "{}"
+          "body": "{}",
+          "content_type": null
         }
       ],
       "steps": [
@@ -7502,17 +8268,20 @@
         {
           "fragment": "oauth2.googleapis.com/token",
           "status": 200,
-          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
         },
         {
           "fragment": "/freeBusy",
           "status": 403,
-          "body": "{\"error\":{\"code\":403,\"message\":\"Rate\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"rateLimitExceeded\",\"message\":\"Rate\"}]}}"
+          "body": "{\"error\":{\"code\":403,\"message\":\"Rate\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"rateLimitExceeded\",\"message\":\"Rate\"}]}}",
+          "content_type": null
         },
         {
           "fragment": "/freeBusy",
           "status": 500,
-          "body": "{\"error\":{\"code\":500,\"message\":\"Backend\"}}"
+          "body": "{\"error\":{\"code\":500,\"message\":\"Backend\"}}",
+          "content_type": null
         }
       ],
       "steps": [

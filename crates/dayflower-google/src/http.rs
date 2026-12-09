@@ -23,11 +23,12 @@ pub struct Request<'a> {
     pub content: Option<(&'a str, &'a [u8])>,
 }
 
-/// An HTTP answer: its status and body.
+/// An HTTP answer: its status, body, and the body's `Content-Type` when it has one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Response {
     pub status: u16,
     pub body: Vec<u8>,
+    pub content_type: Option<String>,
 }
 
 /// An exchange that didn't get an answer.
@@ -88,11 +89,25 @@ impl Environment {
     }
 }
 
-/// An answer's text as .NET's `ReadAsStringAsync` reads UTF-8: bytes that aren't UTF-8 replaced, and a byte-order mark
-/// at the start dropped.
-pub(crate) fn answer_text(body: &[u8]) -> String {
-    let text = String::from_utf8_lossy(body);
-    text.strip_prefix('\u{feff}').unwrap_or(&text).to_owned()
+/// An answer's text as .NET's `ReadAsStringAsync` reads UTF-8, the character set Google sends: bytes that aren't UTF-8
+/// replaced, and a byte-order mark at the start dropped. .NET decodes an answer labelled with another character set in
+/// that set; that's refused here (decided 2026-12-09).
+pub(crate) fn answer_text(response: &Response) -> Result<String, ProviderError> {
+    let charset = response.content_type.as_deref().and_then(|t| {
+        t.split(';').skip(1).find_map(|parameter| {
+            let (name, value) = parameter.split_once('=')?;
+            name.trim()
+                .eq_ignore_ascii_case("charset")
+                .then(|| value.trim().trim_matches('"'))
+        })
+    });
+    if let Some(charset) = charset.filter(|c| !c.eq_ignore_ascii_case("utf-8")) {
+        return Err(ProviderError::Other(format!(
+            "The answer is in the character set {charset}, not UTF-8."
+        )));
+    }
+    let text = String::from_utf8_lossy(&response.body);
+    Ok(text.strip_prefix('\u{feff}').unwrap_or(&text).to_owned())
 }
 
 /// Sleeps for `duration` in short steps, stopping early when `cancel` is set (C#'s `Task.Delay` with a token).
