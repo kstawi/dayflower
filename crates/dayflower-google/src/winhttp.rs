@@ -45,10 +45,12 @@ impl Drop for Handle {
     }
 }
 
-// SAFETY: WinHTTP's session handle may be used from any thread, by several at once; requests made through it each
-// get their own handles, which never leave the call that made them.
+// SAFETY: every WinHTTP handle may be used and closed from any thread (WinHTTP serialises calls on one handle). The
+// one shared across threads is the session's; a request's connection and request handles are made, used and closed
+// inside one `send`, so they never reach another thread although the type allows it.
 unsafe impl Send for Handle {}
-// SAFETY: as above; the session is only passed to WinHTTP, never changed after it's set up.
+// SAFETY: as above: shared, the session is only passed to WinHTTP calls that WinHTTP allows at once from several
+// threads, and the handle itself is never changed after it's set up.
 unsafe impl Sync for Handle {}
 
 fn failure(error: &Error) -> HttpError {
