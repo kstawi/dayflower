@@ -333,3 +333,7 @@ Dated changes to this contract and why.
 - 2026-12-08, decided by the project owner: once a sync is cancelled (the app quitting), nothing more is read from or
   saved to the cache, as in C#, whose cache refuses every command then; an answer that arrives after quitting isn't
   saved. The engine checks the token before each cache call, so the cache trait takes none.
+- 2026-12-09, decided by the project owner, for the cache: the Rust app reads a cache the C# app wrote, but the C#
+  app needn't open one the Rust app wrote (no going back after the update). The Rust app still writes the C# format,
+  since every existing file holds the C# app's rows. A value only a later version could write (an account state or
+  calendar access the Rust app doesn't know) makes the cache fail to open, where C# keeps the unknown number.
