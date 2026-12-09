@@ -47,8 +47,9 @@ enum Why {
     /// 2026-12-09: the event query takes moments; C# adds its 28 hours on the clock it was asked in and throws ahead
     /// of UTC in the last hours of 9999. Checked against `twin`, the same moments asked in UTC.
     LocalClockAt9999 { twin: &'static str },
-    /// 2026-12-09: a number only a later version could write makes the cache fail to open, where C# keeps it. Rust may
-    /// fail only where C#'s answer holds such a number.
+    /// 2026-12-09: a number only a later version could write, or an empty reminder entry, makes reading the accounts or
+    /// calendars fail, where C# keeps it. Rust may fail only where C#'s answer holds such a value, with an error that
+    /// names its kind.
     UnknownValue,
 }
 
@@ -70,6 +71,10 @@ const DECIDED: &[Decided] = &[
         why: Why::LocalClockAt9999 {
             twin: "twin: the same range asked in UTC",
         },
+    },
+    Decided {
+        case: "cache: an empty entry in the reminders",
+        why: Why::UnknownValue,
     },
     Decided {
         case: "cache: a reminder method it doesn't know",
@@ -601,17 +606,77 @@ fn moved_back(dump: &Value, seconds: i64) -> Value {
     dump
 }
 
-/// Whether a C# answer holds a number C# kept for an enum it didn't know ("7" for a state, "9" for an access).
-fn holds_unknown_number(v: &Value) -> bool {
+/// The kinds of value C# kept in an answer that a later version could write ("7" for a state, "9" for an access, "2"
+/// for a reminder method) or that it never writes (an empty reminder entry), as the Rust error names them.
+fn unknown_kinds(v: &Value) -> Vec<&'static str> {
+    let mut kinds = Vec::new();
     match v {
-        Value::Object(map) => map.iter().any(|(k, v)| {
-            (["state", "access", "method"].contains(&k.as_str())
-                && v.as_str().is_some_and(|t| t.parse::<i64>().is_ok()))
-                || holds_unknown_number(v)
-        }),
-        Value::Array(items) => items.iter().any(holds_unknown_number),
-        _ => false,
+        Value::Object(map) => {
+            for (key, value) in map {
+                let number = value.as_str().is_some_and(|t| t.parse::<i64>().is_ok());
+                match key.as_str() {
+                    "state" if number => kinds.push("account state"),
+                    "access" if number => kinds.push("calendar access"),
+                    "method" if number => kinds.push("reminder method"),
+                    "default_reminders"
+                        if value.as_array().is_some_and(|r| r.contains(&Value::Null)) =>
+                    {
+                        kinds.push("empty reminder");
+                    }
+                    _ => kinds.extend(unknown_kinds(value)),
+                }
+            }
+        }
+        Value::Array(items) => items.iter().for_each(|i| kinds.extend(unknown_kinds(i))),
+        _ => {}
     }
+    kinds
+}
+
+/// Whether a Rust error is the one the 2026-12-09 decision gives for a value of one of `kinds`.
+fn names_unknown(message: &str, kinds: &[&str]) -> bool {
+    message.contains(UNKNOWN) && kinds.iter().any(|kind| message.contains(kind))
+}
+
+/// A golden-file value with every date in it moved by `years` ("2026-11-06…" to "2426-11-06…").
+fn moved_years(v: &Value, years: i64) -> Value {
+    match v {
+        Value::String(t)
+            if t.len() >= 10
+                && t[..4].bytes().all(|b| b.is_ascii_digit())
+                && t.as_bytes()[4] == b'-' =>
+        {
+            json!(format!(
+                "{:04}{}",
+                t[..4].parse::<i64>().unwrap() + years,
+                &t[4..]
+            ))
+        }
+        Value::Array(items) => Value::Array(items.iter().map(|i| moved_years(i, years)).collect()),
+        Value::Object(map) => Value::Object(
+            map.iter()
+                .map(|(k, v)| (k.clone(), moved_years(v, years)))
+                .collect(),
+        ),
+        other => other.clone(),
+    }
+}
+
+/// Whether `twin` is the case's operation as its ruling says: every date 400 years later, or the same moments.
+fn is_twin_of(op: &Value, twin: &Value, years: i64) -> bool {
+    if years != 0 {
+        return moved_years(op, years) == *twin;
+    }
+    let at = |v: &Value, f: &str| v[f].as_str().and_then(|t| t.parse::<Timestamp>().ok());
+    let mut rest = (op.clone(), twin.clone());
+    for f in ["from", "to"] {
+        if at(op, f).is_none() || at(op, f) != at(twin, f) {
+            return false;
+        }
+        rest.0[f] = Value::Null;
+        rest.1[f] = Value::Null;
+    }
+    rest.0 == rest.1
 }
 
 /// The step's outcome as C# recorded it: its answer, or what it threw.
@@ -645,7 +710,7 @@ fn every_recorded_cache_operation_leaves_the_same_rows_as_in_csharp() {
     let corpus: Value = serde_json::from_str(&std::fs::read_to_string(CORPUS).unwrap()).unwrap();
     let cases = corpus["cases"].as_array().unwrap();
     assert!(
-        cases.len() >= 34,
+        cases.len() >= 47,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );
@@ -669,22 +734,34 @@ fn every_recorded_cache_operation_leaves_the_same_rows_as_in_csharp() {
             let mut want = csharp(step);
             let mut want_dump = step.get("dump").cloned();
             match decision.map(|d| &d.why) {
+                // Only where C#'s dates couldn't hold a time, and only against a twin of the same operation.
                 Some(why @ (Why::BeforeYear1 { twin } | Why::LocalClockAt9999 { twin }))
-                    if want.is_err() =>
+                    if want
+                        .as_ref()
+                        .is_err_and(|(kind, _)| kind == "ArgumentOutOfRangeException") =>
                 {
-                    let shift = if matches!(why, Why::BeforeYear1 { .. }) {
-                        FOUR_HUNDRED_YEARS
+                    let years = if matches!(why, Why::BeforeYear1 { .. }) {
+                        400
                     } else {
                         0
                     };
                     let twin_step = &by_name(twin)["steps"][index];
+                    if !is_twin_of(&step["op"], &twin_step["op"], years) {
+                        differences.push(format!(
+                            "{name}, step {index}: its twin's operation isn't this one's"
+                        ));
+                        continue;
+                    }
                     want = csharp(twin_step);
+                    let shift = if years == 400 { FOUR_HUNDRED_YEARS } else { 0 };
                     want_dump = twin_step.get("dump").map(|d| moved_back(d, shift));
                     decided += 1;
                 }
                 Some(Why::UnknownValue)
-                    if want.as_ref().is_ok_and(holds_unknown_number)
-                        && got.as_ref().is_err_and(|e| e.contains(UNKNOWN)) =>
+                    if want.as_ref().is_ok_and(|w| !unknown_kinds(w).is_empty())
+                        && got.as_ref().is_err_and(|e| {
+                            names_unknown(e, &unknown_kinds(want.as_ref().unwrap()))
+                        }) =>
                 {
                     decided += 1;
                     continue;
@@ -711,14 +788,16 @@ fn every_recorded_cache_operation_leaves_the_same_rows_as_in_csharp() {
             Some(Why::BeforeYear1 { twin }) => want_reads = by_name(twin)["reads"].clone(),
             Some(Why::LocalClockAt9999 { .. }) => {}
             Some(Why::UnknownValue) => assert!(
-                holds_unknown_number(&want_reads),
+                !unknown_kinds(&want_reads).is_empty(),
                 "{name}: nothing unknown in C#'s reads"
             ),
             None => {}
         }
         let unknown_ok = |got: &Value| {
             matches!(decision.map(|d| &d.why), Some(Why::UnknownValue))
-                && got["message"].as_str().is_some_and(|m| m.contains(UNKNOWN))
+                && got["message"]
+                    .as_str()
+                    .is_some_and(|m| names_unknown(m, &unknown_kinds(&case["reads"])))
         };
         let got_reads = reads(&store);
         if got_reads != want_reads && !unknown_ok(&got_reads) {

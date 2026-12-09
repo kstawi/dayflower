@@ -77,19 +77,23 @@ fn a_write_waits_for_another_connections_write() {
     let store = SqliteCalendarStore::open(&file.0).unwrap();
     store.save_account(&account("google:1"), &[1]).unwrap();
 
-    // Another connection holds the write lock for a second.
+    // Another connection holds the write lock for 6 seconds: longer than rusqlite's own 5-second default, well within
+    // the 30 seconds C# waits.
     let other = rusqlite::Connection::open(&file.0).unwrap();
     other.execute_batch("BEGIN IMMEDIATE").unwrap();
-    let started = Instant::now();
-    let writer =
-        thread::spawn(move || store.set_account_state("google:1", AccountState::NeedsSignIn));
-    thread::sleep(Duration::from_secs(1));
+    let writer = thread::spawn(move || {
+        let started = Instant::now();
+        let written = store.set_account_state("google:1", AccountState::NeedsSignIn);
+        (written, started.elapsed())
+    });
+    thread::sleep(Duration::from_secs(6));
     other.execute_batch("COMMIT").unwrap();
 
-    writer.join().unwrap().unwrap();
+    let (written, waited) = writer.join().unwrap();
+    written.unwrap();
     assert!(
-        started.elapsed() >= Duration::from_millis(900),
-        "the write didn't wait for the lock"
+        waited >= Duration::from_millis(5900),
+        "the write didn't wait for the lock: {waited:?}"
     );
 }
 

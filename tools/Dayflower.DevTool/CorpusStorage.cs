@@ -156,6 +156,10 @@ internal static partial class Corpus
              Events("2026-11-06T00:00:00+00:00", "2026-11-07T00:00:00+00:00"),
              Events("2026-11-06T00:00:00.5+00:00", "2026-11-06T23:59:59.5+00:00")]);
 
+        Add("query: the last range end C# can move 28 hours on",
+            [.. WithCalendars(Calendar("primary")), Events("9999-12-30T19:00:00+00:00", "9999-12-30T19:59:59.9999999+00:00")]);
+        Add("query: a range end just past it",
+            [.. WithCalendars(Calendar("primary")), Events("9999-12-30T19:00:00+00:00", "9999-12-30T20:00:00+00:00")]);
         Add("query: a range ending within 28 hours of the end of 9999",
             [.. WithCalendars(Calendar("primary")), Events("9999-12-30T20:00:00+00:00", "9999-12-30T21:00:00+00:00")]);
 
@@ -261,6 +265,27 @@ internal static partial class Corpus
             Query("event", ("account", Mine), ("calendar", "primary"), ("id", "e")),
             Query("event", ("account", "google:2"), ("calendar", "primary"), ("id", "e")),
             Query("stats"));
+        Add("events: looking up and hiding keep to their calendar",
+            [.. WithCalendars(Calendar("primary"), Calendar("team")),
+             EventChanges("primary", true, [Timed("e", Nov6, Nov6Plus1h)], "t1"),
+             Query("event", ("account", Mine), ("calendar", "team"), ("id", "e")),
+             Op("set_calendar_visible", ("account", Mine), ("calendar", "team"), ("visible", false)),
+             Query("calendars", ("account", Mine))]);
+        Add("accounts: removing, marking and syncing one of two",
+            SaveAccount(Mine, "me@example.com", "01"),
+            SaveAccount("google:2", "you@example.com", "02"),
+            CalendarChanges(true, [Calendar("primary"), Calendar("shared")], [], "l1"),
+            CalendarChanges(true, [Calendar("primary", account: "google:2"), Calendar("shared", account: "google:2")], [], "m1",
+                account: "google:2"),
+            EventChanges("shared", true, [Timed("e", Nov6, Nov6Plus1h)], "t1"),
+            EventChanges("shared", true, [Timed("e", Nov6, Nov6Plus1h)], "u1", account: "google:2"),
+            EventChanges("primary", true, [Timed("f", Nov6, Nov6Plus1h)], "u2", account: "google:2"),
+            CalendarChanges(false, [], ["shared"], "m2", account: "google:2"),
+            Op("set_account_state", ("account", "google:2"), ("state", "NeedsSignIn")),
+            Op("set_account_synced", ("account", "google:2"), ("at", "2026-11-06T09:00:00+00:00")),
+            Query("accounts"), Query("calendars"), Query("stats"),
+            Op("remove_account", ("account", "google:2")),
+            Query("accounts"), Query("calendars"), Query("stats"));
         Add("events: a removed series only takes changed occurrences in its own calendar",
             [.. WithCalendars(Calendar("primary"), Calendar("team")),
              EventChanges("primary", true, SeriesWithOverride(), "t1"),
@@ -278,6 +303,15 @@ internal static partial class Corpus
         Add("cache: a reminder method it doesn't know",
             [.. WithCalendars(Calendar("primary")),
              Sql("UPDATE calendars SET default_reminders = '[{\"Method\":2,\"MinutesBefore\":5}]'"), Query("calendars")]);
+        // System.Text.Json matches names exactly, ignores others, and gives a missing number its default.
+        Add("cache: reminders written without some fields",
+            [.. WithCalendars(Calendar("primary"), Calendar("team"), Calendar("zeta")),
+             Sql("UPDATE calendars SET default_reminders = '[{\"MinutesBefore\":5}]' WHERE id = 'primary'"),
+             Sql("UPDATE calendars SET default_reminders = '[{\"method\":1,\"minutesBefore\":5,\"Extra\":2}]' WHERE id = 'team'"),
+             Sql("UPDATE calendars SET default_reminders = '[{}]' WHERE id = 'zeta'"),
+             Query("calendars")]);
+        Add("cache: an empty entry in the reminders",
+            [.. WithCalendars(Calendar("primary")), Sql("UPDATE calendars SET default_reminders = '[null]'"), Query("calendars")]);
         Add("cache: a later version's cache is opened as it is",
             [.. WithCalendars(Calendar("primary")), Sql("PRAGMA user_version = 2"), Op("reopen"), Query("calendars")]);
 
@@ -584,7 +618,9 @@ internal static partial class Corpus
         ["is_primary"] = c.IsPrimary,
         ["is_visible"] = c.IsVisible,
         ["default_reminders"] = new JsonArray(c.DefaultReminders
-            .Select(r => (JsonNode)new JsonObject { ["method"] = r.Method.ToString(), ["minutes_before"] = r.MinutesBefore }).ToArray()),
+            .Select(r => r is null
+                ? null
+                : (JsonNode)new JsonObject { ["method"] = r.Method.ToString(), ["minutes_before"] = r.MinutesBefore }).ToArray()),
     };
 
     private static JsonArray ShowStored(IEnumerable<StoredEvent> stored) => new(stored.Select(s => (JsonNode)new JsonObject

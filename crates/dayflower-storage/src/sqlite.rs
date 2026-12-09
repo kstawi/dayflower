@@ -666,13 +666,26 @@ fn read_reminders(text: &str) -> Result<Vec<Reminder>, StoreError> {
     items
         .iter()
         .map(|item| {
-            let number = |name: &str| item.get(name).and_then(Value::as_i64);
-            let (Some(method), Some(minutes)) = (number("Method"), number("MinutesBefore")) else {
+            // An empty entry C# keeps (and would fail on later): reading fails, as for unknown values (decided
+            // 2026-12-09).
+            if item.is_null() {
+                return Err(StoreError {
+                    message: "the cache holds an empty reminder, which this version doesn't know"
+                        .to_owned(),
+                });
+            }
+            if !item.is_object() {
                 return Err(unreadable());
+            }
+            // As System.Text.Json: names match exactly, others are ignored, and a missing number is 0.
+            let number = |name: &str| match item.get(name) {
+                None => Ok(0),
+                Some(value) => value.as_i64().ok_or_else(unreadable),
             };
             Ok(Reminder {
-                method: reminder_method(method)?,
-                minutes_before: i32::try_from(minutes).map_err(|_| unreadable())?,
+                method: reminder_method(number("Method")?)?,
+                minutes_before: i32::try_from(number("MinutesBefore")?)
+                    .map_err(|_| unreadable())?,
             })
         })
         .collect()
@@ -808,5 +821,20 @@ mod tests {
         assert_eq!(read_reminders("[]").unwrap(), []);
         assert_eq!(read_reminders("null").unwrap(), []);
         assert!(read_reminders(r#"[{"Method":5,"MinutesBefore":1}]"#).is_err());
+        assert_eq!(
+            read_reminders(r#"[{"MinutesBefore":5},{"method":1,"Extra":2}]"#).unwrap(),
+            [
+                Reminder {
+                    method: ReminderMethod::Popup,
+                    minutes_before: 5
+                },
+                Reminder {
+                    method: ReminderMethod::Popup,
+                    minutes_before: 0
+                },
+            ]
+        );
+        assert!(read_reminders("[null]").is_err());
+        assert!(read_reminders(r#"[{"Method":"1"}]"#).is_err());
     }
 }
