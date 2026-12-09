@@ -301,3 +301,21 @@ fn occurrences_come_from_the_instances_endpoint_without_cancelled_ones() {
     assert!(urls[0].contains("events/series/instances"));
     assert!(urls[0].contains("timeMin=2026-11-01T00%3A00%3A00Z"));
 }
+
+/// Rust only: work cancelled before it starts sends nothing, the access token's renewal included.
+#[test]
+fn a_call_already_cancelled_sends_nothing() {
+    let http = http();
+    http.on("calendarList", 200, &fixture("calendar-list.json"));
+    let cancel = CancellationToken::new();
+    cancel.cancel();
+
+    let error = connect(&http).calendar_changes(None, &cancel).unwrap_err();
+
+    assert_eq!(error, ProviderError::Cancelled);
+    assert_eq!(
+        connect(&http).revoke(&cancel),
+        Err(ProviderError::Cancelled)
+    );
+    assert!(http.requests.lock().unwrap().is_empty());
+}

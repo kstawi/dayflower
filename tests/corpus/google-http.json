@@ -447,6 +447,67 @@
       ]
     },
     {
+      "name": "calendar list: a removed entry without an ID",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"summary\":\"A\"},{\"deleted\":true}],\"nextSyncToken\":\"s\"}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changed": [
+              {
+                "account_id": "google:1",
+                "id": "a",
+                "name": "A",
+                "time_zone": null,
+                "background_color": null,
+                "foreground_color": null,
+                "access": "Reader",
+                "is_primary": false,
+                "is_visible": false,
+                "default_reminders": []
+              }
+            ],
+            "removed": [
+              null
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
       "name": "calendar list: an answer that is a list",
       "script": [
         {
@@ -2875,6 +2936,52 @@
               "authorization": null,
               "content_type": "application/x-www-form-urlencoded",
               "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "token: an access token that is null",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":null,\"expires_in\":3599}"
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 200,
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changed": [],
+            "removed": [],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer",
+              "content_type": null,
+              "body": null
             }
           ],
           "waits": []
@@ -6940,6 +7047,52 @@
               "authorization": "Bearer access-1",
               "content_type": "application/json; charset=utf-8",
               "body": "{\"timeMin\":\"2026-11-19T23:00:00Z\",\"timeMax\":\"2026-11-20T23:00:00Z\",\"items\":[{\"id\":\"anna@example.com\"},{\"id\":\"bob@example.com\"},{\"id\":\"carol@example.com\"}]}"
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "free/busy: calendars that aren't an object",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+        },
+        {
+          "fragment": "/freeBusy",
+          "status": 200,
+          "body": "{\"calendars\":[]}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "free_busy",
+            "emails": [],
+            "from": "2026-11-20T00:00:00Z",
+            "to": "2026-11-21T00:00:00Z"
+          },
+          "throws": {
+            "type": "InvalidOperationException",
+            "message": "The requested operation requires an element of type 'Object', but the target element has type 'Array'."
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "POST",
+              "url": "https://www.googleapis.com/calendar/v3/freeBusy",
+              "authorization": "Bearer access-1",
+              "content_type": "application/json; charset=utf-8",
+              "body": "{\"timeMin\":\"2026-11-20T00:00:00Z\",\"timeMax\":\"2026-11-21T00:00:00Z\",\"items\":[]}"
             }
           ],
           "waits": []

@@ -22,7 +22,7 @@ and that headers the HTTP code adds itself may differ (section 8).
 | `GoogleEventWriter` | `build`, `continuation_of`, `time` (`writer.rs`) | Properties set in C#'s order, which is the order they're sent in. |
 | System.Text.Json's `JsonDocument`, `JsonElement` and `JsonNode` | `json.rs` | Strict RFC 8259 text, at most 64 levels, the last of two same-named properties winning; text decoded only when read; numbers copied from Google sent back exactly as written; text escaped as .NET's default encoder does (upper-case `\uXXXX`, `+`, `<`, `>`, `&`, `'`, `"` and `` ` `` escaped). |
 | `DateTimeOffset.Parse`, `DateOnly.ParseExact` and the formats C# writes | `time.rs` | RFC 3339 as Google writes it, decimals rounded half up to .NET's 100-nanosecond ticks; see the decided differences for the rest. |
-| `HttpClient` | `Http`, `Request`, `Response`, `HttpError` (`http.rs`); `WinHttp` (`winhttp.rs`, Windows only) | WinHTTP with Windows' automatic proxy settings and its certificate store; each step of a request given the timeout the app sets. |
+| `HttpClient` | `Http`, `Request`, `Response`, `HttpError` (`http.rs`); `WinHttp` (`winhttp.rs`, Windows only) | WinHTTP with Windows' automatic proxy settings and its certificate store; each step of a request given the timeout the app sets. C#'s HttpClient has its own HTTP code over sockets, with the same Windows proxy settings and Windows' TLS and certificates; it also reads the `HTTPS_PROXY` and `HTTP_PROXY` environment variables first, which WinHTTP doesn't. |
 
 ## Golden files
 
@@ -32,10 +32,10 @@ the recorder and the tests and named in place of their values.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/google-events.json` | What the event and calendar mappers make of payloads: Google's recorded answers, every field, and shapes Google never sends | 130 | `src/golden.rs` | 130 / 0 (4 decided) |
-| `tests/corpus/google-writes.json` | The writer's insert and patch bodies, word for word, a split's new series, instance IDs and an occurrence's slot | 52 | `src/golden.rs` | 52 / 0 |
-| `tests/corpus/google-oauth.json` | The authorization address, PKCE challenges, ID tokens, granted scopes, loopback request lines, and 14 sign-ins through the real loopback receiver (the pages the browser gets, the token request, the outcome) | 55 | `src/golden.rs` | 55 / 0 |
-| `tests/corpus/google-http.json` | Conversations with a scripted Google: each request (method, address, token, content type, body), the waits between retries, and the result or error, for sync, Google's own expansion, renewals, retries, edits of every scope, answers, free/busy and revoking | 87 (93 calls) | `tests/corpus_google_http.rs` | 87 / 0 |
+| `tests/corpus/google-events.json` | What the event and calendar mappers make of payloads: Google's recorded answers, every field, and shapes Google never sends | 131 | `src/golden.rs` | 131 / 0 (4 decided) |
+| `tests/corpus/google-writes.json` | The writer's insert and patch bodies, word for word, a split's new series, instance IDs and an occurrence's slot | 53 | `src/golden.rs` | 53 / 0 |
+| `tests/corpus/google-oauth.json` | The authorization address, PKCE challenges, ID tokens, granted scopes, loopback request lines, and 15 sign-ins through the real loopback receiver (the pages the browser gets, the token request, the outcome) | 58 | `src/golden.rs` | 58 / 0 (2 decided) |
+| `tests/corpus/google-http.json` | Conversations with a scripted Google: each request (method, address, token, content type, body), the waits between retries, and the result or error, for sync, Google's own expansion, renewals, retries, edits of every scope, answers, free/busy and revoking | 90 (96 calls) | `tests/corpus_google_http.rs` | 90 / 0 (2 decided) |
 
 ## C# tests
 
@@ -50,19 +50,22 @@ All 52, ported one to one:
 
 Rust only: in `src/json.rs`, strict JSON, broken escapes, the last property winning, whole numbers and .NET's escaping;
 in `src/time.rs`, rounding, refused shapes and exact dates; in `src/oauth.rs`, unescaping that leaves what isn't
-UTF-8; in `src/winhttp.rs`, a real request to a server on this PC (method, address, headers, body and the answer), a
-port nobody listens on, and addresses; in `tests/google_event_write.rs`, a refused split undone even when cancelled
-meanwhile.
+UTF-8, a sign-in cancelled while waiting (it stops and frees its port) and a silent browser connection that doesn't
+keep a cancelled sign-in waiting; in `src/http.rs`, a retry's wait stopping when cancelled; in `src/winhttp.rs`, a
+real request to a server on this PC (method, address, headers, body and the answer), a port nobody listens on, and
+addresses; in `tests/google_calendar_connection.rs`, calls already cancelled sending nothing; in
+`tests/google_event_write.rs`, a refused split undone even when cancelled meanwhile.
 
 ## Decided differences
 
 Each is dated in the plan's section 8.
 
-- 2026-12-09, input Google never sends, refused where C# reads it (`REFUSED` in `src/golden.rs`): a time without an
-  offset (C# reads it in the PC's own zone), a time without seconds, and an offset without a colon. Rust also refuses,
-  with no golden case since nothing can record one: a removed calendar entry without an ID (C# keeps a null ID), an
-  access token or an ID token's subject given as `null`, a property name with a broken escape where it's read, and
-  free/busy `calendars` that aren't an object.
+- 2026-12-09, input Google never sends, refused where C# reads it, each a golden case with its guard (Rust may only
+  fail there): a time without an offset (C# reads it in the PC's own zone), a time without seconds, an offset without
+  a colon (`REFUSED` in `src/golden.rs`); an ID token's subject given as `null`, from which C# makes the account ID
+  "google:" (`REFUSED_OAUTH`, two cases); a removed calendar entry without an ID (C# keeps a null one) and a `null`
+  access token (C# sends a bare "Bearer") (`REFUSED` in `tests/corpus_google_http.rs`). A property name with a broken
+  escape where it's copied, and free/busy `calendars` that aren't an object, fail in both.
 - 2026-12-07, the Rust app's dates end late on 30 December 9999 (jiff's last instant): a time after that is refused.
   One case, "the last moment of 9999".
 - 2026-12-09, headers the HTTP code adds itself: the user agent's version text, WinHTTP's keep-alive and the like.
@@ -70,7 +73,11 @@ Each is dated in the plan's section 8.
 - 2026-12-08, cancelling: a request already sent finishes or times out; the loopback receiver checks the flag every
   50 ms. A cancelled sign-in, in the browser or the app, is `ProviderError::Cancelled`.
 
-Rust reads a time with a space or a lower-case `t` or `z`, and a date-time with more than seven decimals, as C# does.
+Rust reads a time with a space or a lower-case `t` or `z`, a date-time with more than seven decimals, and Base64 with
+unused bits at its end, as C# does; each has a golden case.
+
+Open for the owner: C#'s HttpClient takes a proxy from the `HTTPS_PROXY` or `HTTP_PROXY` environment variable before
+Windows' settings; WinHTTP ignores them (found 2026-12-09, after the network decision).
 
 ## Quirks kept
 
@@ -93,6 +100,8 @@ Rust reads a time with a space or a lower-case `t` or `z`, and a date-time with 
   WinHTTP's timeout counts each step of a request (resolving, connecting, sending, receiving); C#'s counted the whole
   request.
 - Mac and Linux need their own `Http` later.
+- `GoogleOAuthSettings`, `NewAccount`, `Request` and the internal token types print their secrets when shown for
+  debugging, as C#'s records do. Nothing logs them now; step 6, which adds the app's logging, should redact them.
 - The texts of .NET's own exceptions (a broken answer, a missing key) differ; they reach only the log, as do the
   provider's warnings, now `tracing` events.
 
@@ -100,9 +109,11 @@ Rust reads a time with a space or a lower-case `t` or `z`, and a date-time with 
 
 Run on 2026-12-09, Windows x64:
 
-- `cargo test -p dayflower-google --locked`: the four golden tests (237 cases and 93 calls, 0 different, 4 decided),
-  the 52 ported C# tests and 13 Rust-only tests pass.
-- The tests were seen failing on 50 breaks of the code, among them: each escaped character, the last property
+- `cargo test -p dayflower-google --locked`: the four golden tests (242 cases and 96 calls, 0 different, 8 decided),
+  the 52 ported C# tests and 17 Rust-only tests pass.
+- The tests were seen failing on 58 breaks of the code, among them: lower-case `t`, Base64's unused bits, a `null`
+  access token, each cancel check (a retry's wait, revoking, the loopback's accept and read, and the token endpoint's
+  and token source's together), each escaped character, the last property
   winning, the depth limit, a trailing comma, the rounding, the offset limit, lower-case `z`, the space before the
   time, free/busy and every mapper choice, the writer's nulls and its guest handling, five tries, a POST retried, the
   401 renewal and its try, 403 retried for any reason, the token's lifetime and renewal margin, the OAuth errors that
@@ -111,4 +122,8 @@ Run on 2026-12-09, Windows x64:
   error, and when cancelled), its notifying, the series' zone, the first page's sync token (calendars and events), a
   split series' instance IDs, an all-day slot, an old comment kept, and fractions in a window. Two breaks change
   nothing: treating a 410 on any method as an expired token (only GETs carry a sync token), and giving a split's new
-  series the edit's rule again (it already has it).
+  series the edit's rule again (it already has it). A third check of the cancel flag, before each API request, was
+  removed: the token source just before it checks the flag already.
+- `build.rs` with made-up values, in a scratch crate with its own build folder: a local props file and environment
+  variables both set gave the file's values; the variables alone gave theirs; neither, or only a client ID, gave no
+  client. The made-up file was deleted afterwards.

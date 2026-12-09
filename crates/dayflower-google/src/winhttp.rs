@@ -2,8 +2,9 @@
 // Copyright (C) 2026 kstawi
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
-//! Windows' own web connection, WinHTTP, as .NET's HttpClient uses on Windows (decided 2026-12-09): Windows' proxy
-//! settings (set by hand, detected, or from a set-up script) and the certificates in Windows' store.
+//! Windows' own web connection, WinHTTP (decided 2026-12-09): Windows' proxy settings (set by hand, detected, or from
+//! a set-up script) and the certificates in Windows' store, as the C# app's HttpClient uses them over its own HTTP
+//! code. Unlike .NET, WinHTTP doesn't read the `HTTPS_PROXY` and `HTTP_PROXY` environment variables.
 
 use std::ffi::c_void;
 use std::ptr;

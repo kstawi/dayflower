@@ -189,6 +189,22 @@
       "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},{\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}"
     },
     {
+      "name": "a current attendee with a property name that can't be read",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"\\ud800\":1}]}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate."
+      }
+    },
+    {
       "name": "current attendees without addresses or as a non-list",
       "kind": "build",
       "edit": {

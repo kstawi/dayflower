@@ -71,10 +71,8 @@ impl Api {
 
         let mut attempt = 1;
         loop {
+            // The token source checks `cancel` first, so a cancelled call sends nothing more.
             let token = self.tokens.get(false, cancel)?;
-            if cancel.is_cancelled() {
-                return Err(ProviderError::Cancelled);
-            }
             let authorization = format!("Bearer {token}");
             let response = self.env.http.send(&Request {
                 method: method.name(),

@@ -106,3 +106,41 @@ pub fn wait(duration: Duration, cancel: &CancellationToken) -> Result<(), Provid
         std::thread::sleep(left.min(Duration::from_millis(50)));
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::thread;
+
+    use super::*;
+
+    /// Rust only: a retry's wait stops at once when cancelled before, and soon when cancelled during it.
+    #[test]
+    fn a_wait_stops_when_cancelled() {
+        let cancel = CancellationToken::new();
+        cancel.cancel();
+        let started = Instant::now();
+        assert_eq!(
+            wait(Duration::from_secs(10), &cancel),
+            Err(ProviderError::Cancelled)
+        );
+        assert!(started.elapsed() < Duration::from_secs(1));
+
+        let cancel = CancellationToken::new();
+        let stop = cancel.clone();
+        thread::spawn(move || {
+            thread::sleep(Duration::from_millis(100));
+            stop.cancel();
+        });
+        let started = Instant::now();
+        assert_eq!(
+            wait(Duration::from_secs(10), &cancel),
+            Err(ProviderError::Cancelled)
+        );
+        assert!(started.elapsed() < Duration::from_secs(2));
+
+        assert_eq!(
+            wait(Duration::from_millis(60), &CancellationToken::new()),
+            Ok(())
+        );
+    }
+}

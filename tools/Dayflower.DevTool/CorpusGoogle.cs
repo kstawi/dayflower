@@ -385,6 +385,7 @@ internal static partial class Corpus
         Event("a time with one decimal", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00.5-05:00"}}""");
         Event("offsets of +14:00 and -12:00", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00+14:00"},"end":{"dateTime":"2026-11-06T09:00:00-12:00"}}""");
         Event("a lower-case z", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00z"}}""");
+        Event("a lower-case t", """{"id":"a","start":{"dateTime":"2026-11-06t09:00:00Z"}}""");
         Event("a zone that isn't text is none", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00Z","timeZone":5}}""");
         Event("a zone Google doesn't know is kept", """{"id":"a","start":{"dateTime":"2026-11-06T09:00:00Z","timeZone":"Mars/Olympus"}}""");
         Event("the first day of the year 1", """{"id":"a","start":{"date":"0001-01-01"},"end":{"date":"0001-01-02"}}""");
@@ -593,6 +594,8 @@ internal static partial class Corpus
         Build("an optional guest made required", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "anna@example.com" }) },
               """{"attendees":[{"email":"anna@example.com","optional":true,"responseStatus":"tentative","additionalGuests":2,"x":1.50}]}""");
         Build("no guests at all", new JsonObject { ["guests"] = new JsonArray() }, GOneOff);
+        Build("a current attendee with a property name that can't be read", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
+              """{"attendees":[{"email":"a@example.com","\ud800":1}]}""");
         Build("current attendees without addresses or as a non-list",
               new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
               """{"attendees":[{"displayName":"No address"},{"email":"b@example.com","self":"true"}]}""");
@@ -818,6 +821,8 @@ internal static partial class Corpus
                 .On("users/me/calendarList", 200, """{"items":[{"id":"a","defaultReminders":[{"minutes":"5"}]}]}""").Do(Calendars()),
             new GExchange("calendar list: an answer that isn't JSON").Token()
                 .On("users/me/calendarList", 200, "<html>Sorry</html>").Do(Calendars()),
+            new GExchange("calendar list: a removed entry without an ID").Token()
+                .On("users/me/calendarList", 200, """{"items":[{"id":"a","summary":"A"},{"deleted":true}],"nextSyncToken":"s"}""").Do(Calendars()),
             new GExchange("calendar list: an answer that is a list").Token()
                 .On("users/me/calendarList", 200, "[]").Do(Calendars()),
 
@@ -933,6 +938,9 @@ internal static partial class Corpus
                 .Do(Calendars()),
             new GExchange("token: a lifetime that isn't a number")
                 .On("oauth2.googleapis.com/token", 200, """{"access_token":"access-1","expires_in":"3599"}""").Do(Calendars()),
+            new GExchange("token: an access token that is null")
+                .On("oauth2.googleapis.com/token", 200, """{"access_token":null,"expires_in":3599}""")
+                .On("users/me/calendarList", 200, """{"items":[],"nextSyncToken":"s"}""").Do(Calendars()),
             new GExchange("token: no access token")
                 .On("oauth2.googleapis.com/token", 200, """{"expires_in":3599}""").Do(Calendars()),
             new GExchange("token: an answer that isn't JSON")
@@ -1130,6 +1138,9 @@ internal static partial class Corpus
                     """)
                 .Do(GOp("free_busy", ("emails", GStrings(["anna@example.com", "bob@example.com", "carol@example.com"])),
                         ("from", "2026-11-20T00:00:00+01:00"), ("to", "2026-11-21T00:00:00.25+01:00"))),
+            new GExchange("free/busy: calendars that aren't an object").Token()
+                .On("/freeBusy", 200, """{"calendars":[]}""")
+                .Do(GOp("free_busy", ("emails", new JsonArray()), ("from", "2026-11-20T00:00:00Z"), ("to", "2026-11-21T00:00:00Z"))),
             new GExchange("free/busy: no calendars in the answer").Token()
                 .On("/freeBusy", 200, "{}")
                 .Do(GOp("free_busy", ("emails", new JsonArray()), ("from", "2026-11-20T00:00:00Z"), ("to", "2026-11-21T00:00:00Z"))),
@@ -1368,6 +1379,8 @@ internal static partial class Corpus
         IdToken("a payload that isn't Base64", "a.!!!.c");
         IdToken("a payload that isn't JSON", "a." + Convert.ToBase64String(Encoding.UTF8.GetBytes("not json")).TrimEnd('=') + ".c");
         IdToken("standard Base64 letters", "a.eyJzdWIiOiI/Pz4+In0.c");
+        IdToken("unused bits at the end", "a.eyJzdWIiOiIxIn1.c");
+        IdToken("a subject that is null", Jwt("""{"sub":null,"email":"a@example.com"}"""));
 
         Scopes("everything", "openid", "email", "profile", GoogleOAuthSettings.CalendarListReadOnlyScope, GoogleOAuthSettings.EventsScope, GoogleOAuthSettings.EventsFreeBusyScope);
         Scopes("no free/busy is fine", GoogleOAuthSettings.CalendarListReadOnlyScope, GoogleOAuthSettings.EventsScope);
@@ -1437,6 +1450,8 @@ internal static partial class Corpus
         yield return GSignIn("sign-in: no refresh token", null, ["GET /?code=c&state={state} HTTP/1.1"], 200, SignInTokenAnswer(refresh: null));
         yield return GSignIn("sign-in: no ID token", null, ["GET /?code=c&state={state} HTTP/1.1"], 200, SignInTokenAnswer(idToken: null));
         yield return GSignIn("sign-in: the code is refused", null, ["GET /?code=c&state={state} HTTP/1.1"], 400, """{"error":"invalid_grant"}""");
+        yield return GSignIn("sign-in: a subject that is null", null, ["GET /?code=c&state={state} HTTP/1.1"], 200,
+                             SignInTokenAnswer(idToken: "eyJhbGciOiJSUzI1NiJ9." + Convert.ToBase64String(Encoding.UTF8.GetBytes("""{"sub":null,"email":"z@example.com"}""")).TrimEnd('=').Replace('+', '-').Replace('/', '_') + ".sig"));
         yield return GSignIn("sign-in: no scope in the answer", null, ["GET /?code=c&state={state} HTTP/1.1"], 200,
                              """{"access_token":"a","refresh_token":"r","id_token":"x.e30.y"}""");
     }

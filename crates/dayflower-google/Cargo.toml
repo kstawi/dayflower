@@ -23,7 +23,7 @@ sha2 = "0.11.3"
 tracing = { version = "0.1", default-features = false, features = ["std"] }
 
 [target.'cfg(windows)'.dependencies]
-# WinHTTP, the web connection .NET's own uses on Windows: Windows' proxy settings and certificates (decided
+# WinHTTP, Windows' own web connection: Windows' proxy settings and certificates, as the C# app has them (decided
 # 2026-12-09).
 windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Networking_WinHttp"] }
 

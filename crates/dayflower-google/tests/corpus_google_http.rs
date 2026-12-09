@@ -25,6 +25,14 @@ use dayflower_google::{GoogleCalendarProvider, GoogleOAuthSettings};
 use jiff::Timestamp;
 use serde_json::{Value, json};
 
+/// Where C# reads what Google never sends and Rust refuses it (decided 2026-12-09): a removed calendar without an ID
+/// (C# keeps a null one), and a `null` access token (C# sends a bare "Bearer"). Rust may only fail there, so the
+/// rest of the conversation isn't compared.
+const REFUSED: [&str; 2] = [
+    "calendar list: a removed entry without an ID",
+    "token: an access token that is null",
+];
+
 fn changes(list: &[EventChange]) -> Value {
     list.iter().map(show_change).collect()
 }
@@ -137,6 +145,7 @@ fn run(
 #[test]
 fn every_recorded_exchange_goes_as_in_csharp() {
     let (mut compared, mut steps) = (0, 0);
+    let mut decided = Vec::new();
     let mut differences = Vec::new();
     for case in cases("google-http.json") {
         compared += 1;
@@ -175,6 +184,10 @@ fn every_recorded_exchange_goes_as_in_csharp() {
             let same = match (&outcome, step.get("throws")) {
                 (Ok(result), None) => *result == step["result"],
                 (Err(error), Some(thrown)) => same_error(thrown, error),
+                (Err(ProviderError::Other(_)), None) if REFUSED.contains(&name) => {
+                    decided.push(name.to_owned());
+                    continue;
+                }
                 _ => false,
             };
             if !same {
@@ -210,9 +223,11 @@ fn every_recorded_exchange_goes_as_in_csharp() {
         }
     }
     println!(
-        "google-http: {compared} conversations ({steps} calls) compared, {} different",
-        differences.len()
+        "google-http: {compared} conversations ({steps} calls) compared, {} different, {} decided",
+        differences.len(),
+        decided.len()
     );
-    assert!(compared >= 86, "only {compared} conversations");
+    assert!(compared >= 90, "only {compared} conversations");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
+    assert_eq!(decided, REFUSED, "each decided case is used, once");
 }

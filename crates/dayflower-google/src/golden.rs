@@ -31,6 +31,10 @@ use crate::{connection, json, mapping, writer};
 const ACCOUNT: &str = "google:1";
 const CALENDAR: &str = "me@example.com";
 
+/// OAuth cases where C# reads what Google never sends and Rust refuses it (decided 2026-12-09): a `null` subject, from
+/// which C# would make the account ID "google:".
+const REFUSED_OAUTH: [&str; 2] = ["a subject that is null", "sign-in: a subject that is null"];
+
 /// Where C# reads what Google never sends and Rust refuses it (decided 2026-12-09), or where the time is past the
 /// last instant the Rust app's dates hold (decided 2026-12-07). Rust may only refuse these, never read them
 /// differently.
@@ -136,10 +140,17 @@ fn every_recorded_body_is_written_as_in_csharp() {
             "build" => {
                 let current = case["current"].as_str().map(|c| json::parse(c).unwrap());
                 let got = writer::build(&edit_of(&case["edit"]), current.as_ref());
-                (
-                    case["body"].clone(),
-                    outcome(got.map(|b| json!(body_text(&b.to_json()))).map_err(|e| e.0)),
-                )
+                match case.get("throws") {
+                    // C# fails too; its text is .NET's own.
+                    Some(_) => (
+                        json!("fails"),
+                        outcome(got.map(|_| json!("writes")).or(Ok(json!("fails")))),
+                    ),
+                    None => (
+                        case["body"].clone(),
+                        outcome(got.map(|b| json!(body_text(&b.to_json()))).map_err(|e| e.0)),
+                    ),
+                }
             }
             "continuation" => {
                 let series = json::parse(s(&case["series"])).unwrap();
@@ -211,6 +222,7 @@ fn every_recorded_oauth_case_goes_as_in_csharp() {
         env: quiet_environment(Arc::new(FakeHttp::default())),
     };
     let mut compared = 0;
+    let mut decided = Vec::new();
     let mut differences = Vec::new();
     for case in cases("google-oauth.json") {
         compared += 1;
@@ -230,6 +242,12 @@ fn every_recorded_oauth_case_goes_as_in_csharp() {
                     case["result"]
                         == json!({ "subject": claims.subject, "email": claims.email, "name": claims.name })
                 }
+                Err(ProviderError::Other(_))
+                    if REFUSED_OAUTH.contains(&name) && case.get("result").is_some() =>
+                {
+                    decided.push(name.to_owned());
+                    true
+                }
                 Err(error) => case.get("throws").is_some_and(|t| same_error(t, &error)),
             },
             "missing_scopes" => {
@@ -239,7 +257,11 @@ fn every_recorded_oauth_case_goes_as_in_csharp() {
             }
             "callback" => json!(oauth::parse_callback(s(&case["line"]))) == case["result"],
             "sign_in" => match sign_in(&case) {
-                Ok(()) => true,
+                Ok(true) => true,
+                Ok(false) => {
+                    decided.push(name.to_owned());
+                    true
+                }
                 Err(difference) => {
                     differences.push(format!("{name}: {difference}"));
                     continue;
@@ -252,11 +274,13 @@ fn every_recorded_oauth_case_goes_as_in_csharp() {
         }
     }
     println!(
-        "google-oauth: {compared} cases compared, {} different",
-        differences.len()
+        "google-oauth: {compared} cases compared, {} different, {} decided",
+        differences.len(),
+        decided.len()
     );
-    assert!(compared >= 54, "only {compared} cases");
+    assert!(compared >= 58, "only {compared} cases");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
+    assert_eq!(decided, REFUSED_OAUTH, "each decided case is used, once");
 }
 
 /// The browser's side of a sign-in: the address it was sent to, and a thread sending the case's requests to the
@@ -264,8 +288,8 @@ fn every_recorded_oauth_case_goes_as_in_csharp() {
 type Browser = Arc<Mutex<Option<(String, JoinHandle<Vec<String>>)>>>;
 
 /// One sign-in as the recorder ran it: the browser comes back to the real loopback receiver with the case's request
-/// lines, and Google's token endpoint gives the case's answer.
-fn sign_in(case: &Value) -> Result<(), String> {
+/// lines, and Google's token endpoint gives the case's answer. `Ok(false)` is a decided refusal.
+fn sign_in(case: &Value) -> Result<bool, String> {
     let http = Arc::new(FakeHttp::default());
     http.on(
         "oauth2.googleapis.com/token",
@@ -415,10 +439,13 @@ fn sign_in(case: &Value) -> Result<(), String> {
                 && want["refresh_token"] == signed_in.refresh_token
         }
         (Err(error), Some(thrown)) => same_error(thrown, error),
+        (Err(ProviderError::Other(_)), None) if REFUSED_OAUTH.contains(&s(&case["name"])) => {
+            return Ok(false);
+        }
         _ => false,
     };
     if same {
-        Ok(())
+        Ok(true)
     } else {
         Err(format!(
             "the outcome differs\n  C#:   {case}\n  Rust: {outcome:?}"

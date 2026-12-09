@@ -1016,6 +1016,66 @@ mod tests {
         );
     }
 
+    /// Rust only: cancelling while the browser is away stops the sign-in and frees the loopback port.
+    #[test]
+    fn a_sign_in_cancelled_while_waiting_stops_and_frees_its_port() {
+        let cancel = CancellationToken::new();
+        let opened = Arc::new(Mutex::new(String::new()));
+        let seen = opened.clone();
+        let stop = cancel.clone();
+        let (oauth, http) = client(
+            None,
+            Arc::new(move |url: &str| {
+                *seen.lock().unwrap() = url.to_owned();
+                let stop = stop.clone();
+                thread::spawn(move || {
+                    thread::sleep(std::time::Duration::from_millis(200));
+                    stop.cancel();
+                });
+                Ok(())
+            }),
+        );
+
+        let error = oauth.sign_in(None, &cancel).unwrap_err();
+
+        assert_eq!(error, ProviderError::Cancelled);
+        assert!(http.posted.lock().unwrap().is_empty());
+        let url = opened.lock().unwrap().clone();
+        let port: u16 = url
+            .split("127.0.0.1%3A")
+            .nth(1)
+            .and_then(|rest| rest.split("%2F").next())
+            .unwrap()
+            .parse()
+            .unwrap();
+        assert!(
+            std::net::TcpListener::bind(("127.0.0.1", port)).is_ok(),
+            "port {port} is still taken"
+        );
+    }
+
+    /// Rust only: a browser that connects and says nothing doesn't keep a cancelled sign-in waiting.
+    #[test]
+    fn a_silent_browser_connection_doesnt_keep_a_cancelled_sign_in_waiting() {
+        let receiver = Loopback::new().unwrap();
+        let port = receiver.port;
+        let cancel = CancellationToken::new();
+        let stop = cancel.clone();
+        let silent = thread::spawn(move || {
+            let tcp = TcpStream::connect(("127.0.0.1", port)).unwrap();
+            thread::sleep(std::time::Duration::from_millis(300));
+            stop.cancel();
+            thread::sleep(std::time::Duration::from_millis(300));
+            drop(tcp);
+        });
+
+        assert_eq!(
+            receiver.wait_for_callback(&cancel),
+            Err(ProviderError::Cancelled)
+        );
+        silent.join().unwrap();
+    }
+
     #[test]
     fn unescaping_leaves_what_isnt_utf8() {
         assert_eq!(unescape_data("%E2%82%AC=%zz"), "\u{20ac}=%zz");
