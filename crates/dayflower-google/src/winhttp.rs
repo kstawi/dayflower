@@ -216,7 +216,7 @@ impl Http for WinHttp {
             )
         }
         .map_err(|e| failure(&e))?;
-        let content_type = content_type(&handle);
+        let content_type = content_type(&handle)?;
 
         let mut body = Vec::new();
         loop {
@@ -256,8 +256,9 @@ impl Http for WinHttp {
     }
 }
 
-/// The answer's `Content-Type` header, or `None` without one.
-fn content_type(handle: &Handle) -> Option<String> {
+/// The answer's `Content-Type` header, or `None` without one. A failure to read one that's there is an error, so an
+/// answer is never read without its label.
+fn content_type(handle: &Handle) -> Result<Option<String>, HttpError> {
     let mut size = 0_u32;
     // SAFETY: the answer has arrived; without a buffer WinHTTP only writes the header's length, in bytes, into `size`
     // (and fails, which is expected here).
@@ -272,7 +273,7 @@ fn content_type(handle: &Handle) -> Option<String> {
         )
     };
     if size == 0 {
-        return None;
+        return Ok(None);
     }
     let mut text = vec![0_u16; (size as usize).div_ceil(2)];
     // SAFETY: `text` holds at least `size` bytes, the length WinHTTP asked for; it writes the header there and its
@@ -287,9 +288,9 @@ fn content_type(handle: &Handle) -> Option<String> {
             ptr::null_mut(),
         )
     }
-    .ok()?;
+    .map_err(|e| failure(&e))?;
     text.truncate(size as usize / 2);
-    Some(String::from_utf16_lossy(&text))
+    Ok(Some(String::from_utf16_lossy(&text)))
 }
 
 #[cfg(test)]

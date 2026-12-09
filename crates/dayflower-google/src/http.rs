@@ -5,11 +5,12 @@
 //! What the provider needs from the outside world, behind small interfaces: the web, the browser, the clock and
 //! waiting. The app gives Windows' own web connection ([`crate::WinHttp`]); tests give scripted ones.
 
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 use std::time::{Duration, Instant};
 
 use dayflower_core::providers::{CancellationToken, ProviderError};
 use jiff::Timestamp;
+use regex::Regex;
 
 /// One HTTP request.
 #[derive(Debug, Clone, Copy)]
@@ -89,25 +90,66 @@ impl Environment {
     }
 }
 
-/// An answer's text as .NET's `ReadAsStringAsync` reads UTF-8, the character set Google sends: bytes that aren't UTF-8
-/// replaced, and a byte-order mark at the start dropped. .NET decodes an answer labelled with another character set in
-/// that set; that's refused here (decided 2026-12-09).
+/// A name or plain value in an HTTP header.
+const TOKEN: &str = r"[A-Za-z0-9!#$%&'*+.^_`|~-]+";
+
+/// The `Content-Type` shapes read here: a media type, then `name=value` parameters whose values are tokens or quoted
+/// strings without escapes. .NET reads more shapes, and some it can't parse at all as if there were no label; the
+/// rest are refused.
+static CONTENT_TYPE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r#"^\s*{TOKEN}/{TOKEN}\s*(?:;\s*{TOKEN}\s*=\s*(?:{TOKEN}|"[^"\\]*")\s*)*$"#
+    ))
+    .expect("a fixed pattern")
+});
+
+/// One parameter of a `Content-Type` that matched [`CONTENT_TYPE`].
+static PARAMETER: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(r#";\s*({TOKEN})\s*=\s*({TOKEN}|"[^"\\]*")"#)).expect("a fixed pattern")
+});
+
+/// An answer's text as .NET's `ReadAsStringAsync` reads it, for the character sets .NET reads without extra
+/// encodings: UTF-8 (the one Google sends; bytes that aren't UTF-8 replaced, and a byte-order mark at the start
+/// dropped), and ISO-8859-1 and US-ASCII (`?` for each byte past ASCII), labelled by the answer's first `charset`. An
+/// empty answer is empty whatever its label, as in .NET. Anything else .NET would decode is refused (decided
+/// 2026-12-09).
 pub(crate) fn answer_text(response: &Response) -> Result<String, ProviderError> {
-    let charset = response.content_type.as_deref().and_then(|t| {
-        t.split(';').skip(1).find_map(|parameter| {
-            let (name, value) = parameter.split_once('=')?;
-            name.trim()
-                .eq_ignore_ascii_case("charset")
-                .then(|| value.trim().trim_matches('"'))
-        })
-    });
-    if let Some(charset) = charset.filter(|c| !c.eq_ignore_ascii_case("utf-8")) {
-        return Err(ProviderError::Other(format!(
-            "The answer is in the character set {charset}, not UTF-8."
-        )));
+    let body = &response.body;
+    if body.is_empty() {
+        return Ok(String::new());
     }
-    let text = String::from_utf8_lossy(&response.body);
-    Ok(text.strip_prefix('\u{feff}').unwrap_or(&text).to_owned())
+    let refuse = |why: String| Err(ProviderError::Other(why));
+    let charset = match response.content_type.as_deref() {
+        None => None,
+        Some(label) if CONTENT_TYPE.is_match(label) => PARAMETER
+            .captures_iter(label)
+            .find(|c| c[1].eq_ignore_ascii_case("charset"))
+            .map(|c| c[2].trim_matches('"').to_ascii_lowercase()),
+        Some(label) => return refuse(format!("The answer's Content-Type can't be read: {label}")),
+    };
+    match charset.as_deref() {
+        None | Some("utf-8") => {
+            // Without a label .NET reads UTF-16 and UTF-32 by their byte-order marks; Google sends neither.
+            if body.starts_with(&[0xFE, 0xFF])
+                || body.starts_with(&[0xFF, 0xFE])
+                || body.starts_with(&[0, 0, 0xFE, 0xFF])
+            {
+                return refuse(
+                    "The answer starts with a UTF-16 or UTF-32 byte-order mark.".to_owned(),
+                );
+            }
+            let text = String::from_utf8_lossy(body);
+            Ok(text.strip_prefix('\u{feff}').unwrap_or(&text).to_owned())
+        }
+        Some("iso-8859-1") => Ok(body.iter().map(|&b| char::from(b)).collect()),
+        Some("us-ascii") => Ok(body
+            .iter()
+            .map(|&b| if b.is_ascii() { char::from(b) } else { '?' })
+            .collect()),
+        Some(other) => refuse(format!(
+            "The answer is in the character set {other}, which Dayflower doesn't read."
+        )),
+    }
 }
 
 /// Sleeps for `duration` in short steps, stopping early when `cancel` is set (C#'s `Task.Delay` with a token).
@@ -164,5 +206,78 @@ mod tests {
             wait(Duration::from_millis(60), &CancellationToken::new()),
             Ok(())
         );
+    }
+}
+
+#[cfg(test)]
+mod answer_tests {
+    use super::*;
+
+    fn read(body: &[u8], content_type: Option<&str>) -> Result<String, ProviderError> {
+        answer_text(&Response {
+            status: 200,
+            body: body.to_vec(),
+            content_type: content_type.map(str::to_owned),
+        })
+    }
+
+    /// Rust only: what the recorder can't send, its bytes not being UTF-8 text.
+    #[test]
+    fn answers_are_read_as_dotnet_reads_them_or_refused() {
+        // UTF-16 and UTF-32 byte-order marks, which .NET follows without a label.
+        for body in [
+            &b"\xFF\xFE{\x00}\x00"[..],
+            b"\xFE\xFF\x00{\x00}",
+            b"\x00\x00\xFE\xFF",
+        ] {
+            assert!(read(body, None).is_err(), "{body:?}");
+            assert!(read(body, Some("application/json")).is_err(), "{body:?}");
+        }
+        // An empty answer is empty whatever its label.
+        assert_eq!(
+            read(b"", Some("text/plain; charset=windows-1252")),
+            Ok(String::new())
+        );
+        // ISO-8859-1 and US-ASCII byte for byte; UTF-8 with its mark dropped.
+        assert_eq!(
+            read(
+                b"Caf\xE9 \xEF\xBB\xBF",
+                Some("text/plain; charset=ISO-8859-1")
+            ),
+            Ok("Caf\u{e9} \u{ef}\u{bb}\u{bf}".to_owned())
+        );
+        assert_eq!(
+            read(b"Caf\xC3\xA9", Some("text/plain; charset=us-ascii")),
+            Ok("Caf??".to_owned())
+        );
+        assert_eq!(
+            read(
+                b"\xEF\xBB\xBFCaf\xC3\xA9",
+                Some("text/plain; charset=\"UTF-8\"")
+            ),
+            Ok("Caf\u{e9}".to_owned())
+        );
+        // The first charset counts, and quotes don't hide one.
+        assert_eq!(
+            read(b"Caf\xC3\xA9", Some("a/b; charset=us-ascii; charset=utf-8")),
+            Ok("Caf??".to_owned())
+        );
+        assert_eq!(
+            read(
+                b"Caf\xC3\xA9",
+                Some("a/b; x=\";charset=utf-8\"; charset=us-ascii")
+            ),
+            Ok("Caf??".to_owned())
+        );
+        // Shapes outside the plain grammar are refused.
+        for label in [
+            "a/b; x=\"\\\"\"; charset=utf-8",
+            "a/b; charset=utf-8;",
+            "a/b; charset=",
+            "a/b;; charset=utf-8",
+            "a/b, c/d",
+        ] {
+            assert!(read(b"{}", Some(label)).is_err(), "{label}");
+        }
     }
 }

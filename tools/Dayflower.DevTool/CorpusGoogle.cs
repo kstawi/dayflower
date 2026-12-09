@@ -623,6 +623,10 @@ internal static partial class Corpus
               """{"attendees":[{"email":"me@example.com","self":true,"n":1.50,"n":2},{"email":"a@example.com"}]}""");
         Build("a current event with a broken property name", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
               """{"attendees":[{"email":"a@example.com"}],"x\ud800":1}""");
+        Build("a dropped guest with a broken property name", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "b@example.com" }) },
+              """{"attendees":[{"email":"a@example.com","x\ud800":1},{"email":"b@example.com"}]}""");
+        Build("a dropped guest with a property twice", new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "b@example.com" }) },
+              """{"attendees":[{"email":"a@example.com","n":1,"n":2},{"email":"b@example.com"}]}""");
         Build("current attendees without addresses or as a non-list",
               new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "a@example.com" }) },
               """{"attendees":[{"displayName":"No address"},{"email":"b@example.com","self":"true"}]}""");
@@ -691,6 +695,9 @@ internal static partial class Corpus
                      new JsonObject { ["guests"] = new JsonArray(new JsonObject { ["email"] = "new@example.com" }), ["meet"] = true });
         Continuation("a split keeping an unknown field with a property twice",
                      """{"id":"s","start":{"date":"2026-11-02"},"end":{"date":"2026-11-03"},"recurrence":["RRULE:FREQ=DAILY"],"x":{"n":1,"n":2}}""",
+                     GDay("2026-11-05"), GDay("2026-11-06"), ["RRULE:FREQ=DAILY"], new JsonObject());
+        Continuation("a split whose dropped and replaced fields can't be copied",
+                     """{"id":"s","creator":{"email":"c@example.com","x\ud800":1},"organizer":{"email":"o@example.com","email":"p@example.com"},"start":{"date":"2026-11-02","x\ud800":1},"end":{"date":"2026-11-03"},"recurrence":["RRULE:FREQ=DAILY"]}""",
                      GDay("2026-11-05"), GDay("2026-11-06"), ["RRULE:FREQ=DAILY"], new JsonObject());
         Continuation("a split of an all-day series", GAllDaySeries, GDay("2027-03-14"), GDay("2027-03-15"), ["RRULE:FREQ=YEARLY"], new JsonObject());
 
@@ -795,7 +802,7 @@ internal static partial class Corpus
                     var (status, text, contentType) = answers.Count > 1 ? answers.Dequeue() : answers.Peek();
                     HttpContent content = contentType is null
                         ? new StringContent(text, Encoding.UTF8, "application/json")
-                        : new ByteArrayContent(Encoding.UTF8.GetBytes(text)) { Headers = { { "Content-Type", contentType } } };
+                        : GLabelled(text, contentType);
                     return new HttpResponseMessage((HttpStatusCode)status) { Content = content };
                 }
             }
@@ -805,6 +812,14 @@ internal static partial class Corpus
                 Content = new StringContent("""{"error":{"code":404,"message":"No fake for this address"}}""", Encoding.UTF8, "application/json"),
             };
         }
+    }
+
+    /// <summary>A body as UTF-8 bytes with the content type given, passed on as a server would send it, unchecked.</summary>
+    private static HttpContent GLabelled(string text, string contentType)
+    {
+        var content = new ByteArrayContent(Encoding.UTF8.GetBytes(text));
+        content.Headers.TryAddWithoutValidation("Content-Type", contentType);
+        return content;
     }
 
     private sealed class GClock : TimeProvider
@@ -933,6 +948,21 @@ internal static partial class Corpus
                 .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"}}],"nextSyncToken":"s"}""", "application/json; charset=\"UTF-8\"").Do(Events()),
             new GExchange("events: an answer without a character set").Token()
                 .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"}}],"nextSyncToken":"s"}""", "application/json").Do(Events()),
+            new GExchange("events: a UTF-8 label hidden in a quoted value").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"},"summary":"Café"}],"nextSyncToken":"s"}""", "application/json; x=\"; charset=utf-8\"; charset=iso-8859-1").Do(Events()),
+            new GExchange("events: a UTF-8 label hidden in a quoted value, then US-ASCII").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"},"summary":"Café"}],"nextSyncToken":"s"}""", "application/json; x=\"a;charset=utf-8\"; charset=us-ascii").Do(Events()),
+            new GExchange("events: a quoted ISO-8859-1 label").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"},"summary":"Café"}],"nextSyncToken":"s"}""", "application/json; charset=\"iso-8859-1\"").Do(Events()),
+            new GExchange("events: a label with a semicolon at its end").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"},"summary":"Café"}],"nextSyncToken":"s"}""", "application/json; charset=utf-8;").Do(Events()),
+            new GExchange("events: a label .NET reads as UTF-8 by another name").Token()
+                .OnLabelled("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"},"summary":"Café"}],"nextSyncToken":"s"}""", "application/json; charset=unicode-1-1-utf-8").Do(Events()),
+            new GExchange("api: a server error page labelled ISO-8859-1 is retried").Token()
+                .OnLabelled("users/me/calendarList", 503, "<html>Bad gateway</html>", "text/html; charset=iso-8859-1")
+                .On("users/me/calendarList", 200, """{"items":[],"nextSyncToken":"s"}""").Do(Calendars()),
+            new GExchange("token: invalid_grant labelled ISO-8859-1")
+                .OnLabelled("oauth2.googleapis.com/token", 400, """{"error":"invalid_grant"}""", "application/json; charset=ISO-8859-1").Do(Calendars()),
             new GExchange("events: no items and no token").Token()
                 .On("/events?", 200, "{}").Do(Events()),
 
@@ -1166,6 +1196,9 @@ internal static partial class Corpus
                 .Do(GOp("delete", ("target", GThirdOccurrence()), ("scope", "ThisAndFollowing"), ("notify", true))),
             new GExchange("delete: an answer with content").Token()
                 .On("events/lunch?", 200, """{"id":"lunch"}""")
+                .Do(GOp("delete", ("target", GLunch()), ("scope", "ThisEvent"), ("notify", true))),
+            new GExchange("delete: an empty answer labelled with a character set Dayflower doesn't read").Token()
+                .OnLabelled("events/lunch?", 204, "", "text/plain; charset=windows-1252")
                 .Do(GOp("delete", ("target", GLunch()), ("scope", "ThisEvent"), ("notify", true))),
             new GExchange("delete: Google says it's gone").Token()
                 .On("events/lunch?", 410, Error(410, "Resource has been deleted"))

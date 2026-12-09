@@ -27,13 +27,15 @@ use serde_json::{Value, json};
 
 /// Where C# reads what Google never sends and Rust refuses it (decided 2026-12-09): a removed calendar without an ID
 /// (C# keeps a null one), a `null` access token (C# sends a bare "Bearer"), another guest with a property twice (C#
-/// sends it back as it came), and an answer in another character set (C# decodes it in that set). Rust may only fail
-/// there; its requests and waits until then are C#'s.
-const REFUSED: [&str; 4] = [
+/// sends it back as it came), and answers labelled in ways Rust doesn't read: a `Content-Type` .NET can't parse (it
+/// reads such an answer as unlabelled) and another name for UTF-8. Rust may only fail there; its requests and waits
+/// until then are C#'s.
+const REFUSED: [&str; 5] = [
     "calendar list: a removed entry without an ID",
     "token: an access token that is null",
     "respond: another guest with a property twice",
-    "events: an answer labelled ISO-8859-1",
+    "events: a label with a semicolon at its end",
+    "events: a label .NET reads as UTF-8 by another name",
 ];
 
 fn changes(list: &[EventChange]) -> Value {
@@ -254,7 +256,7 @@ fn every_recorded_exchange_goes_as_in_csharp() {
         differences.len(),
         decided.len()
     );
-    assert!(compared >= 95, "only {compared} conversations");
+    assert!(compared >= 110, "only {compared} conversations");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
     decided.sort_unstable();
     let mut refused = REFUSED.to_vec();

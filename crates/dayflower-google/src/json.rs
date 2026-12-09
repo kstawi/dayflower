@@ -447,6 +447,10 @@ pub(crate) enum Node {
     Text(String),
     Array(Vec<Node>),
     Object(Object),
+    /// A part copied from Google that C# couldn't copy either (a broken escape, a name twice). C# copies lazily and
+    /// fails only on a part it changes or sends, so this fails only if it's still there when the body is sent
+    /// ([`Object::check`]).
+    Invalid(Unreadable),
 }
 
 impl From<&str> for Node {
@@ -525,39 +529,60 @@ impl Object {
 }
 
 /// `JsonNode.Parse(value.GetRawText())`: a copy of a value read from Google, to send back.
-pub(crate) fn copy(value: &Value<'_>) -> Result<Node, Unreadable> {
-    Ok(match &value.kind {
+///
+/// A part C# can't copy (a broken escape; an object with a name twice) becomes [`Node::Invalid`]: C# throws on such an
+/// object when it changes it, and sends one it leaves alone back as it came, twice over, which is refused here (the
+/// 2026-12-09 decision allows it).
+pub(crate) fn copy(value: &Value<'_>) -> Node {
+    match &value.kind {
         Kind::Null => Node::Null,
         Kind::True => Node::Bool(true),
         Kind::False => Node::Bool(false),
         Kind::Number => Node::Number(value.raw.to_owned()),
-        Kind::String => Node::Text(value.text()?),
-        Kind::Array(items) => Node::Array(items.iter().map(copy).collect::<Result<_, _>>()?),
+        Kind::String => value.text().map_or_else(Node::Invalid, Node::Text),
+        Kind::Array(items) => Node::Array(items.iter().map(copy).collect()),
         Kind::Object(properties) => {
-            // C# copies an object it changes property by property and throws on a name it meets twice; one it leaves
-            // alone it sends back as it came, twice over. Refusing both is what the 2026-12-09 decision allows.
             let mut object = Object::new();
             for (name, item) in properties {
-                let name = name.text.as_deref().ok_or_else(broken_text)?;
+                let Some(name) = name.text.as_deref() else {
+                    return Node::Invalid(broken_text());
+                };
                 if object.0.iter().any(|(known, _)| known == name) {
-                    return Err(Unreadable(format!(
+                    return Node::Invalid(Unreadable(format!(
                         "An item with the same key has already been added. Key: {name}"
                     )));
                 }
-                object.set(name, copy(item)?);
+                object.set(name, copy(item));
             }
             Node::Object(object)
         }
-    })
+    }
 }
 
-/// A copy of an object read from Google; an error for anything else, as C#'s cast to `JsonObject` throws.
+/// A copy of an object read from Google, to change; an error for anything else, as C#'s cast to `JsonObject` throws,
+/// or for one C# can't change.
 pub(crate) fn copy_object(value: &Value<'_>) -> Result<Object, Unreadable> {
-    match copy(value)? {
+    match copy(value) {
         Node::Object(object) => Ok(object),
+        Node::Invalid(error) => Err(error),
         _ => Err(Unreadable(
             "Unable to cast the value to an object.".to_owned(),
         )),
+    }
+}
+
+impl Object {
+    /// The first part copied from Google that can't be sent, if one is still there.
+    pub(crate) fn check(&self) -> Result<(), Unreadable> {
+        fn node(n: &Node) -> Result<(), Unreadable> {
+            match n {
+                Node::Invalid(error) => Err(error.clone()),
+                Node::Array(items) => items.iter().try_for_each(node),
+                Node::Object(object) => object.check(),
+                _ => Ok(()),
+            }
+        }
+        self.0.iter().try_for_each(|(_, value)| node(value))
     }
 }
 
@@ -576,6 +601,8 @@ fn write_object(object: &Object, out: &mut String) {
 
 fn write_node(node: &Node, out: &mut String) {
     match node {
+        // Bodies are checked before they're written.
+        Node::Invalid(_) => out.push_str("null"),
         Node::Null => out.push_str("null"),
         Node::Bool(value) => out.push_str(if *value { "true" } else { "false" }),
         Node::Number(raw) => out.push_str(raw),

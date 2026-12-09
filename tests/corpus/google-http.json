@@ -2510,6 +2510,552 @@
       ]
     },
     {
+      "name": "events: a UTF-8 label hidden in a quoted value",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; x=\"; charset=utf-8\"; charset=iso-8859-1"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": "CafÃ©",
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"CafÃ©\"}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: a UTF-8 label hidden in a quoted value, then US-ASCII",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; x=\"a;charset=utf-8\"; charset=us-ascii"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": "Caf??",
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Caf??\"}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: a quoted ISO-8859-1 label",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; charset=\"iso-8859-1\""
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": "CafÃ©",
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"CafÃ©\"}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: a label with a semicolon at its end",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; charset=utf-8;"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": "Café",
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "events: a label .NET reads as UTF-8 by another name",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "/events?",
+          "status": 200,
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}],\"nextSyncToken\":\"s\"}",
+          "content_type": "application/json; charset=unicode-1-1-utf-8"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "event_changes",
+            "calendar": "me@example.com",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changes": [
+              {
+                "id": "a",
+                "event": {
+                  "account_id": "google:1",
+                  "calendar_id": "me@example.com",
+                  "event_id": "a",
+                  "ical_uid": null,
+                  "status": "Confirmed",
+                  "summary": "Café",
+                  "location": null,
+                  "description": null,
+                  "start": {
+                    "date": "2026-11-06"
+                  },
+                  "end": {
+                    "date": "2026-11-06"
+                  },
+                  "recurrence": [],
+                  "recurring_event_id": null,
+                  "original_start": null,
+                  "organizer": null,
+                  "attendees": [],
+                  "reminders": {
+                    "use_default": true,
+                    "overrides": []
+                  },
+                  "conference": null,
+                  "hangout_link": null,
+                  "color_id": null,
+                  "is_busy": true,
+                  "visibility": "Default",
+                  "kind": "Default",
+                  "web_link": null,
+                  "updated": null,
+                  "guests_can_modify": false,
+                  "guests_can_invite_others": true,
+                  "guests_can_see_other_guests": true,
+                  "workspace": null
+                },
+                "payload": "{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"},\"summary\":\"Café\"}"
+              }
+            ],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events?maxResults=2500&singleEvents=false",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "api: a server error page labelled ISO-8859-1 is retried",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 503,
+          "body": "<html>Bad gateway</html>",
+          "content_type": "text/html; charset=iso-8859-1"
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 200,
+          "body": "{\"items\":[],\"nextSyncToken\":\"s\"}",
+          "content_type": null
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "result": {
+            "full": true,
+            "changed": [],
+            "removed": [],
+            "token": "s"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "token: invalid_grant labelled ISO-8859-1",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 400,
+          "body": "{\"error\":\"invalid_grant\"}",
+          "content_type": "application/json; charset=ISO-8859-1"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "throws": {
+            "type": "AccountSignInRequiredException",
+            "message": "Google rejected the saved sign-in (invalid_grant)."
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
       "name": "events: no items and no token",
       "script": [
         {
@@ -7353,6 +7899,68 @@
           "status": 200,
           "body": "{\"id\":\"lunch\"}",
           "content_type": null
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "delete",
+            "target": {
+              "event": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+              "original_start": null,
+              "occurrence_start": {
+                "at": "2026-11-10T12:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              },
+              "occurrence_end": {
+                "at": "2026-11-10T13:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              }
+            },
+            "scope": "ThisEvent",
+            "notify": true
+          },
+          "result": [
+            {
+              "id": "lunch",
+              "event": null,
+              "payload": null
+            }
+          ],
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "DELETE",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events/lunch?sendUpdates=all",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "delete: an empty answer labelled with a character set Dayflower doesn't read",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "events/lunch?",
+          "status": 204,
+          "body": "",
+          "content_type": "text/plain; charset=windows-1252"
         }
       ],
       "steps": [

@@ -564,7 +564,7 @@ impl CalendarConnection for GoogleCalendarConnection {
         let mut attendees = Vec::new();
         if let Some(list) = current.get("attendees").map_err(other)? {
             for a in list.items().map_err(other)? {
-                let mut node = copy(a).map_err(other)?;
+                let mut node = copy(a);
                 if a.flag("self").map_err(other)? {
                     let Node::Object(object) = &mut node else {
                         return Err(other("Unable to cast the attendee to an object."));
@@ -588,6 +588,7 @@ impl CalendarConnection for GoogleCalendarConnection {
         }
 
         let body = Object::with([("attendees", Node::Array(attendees))]);
+        body.check().map_err(other)?;
         let updated = self.api.send(
             Method::Patch,
             &(event_url(calendar_id, &id) + "?sendUpdates=all"),

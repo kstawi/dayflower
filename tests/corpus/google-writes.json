@@ -248,6 +248,32 @@
       "body": "{\"attendees\":[{\"email\":\"a@example.com\"}]}"
     },
     {
+      "name": "a dropped guest with a broken property name",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "b@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"x\\ud800\":1},{\"email\":\"b@example.com\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"b@example.com\"}]}"
+    },
+    {
+      "name": "a dropped guest with a property twice",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "b@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"n\":1,\"n\":2},{\"email\":\"b@example.com\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"b@example.com\"}]}"
+    },
+    {
       "name": "current attendees without addresses or as a non-list",
       "kind": "build",
       "edit": {
@@ -566,6 +592,22 @@
       ],
       "edit": {},
       "body": "{\"start\":{\"date\":\"2026-11-05\",\"dateTime\":null,\"timeZone\":null},\"end\":{\"date\":\"2026-11-06\",\"dateTime\":null,\"timeZone\":null},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x\":{\"n\":1,\"n\":2}}"
+    },
+    {
+      "name": "a split whose dropped and replaced fields can't be copied",
+      "kind": "continuation",
+      "series": "{\"id\":\"s\",\"creator\":{\"email\":\"c@example.com\",\"x\\ud800\":1},\"organizer\":{\"email\":\"o@example.com\",\"email\":\"p@example.com\"},\"start\":{\"date\":\"2026-11-02\",\"x\\ud800\":1},\"end\":{\"date\":\"2026-11-03\"},\"recurrence\":[\"RRULE:FREQ=DAILY\"]}",
+      "start": {
+        "date": "2026-11-05"
+      },
+      "end": {
+        "date": "2026-11-06"
+      },
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "edit": {},
+      "body": "{\"start\":{\"date\":\"2026-11-05\",\"dateTime\":null,\"timeZone\":null},\"end\":{\"date\":\"2026-11-06\",\"dateTime\":null,\"timeZone\":null},\"recurrence\":[\"RRULE:FREQ=DAILY\"]}"
     },
     {
       "name": "a split of an all-day series",

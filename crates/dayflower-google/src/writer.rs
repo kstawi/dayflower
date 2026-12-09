@@ -39,6 +39,7 @@ const SERVER_FIELDS: [&str; 15] = [
 pub(crate) fn build(edit: &EventEdit, current: Option<&Value<'_>>) -> Result<Object, Unreadable> {
     let mut body = Object::new();
     apply(&mut body, edit, current)?;
+    body.check()?;
     Ok(body)
 }
 
@@ -59,6 +60,7 @@ pub(crate) fn continuation_of(
     body.set("end", time(end));
     body.set("recurrence", lines(recurrence));
     apply(&mut body, edit, Some(series))?;
+    body.check()?;
     Ok(body)
 }
 
@@ -218,7 +220,7 @@ fn attendees(guests: &[GuestEdit], current: Option<&Value<'_>>) -> Result<Node, 
         .filter(|l| l.is_array())
     {
         for a in list.items()? {
-            let node = copy(a)?;
+            let node = copy(a);
             if a.flag("self")? || a.flag("resource")? {
                 kept.push(node);
             } else if let Some(email) = a.str("email")? {
@@ -249,6 +251,8 @@ fn attendees(guests: &[GuestEdit], current: Option<&Value<'_>>) -> Result<Node, 
         match &mut node {
             Node::Object(object) if guest.is_optional => object.set("optional", true),
             Node::Object(object) => object.remove("optional"),
+            // C# changes the guest, so a part it can't copy fails here.
+            Node::Invalid(error) => return Err(error.clone()),
             _ => {
                 return Err(Unreadable(
                     "Unable to cast the guest to an object.".to_owned(),

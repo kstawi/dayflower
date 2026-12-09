@@ -226,7 +226,7 @@ fn every_recorded_body_is_written_as_in_csharp() {
         differences.len(),
         decided.len()
     );
-    assert!(compared >= 56, "only {compared} cases");
+    assert!(compared >= 60, "only {compared} cases");
     assert!(differences.is_empty(), "{}", differences.join("\n"));
     assert!(each_once(&decided, &REFUSED_WRITES), "decided: {decided:?}");
 }
