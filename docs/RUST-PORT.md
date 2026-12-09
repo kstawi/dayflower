@@ -22,6 +22,7 @@ Decided by the project owner on 2026-12-03.
 | Existing installs | Update to the Rust version through the same Velopack updater, keeping sign-ins, cached events, settings and reminder state. |
 | Timing and place | After 0.7.0. The `rust-port` branch of this repo, merged from `main` as it moves. The C# app gets bug fixes only until the Rust app replaces it; a fix made in C# meanwhile also gets a corpus case (section 3). |
 | Repeating events | Decided by the project owner on 2026-12-07, after trying three set-ups against the golden files: the [rrule](https://crates.io/crates/rrule) crate steps through the rule patterns, and [jiff](https://crates.io/crates/jiff) does every date, time and time zone, with its zone data compiled in. rrule brings chrono and chrono-tz, which RUSTSEC lists as unmaintained (RUSTSEC-2026-0543, RUSTSEC-2026-0555, no fixed version); the port only gives rrule wall-clock times written as UTC, so chrono-tz's frozen zone data (2025b) is never used. Look again when rrule moves off chrono, or when a jiff-based rule crate (such as `occur`, 0.1.1 when tried) is mature; the default `cargo deny` set-up stopped reporting the two notices once neither crate was a direct dependency. |
+| Network | Decided by the project owner on 2026-12-09: the Rust app reaches Google through Windows' own web connection (WinHTTP), as .NET's does on Windows, so a company proxy (manual, detected or set by a script) and certificates from Windows' store keep working after the update. It's Windows-only code behind the provider's small HTTP interface; Mac and Linux get their own later. |
 | Toolchain | Stable Rust with the MSVC target, which needs Microsoft's C++ Build Tools (command line only, no Visual Studio). Installed when step 0 starts. Packing the installer still uses Velopack's `vpk`, which needs the .NET SDK on the build machine; the app itself ships without .NET. |
 
 ## 2. Parity contract
@@ -344,3 +345,12 @@ Dated changes to this contract and why.
 - 2026-12-09, decided by the project owner: an empty entry in a calendar's saved reminders (`null`, which the C# app
   never writes; C# keeps it and would fail later, when it plans that calendar's reminders) makes reading the
   calendars fail, as for an unknown value above.
+- 2026-12-09, decided by the project owner, for Google: what Google's API reference says it sends is read exactly as
+  the C# app reads it. Input outside that (a time without its offset from UTC, a number with decimals where a whole
+  one belongs, broken text and the like), in a fresh answer or an event already in the cache, may be refused: the
+  event is skipped as unreadable, or the sync step fails as for a broken answer, where C# sometimes reads it (a time
+  without an offset in the PC's own time zone, for instance). It's never read as something different. Each such case
+  is written out in the Google crate's `PORTING.md`.
+- 2026-12-09, decided by the project owner: the headers the HTTP code adds by itself (the user agent's version
+  text, keep-alive and the like) may differ from C#'s. Method, address, query, the access token, the content type
+  and the body are compared, the body as exact text.

@@ -1,0 +1,765 @@
+{
+  "cases": [
+    {
+      "name": "without a hint",
+      "kind": "authorization_url",
+      "redirect": "http://127.0.0.1:50123/",
+      "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+      "state": "s-1_x",
+      "hint": null,
+      "url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id.apps.example&redirect_uri=http%3A%2F%2F127.0.0.1%3A50123%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256&state=s-1_x&access_type=offline&prompt=select_account%20consent"
+    },
+    {
+      "name": "with a hint that needs escaping",
+      "kind": "authorization_url",
+      "redirect": "http://127.0.0.1:1/",
+      "challenge": "c",
+      "state": "st",
+      "hint": "Zoë+test@example.com",
+      "url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id.apps.example&redirect_uri=http%3A%2F%2F127.0.0.1%3A1%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=c&code_challenge_method=S256&state=st&access_type=offline&prompt=select_account%20consent&login_hint=Zo%C3%AB%2Btest%40example.com"
+    },
+    {
+      "name": "an empty hint is none",
+      "kind": "authorization_url",
+      "redirect": "http://127.0.0.1:65535/",
+      "challenge": "c",
+      "state": "st",
+      "hint": "",
+      "url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id.apps.example&redirect_uri=http%3A%2F%2F127.0.0.1%3A65535%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=c&code_challenge_method=S256&state=st&access_type=offline&prompt=select_account%20consent"
+    },
+    {
+      "name": "challenge of dBjftJeZ4CVP-1qJ0bW7l8xA3QnDGZ2xXkn7iYzbE2w",
+      "kind": "challenge",
+      "verifier": "dBjftJeZ4CVP-1qJ0bW7l8xA3QnDGZ2xXkn7iYzbE2w",
+      "challenge": "xI-OKVHbOydzZKpE35sWGJlj2IKstQLfefC6Sgk76w4"
+    },
+    {
+      "name": "challenge of dBjftJeZ4CVP_1qJ0bW7l8xA3QnDGZ2xXkn7iYzbE2w",
+      "kind": "challenge",
+      "verifier": "dBjftJeZ4CVP_1qJ0bW7l8xA3QnDGZ2xXkn7iYzbE2w",
+      "challenge": "ss4L4fAkdRilBr7BBjnS7KOTOVzUARLN8UAWsmKzY0c"
+    },
+    {
+      "name": "challenge of a",
+      "kind": "challenge",
+      "verifier": "a",
+      "challenge": "ypeBEsobvcr6wjGzmiPcTaeG7_gUfE5yuYB3ha_uSLs"
+    },
+    {
+      "name": "challenge of ",
+      "kind": "challenge",
+      "verifier": "",
+      "challenge": "47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU"
+    },
+    {
+      "name": "challenge of Ünïcödé",
+      "kind": "challenge",
+      "verifier": "Ünïcödé",
+      "challenge": "DERw-7MzhWbAiTOvdXI-jOQhT6-OkbUQHWTddcCVjck"
+    },
+    {
+      "name": "full claims",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyBFeGFtcGxlIiwiZW1haWxfdmVyaWZpZWQiOnRydWV9.sig",
+      "result": {
+        "subject": "1234567890",
+        "email": "zoe@example.com",
+        "name": "Zoë Example"
+      }
+    },
+    {
+      "name": "no name",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhQGV4YW1wbGUuY29tIn0.sig",
+      "result": {
+        "subject": "1",
+        "email": "a@example.com",
+        "name": null
+      }
+    },
+    {
+      "name": "no email",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.sig",
+      "result": {
+        "subject": "1",
+        "email": "",
+        "name": null
+      }
+    },
+    {
+      "name": "a name that isn't text",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhQGV4YW1wbGUuY29tIiwibmFtZSI6NX0.sig",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "The requested operation requires an element of type 'String', but the target element has type 'Number'."
+      }
+    },
+    {
+      "name": "padding lengths",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMiIsImVtYWlsIjoiYWJAZXhhbXBsZS5jb20ifQ.sig",
+      "result": {
+        "subject": "12",
+        "email": "ab@example.com",
+        "name": null
+      }
+    },
+    {
+      "name": "padding lengths 2",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjMiLCJlbWFpbCI6ImFiY0BleGFtcGxlLmNvbSJ9.sig",
+      "result": {
+        "subject": "123",
+        "email": "abc@example.com",
+        "name": null
+      }
+    },
+    {
+      "name": "only two parts",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0",
+      "result": {
+        "subject": "1",
+        "email": "",
+        "name": null
+      }
+    },
+    {
+      "name": "one part",
+      "kind": "id_token",
+      "token": "abc",
+      "throws": {
+        "type": "FormatException",
+        "message": "Malformed ID token."
+      }
+    },
+    {
+      "name": "no subject",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6ImFAZXhhbXBsZS5jb20ifQ.sig",
+      "throws": {
+        "type": "KeyNotFoundException",
+        "message": "The given key was not present in the dictionary."
+      }
+    },
+    {
+      "name": "a subject that isn't text",
+      "kind": "id_token",
+      "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOjF9.sig",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "The requested operation requires an element of type 'String', but the target element has type 'Number'."
+      }
+    },
+    {
+      "name": "a payload that isn't Base64",
+      "kind": "id_token",
+      "token": "a.!!!.c",
+      "throws": {
+        "type": "FormatException",
+        "message": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters."
+      }
+    },
+    {
+      "name": "a payload that isn't JSON",
+      "kind": "id_token",
+      "token": "a.bm90IGpzb24.c",
+      "throws": {
+        "type": "JsonReaderException",
+        "message": "'not json' is an invalid JSON literal. Expected the literal 'null'. LineNumber: 0 | BytePositionInLine: 1."
+      }
+    },
+    {
+      "name": "standard Base64 letters",
+      "kind": "id_token",
+      "token": "a.eyJzdWIiOiI/Pz4+In0.c",
+      "result": {
+        "subject": "??>>",
+        "email": "",
+        "name": null
+      }
+    },
+    {
+      "name": "everything",
+      "kind": "missing_scopes",
+      "granted": [
+        "openid",
+        "email",
+        "profile",
+        "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+        "https://www.googleapis.com/auth/calendar.events",
+        "https://www.googleapis.com/auth/calendar.events.freebusy"
+      ],
+      "missing": []
+    },
+    {
+      "name": "no free/busy is fine",
+      "kind": "missing_scopes",
+      "granted": [
+        "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+        "https://www.googleapis.com/auth/calendar.events"
+      ],
+      "missing": []
+    },
+    {
+      "name": "no events",
+      "kind": "missing_scopes",
+      "granted": [
+        "openid",
+        "https://www.googleapis.com/auth/calendar.calendarlist.readonly"
+      ],
+      "missing": [
+        "https://www.googleapis.com/auth/calendar.events"
+      ]
+    },
+    {
+      "name": "nothing",
+      "kind": "missing_scopes",
+      "granted": [],
+      "missing": [
+        "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+        "https://www.googleapis.com/auth/calendar.events"
+      ]
+    },
+    {
+      "name": "other case doesn't count",
+      "kind": "missing_scopes",
+      "granted": [
+        "HTTPS://WWW.GOOGLEAPIS.COM/AUTH/CALENDAR.CALENDARLIST.READONLY",
+        "https://www.googleapis.com/auth/calendar.events"
+      ],
+      "missing": [
+        "https://www.googleapis.com/auth/calendar.calendarlist.readonly"
+      ]
+    },
+    {
+      "name": "callback GET /?code=4%2F0Ab&scope=email%20openid&state=xyz HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /?code=4%2F0Ab&scope=email%20openid&state=xyz HTTP/1.1",
+      "result": [
+        [
+          "code",
+          "4/0Ab"
+        ],
+        [
+          "scope",
+          "email openid"
+        ],
+        [
+          "state",
+          "xyz"
+        ]
+      ]
+    },
+    {
+      "name": "callback GET /?error=access_denied&state=xyz HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /?error=access_denied&state=xyz HTTP/1.1",
+      "result": [
+        [
+          "error",
+          "access_denied"
+        ],
+        [
+          "state",
+          "xyz"
+        ]
+      ]
+    },
+    {
+      "name": "callback GET /?a=1+2&b=&c&=d&a=3 HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /?a=1+2&b=&c&=d&a=3 HTTP/1.1",
+      "result": [
+        [
+          "a",
+          "3"
+        ],
+        [
+          "b",
+          ""
+        ],
+        [
+          "c",
+          ""
+        ],
+        [
+          "",
+          "d"
+        ]
+      ]
+    },
+    {
+      "name": "callback GET /?%E2%82%AC=%zz&x=%C3%A9 HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /?%E2%82%AC=%zz&x=%C3%A9 HTTP/1.1",
+      "result": [
+        [
+          "€",
+          "%zz"
+        ],
+        [
+          "x",
+          "é"
+        ]
+      ]
+    },
+    {
+      "name": "callback GET / HTTP/1.1",
+      "kind": "callback",
+      "line": "GET / HTTP/1.1",
+      "result": []
+    },
+    {
+      "name": "callback GET /? HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /? HTTP/1.1",
+      "result": []
+    },
+    {
+      "name": "callback GET /?code=a?b=c HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /?code=a?b=c HTTP/1.1",
+      "result": [
+        [
+          "code",
+          "a?b=c"
+        ]
+      ]
+    },
+    {
+      "name": "callback GET /favicon.ico HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /favicon.ico HTTP/1.1",
+      "result": null
+    },
+    {
+      "name": "callback GET /callback?code=x HTTP/1.1",
+      "kind": "callback",
+      "line": "GET /callback?code=x HTTP/1.1",
+      "result": null
+    },
+    {
+      "name": "callback POST /?code=x HTTP/1.1",
+      "kind": "callback",
+      "line": "POST /?code=x HTTP/1.1",
+      "result": null
+    },
+    {
+      "name": "callback get /?code=x HTTP/1.1",
+      "kind": "callback",
+      "line": "get /?code=x HTTP/1.1",
+      "result": null
+    },
+    {
+      "name": "callback GET",
+      "kind": "callback",
+      "line": "GET",
+      "result": null
+    },
+    {
+      "name": "callback ",
+      "kind": "callback",
+      "line": "",
+      "result": null
+    },
+    {
+      "name": "callback GET /?code=x",
+      "kind": "callback",
+      "line": "GET /?code=x",
+      "result": [
+        [
+          "code",
+          "x"
+        ]
+      ]
+    },
+    {
+      "name": "callback GET  /?code=x HTTP/1.1",
+      "kind": "callback",
+      "line": "GET  /?code=x HTTP/1.1",
+      "result": null
+    },
+    {
+      "name": "sign-in: the code is exchanged",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /favicon.ico HTTP/1.1",
+        "GET /?code=4%2F0Ab-c&scope=x&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "result": {
+        "subject": "1234567890",
+        "email": "zoe@example.com",
+        "name": "Zoë",
+        "refresh_token": "refresh-9",
+        "access_token": "access-9",
+        "expires": "2026-11-06T08:59:59.0000000Z",
+        "granted": [
+          "openid",
+          "email",
+          "profile",
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+          "https://www.googleapis.com/auth/calendar.events",
+          "https://www.googleapis.com/auth/calendar.events.freebusy"
+        ]
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 9\r\nCache-Control: no-store\r\nConnection: close\r\n\r\nNot found",
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=4%2F0Ab-c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: again for an account, with its hint",
+      "kind": "sign_in",
+      "hint": "zoe@example.com",
+      "browser": [
+        "GET /?state={state}&code=c HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "result": {
+        "subject": "1234567890",
+        "email": "zoe@example.com",
+        "name": "Zoë",
+        "refresh_token": "refresh-9",
+        "access_token": "access-9",
+        "expires": "2026-11-06T08:59:59.0000000Z",
+        "granted": [
+          "openid",
+          "email",
+          "profile",
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+          "https://www.googleapis.com/auth/calendar.events",
+          "https://www.googleapis.com/auth/calendar.events.freebusy"
+        ]
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent&login_hint=zoe%40example.com",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: cancelled in the browser",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?error=access_denied&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "throws": {
+        "type": "OperationCanceledException",
+        "message": "Sign-in was cancelled in the browser."
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 601\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>Sign-in didn't finish</h1><p>Nothing was changed. You can close this tab and try again in Dayflower.</p></main></body></html>"
+      ],
+      "requests": []
+    },
+    {
+      "name": "sign-in: another error in the browser",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?error=server_error HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Google sign-in failed (server_error)."
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 601\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>Sign-in didn't finish</h1><p>Nothing was changed. You can close this tab and try again in Dayflower.</p></main></body></html>"
+      ],
+      "requests": []
+    },
+    {
+      "name": "sign-in: a state that doesn't match",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c&state=forged HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "The sign-in response didn't match the request."
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": []
+    },
+    {
+      "name": "sign-in: no state",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "The sign-in response didn't match the request."
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": []
+    },
+    {
+      "name": "sign-in: requests that aren't the answer are turned away",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "POST /?code=c&state={state} HTTP/1.1",
+        "GET /?state={state} HTTP/1.1",
+        "GET /x?code=c HTTP/1.1",
+        "GET /?code=c&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "result": {
+        "subject": "1234567890",
+        "email": "zoe@example.com",
+        "name": "Zoë",
+        "refresh_token": "refresh-9",
+        "access_token": "access-9",
+        "expires": "2026-11-06T08:59:59.0000000Z",
+        "granted": [
+          "openid",
+          "email",
+          "profile",
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+          "https://www.googleapis.com/auth/calendar.events",
+          "https://www.googleapis.com/auth/calendar.events.freebusy"
+        ]
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 9\r\nCache-Control: no-store\r\nConnection: close\r\n\r\nNot found",
+        "HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 9\r\nCache-Control: no-store\r\nConnection: close\r\n\r\nNot found",
+        "HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 9\r\nCache-Control: no-store\r\nConnection: close\r\n\r\nNot found",
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: an unticked calendar permission",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email https://www.googleapis.com/auth/calendar.events\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "throws": {
+        "type": "MissingPermissionsException",
+        "message": "Missing permissions: https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+        "missing": [
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly"
+        ]
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: free/busy unticked is fine",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"https://www.googleapis.com/auth/calendar.events  https://www.googleapis.com/auth/calendar.calendarlist.readonly\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "result": {
+        "subject": "1234567890",
+        "email": "zoe@example.com",
+        "name": "Zoë",
+        "refresh_token": "refresh-9",
+        "access_token": "access-9",
+        "expires": "2026-11-06T08:59:59.0000000Z",
+        "granted": [
+          "https://www.googleapis.com/auth/calendar.events",
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly"
+        ]
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: no refresh token",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":null,\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Google didn't return a refresh token."
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: no ID token",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":null}",
+      "throws": {
+        "type": "NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: the code is refused",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c&state={state} HTTP/1.1"
+      ],
+      "token_status": 400,
+      "token_answer": "{\"error\":\"invalid_grant\"}",
+      "throws": {
+        "type": "OAuthErrorException",
+        "message": "Google OAuth error invalid_grant (HTTP 400).",
+        "error": "invalid_grant"
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
+      "name": "sign-in: no scope in the answer",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=c&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"a\",\"refresh_token\":\"r\",\"id_token\":\"x.e30.y\"}",
+      "throws": {
+        "type": "MissingPermissionsException",
+        "message": "Missing permissions: https://www.googleapis.com/auth/calendar.calendarlist.readonly, https://www.googleapis.com/auth/calendar.events",
+        "missing": [
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+          "https://www.googleapis.com/auth/calendar.events"
+        ]
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=c&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    }
+  ]
+}
