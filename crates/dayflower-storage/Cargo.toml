@@ -1,0 +1,25 @@
+# The cache in a SQLite file and Windows' protection of saved sign-ins: what Dayflower.Storage is in the C# app.
+[package]
+name = "dayflower-storage"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+dayflower-core = { path = "../dayflower-core" }
+jiff = { version = "1.1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# SQLite compiled in, as the C# app's Microsoft.Data.Sqlite ships its own; step 0 built it for x64 and ARM64.
+rusqlite = { version = "0.43", features = ["bundled"] }
+# The calendars' default reminders are kept as JSON, in the C# app's shape.
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+# DPAPI (CryptProtectData), as the C# app's ProtectedData calls it.
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[dev-dependencies]
+# Reads the golden files in tests/corpus.
+serde_json = "1"

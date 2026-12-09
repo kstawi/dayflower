@@ -19,7 +19,7 @@ use dayflower_core::providers::{
     EventChangeSet, EventUpdate, ProviderError,
 };
 use dayflower_core::security::{SecretError, SecretProtector};
-use dayflower_core::storage::{CalendarStore, StoreError};
+use dayflower_core::storage::{CacheStats, CalendarStore, StoreError, StoredEvent};
 use dayflower_core::sync::{AccountSyncResult, SyncEngine, SyncError, SyncReport};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
@@ -156,7 +156,8 @@ impl CalendarStore for ReplayStore {
         Ok(())
     }
 
-    fn calendars(&self, account_id: &str) -> Result<Vec<CalendarRecord>, StoreError> {
+    fn calendars(&self, account_id: Option<&str>) -> Result<Vec<CalendarRecord>, StoreError> {
+        let account_id = account_id.expect("the sync engine reads one account's calendars");
         let answer =
             answer(&self.0, &format!("store.calendars {account_id}")).map_err(store_error)?;
         Ok(texts(&answer)
@@ -224,11 +225,47 @@ impl CalendarStore for ReplayStore {
         answer(&self.0, &call).map_err(store_error)?;
         Ok(())
     }
+
+    fn save_account(&self, _: &AccountRecord, _: &[u8]) -> Result<(), StoreError> {
+        unreachable!("the sync engine doesn't save accounts")
+    }
+
+    fn remove_account(&self, _: &str) -> Result<(), StoreError> {
+        unreachable!("the sync engine doesn't remove accounts")
+    }
+
+    fn set_calendar_visible(&self, _: &str, _: &str, _: bool) -> Result<(), StoreError> {
+        unreachable!("the sync engine doesn't hide calendars")
+    }
+
+    fn apply_local_changes(&self, _: &str, _: &str, _: &[EventChange]) -> Result<(), StoreError> {
+        unreachable!("the sync engine doesn't apply edits")
+    }
+
+    fn events(&self, _: Timestamp, _: Timestamp) -> Result<Vec<StoredEvent>, StoreError> {
+        unreachable!("the sync engine doesn't read events")
+    }
+
+    fn event(&self, _: &EventKey) -> Result<Option<StoredEvent>, StoreError> {
+        unreachable!("the sync engine doesn't read events")
+    }
+
+    fn occurrence_overrides(&self, _: &EventKey) -> Result<Vec<StoredEvent>, StoreError> {
+        unreachable!("the sync engine doesn't read events")
+    }
+
+    fn stats(&self) -> Result<CacheStats, StoreError> {
+        unreachable!("the sync engine doesn't count")
+    }
 }
 
 struct ReplayProtector(Shared);
 
 impl SecretProtector for ReplayProtector {
+    fn protect(&self, _: &str) -> Result<Vec<u8>, SecretError> {
+        unreachable!("the sync engine doesn't save sign-ins")
+    }
+
     fn unprotect(&self, protected_secret: &[u8]) -> Result<String, SecretError> {
         let secret = String::from_utf8(protected_secret.to_vec()).unwrap();
         match answer(&self.0, &format!("protector.unprotect {secret}")) {

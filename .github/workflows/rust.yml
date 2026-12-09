@@ -35,7 +35,8 @@ jobs:
       - name: Build for ARM64
         run: cargo build --workspace --locked --target aarch64-pc-windows-msvc
 
-  # The core logic must stay free of Windows-only code, for Mac and Linux later.
+  # The core logic and the cache must stay free of Windows-only code (the cache's DPAPI protector aside), for Mac and
+  # Linux later.
   linux-core:
     runs-on: ubuntu-latest
     steps:
@@ -48,3 +49,6 @@ jobs:
 
       - name: Test the core crate
         run: cargo test -p dayflower-core --locked
+
+      - name: Test the storage crate
+        run: cargo test -p dayflower-storage --locked
