@@ -896,7 +896,7 @@
         {
           "fragment": "/events?",
           "status": 200,
-          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextPageToken\":\"p2\"}"
+          "body": "{\"items\":[{\"id\":\"a\",\"start\":{\"date\":\"2026-11-06\"}}],\"nextPageToken\":\"p2\",\"nextSyncToken\":\"ignored\"}"
         }
       ],
       "steps": [
@@ -1787,6 +1787,101 @@
             }
           ],
           "waits": []
+        }
+      ]
+    },
+    {
+      "name": "api: a renewal counts as a try",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}"
+        },
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-2\",\"expires_in\":3599}"
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 401,
+          "body": "{\"error\":{\"code\":401,\"message\":\"Invalid Credentials\"}}"
+        },
+        {
+          "fragment": "users/me/calendarList",
+          "status": 503,
+          "body": "{\"error\":{\"code\":503,\"message\":\"Backend Error\",\"errors\":[{\"domain\":\"usageLimits\",\"reason\":\"backendError\",\"message\":\"Backend Error\"}]}}"
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "calendar_changes",
+            "token": null
+          },
+          "throws": {
+            "type": "GoogleApiException",
+            "message": "Google Calendar API error 503 (backendError): Backend Error",
+            "status": 503,
+            "reason": "backendError"
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-2",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-2",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-2",
+              "content_type": null,
+              "body": null
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250",
+              "authorization": "Bearer access-2",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": [
+            2,
+            4,
+            8
+          ]
         }
       ]
     },

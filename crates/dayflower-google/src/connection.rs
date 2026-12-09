@@ -743,3 +743,52 @@ fn with_zone(time: &EventTime, zone: Option<&str>) -> EventTime {
         _ => time.clone(),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use dayflower_core::model::EventTime;
+    use jiff::civil::date;
+
+    use super::*;
+
+    const SERIES: &str = r#"{"id":"series","start":{"dateTime":"2026-11-05T09:00:00+01:00","timeZone":"Europe/Warsaw"},"end":{"dateTime":"2026-11-05T09:30:00+01:00","timeZone":"Europe/Warsaw"},"recurrence":["RRULE:FREQ=WEEKLY;COUNT=10"]}"#;
+
+    fn parse(payload: &str) -> CalendarEvent {
+        map_event(&json::parse(payload).unwrap(), "google:1", "me@example.com").unwrap()
+    }
+
+    fn target(event: CalendarEvent, start: EventTime) -> EventTarget {
+        EventTarget {
+            event,
+            original_start: Some(start.clone()),
+            occurrence_start: start.clone(),
+            occurrence_end: start,
+        }
+    }
+
+    #[test]
+    fn occurrence_is_addressed_by_its_instance_id() {
+        for (series_id, expected) in [
+            ("series", "series_20261119T080000Z"),
+            ("series_R20261105T080000", "series_20261119T080000Z"),
+        ] {
+            let series =
+                parse(&SERIES.replace(r#""id":"series""#, &format!(r#""id":"{series_id}""#)));
+            let moment =
+                parse(r#"{"id":"x","start":{"dateTime":"2026-11-19T09:00:00+01:00"}}"#).start;
+            assert_eq!(target_id(&target(series, moment)), expected, "{series_id}");
+        }
+    }
+
+    #[test]
+    fn all_day_occurrence_is_addressed_by_its_date() {
+        let series = parse(
+            r#"{"id":"birthday","start":{"date":"2026-03-14"},"end":{"date":"2026-03-15"},"recurrence":["RRULE:FREQ=YEARLY"]}"#,
+        );
+
+        assert_eq!(
+            target_id(&target(series, EventTime::all_day(date(2027, 3, 14)))),
+            "birthday_20270314"
+        );
+    }
+}

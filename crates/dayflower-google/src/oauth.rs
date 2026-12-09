@@ -743,6 +743,279 @@ mod tests {
         );
     }
 
+    use std::io::{Read, Write};
+    use std::net::TcpStream;
+    use std::sync::{Arc, Mutex};
+    use std::thread::{self, JoinHandle};
+
+    use crate::http::{Environment, Http, HttpError, Request, Response};
+
+    const SETTINGS_ID: &str = "client-id.apps.example";
+
+    /// Google's token endpoint giving one answer, and every form posted to it.
+    struct TokenEndpoint {
+        answer: Option<String>,
+        posted: Mutex<Vec<String>>,
+    }
+
+    impl Http for TokenEndpoint {
+        fn send(&self, request: &Request<'_>) -> Result<Response, HttpError> {
+            let body = request
+                .content
+                .map(|(_, b)| String::from_utf8_lossy(b).into_owned())
+                .unwrap_or_default();
+            self.posted.lock().unwrap().push(body);
+            Ok(match &self.answer {
+                Some(answer) => Response {
+                    status: 200,
+                    body: answer.clone().into_bytes(),
+                },
+                None => Response {
+                    status: 404,
+                    body: Vec::new(),
+                },
+            })
+        }
+    }
+
+    /// A browser that goes back to the loopback address with `query`, its `{state}` the request's state.
+    fn browser(
+        query: &'static str,
+        done: Arc<Mutex<Option<JoinHandle<()>>>>,
+    ) -> Arc<crate::http::OpenBrowser> {
+        Arc::new(move |url: &str| {
+            let parsed =
+                parse_callback(&format!("GET /{} HTTP/1.1", &url[url.find('?').unwrap()..]))
+                    .unwrap();
+            let value = |key: &str| parsed.iter().find(|(k, _)| k == key).unwrap().1.clone();
+            let port = value("redirect_uri")
+                .trim_start_matches("http://127.0.0.1:")
+                .trim_end_matches('/')
+                .to_owned();
+            let line = format!(
+                "GET /?{} HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n",
+                query.replace("{state}", &value("state"))
+            );
+            *done.lock().unwrap() = Some(thread::spawn(move || {
+                let mut tcp = TcpStream::connect(format!("127.0.0.1:{port}")).unwrap();
+                tcp.write_all(line.as_bytes()).unwrap();
+                let mut page = String::new();
+                tcp.read_to_string(&mut page).unwrap();
+            }));
+            Ok(())
+        })
+    }
+
+    fn client(
+        answer: Option<String>,
+        open: Arc<crate::http::OpenBrowser>,
+    ) -> (OAuthClient, Arc<TokenEndpoint>) {
+        let http = Arc::new(TokenEndpoint {
+            answer,
+            posted: Mutex::new(Vec::new()),
+        });
+        let mut env = Environment::new(http.clone(), open);
+        env.now = Arc::new(|| "2026-11-06T08:00:00Z".parse().unwrap());
+        let settings = GoogleOAuthSettings {
+            client_id: SETTINGS_ID.to_owned(),
+            client_secret: "client-secret".to_owned(),
+        };
+        (OAuthClient { settings, env }, http)
+    }
+
+    fn id_token(claims: &str) -> String {
+        format!("h.{}.s", URL_SAFE_NO_PAD.encode(claims))
+    }
+
+    #[test]
+    fn authorization_url_asks_for_offline_access_with_pkce() {
+        let (oauth, _) = client(None, Arc::new(|_: &str| Ok(())));
+
+        let url = oauth.authorization_url(
+            "http://127.0.0.1:54321/",
+            "challenge",
+            "state-1",
+            Some("me@example.com"),
+        );
+        let query =
+            parse_callback(&format!("GET /{} HTTP/1.1", &url[url.find('?').unwrap()..])).unwrap();
+        let value = |key: &str| {
+            query
+                .iter()
+                .find(|(k, _)| k == key)
+                .map(|(_, v)| v.as_str())
+        };
+
+        assert!(url.starts_with("https://accounts.google.com/o/oauth2/v2/auth?"));
+        assert_eq!(value("client_id"), Some(SETTINGS_ID));
+        assert_eq!(value("redirect_uri"), Some("http://127.0.0.1:54321/"));
+        assert_eq!(value("response_type"), Some("code"));
+        assert_eq!(value("code_challenge_method"), Some("S256"));
+        assert_eq!(value("code_challenge"), Some("challenge"));
+        assert_eq!(value("state"), Some("state-1"));
+        assert_eq!(value("access_type"), Some("offline"));
+        assert_eq!(value("prompt"), Some("select_account consent"));
+        assert_eq!(value("login_hint"), Some("me@example.com"));
+        assert_eq!(
+            value("scope").unwrap().split(' ').collect::<Vec<_>>(),
+            GoogleOAuthSettings::SCOPES
+        );
+    }
+
+    #[test]
+    fn id_token_claims_are_read() {
+        let claims = parse_id_token(&id_token(
+            r#"{"sub":"1234567890","email":"me@example.com","name":"Me Myself"}"#,
+        ))
+        .unwrap();
+
+        assert_eq!(claims.subject, "1234567890");
+        assert_eq!(claims.email, "me@example.com");
+        assert_eq!(claims.name.as_deref(), Some("Me Myself"));
+    }
+
+    #[test]
+    fn missing_calendar_permissions_are_reported_but_free_busy_is_optional() {
+        let all = [
+            "openid",
+            GoogleOAuthSettings::CALENDAR_LIST_READ_ONLY_SCOPE,
+            GoogleOAuthSettings::EVENTS_SCOPE,
+        ];
+        assert!(missing_scopes(&all).is_empty());
+        assert_eq!(
+            missing_scopes(&all[..2]),
+            [GoogleOAuthSettings::EVENTS_SCOPE]
+        );
+    }
+
+    #[test]
+    fn callback_parameters_are_decoded() {
+        for (line, key, value) in [
+            ("GET /?state=s&code=4%2F0Abc HTTP/1.1", "code", "4/0Abc"),
+            (
+                "GET /?error=access_denied&state=s HTTP/1.1",
+                "error",
+                "access_denied",
+            ),
+        ] {
+            let query = parse_callback(line).unwrap();
+            assert_eq!(
+                query
+                    .iter()
+                    .find(|(k, _)| k == key)
+                    .map(|(_, v)| v.as_str()),
+                Some(value),
+                "{line}"
+            );
+        }
+    }
+
+    #[test]
+    fn other_requests_are_not_callbacks() {
+        for line in [
+            "GET /favicon.ico HTTP/1.1",
+            "POST /?code=x HTTP/1.1",
+            "garbage",
+        ] {
+            assert_eq!(parse_callback(line), None, "{line}");
+        }
+    }
+
+    #[test]
+    fn loopback_receiver_returns_the_redirect_and_shows_a_page() {
+        let receiver = Loopback::new().unwrap();
+        let redirect = receiver.redirect_uri();
+        let port = receiver.port;
+        let waiting = thread::spawn(move || receiver.wait_for_callback(&CancellationToken::new()));
+
+        let get = |path: &str| {
+            let mut tcp = TcpStream::connect(("127.0.0.1", port)).unwrap();
+            tcp.write_all(format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n").as_bytes())
+                .unwrap();
+            let mut page = String::new();
+            tcp.read_to_string(&mut page).unwrap();
+            page
+        };
+        let favicon = get("/favicon.ico");
+        let page = get("/?state=s1&code=c1&scope=openid");
+        let query = waiting.join().unwrap().unwrap();
+
+        assert!(
+            favicon.starts_with("HTTP/1.1 404 Not Found\r\n"),
+            "{favicon}"
+        );
+        assert!(page.starts_with("HTTP/1.1 200 OK\r\n"), "{page}");
+        assert!(page.contains("signed in"));
+        assert!(query.contains(&("code".to_owned(), "c1".to_owned())));
+        assert!(query.contains(&("state".to_owned(), "s1".to_owned())));
+        assert!(redirect.starts_with("http://127.0.0.1:"));
+    }
+
+    #[test]
+    fn sign_in_exchanges_the_code_and_checks_the_state() {
+        let scopes = format!(
+            "openid {} {}",
+            GoogleOAuthSettings::CALENDAR_LIST_READ_ONLY_SCOPE,
+            GoogleOAuthSettings::EVENTS_SCOPE
+        );
+        let answer = format!(
+            r#"{{"access_token":"a","expires_in":3599,"refresh_token":"r","scope":"{scopes}","id_token":"{}"}}"#,
+            id_token(r#"{"sub":"42","email":"me@example.com"}"#)
+        );
+        let done = Arc::new(Mutex::new(None));
+        let (oauth, http) = client(
+            Some(answer),
+            browser("state={state}&code=the-code", done.clone()),
+        );
+
+        let signed_in = oauth.sign_in(None, &CancellationToken::new()).unwrap();
+        done.lock().unwrap().take().unwrap().join().unwrap();
+
+        assert_eq!(signed_in.subject, "42");
+        assert_eq!(signed_in.refresh_token, "r");
+        let posted = http.posted.lock().unwrap();
+        assert_eq!(posted.len(), 1);
+        assert!(posted[0].contains("code=the-code"));
+        assert!(posted[0].contains("code_verifier="));
+        assert!(posted[0].contains("grant_type=authorization_code"));
+    }
+
+    #[test]
+    fn cancel_in_the_browser_cancels_the_sign_in() {
+        let done = Arc::new(Mutex::new(None));
+        let (oauth, _) = client(
+            None,
+            browser("error=access_denied&state={state}", done.clone()),
+        );
+
+        let error = oauth.sign_in(None, &CancellationToken::new()).unwrap_err();
+        done.lock().unwrap().take().unwrap().join().unwrap();
+
+        assert_eq!(error, ProviderError::Cancelled);
+    }
+
+    #[test]
+    fn unticked_calendar_permission_fails_the_sign_in() {
+        let answer = format!(
+            r#"{{"access_token":"a","expires_in":3599,"refresh_token":"r","scope":"openid email","id_token":"{}"}}"#,
+            id_token(r#"{"sub":"42","email":"me@example.com"}"#)
+        );
+        let done = Arc::new(Mutex::new(None));
+        let (oauth, _) = client(Some(answer), browser("state={state}&code=c", done.clone()));
+
+        let error = oauth.sign_in(None, &CancellationToken::new()).unwrap_err();
+        done.lock().unwrap().take().unwrap().join().unwrap();
+
+        assert_eq!(
+            error,
+            ProviderError::MissingPermissions(
+                GoogleOAuthSettings::REQUIRED_SCOPES
+                    .map(str::to_owned)
+                    .to_vec()
+            )
+        );
+    }
+
     #[test]
     fn unescaping_leaves_what_isnt_utf8() {
         assert_eq!(unescape_data("%E2%82%AC=%zz"), "\u{20ac}=%zz");

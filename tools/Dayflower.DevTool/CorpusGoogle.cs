@@ -568,6 +568,8 @@ internal static partial class Corpus
             ["description"] = "line\nnext\ttab\r\u0001\u007f\u2028\u2029\ufeff",
             ["location"] = "東京 🎉",
         });
+        Build("every ASCII character", new JsonObject { ["summary"] = new string(Enumerable.Range(0, 128).Select(i => (char)i).ToArray()) });
+        Build("the ends of the planes", new JsonObject { ["summary"] = "\u0080\u00ff\u0100\ud7ff\ue000\ufffd\uffff\U00010000\U0010FFFF" });
         Build("a timed start and end", new JsonObject { ["start"] = GAt("2026-11-20T15:00:00+01:00"), ["end"] = GAt("2026-11-20T16:00:00+01:00") });
         Build("a time with seconds' fractions and no zone",
               new JsonObject { ["start"] = GAt("2026-11-20T15:00:00.5+05:30", null), ["end"] = GAt("2026-11-20T16:00:00.9999999-03:00", null) });
@@ -824,7 +826,7 @@ internal static partial class Corpus
                 .On("/events?", 200, events).Do(Events()),
             new GExchange("events: pages combined, the token from the last page").Token()
                 .On("pageToken=p2", 200, """{"items":[{"id":"b","start":{"date":"2026-11-07"}}],"nextSyncToken":"sync-2"}""")
-                .On("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"}}],"nextPageToken":"p2"}""")
+                .On("/events?", 200, """{"items":[{"id":"a","start":{"date":"2026-11-06"}}],"nextPageToken":"p2","nextSyncToken":"ignored"}""")
                 .Do(Events("sync-1")),
             new GExchange("events: unreadable events are skipped and the sync goes on").Token()
                 .On("/events?", 200, """
@@ -872,6 +874,10 @@ internal static partial class Corpus
                 .On("oauth2.googleapis.com/token", 200, """{"access_token":"access-2","expires_in":3599}""")
                 .On("users/me/calendarList", 401, Error(401, "Invalid Credentials"))
                 .On("users/me/calendarList", 200, """{"items":[],"nextSyncToken":"s"}""").Do(Calendars()),
+            new GExchange("api: a renewal counts as a try").Token()
+                .On("oauth2.googleapis.com/token", 200, """{"access_token":"access-2","expires_in":3599}""")
+                .On("users/me/calendarList", 401, Error(401, "Invalid Credentials"))
+                .On("users/me/calendarList", 503, Error(503, "Backend Error", "backendError")).Do(Calendars()),
             new GExchange("api: 401 twice means signing in again").Token()
                 .On("users/me/calendarList", 401, Error(401, "Invalid Credentials", "authError")).Do(Calendars()),
             new GExchange("api: a rate limit is retried with growing waits").Token()
@@ -1183,16 +1189,16 @@ internal static partial class Corpus
 
                 return (JsonNode)shown;
             }).ToArray());
-            step["waits"] = new JsonArray(waits.Skip(waitsBefore).Select((wait, i) =>
+            step["waits"] = new JsonArray(waits.Skip(waitsBefore).Select(wait =>
             {
-                // 1, 2, 4, 8 seconds, each with up to a quarter of a second more at random.
-                var least = TimeSpan.FromSeconds(Math.Pow(2, i));
-                if (wait < least || wait >= least + TimeSpan.FromMilliseconds(250))
+                // Whole seconds (1, 2, 4 or 8), each with up to a quarter of a second more at random.
+                int seconds = (int)wait.TotalSeconds;
+                if (wait - TimeSpan.FromSeconds(seconds) >= TimeSpan.FromMilliseconds(250))
                 {
                     throw new InvalidOperationException($"{exchange.Name}: unexpected wait {wait}");
                 }
 
-                return (JsonNode)(int)least.TotalSeconds;
+                return (JsonNode)seconds;
             }).ToArray());
             steps.Add(step);
         }
@@ -1416,6 +1422,7 @@ internal static partial class Corpus
         // Each: what the browser sends to the loopback address, one request line after another ({state} is the real
         // state), and Google's answer at the token endpoint.
         yield return GSignIn("sign-in: the code is exchanged", null, ["GET /favicon.ico HTTP/1.1", "GET /?code=4%2F0Ab-c&scope=x&state={state} HTTP/1.1"], 200, SignInTokenAnswer());
+        yield return GSignIn("sign-in: a code with spaces and plus signs", null, ["GET /?code=4%2F0+a%20b%2Bc&state={state} HTTP/1.1"], 200, SignInTokenAnswer());
         yield return GSignIn("sign-in: again for an account, with its hint", "zoe@example.com", ["GET /?state={state}&code=c HTTP/1.1"], 200, SignInTokenAnswer());
         yield return GSignIn("sign-in: cancelled in the browser", null, ["GET /?error=access_denied&state={state} HTTP/1.1"], 200, SignInTokenAnswer());
         yield return GSignIn("sign-in: another error in the browser", null, ["GET /?error=server_error HTTP/1.1"], 200, SignInTokenAnswer());

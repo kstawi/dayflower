@@ -4,9 +4,9 @@ Dayflower is being rewritten in Rust. This file is the agreement the port is che
 same, how that's measured, and the order the work goes in. It changes only on purpose, with a dated line in
 [Contract changes](#8-contract-changes).
 
-Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day, and step 0 (toolchain, workspace and CI)
-is done. Step 1, the Slint trial, ended the same day with Slint chosen. Step 2 (Core) is under way: the model,
-repeating events, and calendar periods and headings are ported (`crates/dayflower-core/PORTING.md`).
+Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day. Steps 0 (toolchain, workspace and CI), 1
+(the Slint trial, Slint chosen), 2 (Core) and 3 (the cache) are done; step 4 (Google) is under way. Each crate's
+`PORTING.md` maps its C# items and tests to the Rust ones.
 
 ## 1. Decisions
 

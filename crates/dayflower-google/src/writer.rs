@@ -317,3 +317,94 @@ fn request_id() -> Result<String, Unreadable> {
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
     Ok(bytes.iter().map(|b| format!("{b:02x}")).collect())
 }
+
+#[cfg(test)]
+mod tests {
+    use dayflower_core::model::{Reminder, ReminderSettings};
+    use jiff::civil::date;
+
+    use super::*;
+
+    fn written(edit: EventEdit) -> String {
+        build(&edit, None).unwrap().to_json()
+    }
+
+    #[test]
+    fn writer_removes_the_meeting_and_colour_with_nulls() {
+        let edit = EventEdit {
+            meet: Some(false),
+            color_id: Some(String::new()),
+            ..EventEdit::default()
+        };
+
+        assert_eq!(written(edit), r#"{"conferenceData":null,"colorId":null}"#);
+    }
+
+    #[test]
+    fn writer_writes_reminders_and_all_day_times() {
+        let body = written(EventEdit {
+            start: Some(EventTime::all_day(date(2026, 12, 24))),
+            end: Some(EventTime::all_day(date(2026, 12, 27))),
+            reminders: Some(ReminderSettings {
+                use_default: false,
+                overrides: vec![
+                    Reminder {
+                        method: ReminderMethod::Popup,
+                        minutes_before: 30,
+                    },
+                    Reminder {
+                        method: ReminderMethod::Email,
+                        minutes_before: 1440,
+                    },
+                ],
+            }),
+            is_busy: Some(false),
+            ..EventEdit::default()
+        });
+
+        assert!(
+            body.contains(r#""start":{"date":"2026-12-24","dateTime":null,"timeZone":null}"#),
+            "{body}"
+        );
+        assert!(
+            body.contains(r#""reminders":{"useDefault":false,"overrides":[{"method":"popup","minutes":30},{"method":"email","minutes":1440}]}"#),
+            "{body}"
+        );
+        assert!(body.contains(r#""transparency":"transparent""#), "{body}");
+    }
+
+    #[test]
+    fn writer_writes_workspace_event_types() {
+        let out_of_office = written(EventEdit {
+            kind: Some(EventKind::OutOfOffice),
+            workspace: Some(WorkspaceDetails {
+                auto_decline: AutoDeclineMode::AllConflicting,
+                decline_message: Some("On holiday".to_owned()),
+                ..WorkspaceDetails::default()
+            }),
+            ..EventEdit::default()
+        });
+        let office = written(EventEdit {
+            kind: Some(EventKind::WorkingLocation),
+            workspace: Some(WorkspaceDetails {
+                location: Some(WorkingLocationType::Office),
+                location_label: Some("Krak\u{f3}w".to_owned()),
+                ..WorkspaceDetails::default()
+            }),
+            ..EventEdit::default()
+        });
+
+        assert!(
+            out_of_office.contains(r#""eventType":"outOfOffice""#),
+            "{out_of_office}"
+        );
+        assert!(
+            out_of_office.contains(r#""outOfOfficeProperties":{"autoDeclineMode":"declineAllConflictingInvitations","declineMessage":"On holiday"}"#),
+            "{out_of_office}"
+        );
+        assert!(
+            office.contains(r#""workingLocationProperties":{"type":"officeLocation","officeLocation":{"label":"Krak\u00F3w"}}"#),
+            "{office}"
+        );
+    }
+}

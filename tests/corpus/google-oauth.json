@@ -424,6 +424,45 @@
       ]
     },
     {
+      "name": "sign-in: a code with spaces and plus signs",
+      "kind": "sign_in",
+      "hint": null,
+      "browser": [
+        "GET /?code=4%2F0+a%20b%2Bc&state={state} HTTP/1.1"
+      ],
+      "token_status": 200,
+      "token_answer": "{\"access_token\":\"access-9\",\"expires_in\":3599,\"scope\":\"openid email profile https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.events.freebusy\",\"refresh_token\":\"refresh-9\",\"id_token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJ6b2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiWm_DqyJ9.sig\"}",
+      "result": {
+        "subject": "1234567890",
+        "email": "zoe@example.com",
+        "name": "Zoë",
+        "refresh_token": "refresh-9",
+        "access_token": "access-9",
+        "expires": "2026-11-06T08:59:59.0000000Z",
+        "granted": [
+          "openid",
+          "email",
+          "profile",
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+          "https://www.googleapis.com/auth/calendar.events",
+          "https://www.googleapis.com/auth/calendar.events.freebusy"
+        ]
+      },
+      "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.calendarlist.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events.freebusy&code_challenge=<challenge>&code_challenge_method=S256&state=<state>&access_type=offline&prompt=select_account%20consent",
+      "pages": [
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 584\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dayflower</title><meta name=\"viewport\" content=\"width=device-width\"><style>body{font-family:'Segoe UI Variable','Segoe UI',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#f3f3f3;color:#1a1a1a}@media(prefers-color-scheme:dark){body{background:#202020;color:#fff}}main{text-align:center;padding:24px}h1{font-weight:600;font-size:28px;margin:0 0 8px}</style></head><body><main><h1>You're signed in</h1><p>Dayflower is adding your calendars. You can close this tab.</p></main></body></html>"
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://oauth2.googleapis.com/token",
+          "authorization": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "body": "code=4%2F0+a+b%2Bc&client_id=client-id&client_secret=client-secret&redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2F&grant_type=authorization_code&code_verifier=<verifier>"
+        }
+      ]
+    },
+    {
       "name": "sign-in: again for an account, with its hint",
       "kind": "sign_in",
       "hint": "zoe@example.com",

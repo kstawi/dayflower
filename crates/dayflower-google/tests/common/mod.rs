@@ -190,7 +190,16 @@ pub fn same_error(thrown: &Value, got: &ProviderError) -> bool {
         | ("OperationCanceledException" | "TaskCanceledException", ProviderError::Cancelled) => {
             true
         }
-        (_, ProviderError::Other(m)) => !ours(message) || m == message,
+        // C#'s own error kinds for answers it can't use, which reach the caller as any other failure.
+        (
+            "FormatException"
+            | "InvalidOperationException"
+            | "JsonReaderException"
+            | "KeyNotFoundException"
+            | "NullReferenceException"
+            | "OAuthErrorException",
+            ProviderError::Other(m),
+        ) => !ours(message) || m == message,
         _ => false,
     }
 }
@@ -462,4 +471,52 @@ pub fn same_waits(want: &Value, got: &[Duration]) -> bool {
             .iter()
             .zip(got)
             .all(|(&seconds, wait)| wait.as_secs() == seconds && wait.subsec_millis() < 250)
+}
+
+/// Google's token endpoint answering as the C# tests' FakeHttp.OnToken does.
+pub const TOKEN: &str = r#"{"access_token":"access-1","expires_in":3599,"token_type":"Bearer"}"#;
+pub const TOKEN_URL: &str = "oauth2.googleapis.com/token";
+
+/// One of the C# Google tests' recorded answers.
+pub fn fixture(name: &str) -> String {
+    let path = format!("{CORPUS}../Dayflower.Providers.Google.Tests/Fixtures/{name}");
+    std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"))
+}
+
+/// The provider the C# tests set up: client "client-id", the scripted Google, retries without waiting.
+pub fn provider(http: &Arc<FakeHttp>) -> dayflower_google::GoogleCalendarProvider {
+    dayflower_google::GoogleCalendarProvider::new(
+        Some(dayflower_google::GoogleOAuthSettings {
+            client_id: "client-id".to_owned(),
+            client_secret: "client-secret".to_owned(),
+        }),
+        environment(
+            http.clone(),
+            Clock::new(),
+            Arc::new(Mutex::new(Vec::new())),
+            Arc::new(|_: &str| Ok(())),
+        ),
+    )
+}
+
+/// The requests a test made to the Calendar API itself, without the token endpoint's.
+pub fn api_requests(http: &FakeHttp) -> Vec<Value> {
+    http.requests
+        .lock()
+        .unwrap()
+        .iter()
+        .filter(|r| s(&r["url"]).contains("/calendar/v3/"))
+        .cloned()
+        .collect()
+}
+
+/// The addresses of the requests a test made that contain `fragment`.
+pub fn urls_containing(http: &FakeHttp, fragment: &str) -> Vec<String> {
+    http.requests
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|r| s(&r["url"]).to_owned())
+        .filter(|u| u.contains(fragment))
+        .collect()
 }

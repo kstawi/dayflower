@@ -41,6 +41,24 @@
       "body": "{\"summary\":\"Za\\u017C\\u00F3\\u0142\\u0107 \\uD83C\\uDF89 \\u003Cb\\u003E\\u0022x\\u0022\\u003C/b\\u003E \\u0026 \\u0027y\\u0027 \\u002B \\u0060z\\u0060 \\\\ / \\u00E9\",\"location\":\"\\u6771\\u4EAC \\uD83C\\uDF89\",\"description\":\"line\\nnext\\ttab\\r\\u0001\\u007F\\u2028\\u2029\\uFEFF\"}"
     },
     {
+      "name": "every ASCII character",
+      "kind": "build",
+      "edit": {
+        "summary": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F"
+      },
+      "current": null,
+      "body": "{\"summary\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000B\\f\\r\\u000E\\u000F\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001A\\u001B\\u001C\\u001D\\u001E\\u001F !\\u0022#$%\\u0026\\u0027()*\\u002B,-./0123456789:;\\u003C=\\u003E?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_\\u0060abcdefghijklmnopqrstuvwxyz{|}~\\u007F\"}"
+    },
+    {
+      "name": "the ends of the planes",
+      "kind": "build",
+      "edit": {
+        "summary": "\u0080ÿĀ\uD7FF\uE000�\uFFFF\uD800\uDC00\uDBFF\uDFFF"
+      },
+      "current": null,
+      "body": "{\"summary\":\"\\u0080\\u00FF\\u0100\\uD7FF\\uE000\\uFFFD\\uFFFF\\uD800\\uDC00\\uDBFF\\uDFFF\"}"
+    },
+    {
       "name": "a timed start and end",
       "kind": "build",
       "edit": {
