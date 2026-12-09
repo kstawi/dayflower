@@ -126,13 +126,20 @@ answer labelled `"UTF-8"` or with no character set, as C# does; each has a golde
 
 ## Follow-ups
 
-- Open for the owner: with a proxy from Windows' settings, WinHTTP signs in with the user's Windows account when the
-  proxy asks for NTLM or Negotiate and looks local; .NET's HttpClient never does, so the C# app fails behind such a
-  proxy. The Rust app does as WinHTTP does until the owner decides.
+- Open for the owner: with a proxy from Windows' settings (set by hand, detected or set by a script), WinHTTP signs
+  in with the user's Windows account when the proxy asks for NTLM or Negotiate and looks local; .NET's HttpClient
+  never does, so the C# app fails behind such a proxy. Known from: WinHTTP seen doing it for a proxy named
+  `localhost` or `127.0.0.1` from the environment (not yet for one from Windows' settings, which this PC has none
+  of); .NET read from its source (no proxy credentials unless the app sets them) and run only with a proxy from the
+  environment. The Rust app does as WinHTTP does until the owner decides.
 - The golden files can't check the real web: WinHTTP is checked only against a server and a stand-in proxy on this
   PC. Its first run against Google, behind a proxy and with Google's real answers, is step 5's live checks on a test
-  account. A proxy sign-in by Negotiate, NTLM or Digest is untested (the stand-in offers Basic), and so is a proxy
-  from the environment beside a Windows proxy setting (this PC has none).
+  account. A Basic sign-in, Digest's first answer, and that no Windows sign-in goes to an NTLM or Negotiate proxy
+  from the environment are tested against stand-ins; a completed NTLM, Negotiate or Digest sign-in is not, and
+  neither is a proxy from the environment beside a Windows proxy setting (this PC has none).
+- A proxy variable Dayflower can't read or a proxy it can't use fails each request with a message saying so, but it
+  reaches the app as "offline" (`ProviderError::Offline`): the screens' step decides whether the user sees the
+  message.
 - The app builds the `WinHttp` session in step 6, with C#'s user agent ("Dayflower/<version>") and its 60 seconds.
   WinHTTP's timeout counts each step of a request (resolving, connecting, sending, receiving); C#'s counted the whole
   request.
@@ -202,7 +209,8 @@ Run on 2026-12-09, Windows x64:
   with a golden case or a test that failed before the fix: WinHTTP signing in to a proxy from the environment with the
   user's Windows account (.NET never does), hosts .NET refuses used as proxies, the domain sent as Digest's realm,
   the wrong error text when the user's own guest entry can't be copied, and byte-order marks refused where .NET reads
-  the bytes as UTF-8. After the fixes all 817 readings match (0 different, 209 refused by design).
+  the bytes as UTF-8. After the fixes all 817 readings match (0 different, 209 refused by design). .NET's Basic
+  sign-in with a domain was run against a stand-in afterwards: `CORP\me:p@ss`, as the Rust test expects.
 - `build.rs` with made-up values, in a scratch crate with its own build folder: a local props file and environment
   variables both set gave the file's values; the variables alone gave theirs; neither, or only a client ID, gave no
   client. The made-up file was deleted afterwards.
