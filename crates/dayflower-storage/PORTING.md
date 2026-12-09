@@ -8,7 +8,7 @@ decided on 2026-12-09 that the C# app needn't open a cache the Rust app wrote (s
 
 | C# (`src/Dayflower.Storage`) | Rust (`crates/dayflower-storage/src`) | Notes |
 |---|---|---|
-| `SqliteCalendarStore` | `SqliteCalendarStore` (`sqlite.rs`) | Every statement as C# runs it, the schema word for word (with the Windows line endings C#'s release builds stored), and the same value formats: Unix seconds rounded down, whole days widened by 14 hours, .NET's round-trip text for the sync time, the reminders' JSON as System.Text.Json writes and reads it (names matched exactly, others ignored, a missing number read as 0), the enums' numbers. Each call opens its own connection, set up as Microsoft.Data.Sqlite sets up C#'s (checked on 2026-12-09): foreign keys on, a locked file waited for 30 seconds, and transactions that take the write lock at once (`BEGIN IMMEDIATE`). Setting up a new file is retried for those 30 seconds too, as Microsoft.Data.Sqlite retries any busy answer and SQLite's own wait doesn't cover switching a new file to WAL. |
+| `SqliteCalendarStore` | `SqliteCalendarStore` (`sqlite.rs`) | Every statement as C# runs it, the schema word for word (with the Windows line endings C#'s release builds stored), and the same value formats: Unix seconds rounded down, whole days widened by 14 hours, .NET's round-trip text for the sync time, the reminders' JSON as System.Text.Json writes and reads it (names matched exactly, others ignored, a missing number read as 0), the enums' numbers. Each call opens its own connection, set up as Microsoft.Data.Sqlite sets up C#'s (checked on 2026-12-09): foreign keys on, a locked file waited for 30 seconds, and transactions that take the write lock at once (`BEGIN IMMEDIATE`). Setting up a new file is retried for those 30 seconds too, as Microsoft.Data.Sqlite retries any busy answer and SQLite's own wait doesn't cover switching a new file to WAL; as each try can wait too, a file locked for good gives up after 30 to 60 seconds (about 40 measured). |
 | `DpapiSecretProtector` | `DpapiSecretProtector` (`dpapi.rs`, Windows only) | `CryptProtectData` and `CryptUnprotectData` with the current user's key, the entropy `Dayflower sign-in` and `CRYPTPROTECT_UI_FORBIDDEN`, as .NET's `ProtectedData` calls them; no output is an error, and a decrypted secret is wiped before Windows' copy is freed, as .NET does. Bytes that aren't UTF-8 are replaced, as `Encoding.UTF8.GetString` does. |
 
 The interfaces they implement are in `dayflower-core` (`storage::CalendarStore`, `security::SecretProtector`).
@@ -70,6 +70,8 @@ moment but is only stored as a number), so it isn't a difference.
   open question 4 in the plan's section 6.
 - A caller whose window ends at jiff's last moment gets an error from `events` (its end plus 28 hours is past 9999);
   the app's windows stop before that.
+- The golden test can't tell a year-1 query that cuts its widened start at the year 1 from one that doesn't: no event
+  C# can save ends before the year 1, so no recorded case can show the difference (found by the second review).
 - The text of the cache's errors differs from C#'s (rusqlite's words, not Microsoft.Data.Sqlite's). It reaches only
   the log: the app shows "with problems, see the log" (section 2 allows log wording to differ).
 
