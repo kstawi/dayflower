@@ -4,24 +4,31 @@
 
 //! Windows' own web connection, WinHTTP (decided 2026-12-09): Windows' proxy settings (set by hand, detected, or from
 //! a set-up script) and the certificates in Windows' store, as the C# app's HttpClient uses them over its own HTTP
-//! code. Unlike .NET, WinHTTP doesn't read the `HTTPS_PROXY` and `HTTP_PROXY` environment variables.
+//! code. A proxy in the `HTTPS_PROXY`, `HTTP_PROXY` or `ALL_PROXY` environment variables comes first, as in .NET
+//! (decided 2026-12-09; see [`crate::proxy`]).
 
 use std::ffi::c_void;
+use std::mem::MaybeUninit;
 use std::ptr;
 use std::time::Duration;
 
 use windows::Win32::Networking::WinHttp::{
     ERROR_WINHTTP_TIMEOUT, INTERNET_DEFAULT_HTTP_PORT, INTERNET_DEFAULT_HTTPS_PORT,
-    WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_FLAG_SECURE, WINHTTP_OPEN_REQUEST_FLAGS,
+    SECURITY_FLAG_SECURE, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_ACCESS_TYPE_NAMED_PROXY,
+    WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_AUTH_SCHEME_BASIC, WINHTTP_AUTH_SCHEME_DIGEST,
+    WINHTTP_AUTH_SCHEME_NEGOTIATE, WINHTTP_AUTH_SCHEME_NTLM, WINHTTP_AUTH_TARGET_PROXY,
+    WINHTTP_FLAG_SECURE, WINHTTP_OPEN_REQUEST_FLAGS, WINHTTP_OPTION_PROXY,
     WINHTTP_OPTION_REDIRECT_POLICY, WINHTTP_OPTION_REDIRECT_POLICY_NEVER,
-    WINHTTP_QUERY_CONTENT_TYPE, WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE,
-    WinHttpCloseHandle, WinHttpConnect, WinHttpOpen, WinHttpOpenRequest, WinHttpQueryDataAvailable,
-    WinHttpQueryHeaders, WinHttpReadData, WinHttpReceiveResponse, WinHttpSendRequest,
-    WinHttpSetOption, WinHttpSetTimeouts,
+    WINHTTP_OPTION_SECURITY_FLAGS, WINHTTP_PROXY_INFO, WINHTTP_QUERY_CONTENT_TYPE,
+    WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE, WinHttpCloseHandle, WinHttpConnect,
+    WinHttpOpen, WinHttpOpenRequest, WinHttpQueryAuthSchemes, WinHttpQueryDataAvailable,
+    WinHttpQueryHeaders, WinHttpQueryOption, WinHttpReadData, WinHttpReceiveResponse,
+    WinHttpSendRequest, WinHttpSetCredentials, WinHttpSetOption, WinHttpSetTimeouts,
 };
-use windows::core::{Error, HRESULT, HSTRING, PCWSTR};
+use windows::core::{Error, HRESULT, HSTRING, PCWSTR, PWSTR};
 
 use crate::http::{Http, HttpError, Request, Response};
+use crate::proxy::{Credentials, ProxyAddress, ProxySetting};
 
 /// A WinHTTP handle, closed when dropped.
 struct Handle(*mut c_void);
@@ -67,9 +74,10 @@ fn failure(error: &Error) -> HttpError {
     }
 }
 
-/// Requests through WinHTTP, with Windows' proxy settings.
+/// Requests through WinHTTP, with the proxy from the environment or Windows' settings.
 pub struct WinHttp {
     session: Handle,
+    proxy: ProxySetting,
 }
 
 impl WinHttp {
@@ -80,16 +88,25 @@ impl WinHttp {
     ///
     /// [`HttpError::Offline`] when WinHTTP can't start.
     pub fn new(user_agent: &str, timeout: Duration) -> Result<Self, HttpError> {
+        Self::with_proxy(user_agent, timeout, ProxySetting::from_environment())
+    }
+
+    /// A session as [`WinHttp::new`] makes it, with the proxy setting given rather than read from the environment.
+    pub(crate) fn with_proxy(
+        user_agent: &str,
+        timeout: Duration,
+        proxy: ProxySetting,
+    ) -> Result<Self, HttpError> {
         let agent = HSTRING::from(user_agent);
-        // SAFETY: the agent text outlives the call, and no proxy is named, as the automatic access type requires.
+        // A proxy from the environment is set on each request that goes through it; the rest go direct.
+        let access = if proxy == ProxySetting::System {
+            WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY
+        } else {
+            WINHTTP_ACCESS_TYPE_NO_PROXY
+        };
+        // SAFETY: the agent text outlives the call, and no proxy is named, as both access types require.
         let session = Handle::checked(unsafe {
-            WinHttpOpen(
-                &agent,
-                WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
-                PCWSTR::null(),
-                PCWSTR::null(),
-                0,
-            )
+            WinHttpOpen(&agent, access, PCWSTR::null(), PCWSTR::null(), 0)
         })?;
         let ms = i32::try_from(timeout.as_millis()).unwrap_or(i32::MAX);
         // SAFETY: a session handle WinHTTP just opened.
@@ -106,7 +123,7 @@ impl WinHttp {
             )
         }
         .map_err(|e| failure(&e))?;
-        Ok(Self { session })
+        Ok(Self { session, proxy })
     }
 }
 
@@ -150,6 +167,14 @@ impl<'a> Target<'a> {
 impl Http for WinHttp {
     fn send(&self, request: &Request<'_>) -> Result<Response, HttpError> {
         let target = Target::parse(request.url)?;
+        let through = match &self.proxy {
+            ProxySetting::System => None,
+            ProxySetting::Unreadable(why) => return Err(HttpError::Offline(why.clone())),
+            ProxySetting::Environment(proxy) => proxy
+                .proxy_for(target.secure, target.host)
+                .transpose()
+                .map_err(HttpError::Offline)?,
+        };
         let host = HSTRING::from(target.host);
         // SAFETY: the session is open and the host text outlives the call.
         let connection =
@@ -175,6 +200,9 @@ impl Http for WinHttp {
                 flags,
             )
         })?;
+        if let Some(proxy) = through {
+            use_proxy(&handle, proxy)?;
+        }
 
         let mut headers = String::new();
         if let Some(authorization) = request.authorization {
@@ -187,35 +215,48 @@ impl Http for WinHttp {
         let body = request.content.map(|(_, body)| body).unwrap_or_default();
         let length = u32::try_from(body.len())
             .map_err(|_| HttpError::Offline("The request is too large to send.".to_owned()))?;
-        // SAFETY: the request is open; the headers and body outlive the call, which reads `length` bytes of the body.
-        unsafe {
-            WinHttpSendRequest(
-                handle.0,
-                (!headers.is_empty()).then_some(headers.as_slice()),
-                (!body.is_empty()).then_some(body.as_ptr().cast::<c_void>()),
-                length,
-                length,
-                0,
-            )
+        let mut signed_in = false;
+        let status = loop {
+            // SAFETY: the request is open; the headers and body outlive the call, which reads `length` bytes of the
+            // body.
+            unsafe {
+                WinHttpSendRequest(
+                    handle.0,
+                    (!headers.is_empty()).then_some(headers.as_slice()),
+                    (!body.is_empty()).then_some(body.as_ptr().cast::<c_void>()),
+                    length,
+                    length,
+                    0,
+                )
+            }
+            .map_err(|e| failure(&e))?;
+            // SAFETY: the request was sent; the reserved argument must be null.
+            unsafe { WinHttpReceiveResponse(handle.0, ptr::null_mut()) }
+                .map_err(|e| failure(&e))?;
+            let status = status(&handle)?;
+            // A proxy asking for a sign-in is given the credentials once, as .NET gives them.
+            if status == 407
+                && !signed_in
+                && let Some(Credentials::Given {
+                    user,
+                    password,
+                    domain,
+                }) = through.and_then(|p| p.credentials.as_ref())
+            {
+                signed_in = true;
+                if sign_in_to_proxy(&handle, user, password, domain)? {
+                    continue;
+                }
+            }
+            break status;
+        };
+        // A secure address answered without a secure connection: a proxy refused to connect to it, which .NET
+        // reports as a failure to connect rather than as Google's answer.
+        if target.secure && !secured(&handle)? {
+            return Err(HttpError::Offline(format!(
+                "The proxy answered {status} instead of connecting to Google."
+            )));
         }
-        .map_err(|e| failure(&e))?;
-        // SAFETY: the request was sent; the reserved argument must be null.
-        unsafe { WinHttpReceiveResponse(handle.0, ptr::null_mut()) }.map_err(|e| failure(&e))?;
-
-        let mut status = 0_u32;
-        let mut size = u32::try_from(size_of::<u32>()).unwrap_or(4);
-        // SAFETY: the answer has arrived; the status is read as a number into `status`, `size` bytes long.
-        unsafe {
-            WinHttpQueryHeaders(
-                handle.0,
-                WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
-                PCWSTR::null(),
-                Some(ptr::from_mut(&mut status).cast::<c_void>()),
-                &raw mut size,
-                ptr::null_mut(),
-            )
-        }
-        .map_err(|e| failure(&e))?;
         let content_type = content_type(&handle)?;
 
         let mut body = Vec::new();
@@ -254,6 +295,123 @@ impl Http for WinHttp {
             content_type,
         })
     }
+}
+
+/// Sends the request through `proxy`, a proxy from the environment.
+fn use_proxy(handle: &Handle, proxy: &ProxyAddress) -> Result<(), HttpError> {
+    let mut name: Vec<u16> = format!("{}:{}", proxy.host, proxy.port)
+        .encode_utf16()
+        .chain([0])
+        .collect();
+    // Built in zeroed memory and filled in place, so the padding after the access type is zero too and every byte
+    // WinHTTP is handed is set; the bypass list stays null.
+    let mut info = MaybeUninit::<WINHTTP_PROXY_INFO>::zeroed();
+    let fields = info.as_mut_ptr();
+    // SAFETY: `fields` points to memory for one structure, zeroed; each field is written in place.
+    unsafe {
+        (&raw mut (*fields).dwAccessType).write(WINHTTP_ACCESS_TYPE_NAMED_PROXY);
+        (&raw mut (*fields).lpszProxy).write(PWSTR(name.as_mut_ptr()));
+    }
+    // SAFETY: every byte of `info` is set (zeroed, then two fields written in place), and lives until the call below
+    // has copied it.
+    let bytes = unsafe {
+        std::slice::from_raw_parts(info.as_ptr().cast::<u8>(), size_of::<WINHTTP_PROXY_INFO>())
+    };
+    // SAFETY: the request is open, and `info` and the null-ended proxy name it points to outlive the call, which
+    // copies them.
+    unsafe {
+        WinHttpSetOption(
+            Some(handle.0.cast_const()),
+            WINHTTP_OPTION_PROXY,
+            Some(bytes),
+        )
+    }
+    .map_err(|e| failure(&e))
+}
+
+/// Gives the proxy that answered 407 the credentials, in the first of the ways it offers that .NET would choose
+/// (Negotiate, NTLM, Digest, Basic). `false` when it offers none of them.
+fn sign_in_to_proxy(
+    handle: &Handle,
+    user: &str,
+    password: &str,
+    domain: &str,
+) -> Result<bool, HttpError> {
+    let (mut offered, mut first, mut target) = (0_u32, 0_u32, 0_u32);
+    // SAFETY: an answer of 407 has arrived; WinHTTP writes the three numbers. It fails without a `Proxy-Authenticate`
+    // header, which means there's no way to sign in.
+    if unsafe {
+        WinHttpQueryAuthSchemes(handle.0, &raw mut offered, &raw mut first, &raw mut target)
+    }
+    .is_err()
+    {
+        return Ok(false);
+    }
+    let Some(scheme) = [
+        WINHTTP_AUTH_SCHEME_NEGOTIATE.0,
+        WINHTTP_AUTH_SCHEME_NTLM.0,
+        WINHTTP_AUTH_SCHEME_DIGEST,
+        WINHTTP_AUTH_SCHEME_BASIC.0,
+    ]
+    .into_iter()
+    .find(|scheme| offered & scheme != 0) else {
+        return Ok(false);
+    };
+    let user = if domain.is_empty() {
+        HSTRING::from(user)
+    } else {
+        HSTRING::from(format!("{domain}\\{user}"))
+    };
+    let password = HSTRING::from(password);
+    // SAFETY: the request is open, the texts outlive the call, and the scheme is one the proxy offered.
+    unsafe {
+        WinHttpSetCredentials(
+            handle.0,
+            WINHTTP_AUTH_TARGET_PROXY,
+            scheme,
+            &user,
+            &password,
+            ptr::null_mut(),
+        )
+    }
+    .map_err(|e| failure(&e))?;
+    Ok(true)
+}
+
+/// Whether the answer came over a secure connection.
+fn secured(handle: &Handle) -> Result<bool, HttpError> {
+    let mut flags = 0_u32;
+    let mut size = u32::try_from(size_of::<u32>()).unwrap_or(4);
+    // SAFETY: the answer has arrived; the flags are a 4-byte number WinHTTP writes into `flags`.
+    unsafe {
+        WinHttpQueryOption(
+            handle.0,
+            WINHTTP_OPTION_SECURITY_FLAGS,
+            Some(ptr::from_mut(&mut flags).cast::<c_void>()),
+            &raw mut size,
+        )
+    }
+    .map_err(|e| failure(&e))?;
+    Ok(flags & SECURITY_FLAG_SECURE != 0)
+}
+
+/// The answer's status code.
+fn status(handle: &Handle) -> Result<u32, HttpError> {
+    let mut status = 0_u32;
+    let mut size = u32::try_from(size_of::<u32>()).unwrap_or(4);
+    // SAFETY: the answer has arrived; the status is read as a number into `status`, `size` bytes long.
+    unsafe {
+        WinHttpQueryHeaders(
+            handle.0,
+            WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+            PCWSTR::null(),
+            Some(ptr::from_mut(&mut status).cast::<c_void>()),
+            &raw mut size,
+            ptr::null_mut(),
+        )
+    }
+    .map_err(|e| failure(&e))?;
+    Ok(status)
 }
 
 /// The answer's `Content-Type` header, or `None` without one. A failure to read one that's there is an error, so an
@@ -323,7 +481,7 @@ mod tests {
             stream.write_all(head.as_bytes()).unwrap();
         });
 
-        let http = WinHttp::new("Dayflower/test", Duration::from_secs(10)).unwrap();
+        let http = system();
         let response = http
             .send(&Request {
                 method: "GET",
@@ -358,7 +516,7 @@ mod tests {
             String::from_utf8(seen).unwrap()
         });
 
-        let http = WinHttp::new("Dayflower/test", Duration::from_secs(10)).unwrap();
+        let http = system();
         let url =
             format!("http://127.0.0.1:{port}/calendar/v3/calendars/a%40b/events?sendUpdates=all");
         let response = http
@@ -408,7 +566,7 @@ mod tests {
             .local_addr()
             .unwrap()
             .port();
-        let http = WinHttp::new("Dayflower/test", Duration::from_secs(10)).unwrap();
+        let http = system();
         let error = http
             .send(&Request {
                 method: "GET",
@@ -418,6 +576,201 @@ mod tests {
             })
             .unwrap_err();
         assert!(matches!(error, HttpError::Offline(_)), "{error:?}");
+    }
+
+    /// A stand-in proxy on this PC: each connection is sent the next of `answers` after one request head, then closed.
+    /// Returns its port and, after the last answer or 10 seconds without a connection, the heads it was sent.
+    fn stand_in(answers: Vec<String>) -> (u16, thread::JoinHandle<Vec<String>>) {
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = server.local_addr().unwrap().port();
+        server.set_nonblocking(true).unwrap();
+        let heads = thread::spawn(move || {
+            let mut heads = Vec::new();
+            for answer in answers {
+                let deadline = std::time::Instant::now() + Duration::from_secs(10);
+                let mut stream = loop {
+                    match server.accept() {
+                        Ok((stream, _)) => break stream,
+                        Err(_) if std::time::Instant::now() < deadline => {
+                            thread::sleep(Duration::from_millis(10));
+                        }
+                        Err(_) => return heads,
+                    }
+                };
+                stream.set_nonblocking(false).unwrap();
+                stream
+                    .set_read_timeout(Some(Duration::from_secs(10)))
+                    .unwrap();
+                let mut seen = Vec::new();
+                let mut buffer = [0; 4096];
+                while !String::from_utf8_lossy(&seen).contains("\r\n\r\n") {
+                    match stream.read(&mut buffer) {
+                        Ok(0) | Err(_) => break,
+                        Ok(read) => seen.extend_from_slice(&buffer[..read]),
+                    }
+                }
+                heads.push(String::from_utf8_lossy(&seen).into_owned());
+                let _ = stream.write_all(answer.as_bytes());
+            }
+            heads
+        });
+        (port, heads)
+    }
+
+    fn through(port: u16, credentials: &str) -> WinHttp {
+        let proxy = ProxySetting::from_variables(|name| {
+            (name == "HTTPS_PROXY" || name == "HTTP_PROXY")
+                .then(|| format!("{credentials}127.0.0.1:{port}"))
+        });
+        WinHttp::with_proxy("Dayflower/test", Duration::from_secs(10), proxy).unwrap()
+    }
+
+    fn get(http: &WinHttp, url: &str) -> Result<Response, HttpError> {
+        http.send(&Request {
+            method: "GET",
+            url,
+            authorization: Some("Bearer access-1"),
+            content: None,
+        })
+    }
+
+    const CLOSE: &str = "Content-Length: 0\r\nConnection: close\r\n\r\n";
+
+    /// A session with Windows' own settings, whatever the PC's environment holds.
+    fn system() -> WinHttp {
+        WinHttp::with_proxy(
+            "Dayflower/test",
+            Duration::from_secs(10),
+            ProxySetting::System,
+        )
+        .unwrap()
+    }
+
+    fn ask_proxy() -> String {
+        format!(
+            "HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=\"corp\"\r\n{CLOSE}"
+        )
+    }
+
+    #[test]
+    fn a_plain_request_goes_through_the_proxy_from_the_environment() {
+        let (port, heads) = stand_in(vec![
+            "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 2\r\nConnection: close\r\n\r\nhi"
+                .to_owned(),
+        ]);
+        let response = get(&through(port, ""), "http://calendar.test/x").unwrap();
+        let heads = heads.join().unwrap();
+        assert_eq!(
+            (response.status, response.body.as_slice()),
+            (200, b"hi".as_slice())
+        );
+        assert!(
+            heads[0].starts_with("GET http://calendar.test/x HTTP/1.1\r\n"),
+            "{heads:?}"
+        );
+    }
+
+    #[test]
+    fn a_proxy_that_refuses_a_secure_address_is_a_failure_to_connect() {
+        let (port, heads) = stand_in(vec![format!("HTTP/1.1 403 Forbidden\r\n{CLOSE}")]);
+        let error = get(&through(port, ""), "https://calendar.test/x").unwrap_err();
+        let heads = heads.join().unwrap();
+        assert!(
+            heads[0].starts_with("CONNECT calendar.test:443 HTTP/1.1\r\n"),
+            "{heads:?}"
+        );
+        assert_eq!(
+            error,
+            HttpError::Offline(
+                "The proxy answered 403 instead of connecting to Google.".to_owned()
+            )
+        );
+    }
+
+    #[test]
+    fn a_proxy_asking_for_a_sign_in_is_given_the_credentials_once() {
+        let (port, heads) = stand_in(vec![ask_proxy(), ask_proxy()]);
+        let error = get(
+            &through(port, "CORP%5Cme:p%40ss@"),
+            "https://calendar.test/x",
+        )
+        .unwrap_err();
+        let heads = heads.join().unwrap();
+        assert_eq!(heads.len(), 2, "{heads:?}");
+        assert!(!heads[0].contains("Proxy-Authorization"), "{heads:?}");
+        // .NET's Basic sign-in: `domain\user:password` in Base64.
+        let basic =
+            base64::Engine::encode(&base64::engine::general_purpose::STANDARD, "CORP\\me:p@ss");
+        assert!(
+            heads[1].contains(&format!("\r\nProxy-Authorization: Basic {basic}\r\n")),
+            "{heads:?}"
+        );
+        assert_eq!(
+            error,
+            HttpError::Offline(
+                "The proxy answered 407 instead of connecting to Google.".to_owned()
+            )
+        );
+    }
+
+    #[test]
+    fn a_proxy_asking_for_a_sign_in_without_credentials_is_a_failure_to_connect() {
+        let (port, heads) = stand_in(vec![ask_proxy()]);
+        let error = get(&through(port, ""), "https://calendar.test/x").unwrap_err();
+        assert_eq!(heads.join().unwrap().len(), 1);
+        assert!(matches!(error, HttpError::Offline(_)), "{error:?}");
+    }
+
+    #[test]
+    fn addresses_without_a_proxy_of_their_own_go_direct() {
+        // Nothing listens where the proxy would be, so only a direct request succeeds.
+        let nowhere = TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        for variables in [
+            vec![("HTTPS_PROXY", format!("127.0.0.1:{nowhere}"))],
+            vec![
+                ("HTTP_PROXY", format!("127.0.0.1:{nowhere}")),
+                ("NO_PROXY", "localhost, 127.0.0.1".to_owned()),
+            ],
+        ] {
+            let (port, heads) = stand_in(vec![format!("HTTP/1.1 204 No Content\r\n{CLOSE}")]);
+            let proxy = ProxySetting::from_variables(|name| {
+                variables
+                    .iter()
+                    .find(|(n, _)| *n == name)
+                    .map(|(_, v)| v.clone())
+            });
+            let http =
+                WinHttp::with_proxy("Dayflower/test", Duration::from_secs(10), proxy).unwrap();
+            let response = get(&http, &format!("http://127.0.0.1:{port}/x")).unwrap();
+            assert_eq!(response.status, 204, "{variables:?}");
+            assert!(
+                heads.join().unwrap()[0].starts_with("GET /x HTTP/1.1\r\n"),
+                "{variables:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_proxy_windows_can_t_use_fails_before_anything_is_sent() {
+        for (value, wanted) in [
+            ("socks5://127.0.0.1:1", "only http:// proxies work"),
+            ("2130706433:1", "can't be read"),
+        ] {
+            let proxy = ProxySetting::from_variables(|name| {
+                (name == "HTTPS_PROXY").then(|| value.to_owned())
+            });
+            let http =
+                WinHttp::with_proxy("Dayflower/test", Duration::from_secs(10), proxy).unwrap();
+            let error = get(&http, "https://calendar.test/x").unwrap_err();
+            assert!(
+                matches!(&error, HttpError::Offline(message) if message.contains(wanted)),
+                "{value}: {error:?}"
+            );
+        }
     }
 
     #[test]

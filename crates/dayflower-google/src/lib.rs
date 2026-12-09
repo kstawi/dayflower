@@ -12,6 +12,8 @@ mod http;
 mod json;
 mod mapping;
 mod oauth;
+#[cfg(any(windows, test))]
+mod proxy;
 mod time;
 #[cfg(windows)]
 mod winhttp;

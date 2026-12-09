@@ -87,6 +87,200 @@ internal static partial class Corpus
         Write(folder, "google-writes", GoogleWrites());
         Write(folder, "google-http", GoogleExchanges(fixtures));
         Write(folder, "google-oauth", GoogleOAuth());
+        Write(folder, "google-proxy", GoogleProxies());
+    }
+
+    // ---- The proxy .NET takes from environment variables ---------------------------------------------------------
+
+    private static readonly string[] GProxyVariables = ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "GATEWAY_INTERFACE"];
+
+    private static readonly string[] GProxyProbes =
+    [
+        "https://www.googleapis.com/calendar/v3/x", "https://oauth2.googleapis.com/token", "http://www.googleapis.com/x",
+        "https://example.com/", "https://www.example.com:8443/", "https://badexample.com/", "https://example.org/",
+        "https://www.EXAMPLE.org/", "https://127.0.0.1/", "https://localhost/",
+    ];
+
+    /// <summary>
+    /// Where the C# app's HttpClient sends each probe address for a set of proxy variables: .NET's own reading
+    /// (<c>HttpEnvironmentProxy.TryCreate</c>, which <c>HttpClient.DefaultProxy</c> uses on Windows before Windows'
+    /// settings), with the credentials it would give the proxy. The tool's own variables are put back afterwards.
+    /// </summary>
+    private static List<JsonObject> GoogleProxies()
+    {
+        string backslash = ((char)92).ToString();
+        string arabicThree = ((char)0x663).ToString();
+        const string Proxy = "proxy.example.com";
+        (string, string)[] Https(string value) => [("HTTPS_PROXY", value)];
+        var cases = new List<(string Name, (string Name, string Value)[] Variables)>
+        {
+            ("no variables", []),
+            ("only NO_PROXY", [("NO_PROXY", "example.com")]),
+            ("host and port", Https($"{Proxy}:3128")),
+            ("http scheme, port and slash", Https($"http://{Proxy}:3128/")),
+            ("http scheme and slash, no port", Https($"http://{Proxy}/")),
+            ("upper-case scheme and host", Https("HTTP://Proxy.Example.COM:8080")),
+            ("https scheme", Https($"https://{Proxy}")),
+            ("socks5 scheme", Https($"socks5://{Proxy}:1080")),
+            ("socks4a scheme, no port", Https($"socks4a://{Proxy}")),
+            ("socks5h scheme", Https($"socks5h://{Proxy}:1080")),
+            ("ftp scheme", Https($"ftp://{Proxy}:21")),
+            ("empty port", Https($"{Proxy}:")),
+            ("port too large", Https($"{Proxy}:99999")),
+            ("port 0", Https($"{Proxy}:0")),
+            ("port with a non-ASCII digit", Https($"{Proxy}:80{arabicThree}")),
+            ("port with letters after it", Https($"{Proxy}:3128abc")),
+            ("IPv6 with a port", Https("[::1]:3128")),
+            ("IPv6 without a port", Https("[::1]")),
+            ("IPv4 with a port", Https("127.0.0.1:8888")),
+            ("IPv4 as one number", Https("2130706433:8080")),
+            ("IPv4 in hex", Https("0x7f.0.0.1:8080")),
+            ("IPv4 with leading zeros", Https("127.000.000.001:8080")),
+            ("a path without a port", Https($"{Proxy}/path")),
+            ("an underscore in the host", Https("proxy_one.example.com:3128")),
+            ("a host ending in a dot", Https($"{Proxy}.:3128")),
+            ("spaces around the value", Https($" {Proxy}:3128 ")),
+            ("user and password", Https($"user:secret@{Proxy}:3128")),
+            ("escaped user and password", Https($"user%40corp:p%3Ass@{Proxy}:3128")),
+            ("doubly escaped user and password", Https($"user%2540corp:p%25ss@{Proxy}:3128")),
+            ("broken escapes", Https($"%zz:%4@{Proxy}:3128")),
+            ("a colon alone", Https($":@{Proxy}:3128")),
+            ("an at sign alone", Https($"@{Proxy}:3128")),
+            ("a user alone", Https($"user@{Proxy}:3128")),
+            ("a user and an empty password", Https($"u:@{Proxy}:3128")),
+            ("an empty user and a password", Https($":pw@{Proxy}:3128")),
+            ("a domain and user", Https($"CORP{backslash}me:pw@{Proxy}:3128")),
+            ("an at sign in the password", Https($"user:p@ss@{Proxy}:3128")),
+            ("a space in the password", Https($"user:pa ss@{Proxy}:3128")),
+            ("a non-ASCII password", Https($"user:s%C3%A9cret@{Proxy}:3128")),
+            ("a NUL in the password", Https($"user:a%00b@{Proxy}:3128")),
+            ("a port after the slash", Https($"{Proxy}/:3128")),
+            ("one address, a port after one slash",
+                [("HTTP_PROXY", $"http://a:1@{Proxy}/:3128"), ("HTTPS_PROXY", $"http://b:2@{Proxy}/")]),
+            ("one address, a port after both slashes",
+                [("HTTP_PROXY", $"http://a:1@{Proxy}/:3128"), ("HTTPS_PROXY", $"http://b:2@{Proxy}/:3128")]),
+            ("an IPv4 address ending in a dot", Https("127.0.0.1.:3128")),
+            ("one address, two passwords",
+                [("HTTP_PROXY", $"a:1@{Proxy}:3128"), ("HTTPS_PROXY", $"b:2@{Proxy}:3128")]),
+            ("one address, a password only for plain addresses",
+                [("HTTP_PROXY", $"a:1@{Proxy}:3128"), ("HTTPS_PROXY", $"{Proxy}:3128")]),
+            ("one address, a password only for secure addresses",
+                [("HTTP_PROXY", $"{Proxy}:3128"), ("HTTPS_PROXY", $"b:2@{Proxy}:3128")]),
+            ("one address in two cases",
+                [("HTTP_PROXY", "a:1@PROXY.Example.com:3128"), ("HTTPS_PROXY", $"b:2@{Proxy}:3128")]),
+            ("one address with and without a slash",
+                [("HTTP_PROXY", $"http://a:1@{Proxy}/"), ("HTTPS_PROXY", $"http://b:2@{Proxy}:80")]),
+            ("one address with a slash twice",
+                [("HTTP_PROXY", $"http://a:1@{Proxy}/"), ("HTTPS_PROXY", $"http://b:2@{Proxy}/")]),
+            ("one address, two schemes",
+                [("HTTP_PROXY", $"socks5://a:1@{Proxy}:3128"), ("HTTPS_PROXY", $"b:2@{Proxy}:3128")]),
+            ("one IPv6 address written two ways",
+                [("HTTP_PROXY", "a:1@[0:0::1]:3128"), ("HTTPS_PROXY", "b:2@[::1]:3128")]),
+            ("one address through ALL_PROXY", [("ALL_PROXY", $"a:1@{Proxy}:3128")]),
+            ("an escaped backslash in the user", Https($"CORP%5Cme:pw@{Proxy}:3128")),
+            ("a non-ASCII host", Https($"b{(char)0xFC}cher.example:3128")),
+            ("an IPv6 address with a zone", Https("[fe80::1%25eth0]:3128")),
+            ("only HTTP_PROXY", [("HTTP_PROXY", "plain.example.com:8080")]),
+            ("ALL_PROXY and HTTP_PROXY", [("ALL_PROXY", "all.example.com:1080"), ("HTTP_PROXY", "plain.example.com:8080")]),
+            ("CGI with HTTP_PROXY", [("GATEWAY_INTERFACE", "CGI/1.1"), ("HTTP_PROXY", "plain.example.com:8080")]),
+            ("CGI with ALL_PROXY", [("GATEWAY_INTERFACE", "CGI/1.1"), ("ALL_PROXY", "all.example.com:1080")]),
+            ("an unusable HTTPS_PROXY and ALL_PROXY",
+                [("HTTPS_PROXY", $"{Proxy}:99999"), ("ALL_PROXY", "all.example.com:1080")]),
+            ("a SOCKS HTTP_PROXY beside HTTPS_PROXY",
+                [("HTTP_PROXY", $"socks5://{Proxy}:1080"), ("HTTPS_PROXY", $"{Proxy}:3128")]),
+            ("NO_PROXY with spaces, empties and an asterisk",
+                [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", " googleapis.com , .Example.org,, *")]),
+            ("NO_PROXY with a leading dot", [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", ".example.com")]),
+            ("NO_PROXY with a port", [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", "www.example.com:8443")]),
+            ("NO_PROXY of an asterisk", [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", "*")]),
+            ("NO_PROXY of local addresses",
+                [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", "127.0.0.1;localhost, LOCALHOST")]),
+            ("NO_PROXY of a whole Google host", [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", "OAuth2.GoogleApis.com")]),
+        };
+
+        var saved = GProxyVariables.ToDictionary(v => v, v => Environment.GetEnvironmentVariable(v));
+        try
+        {
+            return cases.Select(c => GProxyCase(c.Name, c.Variables)).ToList();
+        }
+        finally
+        {
+            foreach (var (name, value) in saved)
+            {
+                Environment.SetEnvironmentVariable(name, value);
+            }
+        }
+    }
+
+    private static JsonObject GProxyCase(string name, (string Name, string Value)[] variables)
+    {
+        foreach (string variable in GProxyVariables)
+        {
+            Environment.SetEnvironmentVariable(variable, null);
+        }
+
+        foreach (var (variable, value) in variables)
+        {
+            Environment.SetEnvironmentVariable(variable, value);
+        }
+
+        var result = new JsonObject
+        {
+            ["name"] = name,
+            ["variables"] = new JsonArray(variables.Select(v => (JsonNode?)new JsonArray(v.Name, v.Value)).ToArray()),
+        };
+        try
+        {
+            Type type = typeof(HttpClient).Assembly.GetType("System.Net.Http.HttpEnvironmentProxy", throwOnError: true)!;
+            object?[] args = [null];
+            bool created = (bool)GUnwrap(() =>
+                type.GetMethod("TryCreate", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!.Invoke(null, args)!);
+            if (!created)
+            {
+                result["system"] = true;
+                return result;
+            }
+
+            var proxy = (IWebProxy)args[0]!;
+            var routes = new JsonObject();
+            foreach (string probe in GProxyProbes)
+            {
+                var uri = new Uri(probe);
+                Uri? via = proxy.IsBypassed(uri) ? null : proxy.GetProxy(uri);
+                routes[probe] = via is null ? null : GShowProxy(via, proxy.Credentials?.GetCredential(via, "Basic"));
+            }
+
+            result["routes"] = routes;
+        }
+        catch (Exception ex)
+        {
+            result["thrown"] = ex.GetType().Name;
+        }
+
+        return result;
+    }
+
+    private static JsonObject GShowProxy(Uri via, NetworkCredential? credential)
+    {
+        JsonNode? credentials = credential switch
+        {
+            null => null,
+            _ when ReferenceEquals(credential, CredentialCache.DefaultNetworkCredentials) => "default",
+            _ => new JsonObject
+            {
+                ["user"] = credential.UserName,
+                ["password"] = credential.Password,
+                ["domain"] = credential.Domain,
+            },
+        };
+        return new JsonObject
+        {
+            ["scheme"] = via.Scheme,
+            ["host"] = via.Host,
+            ["port"] = via.Port,
+            ["path"] = via.AbsolutePath,
+            ["credentials"] = credentials,
+        };
     }
 
     // ---- Reaching the provider's internal types --------------------------------------------------------------

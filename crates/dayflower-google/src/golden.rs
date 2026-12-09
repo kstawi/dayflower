@@ -26,6 +26,7 @@ use common::{
 };
 
 use crate::oauth::{self, GoogleOAuthSettings, OAuthClient};
+use crate::proxy::{Credentials, ProxyAddress, ProxySetting};
 use crate::{connection, json, mapping, writer};
 
 const ACCOUNT: &str = "google:1";
@@ -487,4 +488,131 @@ fn sign_in(case: &Value) -> Result<bool, String> {
             "the outcome differs\n  C#:   {case}\n  Rust: {outcome:?}"
         ))
     }
+}
+
+/// The cases .NET reads and Dayflower refuses (decided 2026-12-09, "same as .NET, or refused"): proxies WinHTTP can't
+/// use, and values whose reading by .NET isn't followed here.
+const REFUSED_PROXY: [&str; 18] = [
+    "https scheme",
+    "socks5 scheme",
+    "socks4a scheme, no port",
+    "socks5h scheme",
+    "ftp scheme",
+    "port 0",
+    "port with a non-ASCII digit",
+    "IPv4 as one number",
+    "IPv4 in hex",
+    "IPv4 with leading zeros",
+    "a path without a port",
+    "spaces around the value",
+    "a colon alone",
+    "a non-ASCII password",
+    "a NUL in the password",
+    "an IPv4 address ending in a dot",
+    "a non-ASCII host",
+    "an IPv6 address with a zone",
+];
+
+/// Refused only for plain addresses, whose proxy WinHTTP can't use; secure ones still go as in C#.
+const REFUSED_PROXY_PLAIN: [&str; 2] = [
+    "a SOCKS HTTP_PROXY beside HTTPS_PROXY",
+    "one address, two schemes",
+];
+
+/// Whether a route is the one C# recorded: the host ignoring case (.NET lower-cases it), an IPv6 one by value.
+fn same_route(recorded: &Value, route: &ProxyAddress) -> bool {
+    let credentials = match &route.credentials {
+        None => Value::Null,
+        Some(Credentials::Default) => json!("default"),
+        Some(Credentials::Given {
+            user,
+            password,
+            domain,
+        }) => json!({ "user": user, "password": password, "domain": domain }),
+    };
+    let host = s(&recorded["host"]);
+    let same_host = match (
+        host.strip_prefix('[').and_then(|h| h.strip_suffix(']')),
+        route.ipv6(),
+    ) {
+        (Some(recorded), Some(ours)) => recorded.parse::<std::net::Ipv6Addr>() == Ok(ours),
+        _ => host.eq_ignore_ascii_case(&route.host),
+    };
+    let path = route
+        .slash
+        .map_or_else(|| "/".to_owned(), |port| format!("/:{port}/"));
+    recorded["scheme"] == route.scheme
+        && same_host
+        && recorded["port"] == route.port
+        && recorded["path"] == path.as_str()
+        && recorded["credentials"] == credentials
+}
+
+#[test]
+fn every_recorded_proxy_reading_matches_dotnet() {
+    let (mut compared, mut decided, mut plain_only) = (0, Vec::new(), Vec::new());
+    let mut differences = Vec::new();
+    for case in cases("google-proxy.json") {
+        compared += 1;
+        let name = s(&case["name"]).to_owned();
+        let variables: Vec<(String, String)> = case["variables"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|pair| (s(&pair[0]).to_owned(), s(&pair[1]).to_owned()))
+            .collect();
+        let ours = ProxySetting::from_variables(|wanted| {
+            variables
+                .iter()
+                .find(|(n, _)| n == wanted)
+                .map(|(_, v)| v.clone())
+        });
+        match (&ours, &case["system"], &case["routes"]) {
+            (ProxySetting::Unreadable(_), _, _) => decided.push(name),
+            (ProxySetting::System, Value::Bool(true), _) => {}
+            (ProxySetting::Environment(proxy), Value::Null, Value::Object(routes)) => {
+                let (mut secure_refused, mut plain_refused) = (false, false);
+                for (url, recorded) in routes {
+                    let secure = url.starts_with("https://");
+                    let host = url
+                        .split("://")
+                        .nth(1)
+                        .and_then(|rest| rest.split(['/', ':']).next())
+                        .unwrap_or_default();
+                    match (proxy.proxy_for(secure, host), recorded) {
+                        (None, Value::Null) => {}
+                        (Some(Ok(route)), recorded) if same_route(recorded, route) => {}
+                        (Some(Err(_)), recorded) if !recorded.is_null() => {
+                            *(if secure {
+                                &mut secure_refused
+                            } else {
+                                &mut plain_refused
+                            }) = true;
+                        }
+                        (got, _) => {
+                            differences.push(format!("{name}: {url}: {got:?} where C# {recorded}"));
+                        }
+                    }
+                }
+                if secure_refused {
+                    decided.push(name);
+                } else if plain_refused {
+                    plain_only.push(name);
+                }
+            }
+            _ => differences.push(format!("{name}: {ours:?} where C# {case}")),
+        }
+    }
+    eprintln!(
+        "google-proxy: {compared} cases compared, {} different, {} decided",
+        differences.len(),
+        decided.len() + plain_only.len()
+    );
+    assert!(differences.is_empty(), "{differences:#?}");
+    assert!(each_once(&decided, &REFUSED_PROXY), "decided: {decided:?}");
+    assert!(
+        each_once(&plain_only, &REFUSED_PROXY_PLAIN),
+        "plain only: {plain_only:?}"
+    );
+    assert!(compared >= 60, "only {compared} cases");
 }

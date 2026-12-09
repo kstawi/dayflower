@@ -527,7 +527,7 @@ fn form(fields: &[(&str, &str)]) -> String {
 }
 
 /// `Uri.UnescapeDataString`: `%XX` sequences that spell UTF-8 decoded, anything else left as it was.
-fn unescape_data(text: &str) -> String {
+pub(crate) fn unescape_data(text: &str) -> String {
     let bytes = text.as_bytes();
     let mut out = String::with_capacity(text.len());
     let mut i = 0;
