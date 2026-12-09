@@ -11,12 +11,13 @@ use std::collections::VecDeque;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::{Arc, Mutex};
 
+use dayflower_core::editing::{EditScope, EventEdit, EventTarget, Rsvp};
 use dayflower_core::model::{
     AccountRecord, AccountState, CalendarAccess, CalendarEvent, CalendarRecord, EventKey, EventTime,
 };
 use dayflower_core::providers::{
     CalendarConnection, CalendarListChanges, CalendarProvider, CancellationToken, EventChange,
-    EventChangeSet, EventUpdate, ProviderError,
+    EventChangeSet, EventUpdate, FreeBusy, NewAccount, ProviderError,
 };
 use dayflower_core::security::{SecretError, SecretProtector};
 use dayflower_core::storage::{CacheStats, CalendarStore, StoreError, StoredEvent};
@@ -299,6 +300,31 @@ impl CalendarProvider for ReplayProvider {
             recording: self.recording.clone(),
         })
     }
+
+    fn is_configured(&self) -> bool {
+        unreachable!("the sync engine doesn't ask whether it can sign in")
+    }
+
+    fn sign_in(
+        &self,
+        _login_hint: Option<&str>,
+        _cancel: &CancellationToken,
+    ) -> Result<NewAccount, ProviderError> {
+        unreachable!("the sync engine doesn't sign in")
+    }
+
+    fn parse_event(
+        &self,
+        _account_id: &str,
+        _calendar_id: &str,
+        _payload: &str,
+    ) -> Result<CalendarEvent, ProviderError> {
+        unreachable!("the sync engine doesn't read payloads")
+    }
+
+    fn event_color(&self, _color_id: &str) -> Option<&str> {
+        unreachable!("the sync engine doesn't colour events")
+    }
 }
 
 struct ReplayConnection {
@@ -383,6 +409,82 @@ impl CalendarConnection for ReplayConnection {
             changes: texts(&answer["changes"]).into_iter().map(change).collect(),
             next_sync_token: text(&answer["next"]),
         })
+    }
+
+    fn occurrences(
+        &self,
+        _calendar_id: &str,
+        _series_id: &str,
+        _from: Timestamp,
+        _to: Timestamp,
+        _cancel: &CancellationToken,
+    ) -> Result<Vec<CalendarEvent>, ProviderError> {
+        unreachable!("the sync engine doesn't ask for occurrences")
+    }
+
+    fn expanded_events(
+        &self,
+        _calendar_id: &str,
+        _from: Timestamp,
+        _to: Timestamp,
+        _cancel: &CancellationToken,
+    ) -> Result<Vec<CalendarEvent>, ProviderError> {
+        unreachable!("the sync engine doesn't ask for expanded events")
+    }
+
+    fn revoke(&self, _cancel: &CancellationToken) -> Result<(), ProviderError> {
+        unreachable!("the sync engine doesn't revoke")
+    }
+
+    fn create_event(
+        &self,
+        _calendar_id: &str,
+        _edit: &EventEdit,
+        _notify_guests: bool,
+        _cancel: &CancellationToken,
+    ) -> Result<Vec<EventChange>, ProviderError> {
+        unreachable!("the sync engine doesn't edit")
+    }
+
+    fn update_event(
+        &self,
+        _target: &EventTarget,
+        _edit: &EventEdit,
+        _scope: EditScope,
+        _notify_guests: bool,
+        _cancel: &CancellationToken,
+    ) -> Result<Vec<EventChange>, ProviderError> {
+        unreachable!("the sync engine doesn't edit")
+    }
+
+    fn delete_event(
+        &self,
+        _target: &EventTarget,
+        _scope: EditScope,
+        _notify_guests: bool,
+        _cancel: &CancellationToken,
+    ) -> Result<Vec<EventChange>, ProviderError> {
+        unreachable!("the sync engine doesn't edit")
+    }
+
+    fn respond(
+        &self,
+        _target: &EventTarget,
+        _rsvp: &Rsvp,
+        _scope: EditScope,
+        _cancel: &CancellationToken,
+    ) -> Result<Vec<EventChange>, ProviderError> {
+        unreachable!("the sync engine doesn't answer invitations")
+    }
+
+    fn free_busy(
+        &self,
+        _emails: &[String],
+        _from: Timestamp,
+        _to: Timestamp,
+        _cancel: &CancellationToken,
+    ) -> Result<Vec<(String, FreeBusy)>, ProviderError> {
+        unreachable!("the sync engine doesn't ask for availability")
     }
 }
 
