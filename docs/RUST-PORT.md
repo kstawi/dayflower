@@ -333,3 +333,14 @@ Dated changes to this contract and why.
 - 2026-12-08, decided by the project owner: once a sync is cancelled (the app quitting), nothing more is read from or
   saved to the cache, as in C#, whose cache refuses every command then; an answer that arrives after quitting isn't
   saved. The engine checks the token before each cache call, so the cache trait takes none.
+- 2026-12-09, decided by the project owner, for the cache: the Rust app reads a cache the C# app wrote, but the C#
+  app needn't open one the Rust app wrote (no going back after the update). The Rust app still writes the C# format,
+  since every existing file holds the C# app's rows. A value only a later version could write (an account state,
+  calendar access or reminder method the Rust app doesn't know) makes reading the accounts or calendars fail (the
+  file still opens; confirmed by the owner the same day), where C# keeps the unknown number.
+- 2026-12-09, decided by the project owner: the cache's event query takes its window as moments, without the time
+  zone it was asked in. C# adds the 28 hours of its window on that zone's clock, so ahead of UTC it throws up to 14
+  hours before the end of 9999 where the Rust cache answers; at the year 1 the year-1 rule above already applies.
+- 2026-12-09, decided by the project owner: an empty entry in a calendar's saved reminders (`null`, which the C# app
+  never writes; C# keeps it and would fail later, when it plans that calendar's reminders) makes reading the
+  calendars fail, as for an unknown value above.

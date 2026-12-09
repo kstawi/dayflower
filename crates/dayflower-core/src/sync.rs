@@ -251,7 +251,7 @@ impl SyncEngine {
 
         let (mut synced, mut changed, mut failed) = (0, 0, Vec::new());
         proceed(cancel)?;
-        for calendar in self.store.calendars(account_id)? {
+        for calendar in self.store.calendars(Some(account_id))? {
             match self.sync_calendar(connection, account_id, &calendar.id, cancel) {
                 Ok(count) => {
                     changed += count;

@@ -2,12 +2,19 @@
 // Copyright (C) 2026 kstawi
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
-//! Encrypting secrets such as refresh tokens before they're saved. Ported from `Dayflower.Core.Security`, for now only
-//! what the sync engine uses; encrypting comes with the cache (docs/RUST-PORT.md, section 8, 2026-12-08).
+//! Encrypting secrets such as refresh tokens before they're saved. Ported from `Dayflower.Core.Security`; Windows'
+//! protector is `dayflower_storage::DpapiSecretProtector`.
 
 use std::fmt;
 
 pub trait SecretProtector: Send + Sync {
+    /// A secret, encrypted to save.
+    ///
+    /// # Errors
+    ///
+    /// [`SecretError`] when it can't be encrypted.
+    fn protect(&self, secret: &str) -> Result<Vec<u8>, SecretError>;
+
     /// A saved secret, decrypted.
     ///
     /// # Errors
