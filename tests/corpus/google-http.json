@@ -8485,6 +8485,138 @@
       ]
     },
     {
+      "name": "respond: another guest that isn't an object",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "events/lunch?",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
+        },
+        {
+          "fragment": "events/lunch",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true},\"b@example.com\"]}",
+          "content_type": null
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "respond",
+            "target": {
+              "event": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+              "original_start": null,
+              "occurrence_start": {
+                "at": "2026-11-10T12:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              },
+              "occurrence_end": {
+                "at": "2026-11-10T13:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              }
+            },
+            "scope": "ThisEvent",
+            "response": "Accepted",
+            "comment": "ok"
+          },
+          "throws": {
+            "type": "InvalidCastException",
+            "message": "Unable to cast object of type 'System.Text.Json.Nodes.JsonValueOfElement' to type 'System.Text.Json.Nodes.JsonObject'."
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events/lunch",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
+      "name": "respond: another guest that is null",
+      "script": [
+        {
+          "fragment": "oauth2.googleapis.com/token",
+          "status": 200,
+          "body": "{\"access_token\":\"access-1\",\"expires_in\":3599,\"token_type\":\"Bearer\"}",
+          "content_type": null
+        },
+        {
+          "fragment": "events/lunch?",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Saved\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\"},\"end\":{\"dateTime\":\"2026-11-19T09:30:00+01:00\"}}",
+          "content_type": null
+        },
+        {
+          "fragment": "events/lunch",
+          "status": 200,
+          "body": "{\"id\":\"lunch\",\"attendees\":[{\"email\":\"me@example.com\",\"self\":true},null]}",
+          "content_type": null
+        }
+      ],
+      "steps": [
+        {
+          "op": {
+            "op": "respond",
+            "target": {
+              "event": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+              "original_start": null,
+              "occurrence_start": {
+                "at": "2026-11-10T12:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              },
+              "occurrence_end": {
+                "at": "2026-11-10T13:00:00+01:00",
+                "zone": "Europe/Warsaw"
+              }
+            },
+            "scope": "ThisEvent",
+            "response": "Accepted",
+            "comment": "ok"
+          },
+          "throws": {
+            "type": "InvalidOperationException",
+            "message": "The requested operation requires an element of type 'Object', but the target element has type 'Null'."
+          },
+          "requests": [
+            {
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "authorization": null,
+              "content_type": "application/x-www-form-urlencoded",
+              "body": "refresh_token=refresh-1&client_id=client-id&client_secret=client-secret&grant_type=refresh_token"
+            },
+            {
+              "method": "GET",
+              "url": "https://www.googleapis.com/calendar/v3/calendars/me%40example.com/events/lunch",
+              "authorization": "Bearer access-1",
+              "content_type": null,
+              "body": null
+            }
+          ],
+          "waits": []
+        }
+      ]
+    },
+    {
       "name": "respond: another guest with a property twice",
       "script": [
         {

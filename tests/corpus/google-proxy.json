@@ -3581,6 +3581,241 @@
       }
     },
     {
+      "name": "a path with an empty part",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "proxy/a..b:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/a..b:3128/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "an empty part beside ALL_PROXY after a path",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "proxy?a..b:1"
+        ],
+        [
+          "ALL_PROXY",
+          "all.example.com:1080"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": {
+          "scheme": "http",
+          "host": "all.example.com",
+          "port": 1080,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "proxy",
+          "port": 80,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "a part 64 letters long",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
       "name": "one address, two passwords",
       "variables": [
         [
@@ -5735,6 +5970,666 @@
         "https://localhost/": {
           "scheme": "http",
           "host": "proxy.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host x.-",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "x.-:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "x.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host x._",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "x._:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "x._",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host a.-.b",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "a.-.b:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "a.-.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host x.-a.b",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "x.-a.b:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "x.-a.b",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host -.-",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "-.-:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "-.-",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host x.-.",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "x.-.:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "x.-.",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host a.--",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "a.--:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "a.--",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        }
+      }
+    },
+    {
+      "name": "the host a.b.-x",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "a.b.-x:3128"
+        ]
+      ],
+      "system": true
+    },
+    {
+      "name": "the host a.b._x",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "a.b._x:3128"
+        ]
+      ],
+      "system": true
+    },
+    {
+      "name": "the host -.-.-",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "-.-.-:3128"
+        ]
+      ],
+      "system": true
+    },
+    {
+      "name": "the host 1.-",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "1.-:3128"
+        ]
+      ],
+      "system": true
+    },
+    {
+      "name": "the host 1.-x",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "1.-x:3128"
+        ]
+      ],
+      "system": true
+    },
+    {
+      "name": "the host a.-.-",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "a.-.-:3128"
+        ]
+      ],
+      "system": true
+    },
+    {
+      "name": "the host _x.example.com",
+      "variables": [
+        [
+          "HTTPS_PROXY",
+          "_x.example.com:3128"
+        ]
+      ],
+      "routes": {
+        "https://www.googleapis.com/calendar/v3/x": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://oauth2.googleapis.com/token": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "http://www.googleapis.com/x": null,
+        "https://example.com/": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.example.com:8443/": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://badexample.com/": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://example.org/": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://www.EXAMPLE.org/": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://127.0.0.1/": {
+          "scheme": "http",
+          "host": "_x.example.com",
+          "port": 3128,
+          "path": "/",
+          "credentials": null
+        },
+        "https://localhost/": {
+          "scheme": "http",
+          "host": "_x.example.com",
           "port": 3128,
           "path": "/",
           "credentials": null

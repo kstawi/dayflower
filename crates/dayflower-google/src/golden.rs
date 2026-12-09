@@ -492,7 +492,7 @@ fn sign_in(case: &Value) -> Result<bool, String> {
 
 /// The cases .NET reads and Dayflower refuses (decided 2026-12-09, "same as .NET, or refused"): proxies WinHTTP can't
 /// use, and values whose reading by .NET isn't followed here.
-const REFUSED_PROXY: [&str; 18] = [
+const REFUSED_PROXY: [&str; 21] = [
     "https scheme",
     "socks5 scheme",
     "socks4a scheme, no port",
@@ -504,6 +504,9 @@ const REFUSED_PROXY: [&str; 18] = [
     "IPv4 in hex",
     "IPv4 with leading zeros",
     "a path without a port",
+    "a path with an empty part",
+    "an empty part beside ALL_PROXY after a path",
+    "a part 64 letters long",
     "spaces around the value",
     "a colon alone",
     "a non-ASCII password",

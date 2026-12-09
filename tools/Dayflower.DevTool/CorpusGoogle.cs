@@ -171,6 +171,9 @@ internal static partial class Corpus
             ("an empty part beside ALL_PROXY", [("HTTPS_PROXY", ".a:1"), ("ALL_PROXY", "all.example.com:1080")]),
             ("an empty part in HTTP_PROXY beside HTTPS_PROXY",
                 [("HTTP_PROXY", "a.b..c:1"), ("HTTPS_PROXY", $"{Proxy}:3128")]),
+            ("a path with an empty part", Https("proxy/a..b:3128")),
+            ("an empty part beside ALL_PROXY after a path", [("HTTPS_PROXY", "proxy?a..b:1"), ("ALL_PROXY", "all.example.com:1080")]),
+            ("a part 64 letters long", Https($"a.{new string('b', 64)}:3128")),
             ("one address, two passwords",
                 [("HTTP_PROXY", $"a:1@{Proxy}:3128"), ("HTTPS_PROXY", $"b:2@{Proxy}:3128")]),
             ("one address, a password only for plain addresses",
@@ -208,6 +211,10 @@ internal static partial class Corpus
                 [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", "127.0.0.1;localhost, LOCALHOST")]),
             ("NO_PROXY of a whole Google host", [("HTTPS_PROXY", $"{Proxy}:3128"), ("NO_PROXY", "OAuth2.GoogleApis.com")]),
         };
+
+        // Hosts on both sides of .NET's `Uri` host rule.
+        cases.AddRange(new[] { "x.-", "x._", "a.-.b", "x.-a.b", "-.-", "x.-.", "a.--", "a.b.-x", "a.b._x", "-.-.-", "1.-", "1.-x", "a.-.-", "_x.example.com" }
+            .Select(host => ($"the host {host}", Https($"{host}:3128"))));
 
         var saved = GProxyVariables.ToDictionary(v => v, v => Environment.GetEnvironmentVariable(v));
         try
@@ -1425,6 +1432,14 @@ internal static partial class Corpus
             new GExchange("respond: the user's own answer with a property twice").Token()
                 .On("events/lunch?", 200, Echo("lunch"))
                 .On("events/lunch", 200, """{"id":"lunch","attendees":[{"email":"me@example.com","self":true,"comment":"a","comment":"b"}]}""")
+                .Do(GOp("respond", ("target", GLunch()), ("scope", "ThisEvent"), ("response", "Accepted"), ("comment", "ok"))),
+            new GExchange("respond: another guest that isn't an object").Token()
+                .On("events/lunch?", 200, Echo("lunch"))
+                .On("events/lunch", 200, """{"id":"lunch","attendees":[{"email":"me@example.com","self":true},"b@example.com"]}""")
+                .Do(GOp("respond", ("target", GLunch()), ("scope", "ThisEvent"), ("response", "Accepted"), ("comment", "ok"))),
+            new GExchange("respond: another guest that is null").Token()
+                .On("events/lunch?", 200, Echo("lunch"))
+                .On("events/lunch", 200, """{"id":"lunch","attendees":[{"email":"me@example.com","self":true},null]}""")
                 .Do(GOp("respond", ("target", GLunch()), ("scope", "ThisEvent"), ("response", "Accepted"), ("comment", "ok"))),
             new GExchange("respond: another guest with a property twice").Token()
                 .On("events/lunch?", 200, Echo("lunch"))

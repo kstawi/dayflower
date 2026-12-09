@@ -298,16 +298,6 @@ fn parse(value: &str) -> Result<Option<ProxyAddress>, &'static str> {
         port = default_port;
     }
 
-    // .NET's `Uri` refuses a host with an empty part (`a..b`, `.proxy`, `proxy..`) or, after another part, a last one
-    // of only dashes and underscores (`a.b.-`; `-` alone is a host), so it finds no proxy there.
-    let labels: Vec<&str> = host.strip_suffix('.').unwrap_or(host).split('.').collect();
-    let dashes = |label: &&str| label.bytes().all(|b| b == b'-' || b == b'_');
-    if !host.is_empty()
-        && !host.starts_with('[')
-        && (labels.contains(&"") || labels.len() > 1 && labels.last().is_some_and(dashes))
-    {
-        return Ok(None);
-    }
     let ipv6 = host
         .strip_prefix('[')
         .and_then(|h| h.strip_suffix(']'))
@@ -330,6 +320,15 @@ fn parse(value: &str) -> Result<Option<ProxyAddress>, &'static str> {
     if !ipv6 && numeric && !is_plain_ipv4(host) {
         return Err("its host is an IP address not written in the usual way");
     }
+    if !ipv6 {
+        if host.len() > 253 || host.split('.').any(|label| label.len() > 63) {
+            return Err("its host is longer than a host name may be");
+        }
+        if !dotnet_takes_host(host) {
+            // .NET's `Uri` refuses the host, so it finds no proxy there.
+            return Ok(None);
+        }
+    }
 
     let credentials = match auth.map(unescape_data) {
         None => None,
@@ -349,6 +348,26 @@ fn parse(value: &str) -> Result<Option<ProxyAddress>, &'static str> {
         slash,
         credentials,
     }))
+}
+
+/// Whether .NET's `Uri` takes a host of letters, digits, `-`, `_` and dots (measured with `UriBuilder` by the fifth
+/// review, and recorded): a host name, every part starting with a letter or digit; or else, by its fallback check, one
+/// whose first part isn't all digits, no part from the third on starts with `-` or `_`, and no part is empty but for
+/// one trailing dot.
+fn dotnet_takes_host(host: &str) -> bool {
+    let labels: Vec<&str> = host.strip_suffix('.').unwrap_or(host).split('.').collect();
+    if labels
+        .iter()
+        .all(|label| label.starts_with(|c: char| c.is_ascii_alphanumeric()))
+    {
+        return true;
+    }
+    !labels.contains(&"")
+        && !labels[0].bytes().all(|b| b.is_ascii_digit())
+        && !labels
+            .iter()
+            .skip(2)
+            .any(|label| label.starts_with(['-', '_']))
 }
 
 /// .NET's `NetworkCredential`: the user before the first backslash is the domain.
