@@ -23,7 +23,7 @@ and that headers the HTTP code adds itself may differ (section 8).
 | System.Text.Json's `JsonDocument`, `JsonElement` and `JsonNode`, and `ReadAsStringAsync` | `json.rs`, `http::answer_text` | Strict RFC 8259 text, at most 64 levels; a lookup searches from the last property back, the last of two same-named ones winning, and decodes a name with escapes only where `JsonDocument` does (longer as written than the name asked for, which is longer than the text before its first escape, and that text the same), failing there on a broken escape and skipping it anywhere else; text decoded only when read; numbers copied from Google sent back exactly as written; text escaped as .NET's default encoder does (upper-case `\uXXXX`, `+`, `<`, `>`, `&`, `'`, `"` and `` ` `` escaped). An answer is read as `ReadAsStringAsync` reads it for the character sets .NET reads without extra encodings: UTF-8 (bytes that aren't UTF-8 replaced, a leading byte-order mark dropped), ISO-8859-1 and US-ASCII (`?` past ASCII), by the first `charset` of a `Content-Type` in plain HTTP grammar (quoted values without escapes); an empty answer is empty whatever its label; anything else is refused. |
 | `DateTimeOffset.Parse`, `DateOnly.ParseExact` and the formats C# writes | `time.rs` | RFC 3339 as Google writes it; decimals made into .NET's 100-nanosecond ticks as .NET does it (a binary sum, a tenth smaller each digit, then rounded halves to even), which differs from rounding the digits half up mostly at exact ties on the eighth digit; see the decided differences for the rest. |
 | `HttpClient` | `Http`, `Request`, `Response`, `HttpError` (`http.rs`); `WinHttp` (`winhttp.rs`, Windows only) | WinHTTP with Windows' automatic proxy settings and its certificate store; each step of a request given the timeout the app sets; redirects never followed, since WinHTTP would send the access token on where .NET drops it (Google's API doesn't redirect; a 3xx is an error of the call). A secure address answered without a secure connection (a proxy refusing to connect, 407 included) is "offline", as .NET's failed tunnel is. C#'s HttpClient has its own HTTP code over sockets, with the same Windows proxy settings and Windows' TLS and certificates. |
-| .NET's `HttpEnvironmentProxy` (`HttpClient.DefaultProxy` on Windows) | `ProxySetting`, `EnvironmentProxy`, `ProxyAddress` (`proxy.rs`); used by `WinHttp` | `HTTPS_PROXY` for secure addresses, `HTTP_PROXY` (not under CGI) for plain ones, `ALL_PROXY` for whichever gives none, and Windows' settings only when none gives a proxy; `NO_PROXY` as .NET matches it. Each value read as .NET's `GetUriFromString` reads it, credentials included (the secure proxy takes the plain one's when .NET's `Uri` calls the two one address). A proxy asking for a sign-in (407) is given the credentials once, in the first way it offers of Negotiate, NTLM, Digest and Basic, .NET's order. |
+| .NET's `HttpEnvironmentProxy` (`HttpClient.DefaultProxy` on Windows) | `ProxySetting`, `EnvironmentProxy`, `ProxyAddress` (`proxy.rs`); used by `WinHttp` | `HTTPS_PROXY` for secure addresses, `HTTP_PROXY` (not under CGI) for plain ones, `ALL_PROXY` for whichever gives none, and Windows' settings only when none gives a proxy; `NO_PROXY` as .NET matches it. Each value read as .NET's `GetUriFromString` reads it, credentials included (the secure proxy takes the plain one's when .NET's `Uri` calls the two one address). A proxy asking for a sign-in (407) is given the credentials once, in the first way it offers of Negotiate, NTLM, Digest and Basic, .NET's order, with the domain left out for Digest as .NET does; never the user's own Windows sign-in, which WinHTTP would otherwise send unasked to a proxy it takes for a local one. A host .NET's `Uri` refuses (an empty part, or a last part of only dashes and underscores) gives no proxy, as in .NET. |
 
 ## Golden files
 
@@ -36,7 +36,7 @@ the recorder and the tests and named in place of their values.
 | `tests/corpus/google-events.json` | What the event and calendar mappers make of payloads: Google's recorded answers, every field, and shapes Google never sends | 160 | `src/golden.rs` | 160 / 0 (7 decided) |
 | `tests/corpus/google-writes.json` | The writer's insert and patch bodies, word for word, a split's new series, instance IDs and an occurrence's slot | 60 | `src/golden.rs` | 60 / 0 (2 decided) |
 | `tests/corpus/google-oauth.json` | The authorization address, PKCE challenges, ID tokens, granted scopes, loopback request lines, and 16 sign-ins through the real loopback receiver (the pages the browser gets, the token request, the outcome) | 60 | `src/golden.rs` | 60 / 0 (3 decided) |
-| `tests/corpus/google-proxy.json` | .NET's own reading of the proxy variables (`HttpEnvironmentProxy.TryCreate`, called in the recorder): for 68 sets of variables, Windows' settings or, for ten addresses, the proxy and credentials used or a direct connection | 68 | `src/golden.rs` | 68 / 0 (20 decided) |
+| `tests/corpus/google-proxy.json` | .NET's own reading of the proxy variables (`HttpEnvironmentProxy.TryCreate`, called in the recorder): for 78 sets of variables, Windows' settings or, for ten addresses, the proxy and credentials used or a direct connection | 78 | `src/golden.rs` | 78 / 0 (20 decided) |
 | `tests/corpus/google-http.json` | Conversations with a scripted Google: each request (method, address, token, content type, body), the waits between retries, and the result or error, for sync, Google's own expansion, renewals, retries, edits of every scope, answers, free/busy and revoking, answers labelled with other character sets | 110 (116 calls) | `tests/corpus_google_http.rs` | 110 / 0 (5 decided) |
 
 ## C# tests
@@ -79,8 +79,10 @@ Each is dated in the plan's section 8.
 
   Without a golden case, found by the reviews: more time shapes C# reads (a trailing space or tab, a space before
   `Z`, `+1:00`, `+01:0`, `T 09:00`, a tab or no-break space between date and time, a trailing line break or NUL);
-  an ID token whose payload has bytes that aren't UTF-8 in a claim nobody reads; an answer starting with a UTF-16 or
-  UTF-32 byte-order mark and labelled UTF-8 or not at all, which C# decodes by its mark; answers in character sets
+  an ID token whose payload has bytes that aren't UTF-8 in a claim nobody reads; an answer without a character set
+  starting with a UTF-16 byte-order mark (or UTF-32 little-endian's, which starts the same way), which C# decodes by
+  its mark (with `charset=utf-8`, or UTF-32 big-endian's mark, which .NET doesn't know, both read the bytes as
+  UTF-8); answers in character sets
   other than UTF-8, ISO-8859-1 and US-ASCII (UTF-16 or UTF-32 by label); and a redirect (C# follows it, without the
   token where it leads elsewhere). A non-ASCII character in a time, a broken property name where C# decodes it, a
   form feed between JSON values, a character set that doesn't exist, and free/busy `calendars` that aren't an object
@@ -124,6 +126,9 @@ answer labelled `"UTF-8"` or with no character set, as C# does; each has a golde
 
 ## Follow-ups
 
+- Open for the owner: with a proxy from Windows' settings, WinHTTP signs in with the user's Windows account when the
+  proxy asks for NTLM or Negotiate and looks local; .NET's HttpClient never does, so the C# app fails behind such a
+  proxy. The Rust app does as WinHTTP does until the owner decides.
 - The golden files can't check the real web: WinHTTP is checked only against a server and a stand-in proxy on this
   PC. Its first run against Google, behind a proxy and with Google's real answers, is step 5's live checks on a test
   account. A proxy sign-in by Negotiate, NTLM or Digest is untested (the stand-in offers Basic), and so is a proxy
@@ -144,9 +149,11 @@ answer labelled `"UTF-8"` or with no character set, as C# does; each has a golde
 
 Run on 2026-12-09, Windows x64:
 
-- `cargo test -p dayflower-google --locked`: the five golden tests (348 cases and 116 calls, 0 different, 37
-  decided), the 52 ported C# tests and 29 Rust-only tests pass.
-- The tests were seen failing on 108 breaks of the code, among them: the proxy (not set on a request, a refused
+- `cargo test -p dayflower-google --locked`: the five golden tests (358 cases and 116 calls, 0 different, 37
+  decided), the 52 ported C# tests and 31 Rust-only tests pass.
+- The tests were seen failing on 115 breaks of the code, among them: the fourth review's fixes (the Windows sign-in
+  allowed, the domain sent with Digest, empty host parts and a last part of dashes taken, the user's own entry's copy
+  error replaced, a UTF-16 mark refused under `charset=utf-8`, UTF-32 big-endian's mark refused); the proxy (not set on a request, a refused
   tunnel read as Google's answer, no sign-in, the domain dropped, signing in again and again, an unreadable or
   unusable proxy used, credentials not shared by one address, the slash and the port after it, the leading dot,
   CGI, `ALL_PROXY`, the Windows sign-in, non-ASCII and NUL credentials, odd IPv4 forms and a trailing dot, a password
@@ -190,6 +197,12 @@ Run on 2026-12-09, Windows x64:
   (the recorder calls `HttpEnvironmentProxy.TryCreate`), and WinHTTP checked against a stand-in proxy on this PC
   (a plain request, a refused tunnel, a Basic sign-in with a domain, no credentials, direct connections). One request
   without an account went to Google's API host to see WinHTTP's security flags on a real secure connection.
+- A fourth review the same day, of the last three commits, recorded .NET's reading of 817 generated sets of proxy
+  variables and ran WinHTTP and .NET side by side against stand-in proxies. It found five differences, each fixed
+  with a golden case or a test that failed before the fix: WinHTTP signing in to a proxy from the environment with the
+  user's Windows account (.NET never does), hosts .NET refuses used as proxies, the domain sent as Digest's realm,
+  the wrong error text when the user's own guest entry can't be copied, and byte-order marks refused where .NET reads
+  the bytes as UTF-8. After the fixes all 817 readings match (0 different, 209 refused by design).
 - `build.rs` with made-up values, in a scratch crate with its own build folder: a local props file and environment
   variables both set gave the file's values; the variables alone gave theirs; neither, or only a client ID, gave no
   client. The made-up file was deleted afterwards.

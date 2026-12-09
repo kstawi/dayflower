@@ -190,10 +190,13 @@ pub fn same_error(thrown: &Value, got: &ProviderError) -> bool {
         | ("OperationCanceledException" | "TaskCanceledException", ProviderError::Cancelled) => {
             true
         }
+        // A property twice in a part C# copies: Rust gives .NET's text without its parameter name.
+        ("ArgumentException", ProviderError::Other(m)) => {
+            !m.is_empty() && message.starts_with(m.as_str())
+        }
         // C#'s own error kinds for answers it can't use, which reach the caller as any other failure.
         (
-            "ArgumentException"
-            | "FormatException"
+            "FormatException"
             | "InvalidOperationException"
             | "JsonReaderException"
             | "KeyNotFoundException"

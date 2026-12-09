@@ -17,13 +17,14 @@ use windows::Win32::Networking::WinHttp::{
     SECURITY_FLAG_SECURE, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_ACCESS_TYPE_NAMED_PROXY,
     WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_AUTH_SCHEME_BASIC, WINHTTP_AUTH_SCHEME_DIGEST,
     WINHTTP_AUTH_SCHEME_NEGOTIATE, WINHTTP_AUTH_SCHEME_NTLM, WINHTTP_AUTH_TARGET_PROXY,
-    WINHTTP_FLAG_SECURE, WINHTTP_OPEN_REQUEST_FLAGS, WINHTTP_OPTION_PROXY,
-    WINHTTP_OPTION_REDIRECT_POLICY, WINHTTP_OPTION_REDIRECT_POLICY_NEVER,
-    WINHTTP_OPTION_SECURITY_FLAGS, WINHTTP_PROXY_INFO, WINHTTP_QUERY_CONTENT_TYPE,
-    WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE, WinHttpCloseHandle, WinHttpConnect,
-    WinHttpOpen, WinHttpOpenRequest, WinHttpQueryAuthSchemes, WinHttpQueryDataAvailable,
-    WinHttpQueryHeaders, WinHttpQueryOption, WinHttpReadData, WinHttpReceiveResponse,
-    WinHttpSendRequest, WinHttpSetCredentials, WinHttpSetOption, WinHttpSetTimeouts,
+    WINHTTP_AUTOLOGON_SECURITY_LEVEL_HIGH, WINHTTP_FLAG_SECURE, WINHTTP_OPEN_REQUEST_FLAGS,
+    WINHTTP_OPTION_AUTOLOGON_POLICY, WINHTTP_OPTION_PROXY, WINHTTP_OPTION_REDIRECT_POLICY,
+    WINHTTP_OPTION_REDIRECT_POLICY_NEVER, WINHTTP_OPTION_SECURITY_FLAGS, WINHTTP_PROXY_INFO,
+    WINHTTP_QUERY_CONTENT_TYPE, WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE,
+    WinHttpCloseHandle, WinHttpConnect, WinHttpOpen, WinHttpOpenRequest, WinHttpQueryAuthSchemes,
+    WinHttpQueryDataAvailable, WinHttpQueryHeaders, WinHttpQueryOption, WinHttpReadData,
+    WinHttpReceiveResponse, WinHttpSendRequest, WinHttpSetCredentials, WinHttpSetOption,
+    WinHttpSetTimeouts,
 };
 use windows::core::{Error, HRESULT, HSTRING, PCWSTR, PWSTR};
 
@@ -326,6 +327,18 @@ fn use_proxy(handle: &Handle, proxy: &ProxyAddress) -> Result<(), HttpError> {
             Some(bytes),
         )
     }
+    .map_err(|e| failure(&e))?;
+    // .NET never signs in to a proxy with the user's own Windows account; WinHTTP would, unasked, when the proxy asks
+    // for NTLM or Negotiate and looks local.
+    let high = WINHTTP_AUTOLOGON_SECURITY_LEVEL_HIGH.to_ne_bytes();
+    // SAFETY: the request is open; the option's value is the 4-byte number it reads.
+    unsafe {
+        WinHttpSetOption(
+            Some(handle.0.cast_const()),
+            WINHTTP_OPTION_AUTOLOGON_POLICY,
+            Some(&high),
+        )
+    }
     .map_err(|e| failure(&e))
 }
 
@@ -357,7 +370,8 @@ fn sign_in_to_proxy(
     .find(|scheme| offered & scheme != 0) else {
         return Ok(false);
     };
-    let user = if domain.is_empty() {
+    // .NET's Digest sign-in leaves the domain out, where WinHTTP would send it as the realm.
+    let user = if domain.is_empty() || scheme == WINHTTP_AUTH_SCHEME_DIGEST {
         HSTRING::from(user)
     } else {
         HSTRING::from(format!("{domain}\\{user}"))
@@ -718,6 +732,89 @@ mod tests {
         let (port, heads) = stand_in(vec![ask_proxy()]);
         let error = get(&through(port, ""), "https://calendar.test/x").unwrap_err();
         assert_eq!(heads.join().unwrap().len(), 1);
+        assert!(matches!(error, HttpError::Offline(_)), "{error:?}");
+    }
+
+    /// A stand-in proxy that keeps its one connection open, as NTLM and Negotiate need: each request head there is
+    /// sent the next of `answers`. Returns its port and, once the connection closes or goes quiet, the heads it got.
+    fn kept_open(answers: Vec<String>) -> (u16, thread::JoinHandle<Vec<String>>) {
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = server.local_addr().unwrap().port();
+        let heads = thread::spawn(move || {
+            let (mut stream, _) = server.accept().unwrap();
+            stream
+                .set_read_timeout(Some(Duration::from_secs(2)))
+                .unwrap();
+            let mut heads = Vec::new();
+            for answer in answers {
+                let mut seen = Vec::new();
+                let mut byte = [0; 1];
+                while !seen.ends_with(b"\r\n\r\n") {
+                    match stream.read(&mut byte) {
+                        Ok(1) => seen.push(byte[0]),
+                        _ => return heads,
+                    }
+                }
+                heads.push(String::from_utf8_lossy(&seen).into_owned());
+                if stream.write_all(answer.as_bytes()).is_err() {
+                    break;
+                }
+            }
+            heads
+        });
+        (port, heads)
+    }
+
+    #[test]
+    fn a_proxy_from_the_environment_never_gets_the_windows_sign_in() {
+        let ask = "HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Negotiate\r\nProxy-Authenticate: NTLM\r\nContent-Length: 0\r\n\r\n";
+        for url in ["http://calendar.test/x", "https://calendar.test/x"] {
+            let (port, heads) = kept_open(vec![ask.to_owned(); 3]);
+            // A name without dots, which WinHTTP takes for one on the local network.
+            let proxy = ProxySetting::from_variables(|name| {
+                (name == "HTTPS_PROXY" || name == "HTTP_PROXY").then(|| format!("localhost:{port}"))
+            });
+            let http =
+                WinHttp::with_proxy("Dayflower/test", Duration::from_secs(10), proxy).unwrap();
+            let result = get(&http, url);
+            drop(http);
+            let heads = heads.join().unwrap();
+            assert_eq!(heads.len(), 1, "{url}: {heads:?}");
+            assert!(
+                !heads[0].contains("Proxy-Authorization"),
+                "{url}: {heads:?}"
+            );
+            match result {
+                Ok(response) => assert!(url.starts_with("http:") && response.status == 407),
+                Err(error) => assert!(
+                    url.starts_with("https:") && matches!(error, HttpError::Offline(_)),
+                    "{url}: {error:?}"
+                ),
+            }
+        }
+    }
+
+    #[test]
+    fn a_digest_sign_in_takes_the_realm_from_the_proxy() {
+        let ask = format!(
+            "HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Digest realm=\"corp\", nonce=\"0123456789abcdef\", qop=\"auth\"\r\n{CLOSE}"
+        );
+        let (port, heads) = stand_in(vec![ask.clone(), ask]);
+        let error = get(
+            &through(port, "CORP%5Cme:p%40ss@"),
+            "https://calendar.test/x",
+        )
+        .unwrap_err();
+        let heads = heads.join().unwrap();
+        assert_eq!(heads.len(), 2, "{heads:?}");
+        let digest = heads[1]
+            .lines()
+            .find_map(|line| line.strip_prefix("Proxy-Authorization: Digest "))
+            .unwrap_or_default();
+        assert!(
+            digest.contains("username=\"me\"") && digest.contains("realm=\"corp\""),
+            "{digest}"
+        );
         assert!(matches!(error, HttpError::Offline(_)), "{error:?}");
     }
 

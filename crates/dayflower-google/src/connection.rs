@@ -566,8 +566,11 @@ impl CalendarConnection for GoogleCalendarConnection {
             for a in list.items().map_err(other)? {
                 let mut node = copy(a);
                 if a.flag("self").map_err(other)? {
-                    let Node::Object(object) = &mut node else {
-                        return Err(other("Unable to cast the attendee to an object."));
+                    let object = match &mut node {
+                        Node::Object(object) => object,
+                        // C# changes the user's own entry, so a part it can't copy fails here.
+                        Node::Invalid(error) => return Err(other(error.clone())),
+                        _ => return Err(other("Unable to cast the attendee to an object.")),
                     };
                     object.set(
                         "responseStatus",

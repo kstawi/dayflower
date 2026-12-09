@@ -298,6 +298,16 @@ fn parse(value: &str) -> Result<Option<ProxyAddress>, &'static str> {
         port = default_port;
     }
 
+    // .NET's `Uri` refuses a host with an empty part (`a..b`, `.proxy`, `proxy..`) or, after another part, a last one
+    // of only dashes and underscores (`a.b.-`; `-` alone is a host), so it finds no proxy there.
+    let labels: Vec<&str> = host.strip_suffix('.').unwrap_or(host).split('.').collect();
+    let dashes = |label: &&str| label.bytes().all(|b| b == b'-' || b == b'_');
+    if !host.is_empty()
+        && !host.starts_with('[')
+        && (labels.contains(&"") || labels.len() > 1 && labels.last().is_some_and(dashes))
+    {
+        return Ok(None);
+    }
     let ipv6 = host
         .strip_prefix('[')
         .and_then(|h| h.strip_suffix(']'))

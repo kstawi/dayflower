@@ -138,14 +138,13 @@ pub(crate) fn answer_text(response: &Response) -> Result<String, ProviderError> 
     };
     match charset.as_deref() {
         None | Some("utf-8") => {
-            // Without a label .NET reads UTF-16 and UTF-32 by their byte-order marks; Google sends neither.
-            if body.starts_with(&[0xFE, 0xFF])
-                || body.starts_with(&[0xFF, 0xFE])
-                || body.starts_with(&[0, 0, 0xFE, 0xFF])
+            // Without a character set .NET reads UTF-16 by its byte-order mark (and UTF-32 little-endian, whose mark
+            // starts the same way); Google sends neither. With `charset=utf-8`, and for UTF-32 big-endian's mark,
+            // which .NET doesn't know, those bytes are read as UTF-8.
+            if charset.is_none()
+                && (body.starts_with(&[0xFE, 0xFF]) || body.starts_with(&[0xFF, 0xFE]))
             {
-                return refuse(
-                    "The answer starts with a UTF-16 or UTF-32 byte-order mark.".to_owned(),
-                );
+                return refuse("The answer starts with a UTF-16 byte-order mark.".to_owned());
             }
             let text = String::from_utf8_lossy(body);
             Ok(text.strip_prefix('\u{feff}').unwrap_or(&text).to_owned())
@@ -233,15 +232,29 @@ mod answer_tests {
     /// Rust only: what the recorder can't send, its bytes not being UTF-8 text.
     #[test]
     fn answers_are_read_as_dotnet_reads_them_or_refused() {
-        // UTF-16 and UTF-32 byte-order marks, which .NET follows without a label.
+        // UTF-16 byte-order marks (UTF-32 little-endian's starts the same way), which .NET follows without a
+        // character set.
         for body in [
             &b"\xFF\xFE{\x00}\x00"[..],
             b"\xFE\xFF\x00{\x00}",
-            b"\x00\x00\xFE\xFF",
+            b"\xFF\xFE\x00\x00{\x00\x00\x00",
         ] {
             assert!(read(body, None).is_err(), "{body:?}");
             assert!(read(body, Some("application/json")).is_err(), "{body:?}");
         }
+        // As .NET read them (recorded by the fourth review): with `charset=utf-8` the mark is just bytes, and
+        // UTF-32 big-endian's isn't one .NET knows.
+        assert_eq!(
+            read(
+                b"\xFF\xFE{\x00}\x00",
+                Some("application/json; charset=utf-8")
+            ),
+            Ok("\u{fffd}\u{fffd}{\0}\0".to_owned())
+        );
+        assert_eq!(
+            read(b"\x00\x00\xFE\xFF", None),
+            Ok("\0\0\u{fffd}\u{fffd}".to_owned())
+        );
         // An empty answer is empty whatever its label.
         assert_eq!(
             read(b"", Some("text/plain; charset=windows-1252")),
