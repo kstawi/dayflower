@@ -8,8 +8,8 @@ decided on 2026-12-09 that the C# app needn't open a cache the Rust app wrote (s
 
 | C# (`src/Dayflower.Storage`) | Rust (`crates/dayflower-storage/src`) | Notes |
 |---|---|---|
-| `SqliteCalendarStore` | `SqliteCalendarStore` (`sqlite.rs`) | Every statement as C# runs it, the schema word for word (with the Windows line endings C#'s release builds stored), and the same value formats: Unix seconds rounded down, whole days widened by 14 hours, .NET's round-trip text for the sync time, the reminders' JSON as System.Text.Json writes it, the enums' numbers. Each call opens its own connection, set up as Microsoft.Data.Sqlite sets up C#'s (checked on 2026-12-09): foreign keys on, a locked file retried for 30 seconds, and transactions that take the write lock at once (`BEGIN IMMEDIATE`). |
-| `DpapiSecretProtector` | `DpapiSecretProtector` (`dpapi.rs`, Windows only) | `CryptProtectData` and `CryptUnprotectData` with the current user's key, the entropy `Dayflower sign-in` and `CRYPTPROTECT_UI_FORBIDDEN`, as .NET's `ProtectedData` calls them. Bytes that aren't UTF-8 are replaced, as `Encoding.UTF8.GetString` does. |
+| `SqliteCalendarStore` | `SqliteCalendarStore` (`sqlite.rs`) | Every statement as C# runs it, the schema word for word (with the Windows line endings C#'s release builds stored), and the same value formats: Unix seconds rounded down, whole days widened by 14 hours, .NET's round-trip text for the sync time, the reminders' JSON as System.Text.Json writes it, the enums' numbers. Each call opens its own connection, set up as Microsoft.Data.Sqlite sets up C#'s (checked on 2026-12-09): foreign keys on, a locked file waited for 30 seconds, and transactions that take the write lock at once (`BEGIN IMMEDIATE`). Setting up a new file is retried for those 30 seconds too, as Microsoft.Data.Sqlite retries any busy answer and SQLite's own wait doesn't cover switching a new file to WAL. |
+| `DpapiSecretProtector` | `DpapiSecretProtector` (`dpapi.rs`, Windows only) | `CryptProtectData` and `CryptUnprotectData` with the current user's key, the entropy `Dayflower sign-in` and `CRYPTPROTECT_UI_FORBIDDEN`, as .NET's `ProtectedData` calls them; no output is an error, and a decrypted secret is wiped before Windows' copy is freed, as .NET does. Bytes that aren't UTF-8 are replaced, as `Encoding.UTF8.GetString` does. |
 
 The interfaces they implement are in `dayflower-core` (`storage::CalendarStore`, `security::SecretProtector`).
 
@@ -20,7 +20,7 @@ made-up accounts, events and secret bytes.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/storage.json` | `SqliteCalendarStore`: each case's operations on a new file, each result or exception, and after each change every row of every table with its SQLite type and `rowid`, the schema, `user_version` and the journal mode; then what the app reads back | 34 (156 steps), 1 of them a twin | `tests/corpus_storage.rs` | 156 / 0 (3 decided); every case's last C# file, rebuilt from its rows, reads the same in Rust |
+| `tests/corpus/storage.json` | `SqliteCalendarStore`: each case's operations on a new file, each result or exception, and after each change every row of every table with its SQLite type and `rowid`, the schema, `user_version` and the journal mode; then what the app reads back | 41 (202 steps), 3 of them twins | `tests/corpus_storage.rs` | 202 / 0 (6 decided); every case's last C# file, rebuilt from its rows, reads the same in Rust |
 
 The rows' `rowid`s are compared too: SQLite returns the range, override and calendar-list queries, which have no
 `ORDER BY`, in that order, so the Rust cache gives them in C#'s order.
@@ -30,18 +30,24 @@ The rows' `rowid`s are compared too: SQLite returns the range, override and cale
 `SqliteCalendarStoreTests`: all 13, ported one to one in `tests/sqlite_calendar_store.rs`.
 
 Rust only: in `src/sqlite.rs`, seconds before 1970 rounded down, the round-trip time format, and the reminders' JSON;
-in `src/dpapi.rs`, a secret round trip and a damaged secret.
+in `src/dpapi.rs`, a secret round trip (an empty one too) and a damaged secret; in `tests/concurrency.rs`, a write
+waiting for another connection's, copies of the app opening a new cache at once, and two threads writing at once.
 
 ## Decided differences
 
 Each is dated in the plan's section 8 and written out in `DECIDED` in `tests/corpus_storage.rs`.
 
 - 2026-12-08, the year-1 rule: a whole day on 1 January of the year 1 is saved, with its range 14 hours before the
-  year 1; C# throws (`EventTime.EarliestUtc`) and saves nothing. Checked against the same case 400 years later, its
-  rows moved back.
-- 2026-12-09: an account state or calendar access the C# app never writes (a number only a later version could)
-  makes reading fail; C# keeps the unknown number. Two cases; Rust may fail only where C#'s answer holds such a
-  number.
+  year 1, and an event query starting at the year 1 answers; C# throws (`EventTime.EarliestUtc`, or moving the
+  window 28 hours back). Two cases, each checked against the same case 400 years later, its rows moved back.
+- 2026-12-09: the event query takes moments, so ahead of UTC in the last hours of 9999 it answers where C#, adding
+  its 28 hours on that clock, throws. One case, checked against the same moments asked in UTC.
+- 2026-12-09: an account state, calendar access or reminder method the C# app never writes (a number only a later
+  version could) makes reading the accounts or calendars fail; the file still opens, and C# keeps the unknown number.
+  Three cases; Rust may fail only where C#'s answer holds such a number, with an error that says so.
+
+A whole day on 31 December 9999 is saved with the same numbers as C# (its end, 14 hours on, is past jiff's last
+moment but is only stored as a number), so it isn't a difference.
 
 ## Quirks kept
 
@@ -58,6 +64,10 @@ Each is dated in the plan's section 8 and written out in `DECIDED` in `tests/cor
 
 - What the app shows when the cache can't be read (an unknown value, or a damaged file) is for the screens step, like
   open question 4 in the plan's section 6.
+- A caller whose window ends at jiff's last moment gets an error from `events` (its end plus 28 hours is past 9999);
+  the app's windows stop before that.
+- Reminder JSON the C# app never writes (a missing `Method`, or lower-case keys) is an error in Rust, where C# reads
+  it as a pop-up at 0 minutes.
 - The text of the cache's errors differs from C#'s (rusqlite's words, not Microsoft.Data.Sqlite's). It reaches only
   the log: the app shows "with problems, see the log" (section 2 allows log wording to differ).
 
@@ -65,12 +75,19 @@ Each is dated in the plan's section 8 and written out in `DECIDED` in `tests/cor
 
 Run on 2026-12-09, Windows x64:
 
-- `cargo test -p dayflower-storage --locked`: the golden test (156 steps, 0 different, 3 decided), the 13 ported
-  tests and the 5 unit tests pass. The golden test was seen failing on eight breaks: the schema without Windows line
-  endings, seconds rounded toward zero, the sync time with 6 digits, a space in the reminders' JSON, foreign keys off,
-  no check of the range's end in 9999, whole days widened by 12 hours, and the provider column holding the whole
-  account ID. The ported tests failed on a full sync that kept old events and on calendars listed without the primary
-  first.
+- `cargo test -p dayflower-storage --locked`: the golden test (202 steps, 0 different, 6 decided), the 13 ported
+  tests, the 3 concurrency tests and the 5 unit tests pass. The golden test was seen failing on fifteen breaks: the
+  schema without Windows line endings, seconds rounded toward zero, the sync time with 6 digits, a space in the
+  reminders' JSON, foreign keys off, no check of the range's end in 9999, whole days widened by 12 hours, the provider
+  column holding the whole account ID, and seven statements no longer kept to their account or calendar (the full
+  sync's delete, a removal, the overrides, `event`, hiding a calendar, and reading and saving an event sync token).
+  The ported tests failed on a full sync that kept old events and on calendars listed without the primary first. The
+  concurrency tests failed, three runs out of three, without the 30-second wait, without the retry when setting up a
+  new file, and with transactions that don't take the write lock at once.
+- An independent review (2026-12-09) recorded 22 more cases from C# (extreme times, an empty payload, two accounts
+  with the same IDs, long and non-ASCII text, duplicate IDs, a later version's new column, an empty secret and more)
+  and read 56 real C#-written files, with and without C#'s WAL file: all the same in Rust but for the decided
+  differences above.
 - On this PC only, with scratch programs and made-up data, nothing committed: a cache the C# app's code wrote (an
   account with a DPAPI-protected sign-in, two calendars, four events with a series and a changed occurrence, a sync
   time) reads the same in Rust, line for line, sign-in included; and a sign-in the Rust protector saved opens in C#.

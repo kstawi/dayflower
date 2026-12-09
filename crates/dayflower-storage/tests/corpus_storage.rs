@@ -44,6 +44,9 @@ enum Why {
     /// 2026-12-08: where C# throws only because a time falls before .NET's first moment, Rust gives its normal
     /// results. Checked against `twin`, the same case 400 years later, moved back.
     BeforeYear1 { twin: &'static str },
+    /// 2026-12-09: the event query takes moments; C# adds its 28 hours on the clock it was asked in and throws ahead
+    /// of UTC in the last hours of 9999. Checked against `twin`, the same moments asked in UTC.
+    LocalClockAt9999 { twin: &'static str },
     /// 2026-12-09: a number only a later version could write makes the cache fail to open, where C# keeps it. Rust may
     /// fail only where C#'s answer holds such a number.
     UnknownValue,
@@ -55,6 +58,22 @@ const DECIDED: &[Decided] = &[
         why: Why::BeforeYear1 {
             twin: "twin: a whole day on 1 January of the year 401",
         },
+    },
+    Decided {
+        case: "query: a range starting at the year 1",
+        why: Why::BeforeYear1 {
+            twin: "twin: a range starting at the year 401",
+        },
+    },
+    Decided {
+        case: "query: a range in the last hours of 9999, asked ahead of UTC",
+        why: Why::LocalClockAt9999 {
+            twin: "twin: the same range asked in UTC",
+        },
+    },
+    Decided {
+        case: "cache: a reminder method it doesn't know",
+        why: Why::UnknownValue,
     },
     Decided {
         case: "cache: an account state it doesn't know",
@@ -561,8 +580,8 @@ fn rebuild(path: &Path, dump: &Value) {
         .unwrap();
 }
 
-/// A twin's dump moved back 400 years: its events' Unix-second columns.
-fn moved_back(dump: &Value) -> Value {
+/// A twin's dump moved back by `seconds`: its events' Unix-second columns.
+fn moved_back(dump: &Value, seconds: i64) -> Value {
     let mut dump = dump.clone();
     let columns: Vec<String> = dump["tables"]["events"]["columns"]
         .as_array()
@@ -575,7 +594,7 @@ fn moved_back(dump: &Value) -> Value {
             if ["range_start", "range_end", "original_start"].contains(&columns[i].as_str())
                 && let Some(n) = cell[1].as_i64()
             {
-                cell[1] = json!(n - FOUR_HUNDRED_YEARS);
+                cell[1] = json!(n - seconds);
             }
         }
     }
@@ -607,12 +626,19 @@ fn csharp(step: &Value) -> Result<Value, (String, String)> {
 fn same(want: &Result<Value, (String, String)>, got: &Result<Value, String>) -> bool {
     match (want, got) {
         (Ok(want), Ok(got)) => want == got,
-        (Err((kind, message)), Err(got)) => {
-            kind != "SqliteException" || message.contains(got.as_str())
-        }
+        (Err((kind, message)), Err(got)) => match kind.as_str() {
+            // SQLite's own words, which C# quotes.
+            "SqliteException" => message.contains(got.as_str()),
+            // C#'s dates can't hold the event query's window.
+            "ArgumentOutOfRangeException" => got.contains("past the last date the cache can hold"),
+            _ => false,
+        },
         _ => false,
     }
 }
+
+/// The words a Rust error has when it read a number only a later version could write.
+const UNKNOWN: &str = "this version doesn't know";
 
 #[test]
 fn every_recorded_cache_operation_leaves_the_same_rows_as_in_csharp() {
@@ -643,14 +669,22 @@ fn every_recorded_cache_operation_leaves_the_same_rows_as_in_csharp() {
             let mut want = csharp(step);
             let mut want_dump = step.get("dump").cloned();
             match decision.map(|d| &d.why) {
-                Some(Why::BeforeYear1 { twin }) if want.is_err() => {
+                Some(why @ (Why::BeforeYear1 { twin } | Why::LocalClockAt9999 { twin }))
+                    if want.is_err() =>
+                {
+                    let shift = if matches!(why, Why::BeforeYear1 { .. }) {
+                        FOUR_HUNDRED_YEARS
+                    } else {
+                        0
+                    };
                     let twin_step = &by_name(twin)["steps"][index];
                     want = csharp(twin_step);
-                    want_dump = twin_step.get("dump").map(moved_back);
+                    want_dump = twin_step.get("dump").map(|d| moved_back(d, shift));
                     decided += 1;
                 }
                 Some(Why::UnknownValue)
-                    if want.as_ref().is_ok_and(holds_unknown_number) && got.is_err() =>
+                    if want.as_ref().is_ok_and(holds_unknown_number)
+                        && got.as_ref().is_err_and(|e| e.contains(UNKNOWN)) =>
                 {
                     decided += 1;
                     continue;
@@ -675,6 +709,7 @@ fn every_recorded_cache_operation_leaves_the_same_rows_as_in_csharp() {
         let mut want_reads = case["reads"].clone();
         match decision.map(|d| &d.why) {
             Some(Why::BeforeYear1 { twin }) => want_reads = by_name(twin)["reads"].clone(),
+            Some(Why::LocalClockAt9999 { .. }) => {}
             Some(Why::UnknownValue) => assert!(
                 holds_unknown_number(&want_reads),
                 "{name}: nothing unknown in C#'s reads"
@@ -683,7 +718,7 @@ fn every_recorded_cache_operation_leaves_the_same_rows_as_in_csharp() {
         }
         let unknown_ok = |got: &Value| {
             matches!(decision.map(|d| &d.why), Some(Why::UnknownValue))
-                && got.get("throws").is_some()
+                && got["message"].as_str().is_some_and(|m| m.contains(UNKNOWN))
         };
         let got_reads = reads(&store);
         if got_reads != want_reads && !unknown_ok(&got_reads) {

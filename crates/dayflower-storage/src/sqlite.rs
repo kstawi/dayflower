@@ -9,7 +9,7 @@
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use dayflower_core::model::{
     AccountRecord, AccountState, CalendarAccess, CalendarRecord, EventKey, EventStatus, EventTime,
@@ -26,6 +26,9 @@ use rusqlite::{
 use serde_json::Value;
 
 const SCHEMA_VERSION: i64 = 1;
+
+/// How long a locked file is waited for: Microsoft.Data.Sqlite's default command timeout.
+const BUSY_WAIT: Duration = Duration::from_secs(30);
 
 /// The tables as the C# app creates them, word for word: SQLite keeps each CREATE statement's text in the file. The
 /// C# release builds ran it from a source file with Windows line endings, which SQLite kept too, so `migrate` does
@@ -106,28 +109,42 @@ impl SqliteCalendarStore {
         Ok(store)
     }
 
+    /// Creates the tables in a new file. Microsoft.Data.Sqlite retries any "busy" answer for its 30-second command
+    /// timeout, and SQLite's own wait doesn't cover every step of setting up a new file (switching it to WAL, say), so
+    /// copies of the app opening a new cache at once retry here too.
     fn migrate(&self) -> Result<(), StoreError> {
-        let db = self.connect()?;
-        let current: i64 = db
-            .query_row("PRAGMA user_version", [], |r| r.get(0))
-            .map_err(error)?;
+        let started = Instant::now();
+        loop {
+            match self.try_migrate() {
+                Err(e) if is_busy(&e) && started.elapsed() < BUSY_WAIT => {
+                    std::thread::sleep(Duration::from_millis(20));
+                }
+                done => return done.map_err(error),
+            }
+        }
+    }
+
+    fn try_migrate(&self) -> rusqlite::Result<()> {
+        let db = self.open_connection()?;
+        let current: i64 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
         if current >= SCHEMA_VERSION {
             return Ok(());
         }
         // PRAGMA journal_mode answers with a row, which a batch doesn't take.
-        db.query_row("PRAGMA journal_mode = WAL", [], |_| Ok(()))
-            .map_err(error)?;
+        db.query_row("PRAGMA journal_mode = WAL", [], |_| Ok(()))?;
         db.execute_batch(&SCHEMA.replace('\n', "\r\n"))
-            .map_err(error)
     }
 
     /// A connection set up as Microsoft.Data.Sqlite sets up the C# app's: foreign keys enforced, and a locked file
-    /// retried for its 30-second command timeout.
+    /// waited for during its 30-second command timeout.
     fn connect(&self) -> Result<Connection, StoreError> {
-        let db = Connection::open(&self.path).map_err(error)?;
-        db.pragma_update(None, "foreign_keys", true)
-            .map_err(error)?;
-        db.busy_timeout(Duration::from_secs(30)).map_err(error)?;
+        self.open_connection().map_err(error)
+    }
+
+    fn open_connection(&self) -> rusqlite::Result<Connection> {
+        let db = Connection::open(&self.path)?;
+        db.pragma_update(None, "foreign_keys", true)?;
+        db.busy_timeout(BUSY_WAIT)?;
         Ok(db)
     }
 
@@ -673,13 +690,20 @@ fn text_scalar(
         .map_err(error)
 }
 
+fn is_busy(e: &rusqlite::Error) -> bool {
+    matches!(
+        e.sqlite_error_code(),
+        Some(rusqlite::ErrorCode::DatabaseBusy | rusqlite::ErrorCode::DatabaseLocked)
+    )
+}
+
 fn error(e: rusqlite::Error) -> StoreError {
     StoreError {
         message: e.to_string(),
     }
 }
 
-/// A number the C# app never writes, which only a later version could: the cache doesn't open (decided 2026-12-09).
+/// A number the C# app never writes, which only a later version could: reading fails (decided 2026-12-09).
 fn unknown(what: &str, number: i64) -> StoreError {
     StoreError {
         message: format!("the cache holds a {what} this version doesn't know: {number}"),

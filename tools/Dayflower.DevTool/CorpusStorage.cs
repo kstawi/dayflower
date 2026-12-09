@@ -159,6 +159,25 @@ internal static partial class Corpus
         Add("query: a range ending within 28 hours of the end of 9999",
             [.. WithCalendars(Calendar("primary")), Events("9999-12-30T20:00:00+00:00", "9999-12-30T21:00:00+00:00")]);
 
+        // At the ends of the years: C# moves the window 28 hours on its own clock and throws where that leaves its dates.
+        // The year-1 rule (2026-12-08) and the decision of 2026-12-09 give the Rust cache's answer; each has a twin.
+        Add("query: a range starting at the year 1",
+            [.. WithCalendars(Calendar("primary")),
+             EventChanges("primary", true, [Timed("early", "0001-01-01T12:00:00+00:00", "0001-01-01T13:00:00+00:00")], "t1"),
+             Events("0001-01-01T00:00:00+00:00", "0001-01-02T00:00:00+00:00")]);
+        Add("twin: a range starting at the year 401",
+            [.. WithCalendars(Calendar("primary")),
+             EventChanges("primary", true, [Timed("early", "0401-01-01T12:00:00+00:00", "0401-01-01T13:00:00+00:00")], "t1"),
+             Events("0401-01-01T00:00:00+00:00", "0401-01-02T00:00:00+00:00")]);
+        Add("query: a range in the last hours of 9999, asked ahead of UTC",
+            [.. WithCalendars(Calendar("primary")),
+             EventChanges("primary", true, [Timed("late", "9999-12-30T06:10:00+00:00", "9999-12-30T06:20:00+00:00")], "t1"),
+             Events("9999-12-30T20:00:00+14:00", "9999-12-30T20:30:00+14:00")]);
+        Add("twin: the same range asked in UTC",
+            [.. WithCalendars(Calendar("primary")),
+             EventChanges("primary", true, [Timed("late", "9999-12-30T06:10:00+00:00", "9999-12-30T06:20:00+00:00")], "t1"),
+             Events("9999-12-30T06:00:00+00:00", "9999-12-30T06:30:00+00:00")]);
+
         // Calendars.
         Add("calendars: every account's, in account order, primary first, then by name ignoring case",
             SaveAccount("google:b", "b@example.com", "01"),
@@ -222,16 +241,56 @@ internal static partial class Corpus
              Query("overrides", ("account", Mine), ("calendar", "primary"), ("series", "s")),
              Query("stats")]);
 
+        // Each statement keeps to its own account and calendar.
+        Add("accounts: two accounts with the same calendar and event IDs",
+            SaveAccount(Mine, "me@example.com", "01"),
+            SaveAccount("google:2", "you@example.com", "02"),
+            CalendarChanges(true, [Calendar("primary")], [], "l1"),
+            CalendarChanges(true, [Calendar("primary", account: "google:2")], [], "m1", account: "google:2"),
+            EventChanges("primary", true, SeriesWithOverride(), "t1"),
+            EventChanges("primary", true, SeriesWithOverride(), "u1", account: "google:2"),
+            Query("event", ("account", Mine), ("calendar", "primary"), ("id", "e")),
+            Query("overrides", ("account", Mine), ("calendar", "primary"), ("series", "s")),
+            Op("set_calendar_visible", ("account", "google:2"), ("calendar", "primary"), ("visible", false)),
+            Query("calendars"),
+            EventChanges("primary", false, [Removed("s")], "u2", account: "google:2"),
+            Query("overrides", ("account", Mine), ("calendar", "primary"), ("series", "s")),
+            Query("event_sync_token", ("account", Mine), ("calendar", "primary")),
+            Query("event_sync_token", ("account", "google:2"), ("calendar", "primary")),
+            EventChanges("primary", true, [Timed("f", Nov6, Nov6Plus1h)], "u3", account: "google:2"),
+            Query("event", ("account", Mine), ("calendar", "primary"), ("id", "e")),
+            Query("event", ("account", "google:2"), ("calendar", "primary"), ("id", "e")),
+            Query("stats"));
+        Add("events: a removed series only takes changed occurrences in its own calendar",
+            [.. WithCalendars(Calendar("primary"), Calendar("team")),
+             EventChanges("primary", true, SeriesWithOverride(), "t1"),
+             EventChanges("team", true, SeriesWithOverride(), "t1"),
+             Query("overrides", ("account", Mine), ("calendar", "primary"), ("series", "s")),
+             EventChanges("primary", false, [Removed("s")], "t2"),
+             Query("overrides", ("account", Mine), ("calendar", "team"), ("series", "s")),
+             Query("stats")]);
+
         // Files Dayflower didn't write this way.
         Add("cache: an account state it doesn't know",
             SaveAccount(Mine, "me@example.com", "01"), Sql("UPDATE accounts SET state = 7"), Query("accounts"));
         Add("cache: a calendar access it doesn't know",
             [.. WithCalendars(Calendar("primary")), Sql("UPDATE calendars SET access = 9"), Query("calendars")]);
+        Add("cache: a reminder method it doesn't know",
+            [.. WithCalendars(Calendar("primary")),
+             Sql("UPDATE calendars SET default_reminders = '[{\"Method\":2,\"MinutesBefore\":5}]'"), Query("calendars")]);
         Add("cache: a later version's cache is opened as it is",
             [.. WithCalendars(Calendar("primary")), Sql("PRAGMA user_version = 2"), Op("reopen"), Query("calendars")]);
 
         Write(folder, "storage", cases);
     }
+
+    /// <summary>An event, a daily series and one changed occurrence of it.</summary>
+    private static JsonObject[] SeriesWithOverride() =>
+    [
+        Timed("e", Nov6, Nov6Plus1h),
+        Timed("s", Nov6, "2026-11-06T00:30:00+00:00", recurrence: ["RRULE:FREQ=DAILY"]),
+        Timed("s_1", "2026-11-07T09:00:00+00:00", "2026-11-07T09:30:00+00:00", "s", "2026-11-07T00:00:00+00:00"),
+    ];
 
     private const string Nov6 = "2026-11-06T00:00:00+00:00";
     private const string Nov6Plus1h = "2026-11-06T01:00:00+00:00";
@@ -289,8 +348,8 @@ internal static partial class Corpus
            ("changed", new JsonArray(changed.Select(c => (JsonNode)c).ToArray())),
            ("removed", new JsonArray(removed.Select(r => (JsonNode)r).ToArray())), ("next", next));
 
-    private static JsonObject EventChanges(string calendar, bool full, JsonObject[] changes, string? next) =>
-        Op("apply_event_changes", ("account", Mine), ("calendar", calendar), ("full", full),
+    private static JsonObject EventChanges(string calendar, bool full, JsonObject[] changes, string? next, string account = Mine) =>
+        Op("apply_event_changes", ("account", account), ("calendar", calendar), ("full", full),
            ("changes", new JsonArray(changes.Select(c => (JsonNode)c).ToArray())), ("next", next));
 
     private static JsonObject LocalChanges(string calendar, JsonObject[] changes) =>

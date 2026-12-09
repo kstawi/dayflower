@@ -37,16 +37,21 @@ enum Direction {
 }
 
 fn crypt(data: &[u8], direction: Direction) -> Result<Vec<u8>, SecretError> {
-    let blob = |bytes: &[u8]| CRYPT_INTEGER_BLOB {
-        cbData: u32::try_from(bytes.len()).unwrap_or(u32::MAX),
-        // Windows only reads the input and the entropy.
-        pbData: bytes.as_ptr().cast_mut(),
+    let failed = |message: &str| SecretError {
+        message: message.to_owned(),
     };
-    let (input, entropy) = (blob(data), blob(ENTROPY));
+    let blob = |bytes: &[u8]| {
+        Ok(CRYPT_INTEGER_BLOB {
+            cbData: u32::try_from(bytes.len()).map_err(|_| failed("the secret is too long"))?,
+            // Windows only reads the input and the entropy.
+            pbData: bytes.as_ptr().cast_mut(),
+        })
+    };
+    let (input, entropy) = (blob(data)?, blob(ENTROPY)?);
     let mut output = CRYPT_INTEGER_BLOB::default();
     // UI_FORBIDDEN and the current user's key, as .NET's ProtectedData with DataProtectionScope.CurrentUser.
-    // SAFETY: `input` and `entropy` point at `data` and `ENTROPY`, which outlive the call, with their true lengths
-    // (a slice longer than u32::MAX bytes is cut short, never overrun); `output` is a valid place for Windows to write.
+    // SAFETY: `input` and `entropy` point at `data` and `ENTROPY`, which outlive the call, with their lengths;
+    // `output` is a valid place for Windows to write.
     let done = unsafe {
         match direction {
             Direction::Protect => CryptProtectData(
@@ -73,10 +78,18 @@ fn crypt(data: &[u8], direction: Direction) -> Result<Vec<u8>, SecretError> {
         message: e.message(),
     })?;
 
-    // SAFETY: on success Windows has allocated `cbData` bytes at `pbData` with LocalAlloc; they are copied out, then
-    // freed once, and not used again.
+    // As .NET's ProtectedData, which treats no output as out of memory.
+    if output.pbData.is_null() {
+        return Err(failed("Windows returned nothing"));
+    }
+    // SAFETY: on success Windows has allocated `cbData` bytes at `pbData` (not null, checked above) with LocalAlloc;
+    // they are copied out, a decrypted secret is wiped as .NET wipes it, and the block is freed once and not used again.
     let bytes = unsafe {
-        let bytes = std::slice::from_raw_parts(output.pbData, output.cbData as usize).to_vec();
+        let length = output.cbData as usize;
+        let bytes = std::slice::from_raw_parts(output.pbData, length).to_vec();
+        if matches!(direction, Direction::Unprotect) {
+            std::ptr::write_bytes(output.pbData, 0, length);
+        }
         LocalFree(Some(HLOCAL(output.pbData.cast())));
         bytes
     };
@@ -93,6 +106,8 @@ mod tests {
         let saved = protector.protect("refresh-token-é").unwrap();
         assert_ne!(saved, b"refresh-token-\xc3\xa9");
         assert_eq!(protector.unprotect(&saved).unwrap(), "refresh-token-é");
+        let empty = protector.protect("").unwrap();
+        assert_eq!(protector.unprotect(&empty).unwrap(), "");
     }
 
     #[test]
