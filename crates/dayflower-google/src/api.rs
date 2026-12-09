@@ -65,7 +65,10 @@ impl Api {
         // A POST that failed on the server may still have created something, so only rate limits (where Google says
         // nothing was done) are retried for it. GET, PATCH and DELETE are safe to repeat.
         let idempotent = method != Method::Post;
-        let json = body.map(Object::to_json);
+        let json = body
+            .map(Object::to_json)
+            .transpose()
+            .map_err(|e| ProviderError::Other(e.to_string()))?;
         let url = format!("{BASE_URL}{relative_url}");
         let mut refreshed = false;
 

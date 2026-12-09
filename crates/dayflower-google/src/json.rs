@@ -521,10 +521,13 @@ impl Object {
     }
 
     /// `ToJsonString()`.
-    pub(crate) fn to_json(&self) -> String {
+    ///
+    /// A part copied from Google that can't be sent is an error here, wherever the body was built.
+    pub(crate) fn to_json(&self) -> Result<String, Unreadable> {
+        self.check()?;
         let mut out = String::new();
         write_object(self, &mut out);
-        out
+        Ok(out)
     }
 }
 
@@ -601,8 +604,8 @@ fn write_object(object: &Object, out: &mut String) {
 
 fn write_node(node: &Node, out: &mut String) {
     match node {
-        // Bodies are checked before they're written.
-        Node::Invalid(_) => out.push_str("null"),
+        // `to_json` checks the body before it's written.
+        Node::Invalid(_) => unreachable!("a body is checked before it's written"),
         Node::Null => out.push_str("null"),
         Node::Bool(value) => out.push_str(if *value { "true" } else { "false" }),
         Node::Number(raw) => out.push_str(raw),

@@ -330,7 +330,7 @@ mod tests {
     use super::*;
 
     fn written(edit: EventEdit) -> String {
-        build(&edit, None).unwrap().to_json()
+        build(&edit, None).unwrap().to_json().unwrap()
     }
 
     #[test]

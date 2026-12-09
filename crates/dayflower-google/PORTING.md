@@ -132,7 +132,9 @@ Run on 2026-12-09, Windows x64:
 
 - `cargo test -p dayflower-google --locked`: the four golden tests (280 cases and 116 calls, 0 different, 17
   decided), the 52 ported C# tests and 20 Rust-only tests pass.
-- The tests were seen failing on 77 breaks of the code, among them: the third review's fixes (an empty answer's label
+- The tests were seen failing on 82 breaks of the code, among them: white space in a label beyond spaces and tabs,
+  anything but printable ASCII in a quoted value, each body's own check with the final one in `to_json` gone (an
+  insert or patch, a split, an answer); the third review's fixes (an empty answer's label
   read, UTF-16 marks read as UTF-8, ISO-8859-1 refused, US-ASCII read as ISO-8859-1, parameters split inside quotes,
   every current attendee copied at once, a body sent with a part that can't be copied); the second review's fixes (any character set read
   as UTF-8, no content type from WinHTTP, and the broken-name rule both ways: every broken name an error, and none);
@@ -162,7 +164,9 @@ Run on 2026-12-09, Windows x64:
 - A third review the same day confirmed the broken-name rule against .NET's source (15,720 generated cases, 0
   different) and found gaps in the character-set fix (a label hidden in a quoted value, UTF-16 marks, empty answers,
   a failed header read) and parts copied that C# never copies. Those are fixed with golden cases and tests; it
-  suggested reading ISO-8859-1 and US-ASCII exactly, so a proxy's error page in Latin-1 is retried as in C#.
+  suggested reading ISO-8859-1 and US-ASCII exactly, so a proxy's error page in Latin-1 is retried as in C#. Those
+  fixes are checked by the breaks above, not by a fourth review. Writing a body checks it once more, so a part that
+  can't be sent never goes out; with every builder checking its own, removing that last check alone changes nothing.
 - `build.rs` with made-up values, in a scratch crate with its own build folder: a local props file and environment
   variables both set gave the file's values; the variables alone gave theirs; neither, or only a client ID, gave no
   client. The made-up file was deleted afterwards.

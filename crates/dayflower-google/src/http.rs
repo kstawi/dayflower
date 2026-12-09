@@ -93,19 +93,28 @@ impl Environment {
 /// A name or plain value in an HTTP header.
 const TOKEN: &str = r"[A-Za-z0-9!#$%&'*+.^_`|~-]+";
 
+/// A quoted value without escapes: printable ASCII but `"` and `\`.
+const QUOTED: &str = r#""[ !#-\[\]-~]*""#;
+
+/// White space as HTTP has it, spaces and tabs only (a no-break space, say, makes .NET read no label at all).
+const SPACE: &str = "[ \t]*";
+
 /// The `Content-Type` shapes read here: a media type, then `name=value` parameters whose values are tokens or quoted
 /// strings without escapes. .NET reads more shapes, and some it can't parse at all as if there were no label; the
 /// rest are refused.
 static CONTENT_TYPE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(
-        r#"^\s*{TOKEN}/{TOKEN}\s*(?:;\s*{TOKEN}\s*=\s*(?:{TOKEN}|"[^"\\]*")\s*)*$"#
+        "^{SPACE}{TOKEN}/{TOKEN}{SPACE}(?:;{SPACE}{TOKEN}{SPACE}={SPACE}(?:{TOKEN}|{QUOTED}){SPACE})*$"
     ))
     .expect("a fixed pattern")
 });
 
 /// One parameter of a `Content-Type` that matched [`CONTENT_TYPE`].
 static PARAMETER: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(r#";\s*({TOKEN})\s*=\s*({TOKEN}|"[^"\\]*")"#)).expect("a fixed pattern")
+    Regex::new(&format!(
+        ";{SPACE}({TOKEN}){SPACE}={SPACE}({TOKEN}|{QUOTED})"
+    ))
+    .expect("a fixed pattern")
 });
 
 /// An answer's text as .NET's `ReadAsStringAsync` reads it, for the character sets .NET reads without extra
@@ -276,8 +285,18 @@ mod answer_tests {
             "a/b; charset=",
             "a/b;; charset=utf-8",
             "a/b, c/d",
+            // .NET reads these as unlabelled, so as UTF-8, where Latin-1 would read the body differently.
+            "a/b;\u{a0}charset=iso-8859-1",
+            "a/b; charset=iso-8859-1\u{a0}",
+            "a/b; x=\"\u{e9}\"; charset=iso-8859-1",
+            "a/b; x=\"\u{1}\"; charset=iso-8859-1",
         ] {
-            assert!(read(b"{}", Some(label)).is_err(), "{label}");
+            assert!(read(b"Caf\xC3\xA9", Some(label)).is_err(), "{label}");
         }
+        // Spaces and tabs are white space.
+        assert_eq!(
+            read(b"Caf\xC3\xA9", Some("a/b ;\tcharset = us-ascii ")),
+            Ok("Caf??".to_owned())
+        );
     }
 }

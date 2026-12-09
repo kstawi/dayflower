@@ -505,7 +505,7 @@ impl CalendarConnection for GoogleCalendarConnection {
                 ("recurringEventId", Node::from(target.series_id())),
                 ("originalStartTime", writer::time(original).into()),
             ]);
-            let payload = cancelled.to_json();
+            let payload = cancelled.to_json().map_err(other)?;
             return Ok(vec![
                 self.to_change(&Self::parse(&payload)?, calendar_id)
                     .map_err(other)?,

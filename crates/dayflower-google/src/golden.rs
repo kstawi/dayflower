@@ -172,7 +172,11 @@ fn every_recorded_body_is_written_as_in_csharp() {
                     ),
                     None => (
                         case["body"].clone(),
-                        outcome(got.map(|b| json!(body_text(&b.to_json()))).map_err(|e| e.0)),
+                        outcome(
+                            got.and_then(|b| b.to_json())
+                                .map(|t| json!(body_text(&t)))
+                                .map_err(|e| e.0),
+                        ),
                     ),
                 }
             }
@@ -193,7 +197,11 @@ fn every_recorded_body_is_written_as_in_csharp() {
                 );
                 (
                     case["body"].clone(),
-                    outcome(got.map(|b| json!(body_text(&b.to_json()))).map_err(|e| e.0)),
+                    outcome(
+                        got.and_then(|b| b.to_json())
+                            .map(|t| json!(body_text(&t)))
+                            .map_err(|e| e.0),
+                    ),
                 )
             }
             "target_id" => {
