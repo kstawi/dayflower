@@ -138,6 +138,9 @@ answer labelled `"UTF-8"` or with no character set, as C# does; each has a golde
   account. A Basic sign-in, Digest's first answer, and that no Windows sign-in goes to an NTLM or Negotiate proxy
   from the environment are tested against stand-ins; a completed NTLM, Negotiate or Digest sign-in is not, and
   neither is a proxy from the environment beside a Windows proxy setting (this PC has none).
+- WinHTTP's default sign-in policy also applies to the server itself on direct requests and those through Windows'
+  settings: a server asking for Negotiate or NTLM in a 401 could get the user's Windows sign-in, where .NET sends none.
+  Google never asks that way; untested.
 - A proxy variable Dayflower can't read or a proxy it can't use fails each request with a message saying so, but it
   reaches the app as "offline" (`ProviderError::Offline`): the screens' step decides whether the user sees the
   message.
@@ -220,7 +223,9 @@ Run on 2026-12-09, Windows x64:
   readings. The rule above replaces the guess; all 95 recorded cases, the fourth review's 817 readings and the fifth
   review's 122 match (0 different; the rest refused by design). It also suggested that C# fails on any guest entry
   that isn't an object when answering an invitation, where Rust would fail only on the user's own: Rust already
-  fails on any (reading its `self` flag), now with two golden cases.
+  fails on any (reading its `self` flag), now with two golden cases. Afterwards, every host of one to four parts
+  made of `a`, `1`, `-`, `-a` and empty parts, with and without a trailing dot (1,405), was read by .NET's
+  `HttpEnvironmentProxy` and compared: 0 different, 8 refused by design (number-like hosts).
 - `build.rs` with made-up values, in a scratch crate with its own build folder: a local props file and environment
   variables both set gave the file's values; the variables alone gave theirs; neither, or only a client ID, gave no
   client. The made-up file was deleted afterwards.
