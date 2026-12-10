@@ -27,11 +27,12 @@ use dayflower_google::{
     Environment, GoogleCalendarProvider, GoogleOAuthSettings, HttpError, WinHttp,
 };
 use dayflower_storage::{DpapiSecretProtector, SqliteCalendarStore};
-use jiff::Timestamp;
 use jiff::tz::TimeZone;
+use jiff::{SignedDuration, Timestamp};
 
 use crate::check::{
-    Window, dotnet_order, instance_id, link_hosts, mentions_meeting, pad, same, utc_day,
+    OUT_OF_RANGE, Window, dotnet_order, instance_id, link_hosts, mentions_meeting, pad, same,
+    utc_day,
 };
 use crate::edit_test;
 
@@ -327,6 +328,16 @@ impl Tool {
         window: &Window,
         account: Option<&str>,
     ) -> Result<Vec<CalendarEvent>, Failure> {
+        // C#'s store widens the range by 28 hours before reading it, which .NET can't do before the year 1 (the end
+        // is widened too, but Rust's dates stop sooner there; decided 2026-12-07).
+        if window
+            .from
+            .checked_sub(SignedDuration::from_hours(28))
+            .ok()
+            .is_none_or(|t| t.to_zoned_datetime(TimeZone::UTC).year() < 1)
+        {
+            return Err(Failure::new("ArgumentOutOfRangeException", OUT_OF_RANGE));
+        }
         self.store
             .events(window.from, window.to)?
             .into_iter()
@@ -969,25 +980,41 @@ mod tests {
     }
 
     #[test]
-    fn meetings_needs_only_its_ends_to_be_dates() {
+    fn a_range_starts_where_csharp_can_read_it() {
         let cache = TempCache(
             std::env::temp_dir().join(format!("dayflower-dev-meetings-{}.db", std::process::id())),
         );
         let store = Arc::new(SqliteCalendarStore::open(&cache.0).unwrap());
         let http = WinHttp::new("dayflower-dev", Duration::from_secs(1)).unwrap();
         let env = Environment::new(Arc::new(http), Arc::new(|_: &str| Err(String::new())));
-        let tool = Tool {
-            args: ["meetings", "--from", "0001-01-01"]
-                .map(str::to_owned)
-                .to_vec(),
-            db_path: cache.0.clone(),
-            store,
-            env: env.clone(),
-            google: GoogleCalendarProvider::new(None, env),
-            local: TimeZone::UTC,
+        let meetings = |from: &str, days: i32| {
+            Tool {
+                args: ["meetings", "--from", from].map(str::to_owned).to_vec(),
+                db_path: cache.0.clone(),
+                store: store.clone(),
+                env: env.clone(),
+                google: GoogleCalendarProvider::new(None, env.clone()),
+                local: TimeZone::UTC,
+            }
+            .meetings(days)
+            .map_err(|f| f.kind)
         };
-        // C#'s `MeetingsAsync` works out no inner part, so a range starting on 1 January of the year 1 is fine.
-        assert_eq!(tool.meetings(0).map_err(|f| f.kind), Ok(0));
+        // C#'s `meetings` works out no inner part, so only its ends must be dates; but its store widens the range by
+        // 28 hours before reading it, so a range from 1 or 2 January of the year 1 stops there.
+        assert_eq!(meetings("0001-01-03", -2), Ok(0));
+        assert_eq!(meetings("9999-12-29", 0), Ok(0));
+        for (from, days) in [
+            ("0001-01-01", 0),
+            ("0001-01-02", -1),
+            ("0001-01-02", 0),
+            ("0001-01-01", 2),
+        ] {
+            assert_eq!(
+                meetings(from, days),
+                Err("ArgumentOutOfRangeException"),
+                "{from} {days}"
+            );
+        }
     }
 
     #[test]

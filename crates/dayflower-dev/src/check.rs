@@ -15,6 +15,10 @@ use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp, ToSpan};
 use regex::Regex;
 
+/// What .NET's `AddDays` and `AddHours` throw past its dates.
+pub(crate) const OUT_OF_RANGE: &str =
+    "The added or subtracted value results in an un-representable DateTime. (Parameter 'value')";
+
 /// The range a check looks at, and inside it the part whose events are compared.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct Window {
@@ -50,13 +54,7 @@ impl Window {
             })?,
             None => now.to_zoned_datetime(TimeZone::UTC).date() - 7.days(),
         };
-        let out_of_range = || {
-            (
-                "ArgumentOutOfRangeException",
-                "The added or subtracted value results in an un-representable DateTime. (Parameter 'value')"
-                    .to_owned(),
-            )
-        };
+        let out_of_range = || ("ArgumentOutOfRangeException", OUT_OF_RANGE.to_owned());
         let from = first
             .to_zoned_datetime(TimeZone::UTC)
             .map_err(|_| out_of_range())?
