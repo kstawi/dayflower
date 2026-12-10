@@ -129,7 +129,7 @@ pub(crate) fn main() -> ExitCode {
     match run(args) {
         Ok(code) => ExitCode::from(code),
         Err(failure) => {
-            eprintln!("Unhandled exception. {}: {}", failure.kind, failure.message);
+            say_error!("Unhandled exception. {}: {}", failure.kind, failure.message);
             std::process::exit(UNHANDLED)
         }
     }
@@ -142,7 +142,7 @@ fn run(args: Vec<String>) -> Result<u8, Failure> {
         .map_or("stats", String::as_str)
         .to_owned();
     if command == "record-corpus" {
-        eprintln!("record-corpus records what the C# code does: run it with the C# dev tool.");
+        say_error!("record-corpus records what the C# code does: run it with the C# dev tool.");
         return Ok(1);
     }
 
@@ -150,7 +150,7 @@ fn run(args: Vec<String>) -> Result<u8, Failure> {
         .map(PathBuf::from)
         .or_else(find_app_data_folder);
     let Some(data) = data.filter(|folder| folder.join("dayflower.db").is_file()) else {
-        eprintln!("No Dayflower cache found. Run the app first, or pass --data <folder>.");
+        say_error!("No Dayflower cache found. Run the app first, or pass --data <folder>.");
         return Ok(1);
     };
 
@@ -172,7 +172,7 @@ fn run(args: Vec<String>) -> Result<u8, Failure> {
         args,
     };
 
-    println!("Cache: {}", tool.db_path.display());
+    say!("Cache: {}", tool.db_path.display());
     match command.as_str() {
         "stats" => tool.stats(),
         "sync" => tool.sync(),
@@ -182,7 +182,7 @@ fn run(args: Vec<String>) -> Result<u8, Failure> {
         "meetings" => tool.meetings(tool.number("--days", "60")?),
         "edit-test" => edit_test::run(&tool),
         other => {
-            eprintln!(
+            say_error!(
                 "Unknown command {other}. Use stats, sync, audit, recent, compare, meetings, edit-test or record-corpus."
             );
             Ok(1)
@@ -291,14 +291,18 @@ impl Tool {
 
     fn stats(&self) -> Result<u8, Failure> {
         let stats = self.store.stats()?;
-        println!(
+        say!(
             "{} accounts, {} calendars, {} events ({} series, {} changed/cancelled occurrences)",
-            stats.accounts, stats.calendars, stats.events, stats.series, stats.occurrence_overrides
+            stats.accounts,
+            stats.calendars,
+            stats.events,
+            stats.series,
+            stats.occurrence_overrides
         );
 
         for account in self.store.accounts()? {
-            println!();
-            println!(
+            say!();
+            say!(
                 "{}  [{:?}]  last synced {}",
                 account.email,
                 account.state,
@@ -325,7 +329,7 @@ impl Tool {
                     }
                 };
                 let access: i32 = r.get(2)?;
-                println!(
+                say!(
                     "  {} {} {} {:>6} events {:>4} series {:>4} changed  {}  {range}",
                     if r.get::<_, bool>(1)? { "[x]" } else { "[ ]" },
                     pad(&r.get::<_, String>(0)?, 40),
@@ -367,13 +371,16 @@ impl Tool {
                 .as_ref()
                 .map(|e| format!(" ({e})"))
                 .unwrap_or_default();
-            println!(
+            say!(
                 "{}: {:?}, {} calendars, {} changes{failed}{error}",
-                a.account_id, a.outcome, a.calendars_synced, a.events_changed
+                a.account_id,
+                a.outcome,
+                a.calendars_synced,
+                a.events_changed
             );
         }
 
-        println!("Took {:.1} s", started.elapsed().as_secs_f64());
+        say!("Took {:.1} s", started.elapsed().as_secs_f64());
         Ok(
             if report
                 .accounts
@@ -432,7 +439,7 @@ impl Tool {
                     Ok(remote) => remote,
                     Err(error) => {
                         skipped += 1;
-                        println!("  skip {}: {error}", s.key.event_id);
+                        say!("  skip {}: {error}", s.key.event_id);
                         continue;
                     }
                 };
@@ -464,21 +471,23 @@ impl Tool {
 
                 if !issues.is_empty() {
                     problems += issues.len();
-                    println!(
+                    say!(
                         "  {} / series {} starting {}",
-                        account.email, s.key.event_id, s.start
+                        account.email,
+                        s.key.event_id,
+                        s.start
                     );
                     for line in &s.recurrence {
-                        println!("    {line}");
+                        say!("    {line}");
                     }
                     for issue in &issues {
-                        println!("{issue}");
+                        say!("{issue}");
                     }
                 }
             }
         }
 
-        println!(
+        say!(
             "Audited {series} repeating events from {} to {}: {matched} occurrences match, {problems} differ{}.",
             utc_day(window.from),
             utc_day(window.to),
@@ -550,7 +559,7 @@ impl Tool {
                     }
                 }
 
-                println!(
+                say!(
                     "  {} / {}: {} at Google, {} in Dayflower",
                     account.email,
                     calendar.name,
@@ -558,13 +567,13 @@ impl Tool {
                     local.len()
                 );
                 for issue in &issues {
-                    println!("{issue}");
+                    say!("{issue}");
                 }
                 problems += issues.len();
             }
         }
 
-        println!(
+        say!(
             "Compared {calendars} calendars from {} to {}: {matched} events match, {problems} differ.",
             utc_day(window.from),
             utc_day(window.to)
@@ -613,7 +622,7 @@ impl Tool {
             }
         }
 
-        println!(
+        say!(
             "{} events from {} to {}; {} with a Join link:",
             occurrences.len(),
             utc_day(window.from),
@@ -623,15 +632,15 @@ impl Tool {
         // A stable sort, as LINQ's `OrderByDescending`: services with as many keep the order they were met in.
         by_provider.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
         for (provider, count) in &by_provider {
-            println!("  {} {count}", pad(provider, 16));
+            say!("  {} {count}", pad(provider, 16));
         }
 
-        println!(
+        say!(
             "{without} without a link; {} of those mention a meeting service:",
             misses.len()
         );
         for (id, hosts) in &misses {
-            println!(
+            say!(
                 "  {id}: {}",
                 if hosts.is_empty() {
                     "(no links)"
@@ -658,7 +667,7 @@ impl Tool {
                 &r.get::<_, String>(1)?,
                 &r.get::<_, String>(4)?,
             )?;
-            println!(
+            say!(
                 "updated {}  {}  starts {}  {}{}",
                 e.updated.map(|t| self.local_time(t)).unwrap_or_default(),
                 pad(&format!("{:?}", e.status), 9),

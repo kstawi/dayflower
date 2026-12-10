@@ -64,7 +64,7 @@ pub(crate) fn run(tool: &Tool) -> Result<u8, Failure> {
         .timestamp()
         - jiff::SignedDuration::from_hours(24);
     let range_to = range_from + jiff::SignedDuration::from_hours(24 * 9);
-    println!(
+    say!(
         "Account {}, calendar {}, test day {}, zone {zone}",
         account.email,
         calendar.name,
@@ -86,16 +86,16 @@ pub(crate) fn run(tool: &Tool) -> Result<u8, Failure> {
     };
 
     if let Err(failure) = test.steps(&account.email) {
-        println!("  FAIL  {}: {}", failure.kind, failure.message);
+        say!("  FAIL  {}: {}", failure.kind, failure.message);
         test.failures += 1;
     }
     test.clean_up()?;
 
     if test.failures == 0 {
-        println!("All checks passed.");
+        say!("All checks passed.");
         Ok(0)
     } else {
-        println!("{} checks failed.", test.failures);
+        say!("{} checks failed.", test.failures);
         Ok(4)
     }
 }
@@ -112,7 +112,7 @@ impl Test<'_> {
     }
 
     fn check(&mut self, ok: bool, what: &str) {
-        println!("  {}  {what}", if ok { "PASS" } else { "FAIL" });
+        say!("  {}  {what}", if ok { "PASS" } else { "FAIL" });
         if !ok {
             self.failures += 1;
         }
@@ -247,7 +247,7 @@ impl Test<'_> {
         };
         let named = |text: &str| Some(format!("{PREFIX} {text}"));
 
-        println!("One-off event");
+        say!("One-off event");
         let one_off = self.create(&EventEdit {
             summary: named("one-off"),
             start: Some(self.at(day, 6, 0)?),
@@ -330,7 +330,7 @@ impl Test<'_> {
             "two-day all-day event, free",
         );
 
-        println!("Repeating event: daily at 6:00, five times");
+        say!("Repeating event: daily at 6:00, five times");
         let series = self.create(&EventEdit {
             summary: named("daily"),
             start: Some(self.at(day, 6, 0)?),
@@ -481,7 +481,7 @@ impl Test<'_> {
             &format!("delete all events: both series gone: {shown}"),
         );
 
-        println!("Free/busy");
+        say!("Free/busy");
         let busy = self.connection.free_busy(
             &[email.to_owned()],
             self.range_from,
@@ -505,9 +505,9 @@ impl Test<'_> {
                 .get(email.len() - 10..)
                 .is_some_and(|end| end.eq_ignore_ascii_case("@gmail.com"))
         {
-            println!("Workspace event types: skipped (Gmail account)");
+            say!("Workspace event types: skipped (Gmail account)");
         } else {
-            println!("Workspace event types (declining nothing)");
+            say!("Workspace event types (declining nothing)");
             let focus = self.create(&EventEdit {
                 summary: named("focus"),
                 start: Some(self.at(day + 5.days(), 6, 0)?),
@@ -594,19 +594,19 @@ impl Test<'_> {
                 &target(leftover, None, start.clone(), end.clone()),
                 EditScope::ThisEvent,
             ) {
-                Ok(_) => println!("  cleaned up {id}"),
+                Ok(_) => say!("  cleaned up {id}"),
                 // 404 and 410 mean it was already gone.
                 Err(failure)
                     if failure.message.contains("410") || failure.message.contains("404") => {}
-                Err(failure) => println!("  couldn't clean up {id}: {}", failure.message),
+                Err(failure) => say!("  couldn't clean up {id}: {}", failure.message),
             }
         }
 
         let left = self.mine()?;
         if left.is_empty() {
-            println!("No test events left.");
+            say!("No test events left.");
         } else {
-            println!("Still there: {}", self.show(&left));
+            say!("Still there: {}", self.show(&left));
         }
         Ok(())
     }

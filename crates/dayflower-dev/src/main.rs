@@ -22,6 +22,25 @@
 //! `--data` defaults to the installed app's folder. `record-corpus` stays in the C# tool: it records what the C#
 //! code does.
 
+/// `println!` with Windows' line ending, as .NET's `Console.WriteLine` ends a line.
+#[cfg(windows)]
+macro_rules! say {
+    () => {
+        print!("\r\n")
+    };
+    ($($arg:tt)*) => {
+        print!("{}\r\n", format_args!($($arg)*))
+    };
+}
+
+/// `eprintln!` with Windows' line ending, as .NET's `Console.Error.WriteLine`.
+#[cfg(windows)]
+macro_rules! say_error {
+    ($($arg:tt)*) => {
+        eprint!("{}\r\n", format_args!($($arg)*))
+    };
+}
+
 #[cfg_attr(not(windows), allow(dead_code))]
 mod check;
 #[cfg(windows)]
