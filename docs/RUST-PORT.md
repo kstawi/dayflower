@@ -5,7 +5,7 @@ same, how that's measured, and the order the work goes in. It changes only on pu
 [Contract changes](#8-contract-changes).
 
 Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day. Steps 0 (toolchain, workspace and CI), 1
-(the Slint trial, Slint chosen), 2 (Core) and 3 (the cache) are done; step 4 (Google) is under way. Each crate's
+(the Slint trial, Slint chosen), 2 (Core), 3 (the cache) and 4 (Google) are done; step 5 (the dev tool) is under way. Each crate's
 `PORTING.md` maps its C# items and tests to the Rust ones.
 
 ## 1. Decisions
