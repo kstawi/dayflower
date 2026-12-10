@@ -5,7 +5,7 @@ same, how that's measured, and the order the work goes in. It changes only on pu
 [Contract changes](#8-contract-changes).
 
 Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day. Steps 0 (toolchain, workspace and CI), 1
-(the Slint trial, Slint chosen), 2 (Core) and 3 (the cache) are done; step 4 (Google) is under way. Each crate's
+(the Slint trial, Slint chosen), 2 (Core), 3 (the cache) and 4 (Google) are done; step 5 (the dev tool) is under way. Each crate's
 `PORTING.md` maps its C# items and tests to the Rust ones.
 
 ## 1. Decisions
@@ -132,7 +132,7 @@ today's C# lines, comments included.
 | 2 | `record-corpus` in the C# dev tool, then Core: model, periods and titles, display maths, Join links, recurrence, editing rules, reminders, invitations, search, sync engine. One module at a time: its golden files are recorded and committed before the Rust that they check | `Dayflower.Core`, ~2.2k | Every Core test case and golden file passes in Rust; `PORTING.md` maps each C# item and test to its Rust one |
 | 3 | Cache and saved sign-ins | `Dayflower.Storage`, ~0.4k | Storage tests pass; a C#-written cache reads the same |
 | 4 | Google sign-in, API, mapping and writes | `Dayflower.Providers.Google`, ~1.3k | Google tests and HTTP golden files pass |
-| 5 | Rust dev tool: `stats`, `sync`, `audit`, `compare`, `meetings`, `edit-test` | `tools/Dayflower.DevTool`, ~0.5k | The live checks pass on a test account; the real-calendar diff has run, every difference is triaged and the counts are reported |
+| 5 | Rust dev tool: `stats`, `sync`, `audit`, `compare`, `meetings`, `edit-test` | `tools/Dayflower.DevTool`, ~0.5k | The live checks pass on the project owner's personal account (decided 2026-12-10); the real-calendar diff has run, every difference is triaged and the counts are reported |
 | 6 | Windows pieces and app services: one running copy, notifications with buttons, start with Windows, Velopack install and uninstall steps, updates, taskbar identity, logs, settings and reminder state, time-zone changes, reminder scheduling, invitation alerts, sync timing, saving edits | part of `Dayflower.App` | The identity checklist below holds on a test install; the app-services scripted runs match |
 | 7 | The other screens: day, month, agenda, side pane, world clock, editor, quick create, search, settings, shortcuts, themes, accessibility | rest of `Dayflower.App`, ~7.9k in total | The PLAN.md feature list checked item by item |
 | 8 | Run both: the Rust build as a test install (`Pack.ps1 -PackId DayflowerTest`) used alongside the C# app on the same accounts | – | Every difference found is triaged |
@@ -364,3 +364,13 @@ Dated changes to this contract and why.
   script) that asks for the user's Windows sign-in (NTLM or Negotiate) gets it, as Windows' connection gives it by
   itself to a proxy it takes for a local one. The C# app never sends it, so it can't get through such a proxy. A
   proxy from the environment variables never gets it, as in the C# app.
+- 2026-12-10, decided by the project owner, for step 5: both dev tools run over the real calendar on copies of the
+  app's cache, on the owner's PC only, so the app's own copy is never touched. Their output, counts and differences
+  go to the owner and never into the repo, commits or pull requests; a difference that needs a fix becomes a
+  made-up golden case. Both tools are built there with Dayflower's real OAuth client, read from the owner's own
+  `google-oauth.local.props`, which never enters the repo. The live write test (`edit-test`) runs on the owner's
+  personal Google account rather than a separate test account; its throwaway events, a month ahead and without
+  guests or notifications, are deleted at the end.
+- 2026-12-10, decided by the project owner, for the dev tool: it always writes UTF-8, where the C# tool writes the
+  console's code page and loses letters it lacks (such as "Ś", printed as "S"); and it prints how long a sync
+  took with a point ("3.0 s") where the C# tool uses the PC's decimal separator ("3,0 s").

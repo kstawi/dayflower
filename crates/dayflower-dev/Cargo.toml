@@ -1,0 +1,23 @@
+# The development aid for the local cache: what tools/Dayflower.DevTool is in the C# app, with the same commands and
+# output, so the two can be diffed over the same cache.
+[package]
+name = "dayflower-dev"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+dayflower-core = { path = "../dayflower-core" }
+# `tz-system` finds the PC's own time zone, which the C# tool takes from Windows for local times.
+jiff = { version = "1.1", default-features = false, features = ["std", "tzdb-bundle-always", "tz-system"] }
+# The split-series suffix and the links `meetings` lists, as the C# tool finds them.
+regex = "1.13.2"
+
+[target.'cfg(windows)'.dependencies]
+dayflower-google = { path = "../dayflower-google" }
+dayflower-storage = { path = "../dayflower-storage" }
+# `stats` and `recent` query the cache directly, as the C# tool does.
+rusqlite = { version = "0.43", features = ["bundled"] }
