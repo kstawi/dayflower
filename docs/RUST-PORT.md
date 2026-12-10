@@ -5,7 +5,8 @@ same, how that's measured, and the order the work goes in. It changes only on pu
 [Contract changes](#8-contract-changes).
 
 Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day. Steps 0 (toolchain, workspace and CI), 1
-(the Slint trial, Slint chosen), 2 (Core), 3 (the cache) and 4 (Google) are done; step 5 (the dev tool) is under way. Each crate's
+(the Slint trial, Slint chosen), 2 (Core), 3 (the cache), 4 (Google) and 5 (the dev tool) are done; step 6 (Windows
+pieces and app services) is under way. Each crate's
 `PORTING.md` maps its C# items and tests to the Rust ones.
 
 ## 1. Decisions
@@ -158,20 +159,24 @@ client in `docs/google-cloud-setup.md`, PLAN.md, `.gitignore`, and any site copy
 
 For the project owner, before the step that needs the answer.
 
-1. The MSIX build kept "for a possible Microsoft Store listing": port it, or drop it? (Before step 6.)
+1. The MSIX build kept "for a possible Microsoft Store listing": port it, or drop it? Decided on 2026-12-10: dropped
+   (section 8).
 2. Clean-ups that only fix early betas, such as the Temp folder of dated icons and shortcuts pointed at them (the code
-   already says to drop them once no copy that old is left): port them, or drop them? (Before step 6.)
+   already says to drop them once no copy that old is left): port them, or drop them? Decided on 2026-12-10: dropped
+   (section 8).
 3. Where the Rust app reads the display language's day and month names, its calendar, and the regional short date
    format. The C# app gets them from .NET, which takes them from ICU; Windows' own lists and data bundled with the app
    can differ from those in visible text, such as abbreviated month names. Core takes them as plain values
-   (`dayflower_core::calendar::DateNames`). (Before step 6.)
+   (`dayflower_core::calendar::DateNames`). Decided on 2026-12-10: from Windows' own ICU, as .NET reads them
+   (section 8).
 4. What the app shows where the old app throws and the Rust port returns an error instead: the heading outside a
    calendar's range (Saudi Arabic outside 30 April 1900 to 16 November 2077, Persian before 22 March 622), a repeat
    rule whose UNTIL day has no 23:59:59 in its zone (Nuuk, Pyongyang), and edits, splits and spans at the ends of
    .NET's dates (`crates/dayflower-core/PORTING.md`, "Follow-ups"). (Before step 7.)
 5. Which rules apply to the PC's own time zone. Section 8 (2026-12-07) has the app follow IANA's zone data; where
    Windows' data is behind (British Columbia and Alberta from November 2026, on the PC where it was checked), the
-   app's times would then be an hour off the taskbar clock for people there. (Before step 6.)
+   app's times would then be an hour off the taskbar clock for people there. Decided on 2026-12-10: Windows' rules
+   for the PC's own zone, so the app agrees with the taskbar clock (section 8).
 6. City search order: decided on 2026-12-07 (section 8). Still open: whether the Rust app later plugs in a
    per-language order, and where it gets the language from (question 3). (Before step 7.)
 
@@ -374,3 +379,26 @@ Dated changes to this contract and why.
 - 2026-12-10, decided by the project owner, for the dev tool: it always writes UTF-8, where the C# tool writes the
   console's code page and loses letters it lacks (such as "Ś", printed as "S"); and it prints how long a sync
   took with a point ("3.0 s") where the C# tool uses the PC's decimal separator ("3,0 s").
+- 2026-12-10, decided by the project owner, for step 6 (questions 1 and 2): the MSIX build isn't ported; the Rust app
+  ships only as the installer's (Velopack) program, and the C# MSIX build goes with the rest of the C# code at
+  cut-over. The clean-ups for betas before 0.7.0 aren't ported either: pointing shortcuts back from a dated icon
+  (`TaskbarIdentity`) and deleting the Temp folder of icons on uninstall (`InstallerSteps`). Every copy that ran 0.7.0
+  already did the first.
+- 2026-12-10, decided by the project owner (question 3): the display language's day and month names, its calendar
+  and the regional date formats come from Windows' own ICU, the data .NET reads on Windows, with the regional
+  settings the user changed read where .NET reads them. The Rust text is compared with the C# app's before it's
+  relied on. Mac and Linux get their own source later.
+- 2026-12-10, decided by the project owner (question 5): the PC's own time zone, used to show times and to turn a
+  clock time on screen into a moment, follows Windows' rules for that zone, so times, the "now" line and reminders
+  agree with the taskbar clock where Windows' data is behind IANA's. Events' own zones (repeats, editing) keep IANA's
+  rules. This changes the 2026-12-07 decision above for the PC's own zone only.
+- 2026-12-10, decided by the project owner, for step 6's checks: test copies of both apps, under their own app ID
+  (`DayflowerTest`), run on the owner's PC next to the real install, whose data they never touch. They're built with
+  Dayflower's real OAuth client from the owner's `google-oauth.local.props`, never in the repo, and uninstalled at
+  the end of step 6. The owner signs them in to the owner's personal Google account; they're never seeded from the
+  real data folder, and their test events go on a far-off day and are deleted afterwards. Notification clicks and
+  the other hand checks are done during step 6; the invitation alert, which needs an invitation from another account,
+  stays in the owner's full check after the port.
+- 2026-12-10, decided by the project owner, for step 6's end: the step 1 window shows the real calendar, meaning the
+  week view with real events, dragging to move and resize saved to Google, and the details with Join, so reminders,
+  sync and saving edits are checked in the running app. The other screens come in step 7.
