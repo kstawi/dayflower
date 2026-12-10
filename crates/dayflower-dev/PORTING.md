@@ -20,6 +20,7 @@ guests.
 | `record-corpus` | not ported | It records what the C# code does, so it stays in the C# tool; the Rust tool says so and exits 1. |
 | An exception C# doesn't catch | `Failure` | Named after the exception C# throws there, on stderr; the tool exits with .NET's code for an unhandled exception (0xE0434352). |
 | `Console.WriteLine` | `say!`, `say_error!` | Windows' line ending, as .NET writes it. |
+| LINQ's `Order()` on keys and IDs | `check::dotnet_order` | The PC's culture-aware order (ICU's root order for ASCII): punctuation and symbols, digits, then letters ignoring case, lower case first on a tie. Measured on .NET 10 for every printable ASCII character and 3,000 random ID-like strings, all in the same place. |
 | `ToLocalTime()`, `TimeZoneInfo.Local` | `jiff::tz::TimeZone::system()` | The PC's zone; `edit-test` names it by its IANA name, as .NET converts Windows' name. |
 
 ## Tests
@@ -27,8 +28,9 @@ guests.
 The C# tool has no tests. The Rust tool's evidence is its output diffed against the C# tool's over the owner's real
 calendar (below); the parts that need no cache or network have table tests on made-up events (`check.rs`,
 `commands.rs`): the check window and its edges, a series' occurrence names (split series, all-day), meeting hints,
-link hosts with entities, UTF-16 padding, options, access levels, cached days and the exit code. They were seen
-failing on 14 breaks of those parts.
+link hosts with entities, UTF-16 padding, .NET's sort order, options, access levels, cached days and the exit code.
+They were seen failing on 17 breaks of those parts. Where `audit` and `compare` call the sort is checked by the live
+run on an altered cache below, not by a unit test.
 
 ## Decided differences
 
@@ -47,10 +49,12 @@ The headers the tool's requests carry differ as the Google crate's do.
 
 ## Follow-ups
 
-- C# orders the keys and IDs of differing occurrences with the PC's culture, Rust ordinally; only the order of
-  lines for differences could differ, and the run below had none.
-- A calendar with no cached events stops `stats` in both tools (read from the code; the owner's cache had none);
-  worth fixing after the port, in both or neither.
+- A calendar with no cached events stops `stats` in both tools (seen on the altered cache below); worth fixing after
+  the port, in both or neither.
+- Not exercised by any run: the lines a failed sync prints (an account needing sign-in, offline, failed calendars),
+  `audit`'s `skip` lines, `edit-test`'s Workspace steps (the account is a Gmail one), its `FAIL` lines and clean-up
+  errors, and a calendar named beyond the Basic Multilingual Plane in `stats`. They were compared with `Program.cs`
+  by reading.
 
 ## Verification
 
@@ -58,14 +62,20 @@ Run on 2026-12-10, Windows x64, as the owner decided the same day (section 8 of 
 Dayflower's real OAuth client in a separate copy of the code, run on copies of the app's cache, and every output
 kept on the owner's PC. The counts went to the owner only.
 
-- `stats`, `recent` and `meetings`, which read only the cache: identical byte for byte, exit codes included.
+- `stats`, `recent` and `meetings`, which read only the cache: identical byte for byte, exit codes included, with
+  the C# tool's console set to UTF-8 (see the decided differences).
 - `compare` and `audit`, which ask Google: identical, and a second C# run identical too.
-- `sync` on identical copies: the same report, and the two caches identical row by row (sync tokens, sync times and
-  the encrypted sign-ins left out); again after clearing every sync token, so both downloaded everything.
+- `sync` on identical copies: the same report apart from the time it took, and the two caches identical row by row
+  (sync tokens, sync times and the encrypted sign-ins left out); again after clearing every sync token, so both
+  downloaded everything.
 - `compare` through a local proxy asking for a password, via `HTTPS_PROXY`: identical to the direct run in both
   tools; without the password, both stop on the proxy's 407 with the same exit code.
 - `edit-test` on the owner's personal Google account: every check passed in both, the outputs identical apart from
   the throwaway events' IDs, and no test events left.
+- On a copy altered so that differences show (two events deleted, one event and one endless repeating event moved an
+  hour, five clones under made-up IDs such as `_probe` and `Aprobe`, one with only "zoom" in its location, and a
+  calendar emptied): `compare`, `audit` and `meetings` identical line for line, difference lines and their order
+  included; `stats` identical up to the emptied calendar, where both stop with the same exit code.
 - `cargo test -p dayflower-dev --locked`, `cargo clippy --workspace --all-targets --locked -- -D warnings`.
 
 This was the Rust Google crate's first run against Google itself and through a real proxy tunnel.
