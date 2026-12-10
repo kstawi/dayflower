@@ -262,7 +262,14 @@ mod tests {
             ),
             "abc_20261112"
         );
-        // Only a suffix that is a split's whole one goes.
+        // Only a split's suffix at the end goes.
+        assert_eq!(
+            name(
+                &event("abc_R20261105xyz", true),
+                Some(EventTime::all_day(date(2026, 11, 12)))
+            ),
+            "abc_R20261105xyz_20261112"
+        );
         assert_eq!(
             name(
                 &event("abc_R2026110", true),

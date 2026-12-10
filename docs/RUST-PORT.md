@@ -371,3 +371,6 @@ Dated changes to this contract and why.
   `google-oauth.local.props`, which never enters the repo. The live write test (`edit-test`) runs on the owner's
   personal Google account rather than a separate test account; its throwaway events, a month ahead and without
   guests or notifications, are deleted at the end.
+- 2026-12-10, decided by the project owner, for the dev tool: it always writes UTF-8, where the C# tool writes the
+  console's code page and loses letters it lacks (such as "Ś", printed as "S"); and it prints how long a sync
+  took with a point ("3.0 s") where the C# tool uses the PC's decimal separator ("3,0 s").

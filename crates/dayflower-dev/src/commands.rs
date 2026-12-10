@@ -730,6 +730,8 @@ mod tests {
     #[test]
     fn access_levels_print_as_csharp_names_them() {
         assert_eq!(access_name(0), "FreeBusyReader");
+        assert_eq!(access_name(1), "Reader");
+        assert_eq!(access_name(2), "Writer");
         assert_eq!(access_name(3), "Owner");
         assert_eq!(access_name(7), "7");
     }
