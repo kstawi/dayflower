@@ -403,9 +403,10 @@ impl From<ProviderError> for Stop {
             ProviderError::Offline(message) => Self::Offline(message),
             ProviderError::TimedOut(message) => Self::TimedOut(message),
             ProviderError::Cancelled => Self::Cancelled,
-            ProviderError::SyncTokenExpired(message) | ProviderError::Other(message) => {
-                Self::Failed(message)
-            }
+            error @ ProviderError::MissingPermissions(_) => Self::Failed(error.to_string()),
+            ProviderError::SyncTokenExpired(message)
+            | ProviderError::Refused { message, .. }
+            | ProviderError::Other(message) => Self::Failed(message),
         }
     }
 }

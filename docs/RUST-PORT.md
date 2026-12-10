@@ -4,9 +4,9 @@ Dayflower is being rewritten in Rust. This file is the agreement the port is che
 same, how that's measured, and the order the work goes in. It changes only on purpose, with a dated line in
 [Contract changes](#8-contract-changes).
 
-Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day, and step 0 (toolchain, workspace and CI)
-is done. Step 1, the Slint trial, ended the same day with Slint chosen. Step 2 (Core) is under way: the model,
-repeating events, and calendar periods and headings are ported (`crates/dayflower-core/PORTING.md`).
+Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day. Steps 0 (toolchain, workspace and CI), 1
+(the Slint trial, Slint chosen), 2 (Core) and 3 (the cache) are done; step 4 (Google) is under way. Each crate's
+`PORTING.md` maps its C# items and tests to the Rust ones.
 
 ## 1. Decisions
 
@@ -22,6 +22,7 @@ Decided by the project owner on 2026-12-03.
 | Existing installs | Update to the Rust version through the same Velopack updater, keeping sign-ins, cached events, settings and reminder state. |
 | Timing and place | After 0.7.0. The `rust-port` branch of this repo, merged from `main` as it moves. The C# app gets bug fixes only until the Rust app replaces it; a fix made in C# meanwhile also gets a corpus case (section 3). |
 | Repeating events | Decided by the project owner on 2026-12-07, after trying three set-ups against the golden files: the [rrule](https://crates.io/crates/rrule) crate steps through the rule patterns, and [jiff](https://crates.io/crates/jiff) does every date, time and time zone, with its zone data compiled in. rrule brings chrono and chrono-tz, which RUSTSEC lists as unmaintained (RUSTSEC-2026-0543, RUSTSEC-2026-0555, no fixed version); the port only gives rrule wall-clock times written as UTC, so chrono-tz's frozen zone data (2025b) is never used. Look again when rrule moves off chrono, or when a jiff-based rule crate (such as `occur`, 0.1.1 when tried) is mature; the default `cargo deny` set-up stopped reporting the two notices once neither crate was a direct dependency. |
+| Network | Decided by the project owner on 2026-12-09: the Rust app reaches Google through Windows' own web connection (WinHTTP), so a company proxy (manual, detected or set by a script) and certificates from Windows' store keep working after the update. The C# app's HttpClient has its own HTTP code over sockets, with the same Windows proxy settings and Windows' TLS and certificates; it also takes a proxy from the `HTTPS_PROXY`, `HTTP_PROXY` and `ALL_PROXY` environment variables first, and the Rust app does the same (decided 2026-12-09, section 8). It's Windows-only code behind the provider's small HTTP interface; Mac and Linux get their own later. |
 | Toolchain | Stable Rust with the MSVC target, which needs Microsoft's C++ Build Tools (command line only, no Visual Studio). Installed when step 0 starts. Packing the installer still uses Velopack's `vpk`, which needs the .NET SDK on the build machine; the app itself ships without .NET. |
 
 ## 2. Parity contract
@@ -344,3 +345,22 @@ Dated changes to this contract and why.
 - 2026-12-09, decided by the project owner: an empty entry in a calendar's saved reminders (`null`, which the C# app
   never writes; C# keeps it and would fail later, when it plans that calendar's reminders) makes reading the
   calendars fail, as for an unknown value above.
+- 2026-12-09, decided by the project owner, for Google: what Google's API reference says it sends is read exactly as
+  the C# app reads it. Input outside that (a time without its offset from UTC, a number with decimals where a whole
+  one belongs, broken text and the like), in a fresh answer or an event already in the cache, may be refused: the
+  event is skipped as unreadable, or the sync step fails as for a broken answer, where C# sometimes reads it (a time
+  without an offset in the PC's own time zone, for instance). It's never read as something different. Each such case
+  is written out in the Google crate's `PORTING.md`.
+- 2026-12-09, decided by the project owner: the headers the HTTP code adds by itself (the user agent's version
+  text, keep-alive and the like) may differ from C#'s. Method, address, query, the access token, the content type
+  and the body are compared, the body as exact text.
+- 2026-12-09, decided by the project owner: the Rust app follows a proxy set in the `HTTPS_PROXY`, `HTTP_PROXY` or
+  `ALL_PROXY` environment variable (with `NO_PROXY`) ahead of Windows' settings, as the C# app's HttpClient does.
+  Under the rule above ("as C# does, or refused"), a proxy Windows' connection can't use (SOCKS, a secure connection
+  to the proxy, the user's own Windows sign-in, a user name or password beyond ASCII) fails the requests that would
+  go through it, and a value .NET reads in a way not followed (an IP address written as one number, a host with a
+  path, a leading space and the like) fails every request. Each refused case is in the Google crate's `PORTING.md`.
+- 2026-12-09, decided by the project owner: a proxy from Windows' own settings (set by hand, detected or set by a
+  script) that asks for the user's Windows sign-in (NTLM or Negotiate) gets it, as Windows' connection gives it by
+  itself to a proxy it takes for a local one. The C# app never sends it, so it can't get through such a proxy. A
+  proxy from the environment variables never gets it, as in the C# app.

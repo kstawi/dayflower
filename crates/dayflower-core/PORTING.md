@@ -5,9 +5,9 @@ which C# items and tests have a Rust counterpart, which golden files check them,
 rather than ported. The parity contract itself is section 2 of the plan; this file doesn't repeat it.
 
 Status: all of `Dayflower.Core` is ported: the model, repeating events, calendar periods and headings, the display
-maths, meeting links, editing, reminders, search and the sync engine, with the storage and security interfaces whole
-(step 3 completed them; `crates/dayflower-storage/PORTING.md` has the cache) and the parts of the provider interfaces
-the engine uses. Their other parts come in step 4 (below).
+maths, meeting links, editing, reminders, search and the sync engine, with the storage, security and provider
+interfaces whole (steps 3 and 4 completed them; `crates/dayflower-storage/PORTING.md` has the cache and
+`crates/dayflower-google/PORTING.md` Google).
 
 ## Items
 
@@ -47,15 +47,10 @@ the engine uses. Their other parts come in step 4 (below).
 | `Display/Cities.Find` | `display::cities::{find, DEFAULT_LIMIT, invariant_order}` | Uses Search's folding. Takes the order of names from the caller, where C# sorts with the user's culture (decided 2026-12-07); `invariant_order` is .NET's invariant order, the one the app starts with. Returns an error for a query holding U+FFFE, where C# throws. |
 | `Search/EventSearchIndex` | `search::EventSearchIndex::{new, len, is_empty, find}`, `DEFAULT_LIMIT`, `FindError` | `new` returns `InvalidUnicode` and `find` `FindError::InvalidUnicode` for text holding U+FFFE, which .NET's normaliser refuses. `find` returns `FindError::OutOfRange` where a look ahead or back (60 days, then 730) runs past 9999 on now's clock or in UTC, or before the year 1 in UTC, as C# throws; a clock behind UTC at the year 1 gives results (decided 2026-12-08), and a window ends at jiff's last moment (decided 2026-12-07 and 08). |
 | `Sync/SyncEngine`, `SyncOutcome`, `AccountSyncResult`, `SyncReport` | `sync::{SyncEngine, SyncOutcome, AccountSyncResult, SyncReport, SyncError}` | Its calls wait for their answers, so it runs on a background thread (decided 2026-12-08). `sync_all` and `sync_account` take a `CancellationToken`, check it before each cache call (C#'s cache refuses every command once it is cancelled; decided 2026-12-08), and return `SyncError` where C# throws: the cache failing outside a calendar, a sign-in that can't be decrypted, cancelling, an unknown account. It takes `&mut self`, one owner at a time, where C# keeps its six-hour marks in a concurrent dictionary. `new` panics on two providers with one ID, where `ToDictionary` throws. The clock is a closure (C#'s `TimeProvider`), and log events go through `tracing` (their wording may differ, section 2). |
-| `Providers/ICalendarProvider` (`Id`, `Connect`), `ICalendarConnection` (`GetCalendarChangesAsync`, `GetEventChangesAsync`), `CalendarListChanges`, `EventChange`, `EventChangeSet`, `AccountSignInRequiredException`, `SyncTokenExpiredException` | `providers::{CalendarProvider, CalendarConnection, CalendarListChanges, EventChange, EventUpdate, EventChangeSet, ProviderError, CancellationToken}` | Traits whose calls wait for their answers (decided 2026-12-08). The exceptions a connection throws are `ProviderError`'s variants, a time-out (`TaskCanceledException` with nothing cancelled) its own. An `EventChange`'s event and payload are one `Option<EventUpdate>`. `connect` can't fail; C#'s only builds objects. |
+| `Providers/ICalendarProvider`, `NewAccount`, `ICalendarConnection`, `FreeBusy`, `CalendarListChanges`, `EventChange`, `EventChangeSet`, `AccountSignInRequiredException`, `SyncTokenExpiredException`, `MissingPermissionsException` | `providers::{CalendarProvider, NewAccount, CalendarConnection, FreeBusy, CalendarListChanges, EventChange, EventUpdate, EventChangeSet, ProviderError, CancellationToken}` | Every member; traits whose calls wait for their answers (decided 2026-12-08). The exceptions a provider throws are `ProviderError`'s variants: a time-out (`TaskCanceledException` with nothing cancelled) and Google's refusals (`GoogleApiException`, with its status and reason) are their own. An `EventChange`'s event and payload are one `Option<EventUpdate>`. `connect` can't fail; C#'s throws only for a build without an OAuth client, where each call fails instead. Free/busy answers are a list in Google's order, matched ignoring case as C#'s dictionary was. |
 | `Storage/ICalendarStore`, `StoredEvent`, `CacheStats` | `storage::{CalendarStore, StoreError, StoredEvent, CacheStats}` | Every member; `calendars(None)` is C#'s `GetCalendarsAsync()` for every account. The cache is `dayflower_storage::SqliteCalendarStore` (step 3). |
 | `Security/ISecretProtector` | `security::{SecretProtector, SecretError}` | `protect` returns an error where C#'s `Protect` would throw. Windows' protector is `dayflower_storage::DpapiSecretProtector` (step 3). |
 | The folding and word splitting `EventSearchIndex` and `Cities.Find` share | `search::{fold, words}`, with .NET's table of marks in `src/search/unicode.rs` | NFD as .NET's normaliser does it, then .NET's nonspacing marks dropped and lower-cased invariantly; words split on .NET's white space. |
-
-Coming with step 4, the Google provider (decided 2026-12-08): `ICalendarProvider`'s `IsConfigured`, `SignInAsync`,
-`ParseEvent` and `EventColor`, with `NewAccount`; `ICalendarConnection`'s `GetOccurrencesAsync`,
-`GetExpandedEventsAsync`, `RevokeAsync`, `CreateEventAsync`, `UpdateEventAsync`, `DeleteEventAsync`, `RespondAsync`
-and `GetFreeBusyAsync`, with `FreeBusy`; and `MissingPermissionsException`.
 
 ### Repeating events
 

@@ -1,0 +1,870 @@
+{
+  "cases": [
+    {
+      "name": "nothing",
+      "kind": "build",
+      "edit": {},
+      "current": null,
+      "body": "{}"
+    },
+    {
+      "name": "every text field",
+      "kind": "build",
+      "edit": {
+        "summary": "Plan",
+        "location": "Room 1",
+        "description": "Notes"
+      },
+      "current": null,
+      "body": "{\"summary\":\"Plan\",\"location\":\"Room 1\",\"description\":\"Notes\"}"
+    },
+    {
+      "name": "empty text is sent",
+      "kind": "build",
+      "edit": {
+        "summary": "",
+        "location": "",
+        "description": ""
+      },
+      "current": null,
+      "body": "{\"summary\":\"\",\"location\":\"\",\"description\":\"\"}"
+    },
+    {
+      "name": "text that JSON escapes",
+      "kind": "build",
+      "edit": {
+        "summary": "Zażółć \uD83C\uDF89 <b>\"x\"</b> & 'y' + `z` \\ / é",
+        "description": "line\nnext\ttab\r\u0001\u007F\u2028\u2029\uFEFF",
+        "location": "東京 \uD83C\uDF89"
+      },
+      "current": null,
+      "body": "{\"summary\":\"Za\\u017C\\u00F3\\u0142\\u0107 \\uD83C\\uDF89 \\u003Cb\\u003E\\u0022x\\u0022\\u003C/b\\u003E \\u0026 \\u0027y\\u0027 \\u002B \\u0060z\\u0060 \\\\ / \\u00E9\",\"location\":\"\\u6771\\u4EAC \\uD83C\\uDF89\",\"description\":\"line\\nnext\\ttab\\r\\u0001\\u007F\\u2028\\u2029\\uFEFF\"}"
+    },
+    {
+      "name": "every ASCII character",
+      "kind": "build",
+      "edit": {
+        "summary": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F"
+      },
+      "current": null,
+      "body": "{\"summary\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000B\\f\\r\\u000E\\u000F\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001A\\u001B\\u001C\\u001D\\u001E\\u001F !\\u0022#$%\\u0026\\u0027()*\\u002B,-./0123456789:;\\u003C=\\u003E?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_\\u0060abcdefghijklmnopqrstuvwxyz{|}~\\u007F\"}"
+    },
+    {
+      "name": "the ends of the planes",
+      "kind": "build",
+      "edit": {
+        "summary": "\u0080ÿĀ\uD7FF\uE000�\uFFFF\uD800\uDC00\uDBFF\uDFFF"
+      },
+      "current": null,
+      "body": "{\"summary\":\"\\u0080\\u00FF\\u0100\\uD7FF\\uE000\\uFFFD\\uFFFF\\uD800\\uDC00\\uDBFF\\uDFFF\"}"
+    },
+    {
+      "name": "a timed start and end",
+      "kind": "build",
+      "edit": {
+        "start": {
+          "at": "2026-11-20T15:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "end": {
+          "at": "2026-11-20T16:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        }
+      },
+      "current": null,
+      "body": "{\"start\":{\"dateTime\":\"2026-11-20T15:00:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"end\":{\"dateTime\":\"2026-11-20T16:00:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null}}"
+    },
+    {
+      "name": "a time with seconds' fractions and no zone",
+      "kind": "build",
+      "edit": {
+        "start": {
+          "at": "2026-11-20T15:00:00.5+05:30",
+          "zone": null
+        },
+        "end": {
+          "at": "2026-11-20T16:00:00.9999999-03:00",
+          "zone": null
+        }
+      },
+      "current": null,
+      "body": "{\"start\":{\"dateTime\":\"2026-11-20T15:00:00\\u002B05:30\",\"timeZone\":null,\"date\":null},\"end\":{\"dateTime\":\"2026-11-20T16:00:00-03:00\",\"timeZone\":null,\"date\":null}}"
+    },
+    {
+      "name": "all-day",
+      "kind": "build",
+      "edit": {
+        "start": {
+          "date": "2026-11-20"
+        },
+        "end": {
+          "date": "2026-11-21"
+        }
+      },
+      "current": null,
+      "body": "{\"start\":{\"date\":\"2026-11-20\",\"dateTime\":null,\"timeZone\":null},\"end\":{\"date\":\"2026-11-21\",\"dateTime\":null,\"timeZone\":null}}"
+    },
+    {
+      "name": "recurrence lines, and none",
+      "kind": "build",
+      "edit": {
+        "recurrence": [
+          "RRULE:FREQ=WEEKLY;BYDAY=MO",
+          "EXDATE:20261123T090000Z"
+        ]
+      },
+      "current": null,
+      "body": "{\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"EXDATE:20261123T090000Z\"]}"
+    },
+    {
+      "name": "stop repeating",
+      "kind": "build",
+      "edit": {
+        "recurrence": []
+      },
+      "current": null,
+      "body": "{\"recurrence\":[]}"
+    },
+    {
+      "name": "new guests",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "anna@example.com"
+          },
+          {
+            "email": "bob@example.com",
+            "optional": true
+          },
+          {
+            "email": "ANNA@example.com",
+            "optional": true
+          }
+        ]
+      },
+      "current": null,
+      "body": "{\"attendees\":[{\"email\":\"anna@example.com\"},{\"email\":\"bob@example.com\",\"optional\":true}]}"
+    },
+    {
+      "name": "guests against the current list: answers, the user and rooms kept",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "Anna@Example.com"
+          },
+          {
+            "email": "bob@example.com",
+            "optional": true
+          },
+          {
+            "email": "carol@example.com"
+          }
+        ]
+      },
+      "current": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},{\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"},{\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},{\"email\":\"bob@example.com\",\"responseStatus\":\"declined\",\"optional\":true},{\"email\":\"carol@example.com\"}]}"
+    },
+    {
+      "name": "an optional guest made required",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "anna@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"anna@example.com\",\"optional\":true,\"responseStatus\":\"tentative\",\"additionalGuests\":2,\"x\":1.50}]}",
+      "body": "{\"attendees\":[{\"email\":\"anna@example.com\",\"responseStatus\":\"tentative\",\"additionalGuests\":2,\"x\":1.50}]}"
+    },
+    {
+      "name": "no guests at all",
+      "kind": "build",
+      "edit": {
+        "guests": []
+      },
+      "current": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},{\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}"
+    },
+    {
+      "name": "a current attendee with a property name that can't be read",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"\\ud800\":1}]}",
+      "throws": {
+        "type": "InvalidOperationException",
+        "message": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate."
+      }
+    },
+    {
+      "name": "a changed attendee with a property twice",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com",
+            "optional": true
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"comment\":\"x\",\"comment\":\"y\"}]}",
+      "throws": {
+        "type": "ArgumentException",
+        "message": "An item with the same key has already been added. Key: comment (Parameter 'key')"
+      }
+    },
+    {
+      "name": "an untouched attendee with a property twice",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"n\":1.50,\"n\":2},{\"email\":\"a@example.com\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"n\":1.50,\"n\":2},{\"email\":\"a@example.com\"}]}"
+    },
+    {
+      "name": "a current event with a broken property name",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\"}],\"x\\ud800\":1}",
+      "body": "{\"attendees\":[{\"email\":\"a@example.com\"}]}"
+    },
+    {
+      "name": "a dropped guest with a broken property name",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "b@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"x\\ud800\":1},{\"email\":\"b@example.com\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"b@example.com\"}]}"
+    },
+    {
+      "name": "a dropped guest with a property twice",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "b@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"email\":\"a@example.com\",\"n\":1,\"n\":2},{\"email\":\"b@example.com\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"b@example.com\"}]}"
+    },
+    {
+      "name": "current attendees without addresses or as a non-list",
+      "kind": "build",
+      "edit": {
+        "guests": [
+          {
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "current": "{\"attendees\":[{\"displayName\":\"No address\"},{\"email\":\"b@example.com\",\"self\":\"true\"}]}",
+      "body": "{\"attendees\":[{\"email\":\"a@example.com\"}]}"
+    },
+    {
+      "name": "guest permissions",
+      "kind": "build",
+      "edit": {
+        "guests_can_modify": true,
+        "guests_can_invite_others": false,
+        "guests_can_see_other_guests": false
+      },
+      "current": null,
+      "body": "{\"guestsCanModify\":true,\"guestsCanInviteOthers\":false,\"guestsCanSeeOtherGuests\":false}"
+    },
+    {
+      "name": "a Meet link asked for",
+      "kind": "build",
+      "edit": {
+        "meet": true
+      },
+      "current": null,
+      "body": "{\"conferenceData\":{\"createRequest\":{\"requestId\":\"<request-id>\",\"conferenceSolutionKey\":{\"type\":\"hangoutsMeet\"}}}}"
+    },
+    {
+      "name": "a Meet link the event already has",
+      "kind": "build",
+      "edit": {
+        "meet": true
+      },
+      "current": "{\"conferenceData\":{\"conferenceId\":\"x\"}}",
+      "body": "{}"
+    },
+    {
+      "name": "a Meet link where the details aren't an object",
+      "kind": "build",
+      "edit": {
+        "meet": true
+      },
+      "current": "{\"conferenceData\":null}",
+      "body": "{\"conferenceData\":{\"createRequest\":{\"requestId\":\"<request-id>\",\"conferenceSolutionKey\":{\"type\":\"hangoutsMeet\"}}}}"
+    },
+    {
+      "name": "no Meet link",
+      "kind": "build",
+      "edit": {
+        "meet": false
+      },
+      "current": "{\"conferenceData\":{\"conferenceId\":\"x\"}}",
+      "body": "{\"conferenceData\":null}"
+    },
+    {
+      "name": "own reminders",
+      "kind": "build",
+      "edit": {
+        "reminders": {
+          "use_default": false,
+          "overrides": [
+            {
+              "method": "Popup",
+              "minutes_before": 10
+            },
+            {
+              "method": "Email",
+              "minutes_before": 1440
+            }
+          ]
+        }
+      },
+      "current": null,
+      "body": "{\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":10},{\"method\":\"email\",\"minutes\":1440}]}}"
+    },
+    {
+      "name": "default reminders drop the list",
+      "kind": "build",
+      "edit": {
+        "reminders": {
+          "use_default": true,
+          "overrides": [
+            {
+              "method": "Popup",
+              "minutes_before": 10
+            }
+          ]
+        }
+      },
+      "current": null,
+      "body": "{\"reminders\":{\"useDefault\":true,\"overrides\":[]}}"
+    },
+    {
+      "name": "a colour, busy, private",
+      "kind": "build",
+      "edit": {
+        "color_id": "11",
+        "is_busy": true,
+        "visibility": "Private"
+      },
+      "current": null,
+      "body": "{\"colorId\":\"11\",\"transparency\":\"opaque\",\"visibility\":\"private\"}"
+    },
+    {
+      "name": "the calendar's colour, free, default visibility",
+      "kind": "build",
+      "edit": {
+        "color_id": "",
+        "is_busy": false,
+        "visibility": "Default"
+      },
+      "current": null,
+      "body": "{\"colorId\":null,\"transparency\":\"transparent\",\"visibility\":\"default\"}"
+    },
+    {
+      "name": "public and confidential",
+      "kind": "build",
+      "edit": {
+        "visibility": "Confidential"
+      },
+      "current": null,
+      "body": "{\"visibility\":\"confidential\"}"
+    },
+    {
+      "name": "out of office",
+      "kind": "build",
+      "edit": {
+        "summary": "Away",
+        "is_busy": false,
+        "kind": "OutOfOffice",
+        "workspace": {
+          "auto_decline": "AllConflicting",
+          "decline_message": "Back Monday"
+        }
+      },
+      "current": null,
+      "body": "{\"summary\":\"Away\",\"transparency\":\"opaque\",\"eventType\":\"outOfOffice\",\"outOfOfficeProperties\":{\"autoDeclineMode\":\"declineAllConflictingInvitations\",\"declineMessage\":\"Back Monday\"}}"
+    },
+    {
+      "name": "out of office without details",
+      "kind": "build",
+      "edit": {
+        "kind": "OutOfOffice"
+      },
+      "current": null,
+      "body": "{\"eventType\":\"outOfOffice\",\"transparency\":\"opaque\",\"outOfOfficeProperties\":{\"autoDeclineMode\":\"declineNone\",\"declineMessage\":\"\"}}"
+    },
+    {
+      "name": "focus time",
+      "kind": "build",
+      "edit": {
+        "kind": "FocusTime",
+        "workspace": {
+          "auto_decline": "NewInvitations"
+        }
+      },
+      "current": null,
+      "body": "{\"eventType\":\"focusTime\",\"transparency\":\"opaque\",\"focusTimeProperties\":{\"autoDeclineMode\":\"declineOnlyNewConflictingInvitations\",\"declineMessage\":\"\",\"chatStatus\":\"doNotDisturb\"}}"
+    },
+    {
+      "name": "working from the office",
+      "kind": "build",
+      "edit": {
+        "visibility": "Private",
+        "kind": "WorkingLocation",
+        "workspace": {
+          "location": "Office",
+          "location_label": "HQ"
+        }
+      },
+      "current": null,
+      "body": "{\"visibility\":\"public\",\"eventType\":\"workingLocation\",\"transparency\":\"transparent\",\"workingLocationProperties\":{\"type\":\"officeLocation\",\"officeLocation\":{\"label\":\"HQ\"}}}"
+    },
+    {
+      "name": "working somewhere else",
+      "kind": "build",
+      "edit": {
+        "kind": "WorkingLocation",
+        "workspace": {
+          "location": "Custom",
+          "location_label": "Café"
+        }
+      },
+      "current": null,
+      "body": "{\"eventType\":\"workingLocation\",\"visibility\":\"public\",\"transparency\":\"transparent\",\"workingLocationProperties\":{\"type\":\"customLocation\",\"customLocation\":{\"label\":\"Caf\\u00E9\"}}}"
+    },
+    {
+      "name": "working from home",
+      "kind": "build",
+      "edit": {
+        "kind": "WorkingLocation"
+      },
+      "current": null,
+      "body": "{\"eventType\":\"workingLocation\",\"visibility\":\"public\",\"transparency\":\"transparent\",\"workingLocationProperties\":{\"type\":\"homeOffice\",\"homeOffice\":{}}}"
+    },
+    {
+      "name": "an office without a label",
+      "kind": "build",
+      "edit": {
+        "kind": "WorkingLocation",
+        "workspace": {
+          "location": "Office"
+        }
+      },
+      "current": null,
+      "body": "{\"eventType\":\"workingLocation\",\"visibility\":\"public\",\"transparency\":\"transparent\",\"workingLocationProperties\":{\"type\":\"officeLocation\",\"officeLocation\":{\"label\":\"\"}}}"
+    },
+    {
+      "name": "a kind that needs nothing",
+      "kind": "build",
+      "edit": {
+        "kind": "Birthday",
+        "summary": "x"
+      },
+      "current": null,
+      "body": "{\"summary\":\"x\"}"
+    },
+    {
+      "name": "everything at once",
+      "kind": "build",
+      "edit": {
+        "summary": "All",
+        "location": "L",
+        "description": "D",
+        "start": {
+          "at": "2026-11-20T15:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "end": {
+          "at": "2026-11-20T16:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "recurrence": [
+          "RRULE:FREQ=DAILY;COUNT=2"
+        ],
+        "guests": [
+          {
+            "email": "anna@example.com"
+          }
+        ],
+        "guests_can_modify": false,
+        "meet": true,
+        "reminders": {
+          "use_default": true,
+          "overrides": []
+        },
+        "color_id": "3",
+        "is_busy": true,
+        "visibility": "Public"
+      },
+      "current": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+      "body": "{\"summary\":\"All\",\"location\":\"L\",\"description\":\"D\",\"start\":{\"dateTime\":\"2026-11-20T15:00:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"end\":{\"dateTime\":\"2026-11-20T16:00:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"recurrence\":[\"RRULE:FREQ=DAILY;COUNT=2\"],\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},{\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\"guestsCanModify\":false,\"conferenceData\":{\"createRequest\":{\"requestId\":\"<request-id>\",\"conferenceSolutionKey\":{\"type\":\"hangoutsMeet\"}}},\"reminders\":{\"useDefault\":true,\"overrides\":[]},\"colorId\":\"3\",\"transparency\":\"opaque\",\"visibility\":\"public\"}"
+    },
+    {
+      "name": "a split: Google's own fields dropped, the edit on top",
+      "kind": "continuation",
+      "series": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+      "start": {
+        "at": "2026-11-19T09:00:00+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "end": {
+        "at": "2026-11-19T09:30:00+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "recurrence": [
+        "RRULE:FREQ=WEEKLY;COUNT=8"
+      ],
+      "edit": {
+        "summary": "Renamed"
+      },
+      "body": "{\"status\":\"confirmed\",\"summary\":\"Renamed\",\"start\":{\"dateTime\":\"2026-11-19T09:00:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"end\":{\"dateTime\":\"2026-11-19T09:30:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=8\"],\"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},{\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\"reminders\":{\"useDefault\":true}}"
+    },
+    {
+      "name": "a split keeping unknown fields, numbers and escapes as Google wrote them",
+      "kind": "continuation",
+      "series": "{\"id\":\"s\",\"etag\":\"\\\"e\\\"\",\"summary\":\"S\\u00e9rie <b>\",\"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x-custom\":{\"n\":1.50,\"big\":12345678901234567890,\"e\":1E+2,\"neg\":-0,\"list\":[true,null]},\"locked\":true,\"privateCopy\":false,\"attendees\":[{\"email\":\"me@example.com\",\"self\":true}],\"conferenceData\":{\"conferenceId\":\"abc\"}}",
+      "start": {
+        "at": "2026-11-10T10:00:00+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "end": {
+        "at": "2026-11-10T10:30:00+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "edit": {
+        "guests": [
+          {
+            "email": "new@example.com"
+          }
+        ],
+        "meet": true
+      },
+      "body": "{\"summary\":\"S\\u00E9rie \\u003Cb\\u003E\",\"start\":{\"dateTime\":\"2026-11-10T10:00:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"end\":{\"dateTime\":\"2026-11-10T10:30:00\\u002B01:00\",\"timeZone\":\"Europe/Warsaw\",\"date\":null},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x-custom\":{\"n\":1.50,\"big\":12345678901234567890,\"e\":1E+2,\"neg\":-0,\"list\":[true,null]},\"attendees\":[{\"email\":\"me@example.com\",\"self\":true},{\"email\":\"new@example.com\"}],\"conferenceData\":{\"conferenceId\":\"abc\"}}"
+    },
+    {
+      "name": "a split keeping an unknown field with a property twice",
+      "kind": "continuation",
+      "series": "{\"id\":\"s\",\"start\":{\"date\":\"2026-11-02\"},\"end\":{\"date\":\"2026-11-03\"},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x\":{\"n\":1,\"n\":2}}",
+      "start": {
+        "date": "2026-11-05"
+      },
+      "end": {
+        "date": "2026-11-06"
+      },
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "edit": {},
+      "body": "{\"start\":{\"date\":\"2026-11-05\",\"dateTime\":null,\"timeZone\":null},\"end\":{\"date\":\"2026-11-06\",\"dateTime\":null,\"timeZone\":null},\"recurrence\":[\"RRULE:FREQ=DAILY\"],\"x\":{\"n\":1,\"n\":2}}"
+    },
+    {
+      "name": "a split whose dropped and replaced fields can't be copied",
+      "kind": "continuation",
+      "series": "{\"id\":\"s\",\"creator\":{\"email\":\"c@example.com\",\"x\\ud800\":1},\"organizer\":{\"email\":\"o@example.com\",\"email\":\"p@example.com\"},\"start\":{\"date\":\"2026-11-02\",\"x\\ud800\":1},\"end\":{\"date\":\"2026-11-03\"},\"recurrence\":[\"RRULE:FREQ=DAILY\"]}",
+      "start": {
+        "date": "2026-11-05"
+      },
+      "end": {
+        "date": "2026-11-06"
+      },
+      "recurrence": [
+        "RRULE:FREQ=DAILY"
+      ],
+      "edit": {},
+      "body": "{\"start\":{\"date\":\"2026-11-05\",\"dateTime\":null,\"timeZone\":null},\"end\":{\"date\":\"2026-11-06\",\"dateTime\":null,\"timeZone\":null},\"recurrence\":[\"RRULE:FREQ=DAILY\"]}"
+    },
+    {
+      "name": "a split of an all-day series",
+      "kind": "continuation",
+      "series": "{\"id\":\"birthday\",\"start\":{\"date\":\"2026-03-14\"},\"end\":{\"date\":\"2026-03-15\"},\"recurrence\":[\"RRULE:FREQ=YEARLY\"]}",
+      "start": {
+        "date": "2027-03-14"
+      },
+      "end": {
+        "date": "2027-03-15"
+      },
+      "recurrence": [
+        "RRULE:FREQ=YEARLY"
+      ],
+      "edit": {},
+      "body": "{\"start\":{\"date\":\"2027-03-14\",\"dateTime\":null,\"timeZone\":null},\"end\":{\"date\":\"2027-03-15\",\"dateTime\":null,\"timeZone\":null},\"recurrence\":[\"RRULE:FREQ=YEARLY\"]}"
+    },
+    {
+      "name": "a one-off is its own ID",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"id\":\"lunch\",\"status\":\"confirmed\",\"summary\":\"Lunch\",\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-10T12:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-10T13:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\",\"comment\":\"Yum\"},\r\n              {\"email\":\"bob@example.com\",\"responseStatus\":\"declined\"},\r\n              {\"email\":\"room@resource.calendar.google.com\",\"resource\":true,\"responseStatus\":\"accepted\"}]}",
+        "original_start": null,
+        "occurrence_start": {
+          "at": "2026-11-10T12:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_end": {
+          "at": "2026-11-10T13:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        }
+      },
+      "id": "lunch"
+    },
+    {
+      "name": "an occurrence of a series",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+        "original_start": {
+          "at": "2026-11-19T09:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_start": {
+          "at": "2026-11-19T09:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_end": {
+          "at": "2026-11-19T09:30:00+01:00",
+          "zone": "Europe/Warsaw"
+        }
+      },
+      "id": "series_20261119T080000Z"
+    },
+    {
+      "name": "an occurrence of a split series keeps the original name",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series_R20261105T080000\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+        "original_start": {
+          "at": "2026-11-19T09:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_start": {
+          "at": "2026-11-19T09:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_end": {
+          "at": "2026-11-19T09:30:00+01:00",
+          "zone": "Europe/Warsaw"
+        }
+      },
+      "id": "series_20261119T080000Z"
+    },
+    {
+      "name": "a split all-day series' name",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"id\":\"birthday_R20270314\",\"start\":{\"date\":\"2026-03-14\"},\"end\":{\"date\":\"2026-03-15\"},\"recurrence\":[\"RRULE:FREQ=YEARLY\"]}",
+        "original_start": {
+          "date": "2028-03-14"
+        },
+        "occurrence_start": {
+          "date": "2028-03-14"
+        },
+        "occurrence_end": {
+          "date": "2028-03-15"
+        }
+      },
+      "id": "birthday_20280314"
+    },
+    {
+      "name": "an all-day occurrence",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"id\":\"birthday\",\"start\":{\"date\":\"2026-03-14\"},\"end\":{\"date\":\"2026-03-15\"},\"recurrence\":[\"RRULE:FREQ=YEARLY\"]}",
+        "original_start": {
+          "date": "2027-03-14"
+        },
+        "occurrence_start": {
+          "date": "2027-03-14"
+        },
+        "occurrence_end": {
+          "date": "2027-03-15"
+        }
+      },
+      "id": "birthday_20270314"
+    },
+    {
+      "name": "a series without an original start is itself",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+        "original_start": null,
+        "occurrence_start": {
+          "at": "2026-11-05T09:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_end": {
+          "at": "2026-11-05T09:30:00+01:00",
+          "zone": "Europe/Warsaw"
+        }
+      },
+      "id": "series"
+    },
+    {
+      "name": "a moved occurrence is its own ID",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"id\":\"series_20261119T080000Z\",\"status\":\"confirmed\",\"recurringEventId\":\"series\",\r\n \"originalStartTime\":{\"dateTime\":\"2026-11-19T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"start\":{\"dateTime\":\"2026-11-19T14:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-19T14:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"}}",
+        "original_start": {
+          "at": "2026-11-19T09:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_start": {
+          "at": "2026-11-19T14:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_end": {
+          "at": "2026-11-19T14:30:00+01:00",
+          "zone": "Europe/Warsaw"
+        }
+      },
+      "id": "series_20261119T080000Z"
+    },
+    {
+      "name": "an original start with fractions",
+      "kind": "target_id",
+      "target": {
+        "event": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+        "original_start": {
+          "at": "2026-11-19T09:00:00.9+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_start": {
+          "at": "2026-11-19T09:00:00+01:00",
+          "zone": "Europe/Warsaw"
+        },
+        "occurrence_end": {
+          "at": "2026-11-19T09:30:00+01:00",
+          "zone": "Europe/Warsaw"
+        }
+      },
+      "id": "series_20261119T080000Z"
+    },
+    {
+      "name": "a timed slot keeps the series' length",
+      "kind": "slot",
+      "series": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+      "original_start": {
+        "at": "2026-11-19T09:00:00+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "start": {
+        "at": "2026-11-19T09:00:00.0000000+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "end": {
+        "at": "2026-11-19T09:30:00.0000000+01:00",
+        "zone": "Europe/Warsaw"
+      }
+    },
+    {
+      "name": "a slot without a zone takes the series'",
+      "kind": "slot",
+      "series": "{\"kind\":\"calendar#event\",\"etag\":\"\\\"1\\\"\",\"id\":\"series\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=x\",\r\n \"summary\":\"Weekly sync\",\"iCalUID\":\"series@google.com\",\"sequence\":0,\r\n \"creator\":{\"email\":\"me@example.com\",\"self\":true},\"organizer\":{\"email\":\"me@example.com\",\"self\":true},\r\n \"start\":{\"dateTime\":\"2026-11-05T09:00:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"end\":{\"dateTime\":\"2026-11-05T09:30:00+01:00\",\"timeZone\":\"Europe/Warsaw\"},\r\n \"recurrence\":[\"RRULE:FREQ=WEEKLY;COUNT=10\"],\r\n \"attendees\":[{\"email\":\"me@example.com\",\"self\":true,\"organizer\":true,\"responseStatus\":\"accepted\"},\r\n              {\"email\":\"anna@example.com\",\"responseStatus\":\"accepted\"}],\r\n \"reminders\":{\"useDefault\":true}}",
+      "original_start": {
+        "at": "2026-11-19T09:00:00+01:00",
+        "zone": null
+      },
+      "start": {
+        "at": "2026-11-19T09:00:00.0000000+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "end": {
+        "at": "2026-11-19T09:30:00.0000000+01:00",
+        "zone": "Europe/Warsaw"
+      }
+    },
+    {
+      "name": "an all-day slot keeps the days",
+      "kind": "slot",
+      "series": "{\"id\":\"t\",\"start\":{\"date\":\"2026-11-02\"},\"end\":{\"date\":\"2026-11-05\"},\"recurrence\":[\"RRULE:FREQ=WEEKLY\"]}",
+      "original_start": {
+        "date": "2026-11-09"
+      },
+      "start": {
+        "date": "2026-11-09"
+      },
+      "end": {
+        "date": "2026-11-12"
+      }
+    },
+    {
+      "name": "an all-day slot of a series with a timed end is a day",
+      "kind": "slot",
+      "series": "{\"id\":\"t\",\"start\":{\"date\":\"2026-11-02\"},\"end\":{\"dateTime\":\"2026-11-02T10:00:00Z\"},\"recurrence\":[\"RRULE:FREQ=WEEKLY\"]}",
+      "original_start": {
+        "date": "2026-11-09"
+      },
+      "start": {
+        "date": "2026-11-09"
+      },
+      "end": {
+        "date": "2026-11-10"
+      }
+    },
+    {
+      "name": "an all-day slot of an end before the start is a day",
+      "kind": "slot",
+      "series": "{\"id\":\"t\",\"start\":{\"date\":\"2026-11-02\"},\"end\":{\"date\":\"2026-11-01\"},\"recurrence\":[\"RRULE:FREQ=WEEKLY\"]}",
+      "original_start": {
+        "date": "2026-11-09"
+      },
+      "start": {
+        "date": "2026-11-09"
+      },
+      "end": {
+        "date": "2026-11-10"
+      }
+    },
+    {
+      "name": "a timed slot of an all-day series",
+      "kind": "slot",
+      "series": "{\"id\":\"birthday\",\"start\":{\"date\":\"2026-03-14\"},\"end\":{\"date\":\"2026-03-15\"},\"recurrence\":[\"RRULE:FREQ=YEARLY\"]}",
+      "original_start": {
+        "at": "2027-03-14T00:00:00+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "start": {
+        "at": "2027-03-14T00:00:00.0000000+01:00",
+        "zone": "Europe/Warsaw"
+      },
+      "end": {
+        "at": "2027-03-15T00:00:00.0000000+01:00",
+        "zone": "Europe/Warsaw"
+      }
+    }
+  ]
+}

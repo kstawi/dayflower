@@ -1,0 +1,32 @@
+# Google Calendar: signing in, the API, and events read and written as Google has them. What
+# Dayflower.Providers.Google is in the C# app.
+[package]
+name = "dayflower-google"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# PKCE's verifier and challenge, and the ID token's claims, in URL-safe Base64.
+base64 = "0.23.1"
+dayflower-core = { path = "../dayflower-core" }
+# PKCE's random strings, Meet request IDs and the retries' jitter.
+getrandom = "0.4.4"
+jiff = { version = "1.1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# The suffix of a split series' ID, as C# finds it.
+regex = "1.13.2"
+# PKCE's S256 challenge.
+sha2 = "0.11.3"
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+
+[target.'cfg(windows)'.dependencies]
+# WinHTTP, Windows' own web connection: Windows' proxy settings and certificates, as the C# app has them (decided
+# 2026-12-09).
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Networking_WinHttp"] }
+
+[dev-dependencies]
+# Reads the golden files in tests/corpus.
+serde_json = "1"
