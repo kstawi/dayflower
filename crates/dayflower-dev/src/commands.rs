@@ -226,9 +226,14 @@ fn combine(folder: &str, name: &str) -> PathBuf {
     }
 }
 
-/// A whole number as .NET's `int.Parse` reads one: only tabs, line breaks and spaces may surround it.
+/// A whole number as .NET's `int.Parse` reads one: only tabs, line breaks and spaces may surround it, and a number
+/// that isn't written right is a format error before it can be too large.
 fn parse_number(text: &str) -> Result<i32, Failure> {
-    text.trim_matches(['\t', '\n', '\u{b}', '\u{c}', '\r', ' '])
+    let number = text.trim_matches(['\t', '\n', '\u{b}', '\u{c}', '\r', ' ']);
+    let digits = number.strip_prefix(['+', '-']).unwrap_or(number);
+    let written_right = !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit());
+    let number = if written_right { number } else { "" };
+    number
         .parse()
         .map_err(|e: std::num::ParseIntError| match e.kind() {
             IntErrorKind::PosOverflow | IntErrorKind::NegOverflow => Failure::new(
@@ -286,8 +291,8 @@ impl Tool {
     }
 
     /// `--from` and `days`, as the checks take them.
-    fn window(&self, days: i32) -> Result<Window, Failure> {
-        Window::new(option(&self.args, "--from"), days, Timestamp::now())
+    fn window(&self, days: i32, inner: bool) -> Result<Window, Failure> {
+        Window::new(option(&self.args, "--from"), days, Timestamp::now(), inner)
             .map_err(|(kind, message)| Failure::new(kind, message))
     }
 
@@ -480,7 +485,7 @@ impl Tool {
     }
 
     fn audit(&self, days: i32) -> Result<u8, Failure> {
-        let window = self.window(days)?;
+        let window = self.window(days, true)?;
         let cancel = CancellationToken::new();
         let (mut series, mut matched, mut problems, mut skipped) = (0, 0, 0, 0);
         for account in self.signed_in()? {
@@ -590,7 +595,7 @@ impl Tool {
     /// Everything the calendar views would show for a range (cache, repeats expanded, overrides applied) compared
     /// with Google's own expanded list of the same range, event by event.
     fn compare(&self, days: i32) -> Result<u8, Failure> {
-        let window = self.window(days)?;
+        let window = self.window(days, true)?;
         let cancel = CancellationToken::new();
         let (mut calendars, mut matched, mut problems) = (0, 0, 0);
         for account in self.signed_in()? {
@@ -672,7 +677,7 @@ impl Tool {
     /// Which events in a range get a Join button, by service, and which might be missing one: no link found, but
     /// the location or description mentions a meeting service. Prints event IDs and link hosts only.
     fn meetings(&self, days: i32) -> Result<u8, Failure> {
-        let window = self.window(days)?;
+        let window = self.window(days, false)?;
         let events = self.cached_events(&window, None)?;
         let occurrences = resolve(&events, window.from, window.to, |_, _| {});
 
@@ -876,6 +881,12 @@ mod tests {
             ("1_000", "FormatException"),
             ("99999999999", "OverflowException"),
             ("-99999999999", "OverflowException"),
+            ("99999999999 ", "OverflowException"),
+            // .NET finds a number written wrong before one too large.
+            ("99999999999x", "FormatException"),
+            ("99999999999.5", "FormatException"),
+            ("-99999999999-", "FormatException"),
+            ("+", "FormatException"),
         ] {
             assert_eq!(
                 parse_number(text).map_err(|f| f.kind),
@@ -955,6 +966,28 @@ mod tests {
             state: AccountState::Ok,
             last_synced_utc: None,
         }
+    }
+
+    #[test]
+    fn meetings_needs_only_its_ends_to_be_dates() {
+        let cache = TempCache(
+            std::env::temp_dir().join(format!("dayflower-dev-meetings-{}.db", std::process::id())),
+        );
+        let store = Arc::new(SqliteCalendarStore::open(&cache.0).unwrap());
+        let http = WinHttp::new("dayflower-dev", Duration::from_secs(1)).unwrap();
+        let env = Environment::new(Arc::new(http), Arc::new(|_: &str| Err(String::new())));
+        let tool = Tool {
+            args: ["meetings", "--from", "0001-01-01"]
+                .map(str::to_owned)
+                .to_vec(),
+            db_path: cache.0.clone(),
+            store,
+            env: env.clone(),
+            google: GoogleCalendarProvider::new(None, env),
+            local: TimeZone::UTC,
+        };
+        // C#'s `MeetingsAsync` works out no inner part, so a range starting on 1 January of the year 1 is fine.
+        assert_eq!(tool.meetings(0).map_err(|f| f.kind), Ok(0));
     }
 
     #[test]

@@ -25,18 +25,21 @@ pub(crate) struct Window {
 }
 
 impl Window {
-    /// From `--from` (UTC midnight of that day) or a week before today in UTC, `days` long; the inner part leaves a
-    /// day out at each end, so edge effects (all-day events in other zones, events across the ends) can't make false
-    /// differences.
+    /// From `--from` (UTC midnight of that day) or a week before today in UTC, `days` long. With `inner`, as
+    /// `audit` and `compare` have it, the inner part leaves a day out at each end, so edge effects (all-day events in
+    /// other zones, events across the ends) can't make false differences; `meetings` has none, so its ends alone
+    /// must be dates.
     ///
     /// # Errors
     ///
     /// The kind and message of the exception C# throws: `FormatException` for a day not written `yyyy-MM-dd`, and
-    /// `ArgumentOutOfRangeException` for a range past .NET's dates (years 1 to 9999).
+    /// `ArgumentOutOfRangeException` for a range before the year 1 or past jiff's last moment, late on 30 December
+    /// 9999 (where Rust's dates end, decided 2026-12-07; .NET's go a day further).
     pub(crate) fn new(
         from: Option<&str>,
         days: i32,
         now: Timestamp,
+        inner: bool,
     ) -> Result<Self, (&'static str, String)> {
         let first = match from {
             Some(text) => parse_day(text).ok_or_else(|| {
@@ -67,11 +70,16 @@ impl Window {
                 .ok_or_else(out_of_range)
         };
         let to = add(from, i64::from(days))?;
+        let (inner_from, inner_to) = if inner {
+            (add(from, 1)?, add(to, -1)?)
+        } else {
+            (from, to)
+        };
         Ok(Self {
             from,
             to,
-            inner_from: add(from, 1)?,
-            inner_to: add(to, -1)?,
+            inner_from,
+            inner_to,
         })
     }
 
@@ -227,7 +235,7 @@ mod tests {
     #[test]
     fn windows_start_a_week_back_in_utc_or_on_the_day_given() {
         let now = moment("2026-12-10T00:30:00Z");
-        let w = Window::new(None, 42, now).unwrap();
+        let w = Window::new(None, 42, now, true).unwrap();
         assert_eq!(
             (w.from, w.to, w.inner_from, w.inner_to),
             (
@@ -237,7 +245,7 @@ mod tests {
                 moment("2027-01-13T00:00:00Z"),
             )
         );
-        let w = Window::new(Some("2026-03-29"), 2, now).unwrap();
+        let w = Window::new(Some("2026-03-29"), 2, now, true).unwrap();
         assert_eq!(
             (w.from, w.to),
             (
@@ -258,7 +266,7 @@ mod tests {
             "2026-02-30",
         ] {
             assert_eq!(
-                Window::new(Some(text), 2, now).map_err(|e| e.0),
+                Window::new(Some(text), 2, now, true).map_err(|e| e.0),
                 Err("FormatException"),
                 "{text}"
             );
@@ -266,18 +274,22 @@ mod tests {
         // A range past .NET's dates, either way.
         for (text, days) in [("9999-12-01", 60), ("0001-01-05", -10), ("0001-01-01", 0)] {
             assert_eq!(
-                Window::new(Some(text), days, now).map_err(|e| e.0),
+                Window::new(Some(text), days, now, true).map_err(|e| e.0),
                 Err("ArgumentOutOfRangeException"),
                 "{text} {days}"
             );
         }
-        assert!(Window::new(Some("0001-01-01"), 2, now).is_ok());
+        assert!(Window::new(Some("0001-01-01"), 2, now, true).is_ok());
+        // `meetings` has no inner part, so only its ends must be dates, as in C#.
+        assert!(Window::new(Some("0001-01-01"), 0, now, false).is_ok());
+        assert!(Window::new(Some("0001-01-02"), -1, now, false).is_ok());
+        assert!(Window::new(Some("0001-01-01"), -1, now, false).is_err());
         assert_eq!(utc_day(w.to), "2026-03-31");
     }
 
     #[test]
     fn only_times_well_inside_count() {
-        let w = Window::new(Some("2026-11-01"), 10, Timestamp::now()).unwrap();
+        let w = Window::new(Some("2026-11-01"), 10, Timestamp::now(), true).unwrap();
         for (time, inside) in [
             (at("2026-11-02T00:00:00Z"), true),
             (at("2026-11-01T23:59:59Z"), false),

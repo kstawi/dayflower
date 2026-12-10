@@ -10,7 +10,7 @@ guests.
 | C# (`Program.cs`) | Rust | Notes |
 |---|---|---|
 | Top-level statements: the command, `--data`, opening the cache, `Cache:` | `commands::main`, `run`, `option`, `combine`, `find_app_data_folder` | The command is the first argument not starting with `--`, as in C#; `--data` defaults to `%AppData%\Dayflower`, else the MSIX package's `LocalState`; the cache's path is joined as `Path.Combine` joins it (`C:` gives `C:\dayflower.db`). Arguments that aren't Unicode are read as .NET reads them, and `TZ` is ignored, as .NET ignores it on Windows. |
-| `int.Parse`, `DateTime.ParseExact("yyyy-MM-dd")`, `AddDays` | `parse_number`, `check::Window::new` | Only tabs, line breaks and spaces around a number, an overflow as `OverflowException`; a day of exactly that shape from the year 1; a range past years 1 to 9999 as `ArgumentOutOfRangeException`. |
+| `int.Parse`, `DateTime.ParseExact("yyyy-MM-dd")`, `AddDays` | `parse_number`, `check::Window::new` | Only tabs, line breaks and spaces around a number, one written wrong as `FormatException` before one too large as `OverflowException`; a day of exactly that shape from the year 1; a range before the year 1 as `ArgumentOutOfRangeException`, with the inner part only for `audit` and `compare`, as in C#. A range past late on 30 December 9999 is refused too, where Rust's dates end (decided 2026-12-07); .NET's go a day further. |
 | `GoogleCalendarProvider.Connect` without an OAuth client | `Tool::connect`, `Tool::stop_where_csharp_sync_connects` | C# throws outside any `try`, so the tool stops: in `audit`, `compare` and `edit-test` after the saved sign-in is decrypted, and in `sync` at the first signed-in account the engine reaches. |
 | `StatsAsync` | `Tool::stats` | The same SQL, padded as .NET pads (UTF-16 units). A calendar with no cached events stops the tool, as C#'s `GetInt32` on the `NULL` sum does. |
 | `SyncAsync` | `Tool::sync` | `SyncEngine` with the Google provider and DPAPI. |
@@ -32,7 +32,7 @@ calendar (below); the parts that need no cache or network have table tests on ma
 `commands.rs`): the check window and its edges, a series' occurrence names (split series, all-day), meeting hints,
 link hosts with entities, UTF-16 padding, .NET's sort order, options, numbers, days and ranges as .NET reads them,
 paths joined as `Path.Combine` joins them, a closed reader, error names, access levels, cached days and the exit code;
-and a build without the OAuth client, against a made-up cache in the temporary folder. They were seen failing on 29
+and a build without the OAuth client, against a made-up cache in the temporary folder. They were seen failing on 32
 breaks of those parts. Where `audit` and `compare` call the sort is checked by the live
 run on an altered cache below, not by a unit test.
 
@@ -51,7 +51,6 @@ The headers the tool's requests carry differ as the Google crate's do.
   (after a listing and its check); Google never answers that way.
 - `sync`'s mirror of C#'s "no saved sign-in" branch can't be reached through the cache, whose sign-in column can't be
   empty; it's kept for an account removed during the sync.
-
 - `--data` must follow the command: an option before it is taken for the command, as in C#.
 - `stats` stops on a calendar with no cached events (see above).
 - `meetings` looks at every account, `audit` and `compare` only at those signed in.
@@ -62,7 +61,6 @@ The headers the tool's requests carry differ as the Google crate's do.
   goes on and each call fails; and jiff takes the PC's zone from `TZ` where .NET ignores it on Windows.
 - `--data=<folder>`, or `--data` with nothing after it, falls back to the app's own cache in both tools, which `sync`
   then writes to; worth a guard after the port, in both or neither.
-
 - A calendar with no cached events stops `stats` in both tools (seen on the altered cache below); worth fixing after
   the port, in both or neither.
 - Not exercised by any run: the lines a failed sync prints (an account needing sign-in, offline, failed calendars),
@@ -100,3 +98,5 @@ Rust side by side on made-up input. It found two medium differences (writing to 
 `--days` and `--count` read more loosely, a bare drive in `--data`, `TZ`, the name of an OAuth error, a missing
 summary in `edit-test`), each fixed, with a test that failed before the fix where one can be written. It found
 nothing printing titles, descriptions or guests, and nothing writing to a cache other than the one `--data` names.
+A second review confirmed those fixes and found two more small ones (a number written wrong and too large named as an
+overflow; `meetings` refusing a range near the year 1 that it doesn't need the inner part of), both fixed with tests.
