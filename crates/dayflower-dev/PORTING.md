@@ -92,6 +92,10 @@ kept on the owner's PC. The counts went to the owner only.
 
 This was the Rust Google crate's first run against Google itself and through a real proxy tunnel.
 
+The runs that ask Google (`compare`, `audit`, the syncs, the proxy and `edit-test`) used the tool before the two
+reviews' fixes below; those fixes are covered by unit tests and breaks. `stats`, `recent` and `meetings` were run again
+with the final code on a fresh copy: identical byte for byte.
+
 An independent review the same day compared the paths no run reached with `Program.cs` by reading, and ran .NET and
 Rust side by side on made-up input. It found two medium differences (writing to a closed pipe stopped the tool, and
 `edit-test` before its clean-up; a build without the OAuth client went on where C# stops) and six low ones (`--from`,
