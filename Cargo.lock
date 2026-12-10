@@ -987,6 +987,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "dayflower-dev"
+version = "0.7.0"
+dependencies = [
+ "dayflower-core",
+ "dayflower-google",
+ "dayflower-storage",
+ "jiff",
+ "regex",
+ "rusqlite",
+]
+
+[[package]]
 name = "dayflower-google"
 version = "0.7.0"
 dependencies = [
@@ -2413,6 +2425,7 @@ dependencies = [
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
+ "windows-link",
 ]
 
 [[package]]
