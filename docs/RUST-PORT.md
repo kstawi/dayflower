@@ -113,6 +113,16 @@ Each gets its own golden-file cases before its module is ported.
    activator, so Windows' notification settings keep one "Dayflower" and a notification raised by the C# version
    still works after the update: its arguments are `action` (`open`, `join`, `snooze`, `dismiss`, `invite`, `rsvp`),
    `id` and, for `rsvp`, `response`. Uninstall removes what either version registered.
+   Checked on 2026-12-10, at the start of step 6, with a throwaway Rust program under a test app ID: the installed
+   app's ID is the installer's `AppUserModelId` (`velopack.<app ID>`), registered with its name, icon and a
+   `CustomActivator` class ID whose `LocalServer32` starts the installed program with `----AppNotificationActivated:`.
+   The Windows App SDK keeps a `CustomActivator` it finds already registered for the app ID (and then leaves
+   `LocalServer32` as it is), so the Rust app does the same: it reuses the registered class ID and points it at
+   itself. A Rust process registered for that class got the click on a notice the C# app raised (`action=open`), a
+   Snooze with the chosen time (`action=snooze;id=…` and the input `snooze`), and, while it wasn't running, a
+   Dismiss: Windows started it with `----AppNotificationActivated: -Embedding` and handed it the click once it
+   registered. Still to record from C#: how several arguments are written and escaped, and the tag and group of a
+   reminder.
 8. **One running copy.** The C# app uses the Windows App SDK's instance key `Dayflower`; Rust needs its own. Only one
    version runs at a time, but the moment the update applies is checked.
 9. **Saved sign-ins.** DPAPI, current-user scope, with the extra entropy `Dayflower sign-in`; Rust calls the same
