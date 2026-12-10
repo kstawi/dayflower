@@ -5,6 +5,9 @@
 //! The commands but `edit-test`, each as `Program.cs` has it.
 
 use std::collections::HashMap;
+use std::fmt;
+use std::io::Write;
+use std::num::IntErrorKind;
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::sync::Arc;
@@ -66,6 +69,9 @@ impl From<ProviderError> for Failure {
             ProviderError::Cancelled => "OperationCanceledException",
             ProviderError::Refused { .. } => "GoogleApiException",
             ProviderError::MissingPermissions(_) => "MissingPermissionsException",
+            ProviderError::Other(message) if message.starts_with("Google OAuth error ") => {
+                "OAuthErrorException"
+            }
             // C# throws one of several kinds for an answer it can't read.
             ProviderError::Other(_) => "InvalidOperationException",
         };
@@ -95,10 +101,14 @@ impl From<rusqlite::Error> for Failure {
     fn from(error: rusqlite::Error) -> Self {
         match error {
             // Microsoft.Data.Sqlite's `GetInt32` and the like on a NULL.
-            rusqlite::Error::InvalidColumnType(..) => Self::new(
-                "InvalidOperationException",
-                "The data is NULL. This method can't be called on NULL values.",
-            ),
+            rusqlite::Error::InvalidColumnType(ordinal, _, rusqlite::types::Type::Null) => {
+                Self::new(
+                    "InvalidOperationException",
+                    format!(
+                        "The data is NULL at ordinal {ordinal}. This method can't be called on NULL values. Check using IsDBNull before calling."
+                    ),
+                )
+            }
             other => Self::new("SqliteException", other.to_string()),
         }
     }
@@ -126,7 +136,14 @@ pub(crate) struct Tool {
 }
 
 pub(crate) fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    // .NET ignores `TZ` on Windows, where jiff would take the PC's zone from it.
+    // SAFETY: this is the start of `main`; no other thread exists yet to read the environment.
+    unsafe { std::env::remove_var("TZ") };
+    // .NET takes arguments that aren't Unicode too; their broken parts read as U+FFFD.
+    let args: Vec<String> = std::env::args_os()
+        .skip(1)
+        .map(|a| a.to_string_lossy().into_owned())
+        .collect();
     match run(args) {
         Ok(code) => ExitCode::from(code),
         Err(failure) => {
@@ -148,14 +165,16 @@ fn run(args: Vec<String>) -> Result<u8, Failure> {
     }
 
     let data = option(&args, "--data")
-        .map(PathBuf::from)
-        .or_else(find_app_data_folder);
-    let Some(data) = data.filter(|folder| folder.join("dayflower.db").is_file()) else {
+        .map(str::to_owned)
+        .or_else(|| find_app_data_folder().map(|folder| folder.display().to_string()));
+    let Some(db_path) = data
+        .map(|folder| combine(&folder, "dayflower.db"))
+        .filter(|path| path.is_file())
+    else {
         say_error!("No Dayflower cache found. Run the app first, or pass --data <folder>.");
         return Ok(1);
     };
 
-    let db_path = data.join("dayflower.db");
     let store = Arc::new(SqliteCalendarStore::open(&db_path)?);
     // C#'s `new HttpClient()`: 100 seconds a request. Signing in is for the app.
     let http = WinHttp::new("dayflower-dev", Duration::from_secs(100))?;
@@ -197,6 +216,46 @@ pub(crate) fn option<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
     args.get(at + 1).map(String::as_str)
 }
 
+/// `folder` and `name` joined as .NET's `Path.Combine` joins them: with a backslash between, unless the folder is
+/// empty or ends in one (so `C:` gives `C:\dayflower.db`, where `Path::join` would give `C:dayflower.db`).
+fn combine(folder: &str, name: &str) -> PathBuf {
+    if folder.is_empty() || folder.ends_with(['\\', '/']) {
+        PathBuf::from(format!("{folder}{name}"))
+    } else {
+        PathBuf::from(format!("{folder}\\{name}"))
+    }
+}
+
+/// A whole number as .NET's `int.Parse` reads one: only tabs, line breaks and spaces may surround it.
+fn parse_number(text: &str) -> Result<i32, Failure> {
+    text.trim_matches(['\t', '\n', '\u{b}', '\u{c}', '\r', ' '])
+        .parse()
+        .map_err(|e: std::num::ParseIntError| match e.kind() {
+            IntErrorKind::PosOverflow | IntErrorKind::NegOverflow => Failure::new(
+                "OverflowException",
+                "Value was either too large or too small for an Int32.",
+            ),
+            _ => Failure::new(
+                "FormatException",
+                format!("The input string '{text}' was not in a correct format."),
+            ),
+        })
+}
+
+/// A line with Windows' line ending, as .NET's `Console.WriteLine` writes it. Like .NET, a reader that has gone away
+/// (a closed pipe) doesn't stop the tool, so `edit-test` still cleans up.
+pub(crate) fn write_line(out: &mut impl Write, line: fmt::Arguments<'_>) {
+    let _ = write!(out, "{line}\r\n");
+}
+
+/// What C#'s `GoogleCalendarProvider.Connect` throws in a build without the OAuth client.
+fn no_client() -> Failure {
+    Failure::new(
+        "InvalidOperationException",
+        "This build of Dayflower has no Google OAuth client.",
+    )
+}
+
 /// The plain program's data folder (`%AppData%\Dayflower`), else the MSIX package's.
 fn find_app_data_folder() -> Option<PathBuf> {
     let plain = PathBuf::from(std::env::var_os("APPDATA")?).join("Dayflower");
@@ -223,19 +282,13 @@ fn find_app_data_folder() -> Option<PathBuf> {
 impl Tool {
     /// A whole number option, read as C#'s `int.Parse` reads one.
     fn number(&self, name: &str, default: &str) -> Result<i32, Failure> {
-        let text = option(&self.args, name).unwrap_or(default);
-        text.trim().parse().map_err(|_| {
-            Failure::new(
-                "FormatException",
-                format!("The input string '{text}' was not in a correct format."),
-            )
-        })
+        parse_number(option(&self.args, name).unwrap_or(default))
     }
 
     /// `--from` and `days`, as the checks take them.
     fn window(&self, days: i32) -> Result<Window, Failure> {
         Window::new(option(&self.args, "--from"), days, Timestamp::now())
-            .map_err(|message| Failure::new("FormatException", message))
+            .map_err(|(kind, message)| Failure::new(kind, message))
     }
 
     /// A moment in the PC's own time, as C#'s `ToLocalTime()` with `yyyy-MM-dd HH:mm:ss`.
@@ -256,6 +309,10 @@ impl Tool {
             .account_secret(&account.id)?
             .ok_or_else(|| Failure::new("ArgumentNullException", "Value cannot be null."))?;
         let secret = DpapiSecretProtector.unprotect(&secret)?;
+        // C#'s `Connect` throws in a build without the OAuth client, outside any `try`.
+        if !self.google.is_configured() {
+            return Err(no_client());
+        }
         Ok(self.google.connect(&account.id, &secret))
     }
 
@@ -351,6 +408,9 @@ impl Tool {
     }
 
     fn sync(&self) -> Result<u8, Failure> {
+        if !self.google.is_configured() {
+            self.stop_where_csharp_sync_connects()?;
+        }
         let provider =
             GoogleCalendarProvider::new(GoogleOAuthSettings::from_build(), self.env.clone());
         let mut engine = SyncEngine::new(
@@ -393,6 +453,30 @@ impl Tool {
                 2
             },
         )
+    }
+
+    /// In a build without the OAuth client, C#'s sync engine stops the tool at the first signed-in account it
+    /// connects, outside its own error handling; the accounts before it without a saved sign-in have been marked as
+    /// needing one. Without such an account, the engine runs as usual.
+    fn stop_where_csharp_sync_connects(&self) -> Result<(), Failure> {
+        let mut without_secret = Vec::new();
+        for account in self.store.accounts()? {
+            if account.state != AccountState::Ok || account.provider_id != self.google.id() {
+                continue;
+            }
+            match self.store.account_secret(&account.id)? {
+                None => without_secret.push(account.id),
+                Some(secret) => {
+                    for id in &without_secret {
+                        self.store
+                            .set_account_state(id, AccountState::NeedsSignIn)?;
+                    }
+                    DpapiSecretProtector.unprotect(&secret)?;
+                    return Err(no_client());
+                }
+            }
+        }
+        Ok(())
     }
 
     fn audit(&self, days: i32) -> Result<u8, Failure> {
@@ -752,13 +836,190 @@ mod tests {
     }
 
     #[test]
-    fn a_cache_path_prints_as_csharp_combines_it() {
+    fn cache_paths_are_combined_as_dotnet_combines_them() {
+        for (folder, path) in [
+            ("C:", "C:\\dayflower.db"),
+            ("C:\\data", "C:\\data\\dayflower.db"),
+            ("C:\\data\\", "C:\\data\\dayflower.db"),
+            ("C:/data/", "C:/data/dayflower.db"),
+            ("C:/data", "C:/data\\dayflower.db"),
+            ("", "dayflower.db"),
+        ] {
+            assert_eq!(
+                combine(folder, "dayflower.db"),
+                PathBuf::from(path),
+                "{folder}"
+            );
+        }
+    }
+
+    #[test]
+    fn numbers_are_read_as_int_parse_reads_them() {
+        for (text, number) in [
+            ("7", 7),
+            (" 7\t", 7),
+            ("+7", 7),
+            ("-7", -7),
+            ("007", 7),
+            ("\r\n7\u{b}\u{c}", 7),
+        ] {
+            assert_eq!(
+                parse_number(text).map_err(|f| f.kind),
+                Ok(number),
+                "{text:?}"
+            );
+        }
+        for (text, kind) in [
+            ("\u{a0}7", "FormatException"),
+            ("7x", "FormatException"),
+            ("", "FormatException"),
+            ("1_000", "FormatException"),
+            ("99999999999", "OverflowException"),
+            ("-99999999999", "OverflowException"),
+        ] {
+            assert_eq!(
+                parse_number(text).map_err(|f| f.kind),
+                Err(kind),
+                "{text:?}"
+            );
+        }
+    }
+
+    /// A reader that has gone away.
+    struct Closed;
+
+    impl Write for Closed {
+        fn write(&mut self, _: &[u8]) -> std::io::Result<usize> {
+            Err(std::io::ErrorKind::BrokenPipe.into())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            Err(std::io::ErrorKind::BrokenPipe.into())
+        }
+    }
+
+    #[test]
+    fn lines_end_as_dotnet_ends_them_and_a_closed_reader_stops_nothing() {
+        let mut out = Vec::new();
+        write_line(&mut out, format_args!("a {}", 1));
+        write_line(&mut out, format_args!(""));
+        assert_eq!(out, b"a 1\r\n\r\n");
+        write_line(&mut Closed, format_args!("nobody reads this"));
+    }
+
+    #[test]
+    fn failures_are_named_as_csharp_names_them() {
+        let kind = |e: ProviderError| Failure::from(e).kind;
         assert_eq!(
-            std::path::Path::new("C:/data")
-                .join("dayflower.db")
-                .display()
-                .to_string(),
-            "C:/data\\dayflower.db"
+            kind(ProviderError::Other(
+                "Google OAuth error unknown_error (HTTP 503).".to_owned()
+            )),
+            "OAuthErrorException"
         );
+        assert_eq!(
+            kind(ProviderError::Other("Event without an ID.".to_owned())),
+            "InvalidOperationException"
+        );
+        let null = Failure::from(rusqlite::Error::InvalidColumnType(
+            5,
+            "x".to_owned(),
+            rusqlite::types::Type::Null,
+        ));
+        assert_eq!(
+            (null.kind, null.message.as_str()),
+            (
+                "InvalidOperationException",
+                "The data is NULL at ordinal 5. This method can't be called on NULL values. Check using IsDBNull before calling."
+            )
+        );
+    }
+
+    /// A made-up cache in the temporary folder, deleted when dropped.
+    struct TempCache(PathBuf);
+
+    impl Drop for TempCache {
+        fn drop(&mut self) {
+            for end in ["", "-wal", "-shm"] {
+                let _ = std::fs::remove_file(format!("{}{end}", self.0.display()));
+            }
+        }
+    }
+
+    fn account(id: &str) -> AccountRecord {
+        AccountRecord {
+            id: id.to_owned(),
+            provider_id: "google".to_owned(),
+            email: format!("{id}@example.com"),
+            display_name: None,
+            sort_order: 0,
+            state: AccountState::Ok,
+            last_synced_utc: None,
+        }
+    }
+
+    #[test]
+    fn a_build_without_the_oauth_client_stops_where_csharp_does() {
+        let cache = TempCache(
+            std::env::temp_dir().join(format!("dayflower-dev-{}.db", std::process::id())),
+        );
+        let store = Arc::new(SqliteCalendarStore::open(&cache.0).unwrap());
+        let secret = DpapiSecretProtector
+            .protect("{\"refresh_token\":\"made-up\"}")
+            .unwrap();
+        for id in ["google:1", "google:2", "google:3"] {
+            store.save_account(&account(id), &secret).unwrap();
+        }
+        // The first account already needs signing in again, so C# skips it.
+        store
+            .set_account_state("google:1", AccountState::NeedsSignIn)
+            .unwrap();
+        let http = WinHttp::new("dayflower-dev", Duration::from_secs(1)).unwrap();
+        let env = Environment::new(Arc::new(http), Arc::new(|_: &str| Err(String::new())));
+        let tool = Tool {
+            args: Vec::new(),
+            db_path: cache.0.clone(),
+            store: store.clone(),
+            env: env.clone(),
+            google: GoogleCalendarProvider::new(None, env),
+            local: TimeZone::UTC,
+        };
+
+        let Err(stopped) = tool.connect(&account("google:2")) else {
+            panic!("connected without an OAuth client");
+        };
+        assert_eq!(
+            (stopped.kind, stopped.message.as_str()),
+            (
+                "InvalidOperationException",
+                "This build of Dayflower has no Google OAuth client."
+            )
+        );
+        let stopped = tool.sync().unwrap_err();
+        assert_eq!(
+            stopped.message,
+            "This build of Dayflower has no Google OAuth client."
+        );
+        let states: Vec<AccountState> = store
+            .accounts()
+            .unwrap()
+            .into_iter()
+            .map(|a| a.state)
+            .collect();
+        assert_eq!(
+            states,
+            [
+                AccountState::NeedsSignIn,
+                AccountState::Ok,
+                AccountState::Ok
+            ]
+        );
+
+        // With no account signed in, C#'s engine connects nothing and the sync runs.
+        for id in ["google:2", "google:3"] {
+            store
+                .set_account_state(id, AccountState::NeedsSignIn)
+                .unwrap();
+        }
+        assert_eq!(tool.sync().map_err(|f| f.message), Ok(0));
     }
 }

@@ -279,8 +279,10 @@ impl Test<'_> {
             },
             EditScope::ThisEvent,
         )?)?;
+        // C#'s `renamed.Summary!.EndsWith(…)`: without a summary the steps stop here.
+        let renamed_summary = renamed.summary.as_deref().ok_or_else(null_reference)?;
         self.check(
-            ends_with(&renamed, "renamed") && renamed.location.as_deref() == Some("Nowhere"),
+            renamed_summary.ends_with("renamed") && renamed.location.as_deref() == Some("Nowhere"),
             "renamed and located",
         );
         self.check(
@@ -634,12 +636,15 @@ fn last_event(changes: &[EventChange]) -> Result<CalendarEvent, Failure> {
         .update
         .as_ref()
         .map(|update| update.event.clone())
-        .ok_or_else(|| {
-            Failure::new(
-                "NullReferenceException",
-                "Object reference not set to an instance of an object.",
-            )
-        })
+        .ok_or_else(null_reference)
+}
+
+/// What C# throws on reaching through a `null`.
+fn null_reference() -> Failure {
+    Failure::new(
+        "NullReferenceException",
+        "Object reference not set to an instance of an object.",
+    )
 }
 
 /// The event of the first change, as C#'s `changes[0].Event!`.
@@ -655,7 +660,7 @@ fn first_event(changes: &[EventChange]) -> Result<CalendarEvent, Failure> {
         .update
         .as_ref()
         .map(|update| update.event.clone())
-        .ok_or_else(|| Failure::new("NullReferenceException", "Object reference not set to an instance of an object."))
+        .ok_or_else(null_reference)
 }
 
 /// LINQ's `Single`.

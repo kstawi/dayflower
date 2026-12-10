@@ -28,25 +28,50 @@ impl Window {
     /// From `--from` (UTC midnight of that day) or a week before today in UTC, `days` long; the inner part leaves a
     /// day out at each end, so edge effects (all-day events in other zones, events across the ends) can't make false
     /// differences.
-    pub(crate) fn new(from: Option<&str>, days: i32, now: Timestamp) -> Result<Self, String> {
+    ///
+    /// # Errors
+    ///
+    /// The kind and message of the exception C# throws: `FormatException` for a day not written `yyyy-MM-dd`, and
+    /// `ArgumentOutOfRangeException` for a range past .NET's dates (years 1 to 9999).
+    pub(crate) fn new(
+        from: Option<&str>,
+        days: i32,
+        now: Timestamp,
+    ) -> Result<Self, (&'static str, String)> {
         let first = match from {
-            Some(text) => Date::strptime("%Y-%m-%d", text)
-                .map_err(|_| format!("String '{text}' was not recognized as a valid DateTime."))?,
+            Some(text) => parse_day(text).ok_or_else(|| {
+                (
+                    "FormatException",
+                    format!("String '{text}' was not recognized as a valid DateTime."),
+                )
+            })?,
             None => now.to_zoned_datetime(TimeZone::UTC).date() - 7.days(),
+        };
+        let out_of_range = || {
+            (
+                "ArgumentOutOfRangeException",
+                "The added or subtracted value results in an un-representable DateTime. (Parameter 'value')"
+                    .to_owned(),
+            )
         };
         let from = first
             .to_zoned_datetime(TimeZone::UTC)
-            .map_err(|e| e.to_string())?
+            .map_err(|_| out_of_range())?
             .timestamp();
-        let day = |n: i64| SignedDuration::from_hours(24 * n);
-        let to = from
-            .checked_add(day(i64::from(days)))
-            .map_err(|e| e.to_string())?;
+        // C#'s `AddDays`, which refuses a date before the year 1 (jiff's go back further) or past 9999.
+        let add = |moment: Timestamp, days: i64| {
+            moment
+                .checked_add(SignedDuration::from_hours(24 * days))
+                .ok()
+                .filter(|t| t.to_zoned_datetime(TimeZone::UTC).year() >= 1)
+                .ok_or_else(out_of_range)
+        };
+        let to = add(from, i64::from(days))?;
         Ok(Self {
             from,
             to,
-            inner_from: from.checked_add(day(1)).map_err(|e| e.to_string())?,
-            inner_to: to.checked_add(day(-1)).map_err(|e| e.to_string())?,
+            inner_from: add(from, 1)?,
+            inner_to: add(to, -1)?,
         })
     }
 
@@ -62,6 +87,22 @@ impl Window {
         };
         shifted >= self.inner_from && earliest < self.inner_to
     }
+}
+
+/// A day written `yyyy-MM-dd`, as .NET's `DateTime.ParseExact` takes it: four, two and two ASCII digits with nothing
+/// around them, from the year 1.
+fn parse_day(text: &str) -> Option<Date> {
+    let bytes = text.as_bytes();
+    let shape = bytes.len() == 10
+        && bytes.iter().enumerate().all(|(at, &b)| {
+            if at == 4 || at == 7 {
+                b == b'-'
+            } else {
+                b.is_ascii_digit()
+            }
+        });
+    let day = Date::strptime("%Y-%m-%d", text).ok().filter(|_| shape)?;
+    (day.year() >= 1).then_some(day)
 }
 
 /// The day a moment falls on in UTC, as the C# tool prints its ranges.
@@ -204,7 +245,33 @@ mod tests {
                 moment("2026-03-31T00:00:00Z")
             )
         );
-        assert!(Window::new(Some("29.03.2026"), 2, now).is_err());
+        // .NET's `ParseExact("yyyy-MM-dd")` takes nothing else, and no year before 1.
+        for text in [
+            "29.03.2026",
+            "2026-1-5",
+            "2026-01-5",
+            "+2026-01-05",
+            " 2026-01-05",
+            "2026-01-05 ",
+            "-0001-01-01",
+            "0000-01-01",
+            "2026-02-30",
+        ] {
+            assert_eq!(
+                Window::new(Some(text), 2, now).map_err(|e| e.0),
+                Err("FormatException"),
+                "{text}"
+            );
+        }
+        // A range past .NET's dates, either way.
+        for (text, days) in [("9999-12-01", 60), ("0001-01-05", -10), ("0001-01-01", 0)] {
+            assert_eq!(
+                Window::new(Some(text), days, now).map_err(|e| e.0),
+                Err("ArgumentOutOfRangeException"),
+                "{text} {days}"
+            );
+        }
+        assert!(Window::new(Some("0001-01-01"), 2, now).is_ok());
         assert_eq!(utc_day(w.to), "2026-03-31");
     }
 

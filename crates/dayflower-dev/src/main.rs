@@ -22,22 +22,22 @@
 //! `--data` defaults to the installed app's folder. `record-corpus` stays in the C# tool: it records what the C#
 //! code does.
 
-/// `println!` with Windows' line ending, as .NET's `Console.WriteLine` ends a line.
+/// A line on stdout as .NET's `Console.WriteLine` writes it: see [`commands::write_line`].
 #[cfg(windows)]
 macro_rules! say {
     () => {
-        print!("\r\n")
+        $crate::commands::write_line(&mut std::io::stdout(), format_args!(""))
     };
     ($($arg:tt)*) => {
-        print!("{}\r\n", format_args!($($arg)*))
+        $crate::commands::write_line(&mut std::io::stdout(), format_args!($($arg)*))
     };
 }
 
-/// `eprintln!` with Windows' line ending, as .NET's `Console.Error.WriteLine`.
+/// A line on stderr as .NET's `Console.Error.WriteLine` writes it.
 #[cfg(windows)]
 macro_rules! say_error {
     ($($arg:tt)*) => {
-        eprint!("{}\r\n", format_args!($($arg)*))
+        $crate::commands::write_line(&mut std::io::stderr(), format_args!($($arg)*))
     };
 }
 
