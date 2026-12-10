@@ -4,7 +4,6 @@
 
 //! The commands but `edit-test`, each as `Program.cs` has it.
 
-use std::collections::BTreeSet;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -28,7 +27,9 @@ use dayflower_storage::{DpapiSecretProtector, SqliteCalendarStore};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
-use crate::check::{Window, instance_id, link_hosts, mentions_meeting, pad, same, utc_day};
+use crate::check::{
+    Window, dotnet_order, instance_id, link_hosts, mentions_meeting, pad, same, utc_day,
+};
 use crate::edit_test;
 
 /// The exit code of a .NET program stopped by an exception it didn't catch (0xE0434352).
@@ -452,7 +453,9 @@ impl Tool {
 
                 series += 1;
                 let mut issues = Vec::new();
-                let keys: BTreeSet<&String> = remote_by_key.keys().chain(local.keys()).collect();
+                let mut keys: Vec<&String> = remote_by_key.keys().chain(local.keys()).collect();
+                keys.sort_by(|a, b| dotnet_order(a, b));
+                keys.dedup();
                 for key in keys {
                     match (remote_by_key.get(key), local.get(key)) {
                         (Some(r), Some(l)) if same(&r.start, &l.start) && same(&r.end, &l.end) => {
@@ -531,12 +534,13 @@ impl Tool {
                 }
 
                 let mut issues = Vec::new();
-                // C# orders the IDs with the PC's culture; only lines for differing events depend on it.
-                let ids: BTreeSet<&str> = remote
+                let mut ids: Vec<&str> = remote
                     .keys()
                     .copied()
                     .chain(local.keys().map(String::as_str))
                     .collect();
+                ids.sort_by(|a, b| dotnet_order(a, b));
+                ids.dedup();
                 for id in ids {
                     match (remote.get(id), local.get(id)) {
                         (Some(r), Some(l))

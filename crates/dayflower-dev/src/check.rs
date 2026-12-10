@@ -4,6 +4,7 @@
 
 //! The parts of the checks that need no cache or network, kept apart so they're tested on made-up events.
 
+use std::cmp::Ordering;
 use std::sync::LazyLock;
 
 use dayflower_core::model::EventTime;
@@ -133,6 +134,29 @@ pub(crate) fn link_hosts(text: &str) -> Vec<String> {
         }
     }
     hosts
+}
+
+/// Punctuation and symbols, then digits, in the order .NET's culture-aware comparison puts them.
+const DOTNET_ORDER: &str = " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789";
+
+/// The order LINQ's `Order()` gives text with .NET 10's culture-aware comparison, ICU's root order for ASCII:
+/// punctuation and symbols first, then digits, then letters ignoring case, with lower case first on a tie.
+/// Measured for every printable ASCII character and 3,000 random ID-like strings. Other characters, which IDs and
+/// keys don't have, come after, by code point.
+pub(crate) fn dotnet_order(a: &str, b: &str) -> Ordering {
+    let primary = |c: char| match DOTNET_ORDER.find(c) {
+        Some(at) => u32::try_from(at).unwrap_or(u32::MAX),
+        None if c.is_ascii_alphabetic() => 100 + u32::from(c.to_ascii_lowercase()),
+        None => 1000 + u32::from(c),
+    };
+    a.chars()
+        .map(primary)
+        .cmp(b.chars().map(primary))
+        .then_with(|| {
+            a.chars()
+                .map(|c| c.is_ascii_uppercase())
+                .cmp(b.chars().map(|c| c.is_ascii_uppercase()))
+        })
 }
 
 /// `text` padded with spaces to `width` UTF-16 units, as .NET's `{text,-width}` pads.
@@ -308,6 +332,46 @@ mod tests {
             ["https://a.test"]
         );
         assert!(link_hosts("no links").is_empty());
+    }
+
+    #[test]
+    fn text_sorts_as_dotnet_sorts_it() {
+        // As .NET 10 sorted them.
+        let dotnet = [
+            "_probe",
+            "0probe",
+            "2026-11-06",
+            "2026-11-06T09:00:00Z",
+            "2026-11-06T10:00:00Z",
+            "2026-11-07",
+            "a_probe",
+            "a-probe",
+            "a.probe",
+            "a0probe",
+            "ab_c",
+            "abc",
+            "abc_",
+            "abc_20261106T090000Z",
+            "abc_R20261105T170000_20261112T170000Z",
+            "abc1",
+            "abcz",
+            "abcZ",
+            "aprobe",
+            "Aprobe",
+        ];
+        let mut sorted = dotnet.to_vec();
+        sorted.reverse();
+        sorted.sort_by(|a, b| dotnet_order(a, b));
+        assert_eq!(sorted, dotnet);
+        let mut characters: Vec<String> = (32_u8..127)
+            .map(|c| format!("a{}", char::from(c)))
+            .collect();
+        characters.sort_by(|a, b| dotnet_order(a, b));
+        let order: String = characters.iter().filter_map(|s| s.chars().nth(1)).collect();
+        assert_eq!(
+            order,
+            " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ"
+        );
     }
 
     #[test]
