@@ -417,3 +417,23 @@ Dated changes to this contract and why.
   the browser), Today, Previous and Next, the questions saving a drag asks (which occurrences of a repeating event,
   whether to email guests), the error messages, and closing the window keeping Dayflower running in the background.
   A notification click that opens a day shows that day's week until the Day view comes in step 7.
+- 2026-12-11, measured: a zone built in Rust from Windows' own data, read as .NET reads it, gave .NET's offsets in
+  all 144 Windows zones on the owner's PC, at all 10,864 changes from 1970 to 2061, and with Windows' daylight-saving
+  switch off. .NET's offsets and Windows' own conversion (the taskbar clock's) differ in 18 past moments, all before
+  2026, nearly all an hour around a new year (parts of Russia between 2009 and 2020, Libya 2011, Samoa 2011, a day
+  there, North Korea 2014, Venezuela 2007, Morocco 2025, Turks and Caicos 2018, Sao Tome 2018), and agree everywhere
+  from 2026 on. Windows' day and month names, calendars and formats, read through ICU as .NET reads them, gave .NET's
+  values for all 890 cultures .NET lists and all 928 Windows names, with and without the user's own settings: 0 of
+  249,190 values differ.
+- 2026-12-11, decided by the project owner (time zones, after the measurement above): the PC's own zone follows
+  Windows' own conversion, the taskbar clock's, also in those 18 past moments, where the C# app follows .NET's
+  reading. Turning a clock time on screen into a moment gives the moment the C# app gives (`TimeZones.At`, .NET's
+  reading of local times), also there.
+- 2026-12-11, decided by the project owner (calendars): the calendars a user can choose in Windows' regional
+  settings that the C# app then writes dates in (Japanese, Taiwan, Korean, Hebrew and Hijri other than Umm al-Qura)
+  are added to Core, so the Rust app writes them as the C# app does, checked with golden files recorded from C#. No
+  language uses them unless the user picks them, with the display language the same as the regional format.
+- 2026-12-11, decided by the project owner (regional settings): for a regional format whose name ICU writes
+  differently from Windows (Valencian Catalan, `ca-ES-valencia`) or with an alternate sort order (14, such as
+  `es-ES_tradnl`), the Rust app reads the user's own regional settings, where .NET ignores them and uses the
+  format's defaults.
