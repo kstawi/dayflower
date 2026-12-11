@@ -112,7 +112,7 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/periods.json` | `CalendarPeriod` | 84 | `tests/corpus_periods.rs` | 84 / 0 |
 | `tests/corpus/titles.json`, with the names in `date-names.json` (8 languages; 11 more entries for the calendars a user can pick: Japanese, Japanese with only Reiwa, Taiwan, Korean, Hijri with each adjustment, Hebrew in Hebrew and English) | `PeriodTitleFormatter` | 1,080: 180, then each kind of heading in the 10, each calendar's edges, Japanese era changes and headings before Reiwa with only Reiwa, Hebrew leap and common Adar months, a month in every Hebrew year .NET writes and every day of a month of 30 | `tests/corpus_titles.rs` | 1,080 / 0 |
 | `tests/corpus/calendars.json` | .NET's Thai Buddhist, Persian, Umm al-Qura, Japanese, Taiwan, Korean, Hijri and Hebrew calendars; the Japanese years as .NET gave them on every day, kept as the days their offset changes | 8 | `tests/corpus_calendars.rs` | Rust's dates against .NET's, 781,880 days / 0: every month start in each calendar's range, the day before it, every day of the Hebrew calendar's range, every 1 January and 31 December and each Japanese era's first day and the day before, and the days just outside the range. Rust's Hijri dates with each adjustment (and four outside -2 to 2) against .NET's without one, the given days later: 2,087,496 days / 0, on each month's first day and the day before; the recorder checked that .NET's adjustments move dates so on every day whose moved day is in the range too, up to two days before its end. Each adjustment's own dates from .NET are in `titles.json`, `display-time-text.json` and `date-formats.json`. The Japanese eras in .NET's order and in .NET's own list, against .NET's years |
-| `tests/corpus/date-formats.json`, with the names in `date-names.json` | .NET's `DateOnly.ToString` with patterns the app doesn't write yet (`dd`, `M`, `MM`, `y`, `yy`, `yyy`, `yyyyy`, other orders), in 7 languages and every calendar, at each calendar's edges | 910 | a unit test in `src/calendar/format.rs` (`format` is the crate's own) | 910 / 0 |
+| `tests/corpus/date-formats.json`, with the names in `date-names.json` | .NET's `DateOnly.ToString` with patterns the app doesn't write yet (`dd`, `M`, `MM`, `y`, `yy`, `yyy`, `yyyyy`, other orders, and day and month without a year), in 7 languages and every calendar, at each calendar's edges | 1,170 | a unit test in `src/calendar/format.rs` (`format` is the crate's own) | 1,170 / 0 |
 | `tests/corpus/display-html.json` | `HtmlText.ToPlainText` | 96 | `tests/corpus_display_html.rs` | 96 / 0 |
 | `tests/corpus/display-lanes.json`, `display-time-grid.json`, `display-merge.json` | `LaneLayout`, `TimeGridLayout`, `DuplicateMerger` | 30, 42, 30 | `tests/corpus_display_layout.rs` | 30 / 0, 42 / 0, 30 / 0 |
 | `tests/corpus/display-spans.json` | `LocalSpan.Of` and both `Overlaps` | 42 | `tests/corpus_display_time.rs` | 42 / 0 |
@@ -322,7 +322,11 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
   step.
 - For step 7: the editor's "Annually on" (`EventEditor.cs:798`) needs `DateNames::format` public, and its date picker
   `TimeText.DayBeforeMonth`. `format` reads only .NET's `d`, `M` and `y` letters; a user's own pattern would need
-  .NET's quotes, escapes, time letters and the Japanese first-year sign (元) added first.
+  .NET's quotes, escapes, time letters and the Japanese first-year sign (元) added first, and a pattern of one letter
+  read as .NET's standard format ("d" is the short date), which `format` refuses in debug builds.
+- When Windows' ICU gains a Japanese era: the era-order test's hand-written lists and the recorder's "Reiwa only"
+  calendar (the newest era only) assume Reiwa is the newest, so re-recording then fails the first and moves the
+  second; neither is a regression.
 - `world_clock::format_difference` writes hours as whole numbers where C# goes through floating point; they differ
   only past about 250,000 hours, which two zones' offsets never reach.
 - `tests/corpus_recurrence.rs` takes about 9 seconds in a debug build, almost all of it the "every minute since years
@@ -374,7 +378,7 @@ Run on 2026-12-08, Windows x64:
 Step 6, run on 2026-12-11, Windows x64, for the calendars a user can pick and `TimeText`:
 
 - The golden tests report the counts in the table above: titles 1,080 / 0, descriptions 279 / 0, `TimeText`
-  1,066 / 0, other patterns 910 / 0, calendar days 781,880 / 0 and Hijri adjustments 2,087,496 days / 0, each against
+  1,066 / 0, other patterns 1,170 / 0, calendar days 781,880 / 0 and Hijri adjustments 2,087,496 days / 0, each against
   .NET's values. The recorder itself checks what each new table claims: Japanese months and days on every day (the
   years are recorded as .NET gave them), the Taiwan and Korean offsets on every 1 January, every Persian and Hijri
   day and month length, the shift each Hijri adjustment makes (on every day whose moved day is in the range, up to two
@@ -389,6 +393,9 @@ Step 6, run on 2026-12-11, Windows x64, for the calendars a user can pick and `T
   padded to three digits, and `y` and `yy` writing the whole year. Run again against the calendars test, now compared
   with .NET's values: the Hijri sign flipped, a Japanese era taken as starting a day late, and one taken from the
   list's order.
+- Review 2 (2026-12-11) fixes, 5 breaks, each caught: a numeric month asking for the whole date (date formats, now
+  with "dd.MM" and "d M"); the one-letter guard removed (its unit test); the calendars and Hijri adjustment tests run
+  over no tables (their minimum counts); and the "Reiwa only" calendar left with every era (the recorder throws).
 - 23 deliberate breaks before review 1, each undone after, each caught: a Taiwan offset of 1910 and a Korean one of
   2334; a Japanese era taken as starting a day late, and taken from the list's order; the Hijri adjustment's sign
   flipped (titles and calendars) and its year-0 failure removed; the Hijri leap rule changed; a Hebrew postponement

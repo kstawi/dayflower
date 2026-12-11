@@ -221,6 +221,10 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
         differences.len()
     );
     assert!(
+        compared >= 781_880,
+        "only {compared} days: was the golden file recorded in full?"
+    );
+    assert!(
         differences.is_empty(),
         "{} different, the first ones:\n{}",
         differences.len(),
@@ -323,6 +327,10 @@ fn a_hijri_adjustment_moves_dates_by_its_days() {
         });
     }
     eprintln!("hijri adjustments: {compared} days compared with .NET's");
+    assert!(
+        compared >= 2_087_496,
+        "only {compared} days: was the golden file recorded in full?"
+    );
 }
 
 /// Persian dates .NET's `PersianCalendar` gave for these days (printed on 2026-12-07), checked apart from the leap-year

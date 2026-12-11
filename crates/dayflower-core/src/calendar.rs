@@ -161,10 +161,11 @@ pub struct DateNames {
     /// puts Adar 6th and Adar II 7th.
     pub month_names: [String; 13],
     /// The form a month takes after a day number, such as "listopada" in Polish "6 listopada"; the same as
-    /// `month_names` in languages without one.
+    /// `month_names` in languages without one. In the Hebrew calendar it keeps ICU's order (Adar I 6th, Adar 7th), as
+    /// the abbreviated lists do; Hebrew months never take a genitive form.
     pub month_genitive_names: [String; 13],
-    /// In the Hebrew calendar .NET leaves this list as ICU gives it, with Adar I 6th and Adar 7th (the opposite of
-    /// `month_names`), so a common year's abbreviated Adar reads as Adar I, as in the C# app.
+    /// In the Hebrew calendar ICU's order: Adar I 6th and Adar 7th. .NET reorders only `month_names` (to Adar 6th,
+    /// Adar II 7th), so a common year's abbreviated Adar reads as Adar I, as in the C# app.
     pub abbreviated_month_names: [String; 13],
     /// The abbreviated form after a day number, such as Russian "5 мая" where the plain one is "май". Repeat rule
     /// descriptions and `TimeText::short_date` use it; headings don't.

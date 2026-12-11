@@ -76,7 +76,7 @@ internal static partial class Corpus
     /// for any pattern of them.
     /// </summary>
     private static readonly string[] DateFormatPatterns =
-        ["dd MM yy", "d M y yyy yyyyy", "dd.MM.yyyy", "MMMM d", "yyyy MMMM d", "dddd d MMMM", "MMM dd, yy"];
+        ["dd MM yy", "d M y yyy yyyyy", "dd.MM.yyyy", "dd.MM", "d M", "MMMM d", "yyyy MMMM d", "dddd d MMMM", "MMM dd, yy"];
 
     /// <summary>Days at the edges of each calendar, by .NET's class name, for the date writer's golden cases.</summary>
     private static readonly Dictionary<string, string[]> CalendarEdges = new()
@@ -638,6 +638,8 @@ internal static partial class Corpus
         return culture;
     }
 
+    private static bool s_reiwaOnlyChecked;
+
     /// <summary>
     /// .NET's Japanese calendar built while its era list (internal, <c>s_japaneseEraInfo</c>) holds only the latest era,
     /// as a reader that missed the older ones would give; the list is put back at once.
@@ -650,14 +652,29 @@ internal static partial class Corpus
         var latest = Array.CreateInstance(all.GetType().GetElementType()!, 1);
         latest.SetValue(all.GetValue(0), 0);
         field.SetValue(null, latest);
+        JapaneseCalendar calendar;
         try
         {
-            return new JapaneseCalendar();
+            calendar = new JapaneseCalendar();
         }
         finally
         {
             field.SetValue(null, all);
         }
+
+        // Check the swap took, once (finding the eras walks every day): the calendar knows only the latest era.
+        if (!s_reiwaOnlyChecked)
+        {
+            var starts = FindJapaneseEraStarts(calendar);
+            if (starts.Count != 1 || starts[0] != JapaneseEras.Value[^1])
+            {
+                throw new InvalidOperationException($"The Reiwa-only calendar has the eras {string.Join(", ", starts)}.");
+            }
+
+            s_reiwaOnlyChecked = true;
+        }
+
+        return calendar;
     }
 
     /// <summary>.NET's arithmetic Hijri calendar with <paramref name="adjustment"/>, never the recording PC's own.</summary>

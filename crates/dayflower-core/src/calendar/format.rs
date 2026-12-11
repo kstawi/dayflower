@@ -21,6 +21,11 @@ impl DateNames {
     /// outside the Japanese or Taiwan calendar's range.
     pub(crate) fn format(&self, date: Date, pattern: &str) -> Result<String, DateOutsideCalendar> {
         let pattern: Vec<char> = pattern.chars().collect();
+        // .NET reads a pattern of one letter as a standard format ("d" is the short date), which this doesn't.
+        debug_assert!(
+            pattern.len() > 1,
+            "{pattern:?} is a standard format in .NET"
+        );
         let mut text = String::new();
         let mut index = 0;
         while index < pattern.len() {
@@ -195,6 +200,23 @@ mod tests {
     }
 
     #[test]
+    #[cfg(debug_assertions)]
+    #[should_panic(expected = "is a standard format in .NET")]
+    fn a_single_letter_is_refused_as_dotnet_reads_it_differently() {
+        let names = crate::calendar::DateNames {
+            calendar: CalendarSystem::Gregorian,
+            day_names: Default::default(),
+            abbreviated_day_names: Default::default(),
+            month_names: Default::default(),
+            month_genitive_names: Default::default(),
+            abbreviated_month_names: Default::default(),
+            abbreviated_month_genitive_names: Default::default(),
+            leap_year_month_names: Default::default(),
+        };
+        let _ = names.format(jiff::civil::date(2026, 11, 6), "d");
+    }
+
+    #[test]
     fn hebrew_numbers_are_written_as_dotnet_writes_them() {
         for (number, text) in [
             (1, "א'"),
@@ -287,7 +309,7 @@ mod golden {
     fn every_recorded_pattern_reads_as_in_dotnet() {
         let names = date_names();
         let cases = corpus("date-formats");
-        assert!(cases.len() >= 910, "only {} cases", cases.len());
+        assert!(cases.len() >= 1170, "only {} cases", cases.len());
         let mut differences = Vec::new();
         for case in &cases {
             let text = |field: &str| case[field].as_str().unwrap().to_owned();
