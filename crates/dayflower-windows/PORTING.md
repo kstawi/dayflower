@@ -20,16 +20,16 @@ follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-
 | `TimeZoneInfo.Local`, shown as clock times (`CalendarDataService`, `ReminderScheduler`, `TimeZones.WallTime`) | `zone::current`, `zone::zone_from`, `LocalZone::tz`, `Platform::local_zone` | Windows' own conversion, the taskbar clock's (decided). |
 | `TimeZones.At(clock, null)` | `LocalZone::at`, `Platform::local_moment` | .NET's reading of a local clock time, ported from `TimeZoneInfo.cs`. |
 | `TimeZones.LocalId` (`TimeZoneInfo.TryConvertWindowsIdToIanaId`) | `zone::local_zone_id`, `zone::iana_id`, `Platform::local_zone_id` | .NET's rules over Windows' ICU. |
-| `TimeZoneInfo.ClearCachedData` at each sync (`SyncCoordinator.cs:106`) | `Platform::forget_zone`, `WindowsPlatform`'s kept zone | Windows is asked again on each call and the zone built again when its answer changes, so a change of zone or of the daylight-saving switch shows at once; each sync also forgets the zone, as C# does, so an update of Windows' time-zone data is read then. |
+| `TimeZoneInfo.ClearCachedData` at each sync (`SyncCoordinator.cs:106`) | `Platform::forget_zone`, `WindowsPlatform`'s kept zone | Windows is asked again on each call and the zone built again when its answer changes, so a change of zone or of the daylight-saving switch shows at once. Each sync also builds the zone again, as C# drops .NET's, so an update of Windows' time-zone data is read then; that build runs on the sync's thread and is swapped in, so a reader never waits for it. |
 | `EventEditService.IsOnline` | `network::is_online`, `Platform::is_online` | |
 | `NetworkInformation.NetworkStatusChanged` (`SyncCoordinator.cs:55`, `:129-136`) | `network::on_network_back` | The app connects it to the services' sync request. |
-| `AppServices.OpenInBrowserAsync` (`Launcher.LaunchUriAsync`) | `network::open_in_browser`, `Platform::open_in_browser` | On a thread of its own, so a caller on the window's thread doesn't wait on itself; C#'s message when Windows says no. |
-| Serilog's file sink (`AppServices.cs:51-57`) | `file_log::start` | Information and worse, `dayflower-YYYYMMDD.log` in the data folder's `logs`, the newest 7 kept. |
+| `AppServices.OpenInBrowserAsync` (`Launcher.LaunchUriAsync`) | `network::open_in_browser`, `Platform::open_in_browser` | It waits for the launch, where C# awaited it, so callers mustn't be on the window's thread. C#'s message when Windows says no, and Windows' error code when it has no text for its error. |
+| Serilog's file sink (`AppServices.cs:51-57`) | `file_log::start` | Information and worse, `dayflower-YYYYMMDD.log` in the data folder's `logs`, the newest 7 of Serilog's series kept. Each line in the PC's zone as it is then. |
 | `TimeProvider.System` | `Platform::now` | |
 
 ## Tests
 
-The C# app has no tests for these parts. The Rust tests (33) are unit tests that run on any Windows; none replays
+The C# app has no tests for these parts. The Rust tests (41) are unit tests that run on any Windows; none replays
 data recorded on one PC (those runs are under Verification):
 
 - `regional`: .NET's pattern letters and re-escaping; the time separator; 24-hour; the week start; the calendar
@@ -37,13 +37,21 @@ data recorded on one PC (those runs are under Verification):
   test's own, removed afterwards); Hebrew's leap-year names; the golden file `tests/corpus/date-names.json`; neutral
   Arabic taking Umm al-Qura through .NET's insert branch; the decided Valencian and alternate-sort rule; the display
   language's names.
-- `zone`: zones built from made-up rules against Windows' one-rule conversion (changes, footer, 1601, a
-  23:59:59.999 change, a southern rule); zones built on the machine running the test (every 12th zone it has and its
-  own) against its own Windows conversion; the daylight-saving switch off; a zone without a key; `At` for skipped,
-  repeated and fractional clock times, with the switch off and past jiff's last moment; the zone from the rule in
-  Windows' answer alone; .NET's last resort; `iana_id` and `local_zone_id`.
-- `platform`, `network`, `file_log`: the zone kept and built again, a failure; network state and its watch; addresses
-  as Windows reads them (no browser is opened); log levels, layout, a new day's file and the 7 kept.
+- `zone`:
+  - .NET's reading of clock times, against the golden file `tests/corpus/zone-local-reading.json`: 10 zones made from
+    made-up yearly rules in Windows' form (whole years of daylight saving, January rules that start or end a year,
+    new base offsets between years, negative and southern daylight saving, a skipped hour across the new year, a year
+    whose start equals its end), 1,707 clock times with their offset, whether they're skipped, and `At`'s moment;
+  - zones built from made-up rules against Windows' one-rule conversion (changes, footer, 1601, a southern rule),
+    and the second before and of each change at 23:59:59.999;
+  - zones built on the machine running the test (every 12th zone it has and its own) against its own Windows;
+  - the daylight-saving switch off with a key; a zone without a key, whose daylight saving holds whatever the switch,
+    and whose unreadable rule falls back to its standard offset; `At` past jiff's last moment; .NET's last resort;
+    too many offsets for TZif; `iana_id` and `local_zone_id`.
+- `platform`, `network`, `file_log`: the zone kept, built again on a new answer and by a sync for the readers, a
+  failure logged once; network state and its watch, a panic in its callback kept there; addresses as Windows reads
+  them (no browser is opened), and an error Windows has no text for; log levels, layout, a change of zone, a new day's
+  file and Serilog's 7 kept.
 
 Each was seen failing on a deliberate break of the code it covers.
 
@@ -65,13 +73,15 @@ alternate-sort rule (NLS), and the IANA names of two zones.
   - So a `ca-ES-valencia` display language with the same regional format takes the user's settings too. This is
     within the decision (confirmed 2026-12-11), and nothing visible changes today: the display language's settings
     reach only its calendar, and Windows offers Catalan only the Gregorian one (measured).
-  - `x-IV_mathan` is reached too: it's an alternate sort by Windows' own flags.
+  - `x-IV_mathan` is reached too. It's covered by the same decision as an alternate sort (Windows' own flags say so),
+    and it can only be reached by name: Windows' settings don't offer it as a regional format.
   - Measured, the rule changes 38 values in 16 names (below).
 - **2026-12-07 (dates end where jiff's do):** `LocalZone::at` and `Platform::local_moment` give no moment for a
   clock time past late on 30 December 9999 UTC (`None`), where C# still has one.
 - **Log wording and layout (section 2, "Differences that are fine"):**
   - Lines read `yyyy-MM-dd HH:mm:ss.fff +hh:mm [INF] target: message name=value`, the target being the Rust module.
-  - Times are in the zone the app passes at start, read once.
+  - Times, and the day's file, are in the PC's zone as the app's `Platform` gives it at each line, as the C# app's
+    follow `DateTime.Now` once a sync has dropped .NET's zone.
   - Lines from Slint's `log` records aren't written; the C# file had only the app's own lines.
 
 ## Quirks kept
@@ -83,7 +93,14 @@ alternate-sort rule (NLS), and the IANA names of two zones.
 - The user's short time is taken as Windows gives it, not re-escaped, unlike the short date (as .NET).
 - With Windows' daylight-saving switch off, both directions use the key's own standard offset (.NET's), the zone's
   history included. What the taskbar clock does then isn't checked.
-- A repeated clock time reads as standard time, and a skipped one moves on an hour (`TimeZones.At`).
+- A repeated clock time reads as standard time, and a skipped one moves on an hour (`TimeZones.At`). In a skipped hour
+  that runs into the new year, only the part before midnight counts as skipped, as .NET reads it (recorded).
+- Without a key (a custom zone set by a program, or a key Windows can't read), the zone keeps the daylight saving in
+  Windows' answer whatever the switch says, and drops it only when that rule can't be read, as .NET does.
+- A preferred UI language list longer than 85 characters, nulls included, gives the invariant culture's English
+  names, as in .NET.
+- The log keeps Serilog's series: `dayflower-` and 8 digits, then `_` and 3 or more digits when Serilog numbered a
+  file, then `.log`, in that letter case. 8 digits that aren't a date count as the oldest log.
 - Every network change while the PC has internet access counts as the network coming back, as in C#. A failed query
   reads as offline (C#'s `?.` gives no profile the same way).
 
@@ -95,7 +112,9 @@ alternate-sort rule (NLS), and the IANA names of two zones.
   - `zone` and `platform`: .NET's search for a registered zone with the same rule as Windows' answer, which .NET
     makes for a zone without a key, or when the key's data gives no zone, before it falls back to the answer's own
     rule (then the same without daylight saving, then its last resort), as the Rust app does.
-  - `file_log`: Serilog's numbered files when another process holds the day's file; spans.
+  - `file_log`: Serilog's numbered files when another process holds the day's file (a line that can't open it is
+    dropped and the next one tries again); spans; .NET's `\d` taking other scripts' digits, and Serilog's failure on
+    a file number past `int`'s range, in names neither app writes.
 - **Hand checks:** a user's own short date, short time, long time, AM/PM and calendar, in the user's own format and
   in a Valencian or alternate-sort one; Windows' daylight-saving switch; a change of the PC's zone while the app
   runs; opening the browser; the network coming back.
@@ -134,7 +153,14 @@ programs and their outputs stay outside the repo; none holds the owner's setting
     - .NET's recorded `At` results, switch-off zones included: 3,543,670 clock times, 0 differing.
     - Windows' own conversion with the switch off isn't compared: the zone follows .NET's offset there, as decided.
   - **Why these replays aren't repo tests:** they replay one Windows installation's data, so they would fail on a
-    Windows with other data. .NET's `At` reads a custom zone the same way, so made-up rules could be recorded from
-    C#. But how .NET turns Windows' yearly data into its rules is private to .NET, so a custom zone could check only
-    the reading, from rules written by hand to match Rust's model. The made-up-rule and same-machine tests above
-    cover the building instead.
+    Windows with other data. The golden file `zone-local-reading.json` covers the same .NET paths with made-up rules
+    instead, recorded by `dayflower-dev record-corpus` (`tools/Dayflower.DevTool/CorpusZones.cs`):
+    - .NET makes each year's rule from the made-up data with its own private `CreateAdjustmentRuleFromTimeZoneInformation`
+      (called by reflection), and the recorder puts them together as `TryCreateAdjustmentRules` does (copied);
+    - the zone is made with `TimeZoneInfo.CreateCustomTimeZone`, which takes the same constructor as a zone read from
+      the registry, and is read through the same `GetUtcOffset` and `IsInvalidTime` of an unspecified time, so .NET's
+      path for it is the registry zone's;
+    - `TimeZones.At`'s four lines are copied into the recorder.
+- **The PC's zone and its readers** (ran, release build): a sync's rebuild took 20-25 ms for the slowest zones
+  (Chatham Islands, Saint Pierre, Middle East) and 0.3 ms for a one-rule zone; a reader then took 62 ns a call, plus
+  0.2-0.7 µs to ask Windows for its answer.
