@@ -84,16 +84,13 @@ impl LocalZone {
     /// counts as standard time (.NET's reading of local times). `None` past jiff's last moment (late on
     /// 30 December 9999 UTC), where C# still has one.
     pub fn at(&self, clock: jiff::civil::DateTime) -> Option<ZonedDateTime> {
-        self.read(clock).2
+        self.read(clock).1
     }
 
-    /// What .NET says of a clock time: skipped (IsInvalidTime), repeated (IsAmbiguousTime), and `At`'s moment.
-    fn read(&self, wall: jiff::civil::DateTime) -> (bool, bool, Option<ZonedDateTime>) {
-        let secs = days_from_civil(wall.year() as i64, wall.month() as u32, wall.day() as u32)
-            * 86400
-            + wall.hour() as i64 * 3600
-            + wall.minute() as i64 * 60
-            + wall.second() as i64;
+    /// What .NET says of a clock time: skipped (IsInvalidTime), and `At`'s moment. (`At` doesn't ask whether a time
+    /// is repeated, and nothing else in the app does, so .NET's IsAmbiguousTime isn't ported.)
+    fn read(&self, wall: jiff::civil::DateTime) -> (bool, Option<ZonedDateTime>) {
+        let secs = local_secs(&wall);
         let nanos = wall.subsec_nanosecond();
         let moment = |s: i64, offset_ticks: i64| {
             let ticks = dotnet::local_ticks(s, nanos) - offset_ticks;
@@ -106,19 +103,25 @@ impl LocalZone {
             )
         };
         match &self.clock {
-            Clock::Fixed(offset) => (false, false, moment(secs, offset * dotnet::TPS)),
+            Clock::Fixed(offset) => (false, moment(secs, offset * dotnet::TPS)),
             Clock::Rules(zone) => {
-                let local = dotnet::local_ticks(secs, nanos);
-                let (invalid, ambiguous) = (zone.is_invalid(local), zone.is_ambiguous(local));
+                let invalid = zone.is_invalid(dotnet::local_ticks(secs, nanos));
                 let secs = if invalid { secs + 3600 } else { secs };
                 (
                     invalid,
-                    ambiguous,
                     moment(secs, zone.local_offset(dotnet::local_ticks(secs, nanos))),
                 )
             }
         }
     }
+}
+
+/// A clock time's whole seconds since 1970 on its own clock.
+fn local_secs(wall: &jiff::civil::DateTime) -> i64 {
+    days_from_civil(wall.year() as i64, wall.month() as u32, wall.day() as u32) * 86400
+        + wall.hour() as i64 * 3600
+        + wall.minute() as i64 * 60
+        + wall.second() as i64
 }
 
 /// The zone Windows' answer stands for.
@@ -132,8 +135,8 @@ pub fn zone_from(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> io::Result<LocalZone> 
 }
 
 /// The zone from the rule in Windows' answer alone, without the key's data: .NET's `GetLocalTimeZoneFromWin32Data`
-/// (TimeZoneInfo.Win32.cs), which it takes when the key gives no zone, and again with daylight saving off if that
-/// fails, before its last resort ([`LocalZone::unknown`]).
+/// (TimeZoneInfo.Win32.cs), which it takes when the key gives no zone, before its last resort
+/// ([`LocalZone::unknown`]).
 ///
 /// # Errors
 ///
@@ -150,55 +153,67 @@ fn build(info: &DYNAMIC_TIME_ZONE_INFORMATION, use_key: bool) -> io::Result<Loca
     } else {
         registry_tzi(&key)?
     };
-    let rules = match registered {
-        // The yearly rules as Windows has them, whatever the switch says.
-        Some(default) => Rules {
-            default,
-            ..rules(&DYNAMIC_TIME_ZONE_INFORMATION {
-                DynamicDaylightTimeDisabled: false,
-                ..*info
-            })?
-        },
-        // shortcut: .NET first looks for a registered zone with the same rule; only reachable with a
-        // custom zone set by hand (no key), never seen on this PC. Add that search if one turns up.
-        None => Rules {
-            default: Tzi::from(info),
-            first_year: 0,
-            years: vec![],
-        },
+    // shortcut: without the key's data, .NET first looks for a registered zone with the answer's rule; only
+    // reachable with a custom zone set by a program, or a broken key. Add that search if one turns up.
+    let Some(default) = registered else {
+        return from_answer(info);
     };
-    // .NET's ID: the key; without one (as above), the zone's standard name, or "Local" (TimeZoneInfo.Win32.cs).
-    let id = match registered {
-        Some(_) => key.clone(),
-        None => Some(utf16_until_null(&info.StandardName))
-            .filter(|n| !n.is_empty())
-            .unwrap_or_else(|| "Local".to_owned()),
+    // The yearly rules as Windows has them, whatever the switch says.
+    let rules = Rules {
+        default,
+        ..rules(&DYNAMIC_TIME_ZONE_INFORMATION {
+            DynamicDaylightTimeDisabled: false,
+            ..*info
+        })?
     };
-    let entry = registered.map(|_| info);
     if info.DynamicDaylightTimeDisabled {
-        // .NET drops every rule, history included, and keeps the key's own standard offset. What the
-        // taskbar shows then is not checked; until it is, both directions use .NET's offset.
-        let fixed = -rules.default.bias * 60;
-        let tz = Offset::from_seconds(fixed)
-            .map(TimeZone::fixed)
-            .map_err(io::Error::other)?;
-        return Ok(LocalZone {
+        // .NET's TryGetTimeZone(key, dstDisabled: true) drops every rule, history included, and keeps the key's own
+        // standard offset. What the taskbar shows then is not checked; until it is, both directions use .NET's offset.
+        return fixed(key, -default.bias * 60);
+    }
+    let tz = from_windows(&key, &rules, |t| windows_offset(info, t))?;
+    Ok(LocalZone {
+        tz,
+        id: key,
+        clock: Clock::Rules(dotnet::Zone::new(&rules)),
+    })
+}
+
+/// .NET's `GetLocalTimeZoneFromWin32Data` (TimeZoneInfo.Win32.cs): the rule in Windows' answer alone, with its
+/// daylight saving whatever the switch says (.NET passes `dstDisabled` false on this path), and without daylight
+/// saving only when that rule can't be read. The ID is the zone's standard name, or "Local".
+fn from_answer(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> io::Result<LocalZone> {
+    let rules = Rules {
+        default: Tzi::from(info),
+        first_year: 0,
+        years: vec![],
+    };
+    let id = Some(utf16_until_null(&info.StandardName))
+        .filter(|n| !n.is_empty())
+        .unwrap_or_else(|| "Local".to_owned());
+    // Not checked against .NET or the taskbar: a zone without a key can't be made on this PC without changing its
+    // settings.
+    match from_windows("Local", &rules, |t| {
+        static_offset(&tzi_struct(&rules.default), t)
+    }) {
+        Ok(tz) => Ok(LocalZone {
             tz,
             id,
-            clock: Clock::Fixed(fixed as i64),
-        });
+            clock: Clock::Rules(dotnet::Zone::new(&rules)),
+        }),
+        Err(_) => fixed(id, -rules.default.bias * 60),
     }
-    let tz = match &entry {
-        Some(entry) => from_windows(&key, &rules, |t| windows_offset(entry, t))?,
-        // Not checked: a zone without a key can't be made on this PC without changing its settings.
-        None => from_windows("Local", &rules, |t| {
-            static_offset(&tzi_struct(&rules.default), t)
-        })?,
-    };
+}
+
+/// A zone of one offset, in seconds.
+fn fixed(id: String, offset: i32) -> io::Result<LocalZone> {
+    let tz = Offset::from_seconds(offset)
+        .map(TimeZone::fixed)
+        .map_err(io::Error::other)?;
     Ok(LocalZone {
         tz,
         id,
-        clock: Clock::Rules(dotnet::Zone::new(&rules)),
+        clock: Clock::Fixed(offset.into()),
     })
 }
 
@@ -255,6 +270,7 @@ fn tzi_struct(t: &Tzi) -> TIME_ZONE_INFORMATION {
         DaylightBias: t.daylight_bias,
         StandardDate: t.standard_date,
         DaylightDate: t.daylight_date,
+        // SAFETY: TIME_ZONE_INFORMATION is plain data (numbers and arrays of them); all zeros is a valid value.
         ..unsafe { std::mem::zeroed() }
     }
 }
@@ -366,7 +382,8 @@ fn from_windows(
         // (Alberta keeps 2026's daylight offset as its standard one from 2027).
         last.1.dst = false;
     }
-    TimeZone::tzif(name, &tzif(initial, &transitions, &posix(last_entry))).map_err(io::Error::other)
+    TimeZone::tzif(name, &tzif(initial, &transitions, &posix(last_entry))?)
+        .map_err(io::Error::other)
 }
 
 /// Local seconds since 1970 of a rule date in `year` (relative: week 5 = last; absolute: month/day).
@@ -509,6 +526,7 @@ fn rules(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> io::Result<Rules> {
     }
     let years = (first..=last)
         .map(|y| {
+            // SAFETY: TIME_ZONE_INFORMATION is plain data; all zeros is a valid value, and Windows writes it whole.
             let mut t: TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
             // SAFETY: valid pointers; `t` is writable.
             unsafe { GetTimeZoneInformationForYear(y as u16, Some(info), &mut t) }
@@ -600,18 +618,19 @@ fn posix_offset(offset: i32) -> String {
 }
 
 /// TZif version 2 bytes (RFC 8536). jiff checks that the footer agrees with the last transition.
-fn tzif(initial: State, transitions: &[(i64, State)], footer: &str) -> Vec<u8> {
+fn tzif(initial: State, transitions: &[(i64, State)], footer: &str) -> io::Result<Vec<u8>> {
+    let too_many = || io::Error::other("more than 255 local time types or abbreviation bytes");
     let mut types = vec![initial];
-    let indices: Vec<u8> = transitions
+    let indices = transitions
         .iter()
         .map(|(_, s)| {
             let i = types.iter().position(|t| t == s).unwrap_or_else(|| {
                 types.push(*s);
                 types.len() - 1
             });
-            u8::try_from(i).expect("fewer than 256 local time types")
+            u8::try_from(i).map_err(|_| too_many())
         })
-        .collect();
+        .collect::<io::Result<Vec<u8>>>()?;
     let mut chars = String::new();
     let mut desig = vec![];
     for t in &types {
@@ -621,7 +640,7 @@ fn tzif(initial: State, transitions: &[(i64, State)], footer: &str) -> Vec<u8> {
             chars.push_str(&a);
             chars.len() - a.len()
         });
-        desig.push(i as u8);
+        desig.push(u8::try_from(i).map_err(|_| too_many())?);
     }
     let header = |out: &mut Vec<u8>, timecnt: usize, typecnt: usize, charcnt: usize| {
         out.extend(b"TZif2");
@@ -647,7 +666,7 @@ fn tzif(initial: State, transitions: &[(i64, State)], footer: &str) -> Vec<u8> {
     out.push(b'\n');
     out.extend(footer.as_bytes());
     out.push(b'\n');
-    out
+    Ok(out)
 }
 
 fn days_from_civil(y: i64, m: u32, d: u32) -> i64 {
@@ -939,33 +958,19 @@ mod dotnet {
                 _ if rule.start.year_marker() => return false,
                 _ => (ds, ds + d),
             };
-            in_window(local, s, e, |t, s, e| t >= s && t < e)
-        }
-
-        /// IsAmbiguousTime / GetIsAmbiguousTime (no rules at all: SupportsDaylightSavingTime is false).
-        pub(super) fn is_ambiguous(&self, local: i64) -> bool {
-            let Some((rule, ds, de)) = self.local_rule(local) else {
-                return false;
-            };
-            let d = rule.dst_delta;
-            let (s, e) = match d {
-                0 => return false,
-                d if d > 0 && rule.end.year_marker() => return false,
-                d if d > 0 => (de, de - d),
-                _ if rule.start.year_marker() => return false,
-                _ => (ds, ds + d),
-            };
-            in_window(local, s, e, |t, s, e| t >= e && t < s)
+            in_window(local, s, e)
         }
     }
 
-    /// The window, and when it spans two years also the same window a year later and a year earlier.
-    fn in_window(t: i64, s: i64, e: i64, inside: impl Fn(i64, i64, i64) -> bool) -> bool {
-        inside(t, s, e)
+    /// GetIsInvalidTime's window `[s, e)`, and when it spans two years also the same window a year later and a year
+    /// earlier.
+    fn in_window(t: i64, s: i64, e: i64) -> bool {
+        let inside = |s: i64, e: i64| t >= s && t < e;
+        inside(s, e)
             || (year_of(s) != year_of(e)
                 && [1, -1]
                     .iter()
-                    .any(|&k| inside(t, add_years(s, k), add_years(e, k))))
+                    .any(|&k| inside(add_years(s, k), add_years(e, k))))
     }
 
     /// Ticks of a clock time given as local seconds since 1970 plus nanoseconds.
@@ -1100,6 +1105,23 @@ mod tests {
             .unwrap()
     }
 
+    /// The TZif data names each kind of offset by a byte, and the start of its abbreviation by a byte: past 255 it's an
+    /// error, not a panic or a wrong index, so the fallbacks run. (Each abbreviation here takes 6 bytes, "+0001".)
+    #[test]
+    fn too_many_offsets_are_an_error() {
+        let state = |minutes: i32| State {
+            offset: minutes * 60,
+            dst: false,
+        };
+        let changes = |n: i32| {
+            (1..=n)
+                .map(|i| (i64::from(i) * 86400, state(i)))
+                .collect::<Vec<_>>()
+        };
+        assert!(tzif(state(0), &changes(40), "<+00>0").is_ok());
+        assert!(tzif(state(0), &changes(50), "<+00>0").is_err());
+    }
+
     #[test]
     fn civil_round_trip() {
         for d in [-200_000, -1, 0, 1, 59, 20_000, 33_000] {
@@ -1144,6 +1166,50 @@ mod tests {
                     );
                 }
             }
+        }
+    }
+
+    /// A change at 23:59:59.999 shows at the next whole second (TZif holds whole seconds): checked against Windows'
+    /// one-rule conversion the second before and the second of each change, in the footer's years.
+    #[test]
+    fn a_change_at_23_59_59_999_comes_at_the_next_second() {
+        let last_millisecond = |mut t: SYSTEMTIME| {
+            (t.wMinute, t.wSecond, t.wMilliseconds) = (59, 59, 999);
+            t
+        };
+        let r = tzi(
+            180,
+            -60,
+            last_millisecond(st(2, 6, 3, 23)),
+            last_millisecond(st(10, 6, 3, 23)),
+        );
+        let tz = windows_built(r);
+        let windows = |t: i64| static_offset(&tzi_struct(&r), t).unwrap();
+        let built = |t: i64| tz.to_offset(Timestamp::from_second(t).unwrap()).seconds();
+        for year in [2025, 2050] {
+            let from = days_from_civil(year, 1, 1) * 86400;
+            let mut changes = 0;
+            for hour in (from..from + 365 * 86400).step_by(3600) {
+                if windows(hour) == windows(hour + 3600) {
+                    continue;
+                }
+                let (mut a, mut b) = (hour, hour + 3600);
+                while b - a > 1 {
+                    let mid = a + (b - a) / 2;
+                    if windows(mid) == windows(a) {
+                        a = mid
+                    } else {
+                        b = mid
+                    }
+                }
+                assert_eq!(
+                    (built(b - 1), built(b)),
+                    (windows(b - 1), windows(b)),
+                    "{year}: change at {b}"
+                );
+                changes += 1;
+            }
+            assert_eq!(changes, 2, "{year}");
         }
     }
 
@@ -1275,9 +1341,9 @@ mod tests {
 
     // A clock time to a moment, as TimeZones.At (.NET's reading of local times).
 
-    fn moment(zone: &LocalZone, clock: &str) -> (bool, bool, Option<Timestamp>) {
-        let (skipped, repeated, at) = zone.read(wall(clock));
-        (skipped, repeated, at.map(|z| z.timestamp()))
+    fn moment(zone: &LocalZone, clock: &str) -> (bool, Option<Timestamp>) {
+        let (skipped, at) = zone.read(wall(clock));
+        (skipped, at.map(|z| z.timestamp()))
     }
 
     #[test]
@@ -1286,7 +1352,7 @@ mod tests {
         // Skipped (spring): moves on an hour, 03:30 at +2.
         assert_eq!(
             moment(&z, "2026-03-29T02:30"),
-            (true, false, Some(ts("2026-03-29T01:30:00Z")))
+            (true, Some(ts("2026-03-29T01:30:00Z")))
         );
         assert_eq!(
             z.at(wall("2026-03-29T02:30")).unwrap().to_string(),
@@ -1295,7 +1361,7 @@ mod tests {
         // Repeated (autumn): standard time, +1.
         assert_eq!(
             moment(&z, "2026-10-25T02:30"),
-            (false, true, Some(ts("2026-10-25T01:30:00Z")))
+            (false, Some(ts("2026-10-25T01:30:00Z")))
         );
         assert_eq!(
             z.at(wall("2026-07-01T12:00:00.25")).unwrap().timestamp(),
@@ -1307,18 +1373,132 @@ mod tests {
         );
     }
 
+    /// With the machine's own key and the switch off: the key's standard offset, both ways (.NET's).
     #[test]
-    fn at_with_the_switch_off_uses_the_fixed_offset() {
+    fn at_with_the_switch_off_uses_the_keys_fixed_offset() {
+        let mut info = current().unwrap();
+        if key_name(&info).is_empty() {
+            return;
+        }
+        info.DynamicDaylightTimeDisabled = true;
+        let z = zone_from(&info).unwrap();
+        let standard = i64::from(-find(&key_name(&info)).Bias * 60);
+        for clock in ["2026-03-29T02:30", "2026-07-01T12:00", "2026-12-11T12:00"] {
+            let expected = TimeZone::UTC.to_timestamp(wall(clock)).unwrap().as_second() - standard;
+            assert_eq!(
+                moment(&z, clock),
+                (false, Some(Timestamp::from_second(expected).unwrap())),
+                "{clock}"
+            );
+        }
+    }
+
+    /// Without a key, .NET reads the answer's own rule with its daylight saving even when the switch is off, and
+    /// drops the daylight saving only when the rule can't be read (`GetLocalTimeZoneFromWin32Data`).
+    #[test]
+    fn without_a_key_the_answers_daylight_saving_holds_whatever_the_switch() {
         let z = zone_from(&without_key(cet(), true)).unwrap();
+        assert_eq!(off(&z.tz, "2026-07-01T12:00:00Z"), 7200);
         assert_eq!(
             moment(&z, "2026-03-29T02:30"),
-            (false, false, Some(ts("2026-03-29T01:30:00Z")))
+            (true, Some(ts("2026-03-29T01:30:00Z")))
         );
+        let mut broken = cet();
+        broken.daylight_date.wMonth = 13;
+        let z = zone_from(&without_key(broken, false)).unwrap();
+        assert_eq!(off(&z.tz, "2026-07-01T12:00:00Z"), 3600);
         assert_eq!(
             moment(&z, "2026-07-01T12:00"),
-            (false, false, Some(ts("2026-07-01T11:00:00Z")))
+            (false, Some(ts("2026-07-01T11:00:00Z")))
         );
-        assert_eq!(off(&z.tz, "2026-07-01T12:00:00Z"), 3600);
+    }
+
+    /// .NET's reading of clock times in zones it made from made-up yearly rules in Windows' own form, recorded from C#
+    /// (tests/corpus/zone-local-reading.json, by `CorpusZones.cs`): the offset of each clock time, whether it's skipped,
+    /// and `At`'s moment and offset. The rules are the Dynamic DST kinds the recorded Windows data has: whole years of
+    /// daylight saving, January rules that start or end a year, new base offsets between years, a southern rule.
+    #[test]
+    fn clock_times_read_as_dotnet_reads_them() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/corpus/zone-local-reading.json"
+        );
+        let json: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let date = |v: &serde_json::Value| {
+            let f: Vec<u16> = v
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|n| u16::try_from(n.as_u64().unwrap()).unwrap())
+                .collect();
+            SYSTEMTIME {
+                wYear: f[0],
+                wMonth: f[1],
+                wDayOfWeek: f[2],
+                wDay: f[3],
+                wHour: f[4],
+                wMinute: f[5],
+                wSecond: f[6],
+                wMilliseconds: f[7],
+            }
+        };
+        let int = |v: &serde_json::Value| i32::try_from(v.as_i64().unwrap()).unwrap();
+        let rule = |v: &serde_json::Value| Tzi {
+            bias: int(&v["bias"]),
+            standard_bias: int(&v["standard_bias"]),
+            daylight_bias: int(&v["daylight_bias"]),
+            standard_date: date(&v["standard_date"]),
+            daylight_date: date(&v["daylight_date"]),
+        };
+        let mut probes = 0;
+        for case in json["cases"].as_array().unwrap() {
+            let name = case["name"].as_str().unwrap();
+            let rules = Rules {
+                default: rule(&case["default"]),
+                first_year: int(&case["first_year"]),
+                years: case["years"].as_array().unwrap().iter().map(rule).collect(),
+            };
+            let reading = dotnet::Zone::new(&rules);
+            let offset = |clock: &jiff::civil::DateTime| {
+                reading.local_offset(dotnet::local_ticks(
+                    local_secs(clock),
+                    clock.subsec_nanosecond(),
+                )) / (60 * dotnet::TPS)
+            };
+            let zone = LocalZone {
+                tz: TimeZone::UTC,
+                id: String::new(),
+                clock: Clock::Rules(dotnet::Zone::new(&rules)),
+            };
+            for probe in case["probes"].as_array().unwrap() {
+                let clock: jiff::civil::DateTime =
+                    probe["clock"].as_str().unwrap().parse().unwrap();
+                let (skipped, at) = zone.read(clock);
+                let at = at.unwrap();
+                assert_eq!(
+                    (
+                        offset(&clock),
+                        skipped,
+                        at.timestamp(),
+                        at.offset().seconds() / 60
+                    ),
+                    (
+                        i64::from(int(&probe["offset"])),
+                        probe["skipped"].as_bool().unwrap(),
+                        probe["at_utc"]
+                            .as_str()
+                            .unwrap()
+                            .parse::<Timestamp>()
+                            .unwrap(),
+                        int(&probe["at_offset"]),
+                    ),
+                    "{name}: {clock}"
+                );
+                probes += 1;
+            }
+        }
+        assert!(probes > 1000, "{probes}");
     }
 
     #[test]
