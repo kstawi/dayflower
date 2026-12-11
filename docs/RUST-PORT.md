@@ -412,3 +412,8 @@ Dated changes to this contract and why.
 - 2026-12-10, decided by the project owner, for step 6's end: the step 1 window shows the real calendar, meaning the
   week view with real events, dragging to move and resize saved to Google, and the details with Join, so reminders,
   sync and saving edits are checked in the running app. The other screens come in step 7.
+- 2026-12-11, decided by the project owner, adding to the entry above: step 6 also brings these pieces of the C#
+  window into the step 1 window, ahead of step 7, so the checks run on real data: Add account (signing in through
+  the browser), Today, Previous and Next, the questions saving a drag asks (which occurrences of a repeating event,
+  whether to email guests), the error messages, and closing the window keeping Dayflower running in the background.
+  A notification click that opens a day shows that day's week until the Day view comes in step 7.
