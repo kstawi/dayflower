@@ -38,11 +38,11 @@ data recorded on one PC (those runs are under Verification):
   Arabic taking Umm al-Qura through .NET's insert branch; the decided Valencian and alternate-sort rule; the display
   language's names.
 - `zone`:
-  - .NET's reading of clock times, against the golden file `tests/corpus/zone-local-reading.json`: 11 zones made from
+  - .NET's reading of clock times, against the golden file `tests/corpus/zone-local-reading.json`: 12 zones made from
     made-up yearly rules in Windows' form (whole years of daylight saving, January rules that start or end a year,
     new base offsets between years, negative daylight saving at the turn of the year and ending on a January rule,
-    southern daylight saving, a skipped hour across the new year, a year whose start equals its end), 1,809 clock
-    times with their offset, whether they're skipped, and `At`'s moment;
+    southern daylight saving, a skipped hour across the new year, fixed dates cut to the month's end, a year whose
+    start equals its end), 1,962 clock times with their offset, whether they're skipped, and `At`'s moment;
   - zones built from made-up rules against Windows' one-rule conversion (changes, footer, 1601, a southern rule),
     and the second before and of each change at 23:59:59.999;
   - zones built on the machine running the test (every 12th zone it has and its own) against its own Windows;
@@ -58,14 +58,19 @@ data recorded on one PC (those runs are under Verification):
 Each test was seen failing on a deliberate break of the code it covers. What each part's correctness rests on:
 
 - **In the repo, on any Windows:**
-  - .NET's reading of a clock time (`zone`'s `dotnet` module, behind `at()` and `local_moment`), its year-marker and
-    year-crossing branches included, rests on the golden file recorded from .NET;
+  - .NET's reading of a clock time (`zone`'s `dotnet` module, behind `at()` and `local_moment`), its year-marker,
+    year-crossing and fixed-date branches included, rests on the golden file recorded from .NET;
   - the Windows-built zone's machinery (finding each change, the TZif data and its footer, the 23:59:59.999 round-up)
-    rests on made-up rules checked against Windows' own one-rule conversion;
+    rests on made-up rules checked against Windows' own one-rule conversion, for rules of floating dates ("the last
+    Sunday of March");
   - reading a real zone's yearly data and building it rests on the same-machine test, against that machine's Windows;
   - the names and formats rest on the golden file `date-names.json` and the unit tests above.
 - **Only on the owner's PC, out of the repo (Verification):** every real zone's history against Windows (all 144
   zones, 1601-2061), .NET's `At` on every real zone, and the sweeps of every culture and calendar against .NET.
+- **On reading only:** the Windows-built zone for a rule with an absolute date (a `SYSTEMTIME` year other than 0):
+  the candidate moments' absolute branch and the footer's `J` form. No zone in Windows' data has one (0 of 894 rules,
+  each zone's own and its yearly ones, on the owner's PC), so the replay never reached them either. Windows' one-rule conversion applies such a date
+  only in its own year (ran), where .NET, and so the built zone's footer, read it in every year; see Follow-ups.
 
 Some tests read the running machine's Windows data, so a Windows with other data can fail them without a bug in the
 code: the golden file and neutral Arabic (ICU and NLS data), Japanese eras (ICU's era list), the Valencian and
@@ -129,6 +134,9 @@ alternate-sort rule (NLS), and the IANA names of two zones.
   - `file_log`: Serilog's numbered files when another process holds the day's file (a line that can't open it is
     dropped and the next one tries again); spans; .NET's `\d` taking other scripts' digits, and Serilog's failure on
     a file number past `int`'s range, in names neither app writes.
+- **An absolute date in a zone's own rule:** Windows' conversion applies it only in its own year, where .NET and
+  the built zone's footer apply it every year. No zone in Windows' data has one; make the build follow Windows if one
+  ever appears.
 - **Hand checks:** a user's own short date, short time, long time, AM/PM and calendar, in the user's own format and
   in a Valencian or alternate-sort one; Windows' daylight-saving switch; a change of the PC's zone while the app
   runs; opening the browser; the network coming back.
