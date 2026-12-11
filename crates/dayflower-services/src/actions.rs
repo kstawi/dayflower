@@ -6,6 +6,7 @@
 //! guests, a confirmation), the editor, the change itself, and telling the user if it didn't work. Ported from
 //! `EventActions.cs`; the window shows the questions and the editor through [`Dialogs`].
 
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use dayflower_core::display::cities::invariant_order;
@@ -108,6 +109,18 @@ pub struct EditorSetup {
     pub calendar: Option<EditorCalendar>,
     pub draft: Option<NewEventDraft>,
     pub series_recurrence: Option<Vec<String>>,
+}
+
+/// Counts a change as ended when dropped. A panic in `on_working` is logged here, not let through (it could be one
+/// during an unwind, which would end the app).
+struct Saved<'a>(&'a EventActions);
+
+impl Drop for Saved<'_> {
+    fn drop(&mut self) {
+        if catch_unwind(AssertUnwindSafe(|| self.0.working(false))).is_err() {
+            warn!("The saving bar's callback panicked");
+        }
+    }
 }
 
 /// C#'s `EventActions`.
@@ -466,14 +479,15 @@ impl EventActions {
         self.run(|| self.edits.update(&target, edit, scope, notify))
     }
 
-    /// Runs a change, with the saving bar up meanwhile; shows the error if it fails.
+    /// Runs a change, with the saving bar up meanwhile; shows the error if it fails. The bar comes down however the
+    /// change ends, a panic included, as C# counts down in `finally`.
     fn run(&self, change: impl FnOnce() -> Result<(), EditFailed>) -> bool {
         self.working(true);
+        let _saved = Saved(self);
         let result = change();
         if let Err(failed) = &result {
             self.dialogs.show_error(&failed.title, &failed.message);
         }
-        self.working(false);
         result.is_ok()
     }
 

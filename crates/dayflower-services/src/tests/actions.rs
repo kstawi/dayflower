@@ -668,3 +668,37 @@ fn a_series_that_cant_be_read_leaves_the_editor_without_its_rule() {
     assert_eq!(setup.series_recurrence, None);
     assert_eq!(setup.existing.unwrap().event, changed);
 }
+
+/// Review 2, finding 2: a panic during a change doesn't leave the saving bar up (C# counts down in `finally`). The
+/// edit service's change callback panics once.
+#[test]
+fn a_panic_during_a_change_takes_the_saving_bar_down() {
+    let a = actions();
+    let item = a.item(&mine());
+    let calls = Arc::new(Mutex::new(Vec::new()));
+    let seen = calls.clone();
+    let (sync, _) = quick_sync(a.world.platform.clone());
+    let panicked = std::sync::atomic::AtomicBool::new(false);
+    let edits = Arc::new(EventEditService::new(
+        a.world.services.clone(),
+        sync,
+        move || {
+            if !panicked.swap(true, std::sync::atomic::Ordering::SeqCst) {
+                panic!("the view's reload failed");
+            }
+        },
+    ));
+    let actions = EventActions::new(
+        a.world.services.clone(),
+        edits,
+        a.settings.clone(),
+        a.dialogs.clone(),
+        move |on| seen.lock().unwrap().push(on),
+    );
+    let first = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        actions.move_event(&item, clock("2026-11-06T12:00"), clock("2026-11-06T13:00"))
+    }));
+    assert!(first.is_err());
+    assert!(actions.move_event(&item, clock("2026-11-06T14:00"), clock("2026-11-06T15:00")));
+    assert_eq!(*calls.lock().unwrap(), [true, false, true, false]);
+}

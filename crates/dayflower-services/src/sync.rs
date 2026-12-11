@@ -56,8 +56,9 @@ impl std::error::Error for SyncFailure {}
 pub trait SyncListener: Send + Sync {
     fn started(&self);
 
-    /// A pass ended. It failed with `Err` (not when quitting): C# only logged that, so `Completed` never came and
-    /// the side pane stayed on "Syncing…"; the Rust app reports it (a C# bug fixed by decision, 2026-12-11).
+    /// A pass ended. It failed with `Err`, which the Rust app reports where C# only logged it, so `Completed` never came
+    /// and the side pane stayed on "Syncing…" (a C# bug fixed by decision, 2026-12-11). A pass cancelled because the
+    /// app is quitting isn't reported; any other error or panic is, while quitting too.
     fn completed(&self, result: &SyncResult);
 }
 
@@ -167,8 +168,8 @@ impl SyncCoordinator {
     /// before the first one has finished: start-up already syncs.
     // A failed pass doesn't count as finished here, as in C#.
     pub fn on_window_activated(&self) {
-        let state = self.inner.state();
         let now = self.inner.platform.now();
+        let state = self.inner.state();
         let due = !state.syncing
             && state
                 .last_completed

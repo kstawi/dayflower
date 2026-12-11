@@ -474,3 +474,43 @@ fn a_message_hides_only_if_it_is_still_the_one_showing() {
     p.accounts.hide_message(second);
     assert!(p.message().is_none());
 }
+
+/// Review 2, finding 3: a panic during a sign-in doesn't leave Add account and Sign in disabled (C# resets in
+/// `finally`). The calendars-changed callback panics once, while the new account is read in.
+#[test]
+fn a_panic_during_a_sign_in_ends_it() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    let (sync, _) = quick_sync(world.platform.clone());
+    let panicked = std::sync::atomic::AtomicBool::new(false);
+    let accounts = Accounts::new(
+        world.services.clone(),
+        sync,
+        Arc::new(TestDialogs::default()),
+        Arc::new(TestCulture),
+        || {},
+        move || {
+            if !panicked.swap(true, Ordering::SeqCst) {
+                panic!("the reminders' replan failed");
+            }
+        },
+    );
+    world
+        .provider
+        .sign_ins
+        .lock()
+        .unwrap()
+        .push_back(Ok(new_account()));
+    let first = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| accounts.add_account()));
+    assert!(first.is_err());
+    assert!(!accounts.view().is_signing_in);
+
+    // A later sign-in isn't ignored.
+    accounts.add_account();
+    let sign_ins = world
+        .provider
+        .calls()
+        .iter()
+        .filter(|c| matches!(c, Call::SignIn(_)))
+        .count();
+    assert_eq!(sign_ins, 2);
+}

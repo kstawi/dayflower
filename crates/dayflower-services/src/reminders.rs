@@ -14,14 +14,16 @@
 //! and a reminder is remembered only once its notification was shown, so one that failed is tried again at the next
 //! check.
 //!
-//! No lock of the scheduler's is held while the notifier shows a notification or the file is written: what's due is
-//! worked out under the locks, shown after letting go, and what was shown remembered under them again.
+//! The plan and state locks aren't held while the notifier shows a notification or the file is written: what's due is
+//! worked out under them, shown after letting go, and what was shown remembered under them again. The file is written
+//! under a lock of its own that only puts the writes in order, and one check runs at a time: a check that finds
+//! another running returns, and the next tick catches up (C#'s ran on the window's thread, one after another).
 
 use std::collections::{HashMap, HashSet};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, PoisonError, TryLockError};
 
 use dayflower_core::display::LocalSpan;
 use dayflower_core::model::Reminder;
@@ -70,7 +72,17 @@ pub struct ReminderScheduler {
     /// so an older save never overwrites a newer one.
     saves: AtomicU64,
     written: Mutex<u64>,
+    /// Held while a check runs, so two checks at once can't show one reminder twice. `find` and `handle` never take
+    /// it, so a click isn't held up by a check.
+    checking: Mutex<()>,
+    /// Runs between a check's save and its write, for the test that the numbered saves keep the newest.
+    #[cfg(test)]
+    pub(crate) between_save_and_write: Mutex<Option<BetweenSaveAndWrite>>,
 }
+
+/// A test's step between a check's save and its write.
+#[cfg(test)]
+pub(crate) type BetweenSaveAndWrite = Box<dyn FnOnce(&ReminderScheduler) + Send>;
 
 /// A notification to show, worked out under the locks.
 struct Due {
@@ -109,6 +121,9 @@ impl ReminderScheduler {
             failing: Mutex::new(HashSet::new()),
             saves: AtomicU64::new(0),
             written: Mutex::new(0),
+            checking: Mutex::new(()),
+            #[cfg(test)]
+            between_save_and_write: Mutex::new(None),
         }
     }
 
@@ -219,11 +234,12 @@ impl ReminderScheduler {
                     error!(id, "The snooze time is past the last date there is");
                     return;
                 };
+                let reach = self.reach();
                 let save = {
                     let plan = self.plan.lock().unwrap_or_else(PoisonError::into_inner);
                     let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
                     state.snoozed.insert(id.to_owned(), until.clone());
-                    self.save(&mut state, &plan)
+                    self.save(&mut state, &plan, reach)
                 };
                 self.write(save);
                 info!(id, until = %until, "Snoozed");
@@ -241,11 +257,18 @@ impl ReminderScheduler {
     /// Shows what's due: the latest due reminder of each occurrence, then snoozes that ran out (if their event hasn't
     /// ended). The app calls it every ten seconds.
     pub fn check_due(&self) {
+        let _one_at_a_time = match self.checking.try_lock() {
+            Ok(guard) => guard,
+            Err(TryLockError::Poisoned(poisoned)) => poisoned.into_inner(),
+            Err(TryLockError::WouldBlock) => return,
+        };
         let platform = &*self.services.platform;
         let now = platform.now();
         let clock = crate::clock(platform);
-        // Read before the locks: changing the settings writes settings.json under the settings' own lock.
+        // Read before the locks: changing the settings writes settings.json under the settings' own lock, and the
+        // reach asks the platform.
         let keep_on_screen = self.settings.get().keep_reminders_on_screen;
+        let reach = self.reach();
 
         // What's due, under the locks.
         let (due, mut changed) = {
@@ -327,9 +350,18 @@ impl ReminderScheduler {
                 state.snoozed.remove(&d.id);
                 changed = true;
             }
-            changed.then(|| self.save(&mut state, &plan))
+            changed.then(|| self.save(&mut state, &plan, reach))
         };
         if let Some(save) = save {
+            #[cfg(test)]
+            if let Some(between) = self
+                .between_save_and_write
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .take()
+            {
+                between(self);
+            }
             self.write(save);
         }
     }
@@ -389,20 +421,30 @@ impl ReminderScheduler {
         }
     }
 
-    /// The state to write, numbered, after forgetting shown reminders that fired before the plan's earliest reach
-    /// (yesterday's start less Google's longest reminder) and aren't planned now. C# forgot them after three days, and
-    /// one still due came back every ten seconds until its event ended (fixed by decision, 2026-12-11). Both conditions
-    /// are needed: the reach keeps one whose event is briefly unplanned (its calendar hidden), the plan keeps one whose
-    /// event has been under way for longer than the reach. Left: such a long event whose calendar is hidden while the
-    /// state is saved shows its reminder once more when it's shown again (PORTING.md, fix 1).
-    fn save(&self, state: &mut ReminderState, plan: &Plan) -> Save {
+    /// The plan's earliest reach: yesterday's start less Google's longest reminder.
+    fn reach(&self) -> Timestamp {
         let platform = &*self.services.platform;
-        let yesterday = crate::clock(platform).date().yesterday();
-        let reach = yesterday.map_or(Timestamp::MIN, |day| {
-            crate::day_start(platform, day)
-                .checked_sub(LONGEST_REMINDER)
-                .unwrap_or(Timestamp::MIN)
-        });
+        crate::clock(platform)
+            .date()
+            .yesterday()
+            .map_or(Timestamp::MIN, |day| {
+                crate::day_start(platform, day)
+                    .checked_sub(LONGEST_REMINDER)
+                    .unwrap_or(Timestamp::MIN)
+            })
+    }
+
+    /// The state to write, numbered, after forgetting shown reminders that fired before the plan's earliest reach and
+    /// aren't planned now. C# forgot them after three days, and one still due came back every ten seconds until its
+    /// event ended (fixed by decision, 2026-12-11). Both conditions are needed: the reach keeps one whose event is
+    /// briefly unplanned (its calendar hidden), the plan keeps one whose event is still under way.
+    ///
+    /// Left, as decided (review 2, finding 4): a reminder that fired more than four weeks before yesterday, whose event
+    /// is still under way, is forgotten by a save made while its event isn't planned, and shows once more when it's
+    /// planned again: after its calendar is hidden across a save and shown again (with a four-week reminder, that's any
+    /// event that started before yesterday), or after a save while the plan is still empty (an expired snooze before
+    /// the first replan has planned anything). PORTING.md, fix 1.
+    fn save(&self, state: &mut ReminderState, plan: &Plan, reach: Timestamp) -> Save {
         let planned: HashSet<&str> = plan.reminders.iter().map(|r| r.key.as_str()).collect();
         state
             .shown

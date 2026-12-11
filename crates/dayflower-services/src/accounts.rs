@@ -6,6 +6,7 @@
 //! status line and the message bar. Ported from `AccountsViewModel.cs`; the window draws [`AccountsView`] and calls
 //! back in.
 
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
@@ -276,6 +277,9 @@ impl Accounts {
             state.view.message = None;
             state.view.is_signing_in = true;
         }
+        // Ends the sign-in however this ends, a panic included, as C# does in `finally`; otherwise Add account and
+        // Sign in would stay disabled.
+        let _ended = SignInEnded(self);
         (self.on_changed)();
 
         match self.signed_in(&provider, login_hint, &token) {
@@ -298,11 +302,6 @@ impl Accounts {
                 self.show_message(Severity::Error, "Couldn't sign in", &other.to_string(), false);
             }
         }
-
-        self.change(|state| {
-            state.view.is_signing_in = false;
-            state.sign_in = None;
-        });
     }
 
     fn signed_in(
@@ -530,6 +529,24 @@ impl Accounts {
                     && matches!(severity, Severity::Success | Severity::Informational),
             });
         });
+    }
+}
+
+/// Ends a sign-in when dropped. A panic in `on_changed` is logged here, not let through (it could be one during an
+/// unwind, which would end the app).
+struct SignInEnded<'a>(&'a Accounts);
+
+impl Drop for SignInEnded<'_> {
+    fn drop(&mut self) {
+        let ended = catch_unwind(AssertUnwindSafe(|| {
+            self.0.change(|state| {
+                state.view.is_signing_in = false;
+                state.sign_in = None;
+            });
+        }));
+        if ended.is_err() {
+            warn!("The side pane's callback panicked");
+        }
     }
 }
 

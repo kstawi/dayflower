@@ -683,3 +683,91 @@ fn a_click_while_a_reminder_shows_isnt_blocked() {
     scheduler.check_due();
     assert_eq!(*notifier.answered.lock().unwrap(), [true]);
 }
+
+/// While showing its first reminder, runs a second check on another thread and waits for it, as a timer whose tick
+/// comes during a slow show would; records every reminder shown.
+struct CheckWhileShowing {
+    scheduler: std::sync::OnceLock<Arc<ReminderScheduler>>,
+    shown: std::sync::Mutex<Vec<String>>,
+}
+
+impl crate::platform::Notifier for CheckWhileShowing {
+    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), crate::platform::NotifyError> {
+        let first = {
+            let mut shown = self.shown.lock().unwrap();
+            shown.push(toast.id.clone());
+            shown.len() == 1
+        };
+        if first {
+            let scheduler = self.scheduler.get().unwrap().clone();
+            std::thread::spawn(move || scheduler.check_due())
+                .join()
+                .unwrap();
+        }
+        Ok(())
+    }
+
+    fn show_invitation(
+        &self,
+        _: &crate::platform::InvitationToast,
+    ) -> Result<(), crate::platform::NotifyError> {
+        Ok(())
+    }
+
+    fn show_notice(&self, _: &str, _: &str) -> Result<(), crate::platform::NotifyError> {
+        Ok(())
+    }
+}
+
+/// Review 2, finding 1: two checks at once show a reminder once; the second returns, and the next tick catches up.
+#[test]
+fn two_checks_at_once_show_a_reminder_once() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    world.account(ME, "me@example.com");
+    world.calendar(ME, "primary", true);
+    world.event(&standup());
+    let notifier = Arc::new(CheckWhileShowing {
+        scheduler: std::sync::OnceLock::new(),
+        shown: std::sync::Mutex::new(Vec::new()),
+    });
+    let scheduler = Arc::new(ReminderScheduler::new(
+        world.services.clone(),
+        Arc::new(Settings::load(&world.folder)),
+        notifier.clone(),
+        Arc::new(TestCulture),
+        world.folder.clone(),
+    ));
+    let _ = notifier.scheduler.set(scheduler.clone());
+    scheduler.start();
+    world.platform.set("2026-11-06T09:50:00+01:00");
+    scheduler.check_due();
+    scheduler.check_due();
+    assert_eq!(notifier.shown.lock().unwrap().len(), 1);
+}
+
+/// Review 2, finding 5: a save made between another's save and its write (a snooze during a check) isn't overwritten
+/// by the older one.
+#[test]
+fn an_older_save_doesnt_overwrite_a_newer_one() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    let id = id_of("google:1|primary|e|2026-11-06T09:00:00Z");
+    let snoozed = id.clone();
+    *r.scheduler.between_save_and_write.lock().unwrap() =
+        Some(Box::new(move |scheduler: &ReminderScheduler| {
+            scheduler.handle(&NotificationAction {
+                action: "snooze".to_owned(),
+                id: Some(snoozed),
+                snooze_choice: Some("5".to_owned()),
+                response: None,
+            });
+        }));
+    assert_eq!(r.at("2026-11-06T09:50:00+01:00").len(), 1);
+    let file = r.file();
+    assert!(
+        file.contains(&format!(r#""{id}":"2026-11-06T09:55:00+01:00""#)),
+        "{file}"
+    );
+    assert!(file.contains("@10"), "{file}");
+}
