@@ -8,6 +8,8 @@ use std::fmt;
 
 use jiff::civil::{Date, date};
 
+use super::{hebrew, hijri};
+
 /// The calendar a display language writes dates in. Most use the Gregorian one; in .NET, Thai defaults to the Thai
 /// Buddhist calendar, Saudi Arabic to the Umm al-Qura one, and Persian (and Pashto and a few others) to the Persian
 /// one. The Japanese, Taiwan, Korean, Hijri and Hebrew calendars are used only when the user picks one in Windows'
@@ -67,7 +69,10 @@ impl std::error::Error for DateOutsideCalendar {}
 
 impl CalendarSystem {
     /// `date` as this calendar numbers it, within the range .NET gives the calendar (tests/corpus/calendars.json):
-    /// Thai Buddhist from 1 January 1, Persian from 22 March 622, Umm al-Qura from 30 April 1900 to 16 November 2077.
+    /// Thai Buddhist from 1 January 1, Persian from 22 March 622, Umm al-Qura from 30 April 1900 to 16 November 2077,
+    /// Japanese from 8 September 1868, Taiwan from 1 January 1912, Korean from 1 January 1, Hijri from 18 July 622
+    /// (where an adjustment backwards gives year 0 on one of the first days and nothing on another, as .NET does) and
+    /// Hebrew from 1 January 1583 to 29 September 2239.
     pub fn date(&self, date: Date) -> Result<CalendarDate, DateOutsideCalendar> {
         let outside = || DateOutsideCalendar {
             date,
@@ -87,14 +92,55 @@ impl CalendarSystem {
             Self::ThaiBuddhist => Err(outside()),
             Self::Persian => persian(date).ok_or_else(outside),
             Self::UmAlQura => um_al_qura(date).ok_or_else(outside),
-            // Not written yet: an error, as before these calendars were added.
-            Self::Japanese { .. }
-            | Self::Taiwan
-            | Self::Korean
-            | Self::Hijri { .. }
-            | Self::Hebrew => Err(outside()),
+            Self::Japanese { era_starts } => japanese(date, era_starts).ok_or_else(outside),
+            Self::Taiwan if date >= TAIWAN_FIRST_DAY => Ok(CalendarDate {
+                year: i32::from(date.year()) - 1911,
+                month: date.month(),
+                day: date.day(),
+            }),
+            Self::Taiwan => Err(outside()),
+            Self::Korean if date.year() >= 1 => Ok(CalendarDate {
+                year: i32::from(date.year()) + 2333,
+                month: date.month(),
+                day: date.day(),
+            }),
+            Self::Korean => Err(outside()),
+            Self::Hijri { adjustment } => hijri::hijri(date, *adjustment).ok_or_else(outside),
+            Self::Hebrew => hebrew::hebrew(date).ok_or_else(outside),
         }
     }
+
+    /// Whether .NET can name `date`'s weekday in this calendar: only the Japanese and Taiwan calendars check the
+    /// date's range for that (`GregorianCalendarHelper.GetDayOfWeek`); the Thai and Korean ones take every date.
+    pub(super) fn check_weekday(&self, date: Date) -> Result<(), DateOutsideCalendar> {
+        let first = match self {
+            Self::Japanese { .. } => JAPANESE_FIRST_DAY,
+            Self::Taiwan => TAIWAN_FIRST_DAY,
+            _ => return Ok(()),
+        };
+        if date >= first {
+            Ok(())
+        } else {
+            Err(DateOutsideCalendar {
+                date,
+                calendar: self.clone(),
+            })
+        }
+    }
+}
+
+const JAPANESE_FIRST_DAY: Date = date(1868, 9, 8);
+const TAIWAN_FIRST_DAY: Date = date(1912, 1, 1);
+
+/// Years counted from the latest era started by `day`, from the first day .NET takes, whatever era list it has (its
+/// own fallback list starts Meiji on 1 January 1868). None before every era, where .NET throws.
+fn japanese(day: Date, era_starts: &[Date]) -> Option<CalendarDate> {
+    let start = era_starts.iter().filter(|start| **start <= day).max()?;
+    (day >= JAPANESE_FIRST_DAY).then(|| CalendarDate {
+        year: i32::from(day.year() - start.year()) + 1,
+        month: day.month(),
+        day: day.day(),
+    })
 }
 
 /// Months 1 to 6 have 31 days, 7 to 11 have 30, and 12 has 30 in a leap year and 29 otherwise.

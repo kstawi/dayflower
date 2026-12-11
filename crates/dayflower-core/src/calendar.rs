@@ -7,6 +7,9 @@
 use jiff::ToSpan;
 use jiff::civil::{Date, Weekday};
 
+mod format;
+mod hebrew;
+mod hijri;
 mod systems;
 
 pub use systems::{CalendarDate, CalendarSystem, DateOutsideCalendar};
@@ -189,13 +192,9 @@ impl PeriodTitleFormatter {
     /// `names` in the display language; `short_date_pattern` is the regional short date format in .NET's letters,
     /// such as "dd.MM.yyyy", and only whether its first `d` comes before its first `M` is read from it.
     pub fn new(names: DateNames, short_date_pattern: &str) -> Self {
-        let day_before_month = matches!(
-            (short_date_pattern.find('d'), short_date_pattern.find('M')),
-            (Some(day), Some(month)) if day < month
-        );
         Self {
             names,
-            day_before_month,
+            day_before_month: day_before_month(short_date_pattern),
         }
     }
 
@@ -204,7 +203,7 @@ impl PeriodTitleFormatter {
     pub fn format(&self, period: &CalendarPeriod) -> Result<String, DateOutsideCalendar> {
         match period.kind() {
             CalendarViewKind::Day => self.day(period.start()),
-            CalendarViewKind::Month => self.month_and_year(period.start()),
+            CalendarViewKind::Month => self.names.format(period.start(), "MMMM yyyy"),
             CalendarViewKind::Week | CalendarViewKind::Agenda => {
                 self.range(period.start(), period.end() - 1.day())
             }
@@ -212,55 +211,42 @@ impl PeriodTitleFormatter {
     }
 
     fn day(&self, date: Date) -> Result<String, DateOutsideCalendar> {
-        let weekday = &self.names.day_names
-            [usize::from(date.weekday().to_sunday_zero_offset().unsigned_abs())];
-        let parts = self.names.calendar.date(date)?;
-        let month = &self.names.month_genitive_names[month_index(parts)];
-        let (day, year) = (parts.day, year(parts));
-        Ok(if self.day_before_month {
-            format!("{weekday}, {day} {month} {year}")
+        let pattern = if self.day_before_month {
+            "dddd, d MMMM yyyy"
         } else {
-            format!("{weekday}, {month} {day}, {year}")
-        })
-    }
-
-    fn month_and_year(&self, date: Date) -> Result<String, DateOutsideCalendar> {
-        let parts = self.names.calendar.date(date)?;
-        Ok(format!(
-            "{} {}",
-            self.names.month_names[month_index(parts)],
-            year(parts)
-        ))
-    }
-
-    /// The abbreviated month of `date`, and its year.
-    fn short(&self, date: Date) -> Result<(&str, String), DateOutsideCalendar> {
-        let parts = self.names.calendar.date(date)?;
-        Ok((
-            &self.names.abbreviated_month_names[month_index(parts)],
-            year(parts),
-        ))
+            "dddd, MMMM d, yyyy"
+        };
+        self.names.format(date, pattern)
     }
 
     fn range(&self, first: Date, last: Date) -> Result<String, DateOutsideCalendar> {
+        let names = &self.names;
         if first.year() == last.year() && first.month() == last.month() {
-            return self.month_and_year(first);
+            return names.format(first, "MMMM yyyy");
         }
-        let ((first_month, first_year), (last_month, last_year)) =
-            (self.short(first)?, self.short(last)?);
-        Ok(if first.year() == last.year() {
-            format!("{first_month}{RANGE_SEPARATOR}{last_month} {last_year}")
+        let first_pattern = if first.year() == last.year() {
+            "MMM"
         } else {
-            format!("{first_month} {first_year}{RANGE_SEPARATOR}{last_month} {last_year}")
-        })
+            "MMM yyyy"
+        };
+        Ok(format!(
+            "{}{RANGE_SEPARATOR}{}",
+            names.format(first, first_pattern)?,
+            names.format(last, "MMM yyyy")?
+        ))
     }
 }
 
-fn month_index(date: CalendarDate) -> usize {
-    usize::from(date.month.unsigned_abs()) - 1
+/// Whether a regional short date pattern in .NET's letters puts the day first: its first `d` comes before its first
+/// `M`, as the C# app reads it.
+pub(crate) fn day_before_month(short_date_pattern: &str) -> bool {
+    matches!(
+        (short_date_pattern.find('d'), short_date_pattern.find('M')),
+        (Some(day), Some(month)) if day < month
+    )
 }
 
-/// The year as .NET's "yyyy" writes it: at least four digits.
-fn year(date: CalendarDate) -> String {
-    format!("{:04}", date.year)
+/// `day` as .NET numbers days for its calendars: 1 January of the year 1 is day 1.
+fn day_number(day: Date) -> i64 {
+    i64::from((day - jiff::civil::date(1, 1, 1)).get_days()) + 1
 }

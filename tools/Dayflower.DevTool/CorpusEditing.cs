@@ -396,9 +396,9 @@ internal static partial class Corpus
             var input = new EditingDescribeCase(name, names, line, start, zone, Offsets: EditingOffsets(zone, time.DateTime, EditingUntilInstant(line)));
             try
             {
-                cases.Add(input with { Description = rule.Describe(time, CultureInfo.GetCultureInfo(names)) });
+                cases.Add(input with { Description = rule.Describe(time, NamesCulture(names)) });
             }
-            catch (ArgumentOutOfRangeException ex)
+            catch (ArgumentException ex)
             {
                 cases.Add(input with { Error = ex.GetType().Name });
             }
@@ -481,6 +481,43 @@ internal static partial class Corpus
 
         // A start whose local time is before .NET's first date: C# keeps it at that date.
         Add("range: yearly on a start whose local day is before .NET's first", "en-US", "RRULE:FREQ=YEARLY", "0001-01-01T03:00:00Z", "Etc/GMT+5");
+
+        // The calendars a user can pick (decided 2026-12-11): a day and month, an until this year and one next year.
+        foreach (string names in OtherCalendars)
+        {
+            foreach (string line in new[] { "RRULE:FREQ=YEARLY", "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218", "RRULE:FREQ=YEARLY;UNTIL=20270505" })
+            {
+                Add($"{names}: {line}", names, line);
+            }
+        }
+
+        // Hebrew months: Adar I and Adar II in a leap year, Adar in a common one, as the start and as the until.
+        foreach (string names in new[] { "he-IL/HebrewCalendar", "en-IL/HebrewCalendar" })
+        {
+            Add($"hebrew: {names} yearly in Adar I", names, "RRULE:FREQ=YEARLY", "2024-02-20", null);
+            Add($"hebrew: {names} yearly in Adar II", names, "RRULE:FREQ=YEARLY", "2024-03-20", null);
+            Add($"hebrew: {names} yearly in a common year's Adar", names, "RRULE:FREQ=YEARLY", "2025-03-20", null);
+            Add($"hebrew: {names} yearly in a common year's Nisan", names, "RRULE:FREQ=YEARLY", "2025-04-15", null);
+            Add($"hebrew: {names} until Adar II this year", names, "RRULE:FREQ=DAILY;UNTIL=20240320", "2024-01-10", null);
+            Add($"hebrew: {names} until Adar I this year", names, "RRULE:FREQ=DAILY;UNTIL=20240220", "2024-01-10", null);
+            Add($"hebrew: {names} until a common year's Adar next year", names, "RRULE:FREQ=DAILY;UNTIL=20250320", "2024-11-06", null);
+            Add($"hebrew: {names} until a common year's Heshvan", names, "RRULE:FREQ=DAILY;UNTIL=20241116", "2024-10-20", null);
+            Add($"hebrew: {names} until past the last day", names, "RRULE:FREQ=DAILY;UNTIL=22391001", "2239-09-01", null);
+        }
+
+        // The edges: a start before the Japanese and Taiwan calendars, and the Hijri ones' first days.
+        Add("calendar: Japanese yearly on the day before the first", "ja-JP/JapaneseCalendar", "RRULE:FREQ=YEARLY", "1868-09-07", null);
+        Add("calendar: Japanese yearly on the first day", "ja-JP/JapaneseCalendar", "RRULE:FREQ=YEARLY", "1868-09-08", null);
+        Add("calendar: Taiwan yearly on the day before the first", "zh-TW/TaiwanCalendar", "RRULE:FREQ=YEARLY", "1911-12-31", null);
+        Add("calendar: Taiwan until the first day", "zh-TW/TaiwanCalendar", "RRULE:FREQ=DAILY;UNTIL=19120101", "1911-12-20", null);
+        foreach (string names in OtherCalendars.Where(n => n.Contains("Hijri", StringComparison.Ordinal)))
+        {
+            foreach (string start in new[] { "0622-07-18", "0622-07-19", "0622-07-20" })
+            {
+                Add($"calendar: {names} yearly on {start}", names, "RRULE:FREQ=YEARLY", start, null);
+            }
+        }
+
         return cases;
     }
 

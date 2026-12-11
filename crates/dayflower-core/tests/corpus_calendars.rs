@@ -2,9 +2,10 @@
 // Copyright (C) 2026 kstawi
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
-//! The golden file tests/corpus/calendars.json, recorded from .NET's `ThaiBuddhistCalendar`, `PersianCalendar` and
-//! `UmAlQuraCalendar` by `dayflower-dev record-corpus`: every year in each calendar's range must start on the same
-//! day, with months of the same lengths, and the days just outside the range can't be written.
+//! The golden file tests/corpus/calendars.json, recorded from .NET's calendars by `dayflower-dev record-corpus`: the
+//! Thai Buddhist, Persian and Umm al-Qura ones .NET cultures default to, and the Japanese, Taiwan, Korean, Hijri and
+//! Hebrew ones a user can pick. Every year in each calendar's range must start on the same day, with months of the same
+//! lengths, and the days just outside the range can't be written.
 
 use dayflower_core::calendar::{CalendarDate, CalendarSystem};
 use jiff::ToSpan;
@@ -29,25 +30,29 @@ fn day(value: &str) -> Date {
         .unwrap_or_else(|e| panic!("{value:?} is a date: {e}"))
 }
 
-/// Every month start in the calendar, as .NET has it: (Gregorian day, year, month, length of the month before).
-fn month_starts(case: &Value) -> Vec<(Date, i32, i8, i8)> {
+/// Every month start in the calendar, as .NET has it: (Gregorian day, year, month, length).
+fn months(case: &Value) -> Vec<(Date, i32, i8, i8)> {
     let first_year = i32::try_from(case["first_year"].as_i64().unwrap()).unwrap();
-    let mut starts = Vec::new();
-    let mut previous_length = 0;
+    let persian = text(case, "calendar") == "PersianCalendar";
+    let mut months = Vec::new();
     if let Some(leap) = case["leap_years"].as_str() {
         let mut start = day(&text(case, "first_day"));
         for (year, flag) in (first_year..).zip(leap.chars()) {
             for month in 1..=12_i8 {
-                starts.push((start, year, month, previous_length));
-                previous_length = match month {
-                    1..=6 => 31,
-                    7..=11 => 30,
-                    _ if flag == '1' => 30,
+                // Persian months of 31 days, then 30, the last 29 or 30; Hijri months of 30 and 29 days in turn,
+                // the last 30 in a leap year.
+                let length = match month {
+                    1..=6 if persian => 31,
+                    7..=11 if persian => 30,
+                    12 if flag == '1' => 30,
+                    12 => 29,
+                    _ if month % 2 == 1 => 30,
                     _ => 29,
                 };
-                start = match start.checked_add(i64::from(previous_length).days()) {
+                months.push((start, year, month, length));
+                start = match start.checked_add(i64::from(length).days()) {
                     Ok(next) => next,
-                    Err(_) => return starts,
+                    Err(_) => return months,
                 };
             }
         }
@@ -56,14 +61,34 @@ fn month_starts(case: &Value) -> Vec<(Date, i32, i8, i8)> {
         let mut parts = line.as_str().unwrap().split(' ');
         let mut start = day(parts.next().unwrap());
         for (month, length) in (1..).zip(parts) {
-            starts.push((start, year, month, previous_length));
-            previous_length = length.parse().unwrap();
-            start = start
-                .checked_add(i64::from(previous_length).days())
-                .unwrap();
+            let length = length.parse().unwrap();
+            months.push((start, year, month, length));
+            start = start.checked_add(i64::from(length).days()).unwrap();
         }
     }
-    starts
+    months
+}
+
+/// The calendar of a case, as .NET names its class; Hijri without an adjustment.
+fn calendar(case: &Value) -> CalendarSystem {
+    match text(case, "calendar").as_str() {
+        "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
+        "PersianCalendar" => CalendarSystem::Persian,
+        "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
+        "JapaneseCalendar" => CalendarSystem::Japanese {
+            era_starts: case["era_starts"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|d| day(d.as_str().unwrap()))
+                .collect(),
+        },
+        "TaiwanCalendar" => CalendarSystem::Taiwan,
+        "KoreanCalendar" => CalendarSystem::Korean,
+        "HijriCalendar" => CalendarSystem::Hijri { adjustment: 0 },
+        "HebrewCalendar" => CalendarSystem::Hebrew,
+        other => panic!("{other:?} is a calendar the port knows"),
+    }
 }
 
 #[test]
@@ -74,8 +99,8 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
     let cases = corpus["cases"].as_array().expect("a list of cases");
     assert_eq!(
         cases.len(),
-        3,
-        "the three calendars other than the Gregorian one"
+        8,
+        "the eight calendars other than the Gregorian one"
     );
 
     let mut compared = 0;
@@ -87,54 +112,74 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
             differences.push(format!("{calendar:?} {date}: .NET {want:?}, Rust {got:?}"));
         }
     };
+    let gregorian = |date: Date, year: i32| CalendarDate {
+        year,
+        month: date.month(),
+        day: date.day(),
+    };
     for case in cases {
-        let calendar = match text(case, "calendar").as_str() {
-            "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
-            "PersianCalendar" => CalendarSystem::Persian,
-            "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
-            other => panic!("{other:?} is a calendar the port knows"),
-        };
+        let calendar = calendar(case);
         let (min, max) = (
             day(&text(case, "min_supported")),
             day(&text(case, "max_supported")),
         );
-        if let Some(offset) = case["year_offset"].as_i64() {
-            let year = |d: Date| i32::from(d.year()) + i32::try_from(offset).unwrap();
-            for d in [min, max] {
-                let parts = CalendarDate {
-                    year: year(d),
-                    month: d.month(),
-                    day: d.day(),
-                };
-                check(&calendar, d, Some(parts));
+        // Calendars of Gregorian months: the range's ends, every 1 January and 31 December, and for the Japanese one
+        // each era's first day and the day before.
+        let year = |date: Date| -> i32 {
+            match (&calendar, case["year_offset"].as_i64()) {
+                (_, Some(offset)) => i32::from(date.year()) + i32::try_from(offset).unwrap(),
+                (CalendarSystem::Japanese { era_starts }, _) => {
+                    let start = era_starts.iter().filter(|s| **s <= date).max().unwrap();
+                    i32::from(date.year() - start.year()) + 1
+                }
+                _ => unreachable!("only Gregorian months come here"),
+            }
+        };
+        if case["year_offset"].is_i64() || case["era_starts"].is_array() {
+            let mut days = vec![min, max];
+            for y in min.year()..=max.year() {
+                days.extend([jiff::civil::date(y, 1, 1), jiff::civil::date(y, 12, 31)]);
+            }
+            for start in case["era_starts"].as_array().into_iter().flatten() {
+                let start = day(start.as_str().unwrap());
+                days.extend([start, start - 1.day()]);
+            }
+            for d in days.into_iter().filter(|d| (min..=max).contains(d)) {
+                check(&calendar, d, Some(gregorian(d, year(d))));
             }
         }
-        for (start, year, month, previous_length) in month_starts(case) {
+        // Calendars of their own months: each month's first day, and the day before it as the last of the month
+        // before. The Hebrew table's first year starts before the range.
+        let mut previous: Option<(i32, i8, i8)> = None;
+        for (start, year, month, length) in months(case) {
             if start > max {
                 break;
             }
-            check(
-                &calendar,
-                start,
-                Some(CalendarDate {
-                    year,
-                    month,
-                    day: 1,
-                }),
-            );
-            if start > min {
-                let (year, month) = if month == 1 {
-                    (year - 1, 12)
-                } else {
-                    (year, month - 1)
-                };
-                let last = CalendarDate {
-                    year,
-                    month,
-                    day: previous_length,
-                };
-                check(&calendar, start - 1.day(), Some(last));
+            if start >= min {
+                check(
+                    &calendar,
+                    start,
+                    Some(CalendarDate {
+                        year,
+                        month,
+                        day: 1,
+                    }),
+                );
             }
+            if let Some((year, month, length)) = previous
+                && start > min
+            {
+                check(
+                    &calendar,
+                    start - 1.day(),
+                    Some(CalendarDate {
+                        year,
+                        month,
+                        day: length,
+                    }),
+                );
+            }
+            previous = Some((year, month, length));
         }
         // Just outside the range: the day before the first, and the day after the last if there is one.
         check(&calendar, min - 1.day(), None);
@@ -153,6 +198,40 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
         differences.len(),
         differences[..differences.len().min(20)].join("\n")
     );
+}
+
+/// An adjustment of n days writes the date n days later without one, as the recorder checked on every day of .NET's
+/// range (its first days aside, which titles.json covers): checked here on each month's first day and the day before.
+#[test]
+fn a_hijri_adjustment_moves_dates_by_its_days() {
+    let corpus: Value =
+        serde_json::from_str(&std::fs::read_to_string(CORPUS).expect("the golden file is there"))
+            .expect("the golden file is JSON");
+    let case = corpus["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| text(c, "calendar") == "HijriCalendar")
+        .expect("the Hijri calendar");
+    let plain = CalendarSystem::Hijri { adjustment: 0 };
+    let mut compared = 0;
+    for (start, _, _, _) in months(case).into_iter().skip(1) {
+        for adjustment in [-2_i8, -1, 1, 2] {
+            let adjusted = CalendarSystem::Hijri { adjustment };
+            for day in [start, start - 1.day()] {
+                let Ok(moved) = day.checked_sub(i64::from(adjustment).days()) else {
+                    continue;
+                };
+                assert_eq!(
+                    adjusted.date(moved),
+                    plain.date(day),
+                    "{adjustment:+} on {moved}"
+                );
+                compared += 1;
+            }
+        }
+    }
+    eprintln!("hijri adjustments: {compared} days compared");
 }
 
 /// Persian dates .NET's `PersianCalendar` gave for these days (printed on 2026-12-07), checked apart from the leap-year

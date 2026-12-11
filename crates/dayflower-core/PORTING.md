@@ -26,6 +26,9 @@ interfaces whole (steps 3 and 4 completed them; `crates/dayflower-storage/PORTIN
 | `Calendar/CalendarPeriod` | `calendar::CalendarPeriod` and `start_of_week` | Fields are read through methods. Panics past 31 December 9999, where C# throws. |
 | `Calendar/PeriodTitleFormatter` | `calendar::PeriodTitleFormatter` | Takes `DateNames` and the regional short date pattern instead of two `CultureInfo`s. Returns an error where C# throws. See "Calendars and headings" below. |
 | The parts of .NET's `ThaiBuddhistCalendar`, `PersianCalendar` and `UmAlQuraCalendar` the heading uses | `calendar::CalendarSystem::date` | Built from tables recorded out of .NET. |
+| The parts of .NET's `JapaneseCalendar`, `TaiwanCalendar`, `KoreanCalendar`, `HijriCalendar` and `HebrewCalendar` the app writes dates with (step 6, decided 2026-12-11) | `calendar::CalendarSystem::{Japanese, Taiwan, Korean, Hijri, Hebrew}` and `date` | The Japanese eras and the Hijri adjustment are inputs, which .NET reads on Windows from ICU and from the user's `AddHijriDate` setting. `calendar/hijri.rs` follows .NET's arithmetic step by step; `calendar/hebrew.rs` works Hebrew dates out with the calendar's own rules, checked against every day .NET writes. See "Calendars and headings" below. |
+| .NET's custom date formatting (`DateOnly.ToString(pattern, culture)`) for the letters `d`, `M` and `y`, with its Hebrew, Japanese and Taiwan rules and its genitive rule (`IsUseGenitiveForm`) | `calendar::DateNames::format` (inside the crate) | Shared by the heading, the repeat description and `TimeText`, each with its C# patterns. .NET's quotes, escapes and time letters aren't read, so a user's own pattern can't be passed to it. |
+| `App/Views/TimeText` (step 6): `Time`, `Hour`, `TimeRange`, `DayName`, `LongDate`, `ShortDate`, `When` | `display::time_text::TimeText` | Takes `DateNames` and the regional short date and time patterns instead of reading the PC's cultures, `today` instead of `DateTime.Today`, and `When` the item's `LocalSpan`. Returns an error where C# throws; `hour` panics past 23 on a 12-hour clock, where C# throws. |
 | `Display/DuplicateMerger`, `MergedOccurrence` | `display::duplicate_merger` | Copies are sorted with their keys worked out once each, as C#'s `OrderBy` does. |
 | `Display/HtmlText` | `display::html_text::to_plain_text` | .NET's regex patterns as they are. |
 | `Display/LaneLayout`, `DaySpan`, `LanePlacement` | `display::lane_layout` | Indexes are `usize`. |
@@ -78,6 +81,17 @@ cultures default to the Thai Buddhist, Umm al-Qura or Persian calendar for Thai,
 others. `calendar/systems.rs` holds the Persian leap years and the Umm al-Qura month lengths as .NET has them; the common
 33-year arithmetic rule differs from .NET's Persian leap years in 2,738 of the 9,378 years.
 
+Step 6 added the calendars a user can pick in Windows' regional settings that the C# app then writes dates in
+(decided 2026-12-11): Japanese, Taiwan, Korean, Hebrew and Hijri other than Umm al-Qura, used only when the display
+language is the regional format. Two of their inputs vary by PC or user, so `CalendarSystem` carries them and the
+Windows crate reads them where .NET does: the Japanese eras' first days (from Windows' ICU in the ICU mode the app
+runs in, `JapaneseCalendar.Icu.cs`, with .NET's own list as the fallback) and the Hijri adjustment of -2 to 2 days
+(the user's `AddHijriDate` registry value, `HijriCalendar.Win32.cs`). Everything else about them is fixed in .NET.
+`DateNames` holds .NET's lists as they are: abbreviated day names (`TimeText.DayName`), month lists of 13 (the last
+empty in a calendar of 12 months), and the leap-year month names, which only the Hebrew calendar has its own of.
+Dates are written by one function, `DateNames::format`, with the C# patterns: in the Hebrew calendar the day and year
+are Hebrew letters and the month follows .NET's leap-year rule, and Japanese and Taiwan years have at least two digits.
+
 ## Golden files
 
 Recorded by `dayflower-dev record-corpus` (run it from the repo root; `tools/Dayflower.DevTool/Corpus*.cs`) from the C#
@@ -93,8 +107,8 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/casing-invariant.json` | `ToUpperInvariant`, `ToLowerInvariant` | 2,877 code points that change | `tests/corpus_casing_invariant.rs` | 1,112,064 code points / 0 |
 | `tests/corpus/html-decode.json` | `WebUtility.HtmlDecode` | 405 | `tests/corpus_html_decode.rs` | 405 / 0 |
 | `tests/corpus/periods.json` | `CalendarPeriod` | 84 | `tests/corpus_periods.rs` | 84 / 0 |
-| `tests/corpus/titles.json`, with the names in `date-names.json` (8 languages) | `PeriodTitleFormatter` | 180 | `tests/corpus_titles.rs` | 180 / 0 |
-| `tests/corpus/calendars.json` | .NET's Thai Buddhist, Persian and Umm al-Qura calendars | 3 | `tests/corpus_calendars.rs` | 229,464 days / 0: every month start in each calendar's range, the day before it, and the days just outside the range |
+| `tests/corpus/titles.json`, with the names in `date-names.json` (8 languages; 10 more entries for the calendars a user can pick: Japanese, Taiwan, Korean, Hijri with each adjustment, Hebrew in Hebrew and English) | `PeriodTitleFormatter` | 1,076: 180, then each kind of heading in the 10, each calendar's edges, Japanese era changes, Hebrew leap and common Adar months, a month in every Hebrew year .NET writes and every day of a month of 30 | `tests/corpus_titles.rs` | 1,076 / 0 |
+| `tests/corpus/calendars.json` | .NET's Thai Buddhist, Persian, Umm al-Qura, Japanese, Taiwan, Korean, Hijri and Hebrew calendars | 8 | `tests/corpus_calendars.rs` | 550,131 days / 0: every month start in each calendar's range, the day before it, every 1 January and 31 December and each Japanese era's first day and the day before, and the days just outside the range; Hijri adjustments 927,864 days / 0 (the recorder checked on every day that an adjustment moves dates by its days) |
 | `tests/corpus/display-html.json` | `HtmlText.ToPlainText` | 96 | `tests/corpus_display_html.rs` | 96 / 0 |
 | `tests/corpus/display-lanes.json`, `display-time-grid.json`, `display-merge.json` | `LaneLayout`, `TimeGridLayout`, `DuplicateMerger` | 30, 42, 30 | `tests/corpus_display_layout.rs` | 30 / 0, 42 / 0, 30 / 0 |
 | `tests/corpus/display-spans.json` | `LocalSpan.Of` and both `Overlaps` | 42 | `tests/corpus_display_time.rs` | 42 / 0 |
@@ -108,7 +122,8 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/search-find.json` | `EventSearchIndex.Find` | 130, 20 of them twins | `tests/corpus_search.rs` | 130 / 0 (21 decided) |
 | `tests/corpus/editing-parse.json` | `RecurrenceRule.Parse`, with `ToRRule` | 111 | `tests/corpus_editing.rs` | 111 / 0 (1 decided) |
 | `tests/corpus/editing-build.json` | `RecurrenceRule.ToRRule`, with `Parse` | 49 | `tests/corpus_editing.rs` | 49 / 0 (5 decided) |
-| `tests/corpus/editing-describe.json`, with the names in `date-names.json` | `RecurrenceRule.Describe` | 209 | `tests/corpus_editing.rs` | 209 / 0 |
+| `tests/corpus/editing-describe.json`, with the names in `date-names.json` | `RecurrenceRule.Describe` | 276: 209, then the calendars a user can pick, Hebrew Adar months and the calendars' edges | `tests/corpus_editing.rs` | 276 / 0 |
+| `tests/corpus/display-time-text.json`, with the names in `date-names.json` | a copy of the app's `TimeText` in the recorder, its PC reads made parameters | 1,045 | `tests/corpus_display_time_text.rs` | 1,045 / 0 |
 | `tests/corpus/editing-split.json` | `SeriesSplit` | 53 | `tests/corpus_editing.rs` | 53 / 0 |
 | `tests/corpus/editing-shift.json` | `SeriesShift.Move` | 34 | `tests/corpus_editing.rs` | 34 / 0 (5 decided) |
 | `tests/corpus/editing-edits.json`, `editing-targets.json` | `EventEdit`, `EventTarget` | 18, 4 | `tests/corpus_editing.rs` | 18 / 0, 4 / 0 |
@@ -234,7 +249,18 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
   "piątek, listopada 6, 2026".
 - Whether a week or agenda spans two months or years is judged on the Gregorian dates, then written in the language's
   calendar, so a Saudi Arabic week can read "جمادى الأولى – جمادى الأولى 1448".
-- Years are written with at least four digits, as .NET's "yyyy": "0001", "10542".
+- Years are written with at least four digits, as .NET's "yyyy": "0001", "10542". Japanese and Taiwan years have at
+  least two ("08", "115") and the Japanese era's name isn't written; Hebrew years are written in Hebrew letters.
+- Hebrew calendar: the day and year are written in Hebrew letters whatever the language (English "Saturday, ט"ו
+  Tishri תשפ"ד"); in a leap year an abbreviated month is the full leap-year name; in a common year an abbreviated Adar
+  reads as Adar I ("אדר א׳", "Adar I"), because .NET swaps only the full list, so a repeat rule's until can read
+  "ט"ו אדר א׳ תשפ"ה"; months never take a genitive form.
+- Hijri calendar: with an adjustment backwards, .NET's arithmetic gives year 0 on some of the first days of its range
+  and fails on others: at -2, 18 July 622 is "28 ذو الحجة 0000" and 19 July fails; at -1, 18 July fails.
+- A weekday name fails before 8 September 1868 in the Japanese calendar and before 1 January 1912 in the Taiwan one,
+  as .NET checks the range there, but not outside the Hebrew, Hijri, Umm al-Qura or Persian ranges.
+- `TimeText::long_date` shows the year when the Gregorian year differs from today's, written in the language's
+  calendar.
 - Event descriptions: when a link has both `href` and `data-href`, the last one written wins; a link's address is
   decoded twice, and a tag escaped inside it is removed after decoding; `<link>` reads as a list item; a link inside a
   link keeps the outer address.
@@ -283,12 +309,16 @@ equal C#'s output for another recorded case (the twin), so a wrong decision fail
 - Where C# throws and Rust returns an error, what the Rust app shows is for the screens step (plan, section 6, question
   4): `to_rrule` for a skipped 23:59:59 (Nuuk, Pyongyang) or past .NET's last date; `end_before`,
   `occurrences_before` and `move_series` at the ends of .NET's dates; `LocalSpan::of` on 31 December 9999;
-  `PeriodTitleFormatter::format` outside a calendar's range; `expand` for a search past .NET's dates, which `resolve`
+  `PeriodTitleFormatter::format` and `TimeText`'s dates outside a calendar's range (also the Japanese, Taiwan,
+  Hebrew and Hijri ones); `expand` for a search past .NET's dates, which `resolve`
   reports and skips as C# does; `reminder_planner::plan` past jiff's last moment; `invitation_watch::is_open` and
   `find_new` a year past 9999; `EventSearchIndex::find` at the ends of the dates, and text holding U+FFFE in search and
   city search.
 - `CalendarPeriod::new` panics past 31 December 9999, where C# throws: how navigation stops there is for the screens
   step.
+- For step 7: the editor's "Annually on" (`EventEditor.cs:798`) needs `DateNames::format` public, and its date picker
+  `TimeText.DayBeforeMonth`. `format` reads only .NET's `d`, `M` and `y` letters; a user's own pattern would need
+  .NET's quotes, escapes, time letters and the Japanese first-year sign (元) added first.
 - `world_clock::format_difference` writes hours as whole numbers where C# goes through floating point; they differ
   only past about 250,000 hours, which two zones' offsets never reach.
 - `tests/corpus_recurrence.rs` takes about 9 seconds in a debug build, almost all of it the "every minute since years
@@ -336,6 +366,20 @@ Run on 2026-12-08, Windows x64:
   (HTML decoding over 2.8 million inputs; layout, merging and description text over 140,000; local days over 1.6
   million days).
 - `cargo deny check advisories`: ok.
+
+Step 6, run on 2026-12-11, Windows x64, for the calendars a user can pick and `TimeText`:
+
+- The golden tests report the counts in the table above: titles 1,076 / 0, descriptions 276 / 0, `TimeText`
+  1,045 / 0, calendar days 550,131 / 0 and Hijri adjustments 927,864 days / 0. The recorder itself checks what each
+  new table claims: Japanese years counted from the eras on every day, the Taiwan and Korean offsets on every
+  1 January, every Hijri month's length and, on every day, the shift each adjustment makes, and every Hebrew year's
+  start and month count; and that the leap-year month names it reads from .NET are the ones .NET writes.
+- 17 deliberate breaks, each undone after, each caught: a Taiwan offset of 1910 and a Korean one of 2334; a Japanese
+  era taken as starting a day late; the Hijri adjustment's sign flipped and its year-0 failure removed; a Hebrew
+  postponement dropped and its leap rule changed (calendars); Hebrew 15 written as י"ה, abbreviated names in a Hebrew
+  leap year, Nisan not skipping Adar II in a common year, Japanese and Taiwan years padded to four digits (titles);
+  Hebrew days in digits (descriptions); genitive names never used, the 24-hour clock read from `h`, `long_date`
+  judging the year on the day itself, no weekday range check for Taiwan, and midnight as "0 AM" (`TimeText`).
 
 Not run yet: the Linux job, which runs `cargo test -p dayflower-core` when this work reaches a pull request or the
 `rust-port` branch. Not checked: what Google Calendar does with a first occurrence its rule doesn't pick; the corpus
