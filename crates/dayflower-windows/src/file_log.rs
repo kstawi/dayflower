@@ -53,14 +53,15 @@ impl FileLog {
         }
     }
 
-    /// Writes one line to the file of `now`'s day, opening it (and removing old ones) when the day changes. As Serilog
-    /// does, a line that can't be written is dropped.
+    /// Writes one line to the file of `now`'s day, opening it (and removing old ones) when a later day starts. As
+    /// Serilog does, it only moves forward: a line dated earlier than the open file (the zone moved west across
+    /// midnight, or the clock went back at midnight) goes on into that file. A line that can't be written is dropped.
     fn write(&self, now: &ZonedDateTime, line: &str) {
         let Ok(mut current) = self.file.lock() else {
             return;
         };
         let today = now.date();
-        if current.as_ref().is_none_or(|(day, _)| *day != today) {
+        if current.as_ref().is_none_or(|(day, _)| today > *day) {
             // shortcut: Serilog tries `_001`, `_002` and so on when another process holds the day's file; here a line
             // that can't open it is dropped, and the next line tries again. Only one copy of the app runs at a time.
             *current = self.open(today).map(|file| (today, file));
@@ -278,13 +279,47 @@ mod tests {
             west.store(true, std::sync::atomic::Ordering::Relaxed);
             tracing::info!("after");
         });
+        // Each line, whichever day's file it went into: the two zones' dates differ for part of every day.
         let text: String = folder
             .files()
             .iter()
             .map(|f| fs::read_to_string(folder.0.join(f)).unwrap())
             .collect();
-        let offsets: Vec<&str> = text.lines().map(|l| &l[24..30]).collect();
-        assert_eq!(offsets, ["+02:00", "-05:00"], "{text}");
+        let offset = |message: &str| {
+            let line = text
+                .lines()
+                .find(|l| l.ends_with(message))
+                .unwrap_or_else(|| panic!("{text}"));
+            line[24..30].to_owned()
+        };
+        assert_eq!(
+            (offset(": before"), offset(": after")),
+            ("+02:00".to_owned(), "-05:00".to_owned()),
+            "{text}"
+        );
+    }
+
+    /// As Serilog: a line dated before the open file's day goes on into that file; a later day opens its own.
+    #[test]
+    fn the_log_only_moves_forward_a_day() {
+        let folder = Folder::new("forward");
+        let log = FileLog::new(&folder.0, Arc::new(|| TimeZone::UTC));
+        let at = |s: &str| {
+            s.parse::<Timestamp>()
+                .unwrap()
+                .to_zoned_datetime(TimeZone::UTC)
+        };
+        log.write(&at("2026-12-11T00:10:00Z"), "first\r\n");
+        log.write(&at("2026-12-10T23:50:00Z"), "earlier\r\n");
+        log.write(&at("2026-12-12T00:00:00Z"), "next\r\n");
+        assert_eq!(
+            folder.files(),
+            ["dayflower-20261211.log", "dayflower-20261212.log"]
+        );
+        assert_eq!(
+            fs::read_to_string(folder.0.join("dayflower-20261211.log")).unwrap(),
+            "first\r\nearlier\r\n"
+        );
     }
 
     #[test]
