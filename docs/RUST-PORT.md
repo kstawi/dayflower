@@ -484,7 +484,14 @@ Dated changes to this contract and why.
 - 2026-12-11, decided by the project owner (hand-edited files, extending the settings rule above): a world-clock list
   in settings.json with a broken entry (an empty entry, zone or label) reads as an empty list; reminders.json or
   invitations.json holding values the C# app never writes (empty entries, a time without its offset, another text
-  encoding) reads as empty, as if nothing had been shown or known yet.
+  encoding) reads as empty, as if nothing had been shown or known yet. Under the same rule, a settings value written
+  in a form the C# app never writes (such as a whole number written "-0.0") reads as that setting's default, and a
+  settings.json in a text encoding the C# app never writes (UTF-32) reads as all the defaults.
+- 2026-12-11, decided by the project owner (Windows identity): a second start gives up after 5 seconds when the
+  running copy holds the lock but doesn't answer, where the C# app waits with no limit; uninstalling carries on past
+  a step that fails and retries deleting the data folder on any error, where the C# app stops at the first failure
+  and retries only some; and uninstalling removes the notification ID's key and its activator's key each on its own,
+  where the C# app's Windows App SDK removes neither when the activator's key is already broken.
 - 2026-12-11, decided by the project owner (updates): the Rust app downloads updates through Windows' own connection
   (WinHTTP), as it reaches Google (2026-12-09), so a company proxy and Windows' certificates work as they do for the
   C# app's updates. Velopack's Rust library keeps the install, uninstall and update steps, given an update source of
