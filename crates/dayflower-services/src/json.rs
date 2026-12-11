@@ -168,21 +168,20 @@ pub(crate) fn parse_moment(text: &str) -> Option<ZonedDateTime> {
     Some(moment.to_zoned_datetime(TimeZone::fixed(offset)))
 }
 
-/// A whole number as `Utf8JsonReader.TryGetInt32` takes it: no fraction or exponent, within `i32`.
-pub(crate) fn int32(value: &Value) -> Result<i32, Unreadable> {
-    match value {
-        Value::Number(n) => {
-            if let Some(n) = n.as_i64() {
-                return i32::try_from(n).map_err(|_| Unreadable);
-            }
-            // serde_json reads "-0" as a float; .NET reads it as 0. "-0.0" and "-0e0" read as 0 here too, where .NET
-            // refuses them: a hand edit, in option (a) of the owner's hand-edit answer of 2026-12-11 but not in
-            // its entry (PORTING.md, "Not named by either entry").
-            match n.as_f64() {
-                Some(f) if f == 0.0 && f.is_sign_negative() => Ok(0),
-                _ => Err(Unreadable),
-            }
-        }
+/// A whole number as `Utf8JsonReader.TryGetInt32` takes it: no fraction or exponent, within `i32`. `None` for a
+/// negative zero ("-0", "-0.0" or "-0e0"), a form C# never writes, which reads as that setting's default: "a settings
+/// value written in a form the C# app never writes (such as a whole number written "-0.0") reads as that setting's
+/// default" (decided 2026-12-11, hand-edited files). serde_json reads the three as the same float, so they can't be
+/// told apart; .NET reads "-0" as 0 and refuses the other two.
+pub(crate) fn int32(value: &Value) -> Result<Option<i32>, Unreadable> {
+    let Value::Number(n) = value else {
+        return Err(Unreadable);
+    };
+    if let Some(n) = n.as_i64() {
+        return i32::try_from(n).map(Some).map_err(|_| Unreadable);
+    }
+    match n.as_f64() {
+        Some(f) if f == 0.0 && f.is_sign_negative() => Ok(None),
         _ => Err(Unreadable),
     }
 }
@@ -215,8 +214,8 @@ pub(crate) fn read_file(path: &Path) -> io::Result<Option<String>> {
 }
 
 // UTF-32 files (which .NET also detects by their mark) read as UTF-8 here, so as broken JSON: a state file in "another
-// text encoding" reads as empty (decided 2026-12-11, hand-edited files); settings.json gives the defaults, which no
-// entry names (PORTING.md, "Not named by either entry").
+// text encoding" reads as empty, and "a settings.json in a text encoding the C# app never writes (UTF-32) reads as all
+// the defaults" (decided 2026-12-11, hand-edited files).
 fn decode(bytes: &[u8]) -> String {
     let utf16 = |little: bool| {
         let units = bytes[2..].as_chunks::<2>().0.iter().map(|&pair| {
@@ -248,10 +247,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn minus_zero_reads_as_zero_as_dotnet_reads_it() {
-        assert_eq!(int32(&parse("-0").unwrap()), Ok(0));
+    fn a_negative_zero_reads_as_the_settings_default() {
+        for zero in ["-0", "-0.0", "-0e0"] {
+            assert_eq!(int32(&parse(zero).unwrap()), Ok(None), "{zero}");
+        }
+        assert_eq!(int32(&parse("0").unwrap()), Ok(Some(0)));
         assert_eq!(int32(&parse("0.5").unwrap()), Err(Unreadable));
         assert_eq!(int32(&parse("2147483648").unwrap()), Err(Unreadable));
+
+        // Decided 2026-12-11 (hand-edited files): that setting's default, the others as written. C# refuses the
+        // whole file for "-0.0" and reads "-0" as 0.
+        let settings = crate::settings::AppSettings::from_json(
+            r#"{"theme": "dark", "workdayStartHour": -0.0, "workdayEndHour": 17, "joinLeadMinutes": -0e0}"#,
+        )
+        .unwrap();
+        let defaults = crate::settings::AppSettings::default();
+        assert_eq!(settings.theme, crate::settings::Theme::Dark);
+        assert_eq!(settings.workday_start_hour, defaults.workday_start_hour);
+        assert_eq!(settings.workday_end_hour, 17);
+        assert_eq!(settings.join_lead_minutes, defaults.join_lead_minutes);
     }
 
     #[test]

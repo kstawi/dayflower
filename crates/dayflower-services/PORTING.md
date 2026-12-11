@@ -46,7 +46,7 @@ after what it copies.
 
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
-| `tests/corpus/app-settings.json` | A copy of `AppSettings`' properties and options, the real serializer: 5 written (every code point to U+00FF and more in each kind of text), 100 read (as `Load` reads: names, types, numbers, the theme's forms, world clocks, broken files, byte-order marks) | 105 | `src/tests/golden.rs` | 105 / 10 (decided) |
+| `tests/corpus/app-settings.json` | A copy of `AppSettings`' properties and options, the real serializer: 5 written (every code point to U+00FF and more in each kind of text), 100 read (as `Load` reads: names, types, numbers, the theme's forms, world clocks, broken files, byte-order marks) | 105 | `src/tests/golden.rs` | 105 / 11 (decided) |
 | `tests/corpus/app-state.json` | Copies of the two state classes, the real serializer: reminders.json 44 (moments with fractions and offsets, escaping in keys, 32 moment values read), invitations.json 13 (the sets' order after `FindNew` refills them) | 57 | `src/tests/golden.rs` | 57 / 5 (decided) |
 | `tests/corpus/app-logic.json` | Copies of `IdOf` (6 keys), `When` with TimeText's two calls as markers (57: half-minute ties, ±1 minute, midnight, the year's end, all-day), the snooze time with a named zone for the PC's (27: every choice, the one-minute edge, clock changes in Warsaw, Santiago's midnight, Lord Howe's half hour), `ParseColor` (28) | 118 | `src/tests/golden.rs` | 118 / 0 |
 
@@ -69,7 +69,7 @@ SQLite cache in a temporary folder. They run on Linux.
 | `invitations` | `invitations.rs` (9) | seeding, announcing with the text, a series' next occurrence, the setting, five and a notice, accounts not synced, answering, the day, and the fixes below |
 | `actions` | `actions.rs` (15) | dragging in the event's zone or the PC's, written with the offset C# gives (a skipped time read an hour on), all-day drags, past the last date, the scope and guest questions in order, offline and failures, deleting, declining an invitation, answering with and without a note, creating, the default calendar and the list's order, the editor's draft and re-showing, editing a changed occurrence, guest notices |
 | `accounts` | `accounts.rs` (8) | the list and its rebuilds, adding and signing in again, why a sign-in didn't finish, cancelling and the time limit, a second sign-in, removing, the status line, the message bar |
-| `json` | `json.rs` (2) | "-0", file decoding |
+| `json` | `json.rs` (2) | a negative zero reading as the setting's default, file decoding |
 | golden | `golden.rs` (3) | the three files above |
 
 ## Decided differences
@@ -127,10 +127,12 @@ crate's `PORTING.md`"):
   golden cases); and a `null` dictionary, set or entry in a state file, a moment without an offset (which .NET reads on
   the PC's clock), or a UTF-32 file makes that file read as empty (C# keeps the `null`s and its next check fails; 3
   golden cases). All are written out in `DECIDED` in `src/tests/golden.rs`.
-- **Not named by either entry** (option (a) of the hand-edit question, which the owner chose on 2026-12-11, listed the
-  first): "-0.0" and "-0e0" for a whole number in settings.json read as 0 where .NET refuses the file (serde_json
-  reads "-0", which .NET takes, as the same float); and a UTF-32 settings.json (which .NET detects by its mark) reads
-  as all the defaults where .NET reads it.
+- **Forms C# never writes.** The same entry, as extended on 2026-12-11: "under the same rule, a settings value written
+  in a form the C# app never writes (such as a whole number written "-0.0") reads as that setting's default, and a
+  settings.json in a text encoding the C# app never writes (UTF-32) reads as all the defaults." A negative zero for a
+  whole number ("-0", "-0.0" or "-0e0", which serde_json reads as the same float) reads as that setting's default;
+  .NET reads "-0" as 0 (1 golden case) and refuses the file for the other two (`json.rs`'s unit test). A UTF-32
+  settings.json reads as all the defaults, where .NET reads it.
 - **Background errors.** "Where the C# app would end on an error in background work (a timer, a call nobody waits
   for), the Rust app logs it and carries on": settings.json or a state file that can't be read for a reason other than
   an `IOException` (no permission, say) gives the defaults; a state file that can't be written; settings that can't be
@@ -192,7 +194,7 @@ Earlier decisions that apply here:
 Run on 2026-12-11, Windows x64:
 
 - `cargo test -p dayflower-services`: 77 tests pass (72 service tests and 3 golden tests in `src/tests`, covering 280
-  golden cases, 15 of them decided; 2 in `json.rs`), five runs in a row the same.
+  golden cases, 16 of them decided; 2 in `json.rs`), five runs in a row the same.
 - Each test was seen failing. The last two rounds broke the code 88 times (each of the six fixes put back to C#'s
   behaviour among them, Core's own checks where a behaviour rests on them), each break run against the whole suite
   and undone after, and every one of the 77 tests failed under at least one; 5 more breaks earlier hit the JSON writer

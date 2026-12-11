@@ -163,9 +163,9 @@ impl AppSettings {
         for (name, value) in &fields {
             match name.as_str() {
                 "theme" => settings.theme = theme(value)?,
-                "workdayStartHour" => settings.workday_start_hour = json::int32(value)?,
-                "workdayEndHour" => settings.workday_end_hour = json::int32(value)?,
-                "joinLeadMinutes" => settings.join_lead_minutes = json::int32(value)?,
+                "workdayStartHour" => set_int(&mut settings.workday_start_hour, value)?,
+                "workdayEndHour" => set_int(&mut settings.workday_end_hour, value)?,
+                "joinLeadMinutes" => set_int(&mut settings.join_lead_minutes, value)?,
                 "startingNowAlert" => settings.starting_now_alert = json::boolean(value)?,
                 "keepRemindersOnScreen" => {
                     settings.keep_reminders_on_screen = json::boolean(value)?
@@ -219,7 +219,10 @@ impl AppSettings {
 // put in by hand, reads as the setting's default (an accepted difference, 2026-12-11).
 fn theme(value: &Value) -> Result<Theme, Unreadable> {
     let number = match value {
-        Value::Number(_) => json::int32(value)?,
+        Value::Number(_) => match json::int32(value)? {
+            Some(number) => number,
+            None => return Ok(Theme::System),
+        },
         Value::String(text) => {
             let mut combined = 0;
             for part in text.split(',') {
@@ -246,6 +249,14 @@ fn theme(value: &Value) -> Result<Theme, Unreadable> {
         2 => Theme::Dark,
         _ => Theme::System,
     })
+}
+
+/// A whole-number setting, left at its default for a form C# never writes (`json::int32`).
+fn set_int(setting: &mut i32, value: &Value) -> Result<(), Unreadable> {
+    if let Some(number) = json::int32(value)? {
+        *setting = number;
+    }
+    Ok(())
 }
 
 /// The world clocks. C# keeps a `null` list, a `null` entry, and a `null` zone or label, none of which it writes (and

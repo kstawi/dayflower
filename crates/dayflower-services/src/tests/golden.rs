@@ -25,6 +25,11 @@ const HAND_EDIT: &str = "2026-12-11: a hand-edited value C# never writes reads a
 
 /// 2026-12-11, decided by the project owner (hand-edited files): a world-clock list with a broken entry reads as an
 /// empty list; reminders.json or invitations.json holding values C# never writes reads as empty.
+/// The same entry, as extended: "a settings value written in a form the C# app never writes (such as a whole number
+/// written "-0.0") reads as that setting's default". serde_json reads "-0", which .NET reads as 0, as the same float.
+const UNWRITTEN_FORM: &str =
+    "2026-12-11: a value in a form C# never writes reads as the setting's default";
+
 const HAND_EDITED_FILES: &str =
     "2026-12-11: a broken world-clock entry empties the list; a broken state file reads as empty";
 
@@ -40,6 +45,7 @@ const DECIDED: &[(&str, &str)] = &[
     ("read: theme 3", HAND_EDIT),
     ("read: theme 7", HAND_EDIT),
     ("read: theme -1", HAND_EDIT),
+    ("read: workdayStartHour -0", UNWRITTEN_FORM),
     ("read: worldClocks null", HAND_EDITED_FILES),
     ("read: worldClocks [null]", HAND_EDITED_FILES),
     (
@@ -162,7 +168,11 @@ fn check_all(
 fn settings_json_is_written_and_read_as_csharp_does() {
     let cases = corpus("app-settings");
     let count = check_all(&cases, |case| {
-        let (expected, decided) = settings(&case["settings"]);
+        let (mut expected, mut decided) = settings(&case["settings"]);
+        if case["name"] == "read: workdayStartHour -0" {
+            expected.workday_start_hour = AppSettings::default().workday_start_hour;
+            decided = Some(UNWRITTEN_FORM);
+        }
         let saved = case["saved"].as_str().unwrap();
         if case["text"].is_null() && case["hex"].is_null() {
             // A write case; what's written must also read back the same.
