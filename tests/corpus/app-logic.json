@@ -1,0 +1,793 @@
+{
+  "cases": [
+    {
+      "ids": [
+        {
+          "key": "",
+          "id": "E3B0C44298FC1C14"
+        },
+        {
+          "key": "google:1|primary|evt1|2026-11-06T08:00:00Z",
+          "id": "68B5DBBD7589CD3A"
+        },
+        {
+          "key": "google:1|primary|day|2026-11-07",
+          "id": "76EDCF766E8D093C"
+        },
+        {
+          "key": "google:2|team@group.calendar.example.com|series_R20261106|2026-11-06T08:00:00Z",
+          "id": "B8C1D09B290D23D6"
+        },
+        {
+          "key": "zażółć gęślą jaźń",
+          "id": "AB4E973A71CF9DD8"
+        },
+        {
+          "key": "\uD83D\uDE00",
+          "id": "F0443A342C5EF547"
+        }
+      ],
+      "when": [
+        {
+          "start": "2026-11-05T09:00:00",
+          "end": "2026-11-05T10:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 1440 minutes ago · TimeRange(2026-11-05T09:00:00|2026-11-05T10:00:00)"
+        },
+        {
+          "start": "2026-11-06T07:30:00",
+          "end": "2026-11-06T08:30:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 90 minutes ago · TimeRange(2026-11-06T07:30:00|2026-11-06T08:30:00)"
+        },
+        {
+          "start": "2026-11-06T07:59:00",
+          "end": "2026-11-06T08:59:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 61 minutes ago · TimeRange(2026-11-06T07:59:00|2026-11-06T08:59:00)"
+        },
+        {
+          "start": "2026-11-06T07:59:30",
+          "end": "2026-11-06T08:59:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 60 minutes ago · TimeRange(2026-11-06T07:59:30|2026-11-06T08:59:30)"
+        },
+        {
+          "start": "2026-11-06T08:00:30",
+          "end": "2026-11-06T09:00:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 60 minutes ago · TimeRange(2026-11-06T08:00:30|2026-11-06T09:00:30)"
+        },
+        {
+          "start": "2026-11-06T08:57:30",
+          "end": "2026-11-06T09:57:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 2 minutes ago · TimeRange(2026-11-06T08:57:30|2026-11-06T09:57:30)"
+        },
+        {
+          "start": "2026-11-06T08:58:30",
+          "end": "2026-11-06T09:58:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 2 minutes ago · TimeRange(2026-11-06T08:58:30|2026-11-06T09:58:30)"
+        },
+        {
+          "start": "2026-11-06T08:59:00",
+          "end": "2026-11-06T09:59:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 1 minute ago · TimeRange(2026-11-06T08:59:00|2026-11-06T09:59:00)"
+        },
+        {
+          "start": "2026-11-06T08:59:00.06",
+          "end": "2026-11-06T09:59:00.06",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Starting now · TimeRange(2026-11-06T08:59:00.06|2026-11-06T09:59:00.06)"
+        },
+        {
+          "start": "2026-11-06T08:59:30",
+          "end": "2026-11-06T09:59:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Starting now · TimeRange(2026-11-06T08:59:30|2026-11-06T09:59:30)"
+        },
+        {
+          "start": "2026-11-06T09:00:00",
+          "end": "2026-11-06T10:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Starting now · TimeRange(2026-11-06T09:00:00|2026-11-06T10:00:00)"
+        },
+        {
+          "start": "2026-11-06T09:00:30",
+          "end": "2026-11-06T10:00:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Starting now · TimeRange(2026-11-06T09:00:30|2026-11-06T10:00:30)"
+        },
+        {
+          "start": "2026-11-06T09:00:59.94",
+          "end": "2026-11-06T10:00:59.94",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Starting now · TimeRange(2026-11-06T09:00:59.94|2026-11-06T10:00:59.94)"
+        },
+        {
+          "start": "2026-11-06T09:01:00",
+          "end": "2026-11-06T10:01:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 1 minute · TimeRange(2026-11-06T09:01:00|2026-11-06T10:01:00)"
+        },
+        {
+          "start": "2026-11-06T09:01:23.9999999",
+          "end": "2026-11-06T10:01:23.9999999",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 1 minute · TimeRange(2026-11-06T09:01:23.9999999|2026-11-06T10:01:23.9999999)"
+        },
+        {
+          "start": "2026-11-06T09:01:30",
+          "end": "2026-11-06T10:01:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 2 minutes · TimeRange(2026-11-06T09:01:30|2026-11-06T10:01:30)"
+        },
+        {
+          "start": "2026-11-06T09:02:30",
+          "end": "2026-11-06T10:02:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 2 minutes · TimeRange(2026-11-06T09:02:30|2026-11-06T10:02:30)"
+        },
+        {
+          "start": "2026-11-06T09:03:30",
+          "end": "2026-11-06T10:03:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 4 minutes · TimeRange(2026-11-06T09:03:30|2026-11-06T10:03:30)"
+        },
+        {
+          "start": "2026-11-06T09:04:30",
+          "end": "2026-11-06T10:04:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 4 minutes · TimeRange(2026-11-06T09:04:30|2026-11-06T10:04:30)"
+        },
+        {
+          "start": "2026-11-06T09:30:00",
+          "end": "2026-11-06T10:30:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 30 minutes · TimeRange(2026-11-06T09:30:00|2026-11-06T10:30:00)"
+        },
+        {
+          "start": "2026-11-06T09:59:23.9999999",
+          "end": "2026-11-06T10:59:23.9999999",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 59 minutes · TimeRange(2026-11-06T09:59:23.9999999|2026-11-06T10:59:23.9999999)"
+        },
+        {
+          "start": "2026-11-06T09:59:30",
+          "end": "2026-11-06T10:59:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Later today · TimeRange(2026-11-06T09:59:30|2026-11-06T10:59:30)"
+        },
+        {
+          "start": "2026-11-06T10:00:00",
+          "end": "2026-11-06T11:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Later today · TimeRange(2026-11-06T10:00:00|2026-11-06T11:00:00)"
+        },
+        {
+          "start": "2026-11-06T19:00:00",
+          "end": "2026-11-06T20:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Later today · TimeRange(2026-11-06T19:00:00|2026-11-06T20:00:00)"
+        },
+        {
+          "start": "2026-11-06T23:59:00",
+          "end": "2026-11-07T00:59:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Later today · TimeRange(2026-11-06T23:59:00|2026-11-07T00:59:00)"
+        },
+        {
+          "start": "2026-11-07T00:00:00",
+          "end": "2026-11-07T01:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Tomorrow · TimeRange(2026-11-07T00:00:00|2026-11-07T01:00:00)"
+        },
+        {
+          "start": "2026-11-07T09:00:00",
+          "end": "2026-11-07T10:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Tomorrow · TimeRange(2026-11-07T09:00:00|2026-11-07T10:00:00)"
+        },
+        {
+          "start": "2026-11-07T18:20:00",
+          "end": "2026-11-07T19:20:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Tomorrow · TimeRange(2026-11-07T18:20:00|2026-11-07T19:20:00)"
+        },
+        {
+          "start": "2026-11-09T09:00:00",
+          "end": "2026-11-09T10:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2026-11-09) · TimeRange(2026-11-09T09:00:00|2026-11-09T10:00:00)"
+        },
+        {
+          "start": "2027-01-05T09:00:00",
+          "end": "2027-01-05T10:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2027-01-05) · TimeRange(2027-01-05T09:00:00|2027-01-05T10:00:00)"
+        },
+        {
+          "start": "2026-11-06T09:02:30.0000001",
+          "end": "2026-11-06T09:03:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 3 minutes · TimeRange(2026-11-06T09:02:30.0000001|2026-11-06T09:03:30)"
+        },
+        {
+          "start": "2026-11-06T09:02:29.9999999",
+          "end": "2026-11-06T09:03:30",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 2 minutes · TimeRange(2026-11-06T09:02:29.9999999|2026-11-06T09:03:30)"
+        },
+        {
+          "start": "2026-11-06T08:57:29.9999999",
+          "end": "2026-11-06T09:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Started 3 minutes ago · TimeRange(2026-11-06T08:57:29.9999999|2026-11-06T09:00:00)"
+        },
+        {
+          "start": "2026-11-06T09:10:00",
+          "end": "2026-11-06T09:40:00",
+          "all_day": false,
+          "starting_now": true,
+          "now": "2026-11-06T09:00:00",
+          "text": "Starting now · TimeRange(2026-11-06T09:10:00|2026-11-06T09:40:00)"
+        },
+        {
+          "start": "2026-11-06T08:50:00",
+          "end": "2026-11-06T09:40:00",
+          "all_day": false,
+          "starting_now": true,
+          "now": "2026-11-06T09:00:00",
+          "text": "Starting now · TimeRange(2026-11-06T08:50:00|2026-11-06T09:40:00)"
+        },
+        {
+          "start": "2026-11-06T09:10:00",
+          "end": "2026-11-06T09:10:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "In 10 minutes · TimeRange(2026-11-06T09:10:00|2026-11-06T09:10:00)"
+        },
+        {
+          "start": "2026-11-06T23:30:00",
+          "end": "2026-11-07T00:30:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T23:00:00",
+          "text": "In 30 minutes · TimeRange(2026-11-06T23:30:00|2026-11-07T00:30:00)"
+        },
+        {
+          "start": "2026-11-07T00:30:00",
+          "end": "2026-11-07T01:30:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T23:00:00",
+          "text": "Tomorrow · TimeRange(2026-11-07T00:30:00|2026-11-07T01:30:00)"
+        },
+        {
+          "start": "2026-11-07T00:30:00",
+          "end": "2026-11-07T01:30:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T21:00:00",
+          "text": "Tomorrow · TimeRange(2026-11-07T00:30:00|2026-11-07T01:30:00)"
+        },
+        {
+          "start": "2027-01-01T09:00:00",
+          "end": "2027-01-01T10:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-12-31T09:00:00",
+          "text": "Tomorrow · TimeRange(2027-01-01T09:00:00|2027-01-01T10:00:00)"
+        },
+        {
+          "start": "2027-01-02T09:00:00",
+          "end": "2027-01-02T10:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-12-31T09:00:00",
+          "text": "LongDate(2027-01-02) · TimeRange(2027-01-02T09:00:00|2027-01-02T10:00:00)"
+        },
+        {
+          "start": "2026-11-05T00:00:00",
+          "end": "2026-11-06T00:00:00",
+          "all_day": true,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2026-11-05) · All day"
+        },
+        {
+          "start": "2026-11-05T00:00:00",
+          "end": "2026-11-08T00:00:00",
+          "all_day": true,
+          "starting_now": true,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2026-11-05) · All day"
+        },
+        {
+          "start": "2026-11-05T09:00:00",
+          "end": "2026-11-06T09:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2026-11-05) · All day"
+        },
+        {
+          "start": "2026-11-06T00:00:00",
+          "end": "2026-11-07T00:00:00",
+          "all_day": true,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Today · All day"
+        },
+        {
+          "start": "2026-11-06T00:00:00",
+          "end": "2026-11-09T00:00:00",
+          "all_day": true,
+          "starting_now": true,
+          "now": "2026-11-06T09:00:00",
+          "text": "Today · All day"
+        },
+        {
+          "start": "2026-11-06T09:00:00",
+          "end": "2026-11-07T09:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Today · All day"
+        },
+        {
+          "start": "2026-11-07T00:00:00",
+          "end": "2026-11-08T00:00:00",
+          "all_day": true,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Tomorrow · All day"
+        },
+        {
+          "start": "2026-11-07T00:00:00",
+          "end": "2026-11-10T00:00:00",
+          "all_day": true,
+          "starting_now": true,
+          "now": "2026-11-06T09:00:00",
+          "text": "Tomorrow · All day"
+        },
+        {
+          "start": "2026-11-07T09:00:00",
+          "end": "2026-11-08T09:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Tomorrow · All day"
+        },
+        {
+          "start": "2026-11-08T00:00:00",
+          "end": "2026-11-09T00:00:00",
+          "all_day": true,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2026-11-08) · All day"
+        },
+        {
+          "start": "2026-11-08T00:00:00",
+          "end": "2026-11-11T00:00:00",
+          "all_day": true,
+          "starting_now": true,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2026-11-08) · All day"
+        },
+        {
+          "start": "2026-11-08T09:00:00",
+          "end": "2026-11-09T09:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2026-11-08) · All day"
+        },
+        {
+          "start": "2027-12-11T00:00:00",
+          "end": "2027-12-12T00:00:00",
+          "all_day": true,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2027-12-11) · All day"
+        },
+        {
+          "start": "2027-12-11T00:00:00",
+          "end": "2027-12-14T00:00:00",
+          "all_day": true,
+          "starting_now": true,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2027-12-11) · All day"
+        },
+        {
+          "start": "2027-12-11T09:00:00",
+          "end": "2027-12-12T09:00:00",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "LongDate(2027-12-11) · All day"
+        },
+        {
+          "start": "2026-11-06T10:00:00",
+          "end": "2026-11-07T09:59:59.9999999",
+          "all_day": false,
+          "starting_now": false,
+          "now": "2026-11-06T09:00:00",
+          "text": "Later today · TimeRange(2026-11-06T10:00:00|2026-11-07T09:59:59.9999999)"
+        }
+      ],
+      "snooze": [
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "1",
+          "until": "2026-11-06T09:01:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "5",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "10",
+          "until": "2026-11-06T09:10:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "15",
+          "until": "2026-11-06T09:15:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "start",
+          "until": "2026-11-06T09:30:00.0000000+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "abc",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": " 7 ",
+          "until": "2026-11-06T09:07:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "+3",
+          "until": "2026-11-06T09:03:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "-2",
+          "until": "2026-11-06T08:58:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "007",
+          "until": "2026-11-06T09:07:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "99999999999",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "2147483647",
+          "until": "6109-11-29T11:07:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "1.5",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:30:00",
+          "choice": "٣",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:00:59.1234567",
+          "choice": "start",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:01:00.1234567",
+          "choice": "start",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T09:01:01.1234567",
+          "choice": "start",
+          "until": "2026-11-06T09:01:01.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-11-06T09:00:00.1234567+01:00",
+          "start": "2026-11-06T08:59:00.1234567",
+          "choice": "start",
+          "until": "2026-11-06T09:05:00.1234567+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-03-28T22:00:00.0000000+01:00",
+          "start": "2026-03-29T02:30:00",
+          "choice": "start",
+          "until": "2026-03-29T02:30:00.0000000+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-03-28T22:00:00.0000000+01:00",
+          "start": "2026-03-29T03:30:00",
+          "choice": "start",
+          "until": "2026-03-29T03:30:00.0000000+02:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-10-24T22:00:00.0000000+02:00",
+          "start": "2026-10-25T02:30:00",
+          "choice": "start",
+          "until": "2026-10-25T02:30:00.0000000+01:00"
+        },
+        {
+          "zone": "Europe/Warsaw",
+          "now": "2026-10-25T02:59:00.0000000+02:00",
+          "start": "2026-10-25T02:30:00",
+          "choice": "10",
+          "until": "2026-10-25T03:09:00.0000000+02:00"
+        },
+        {
+          "zone": "America/Santiago",
+          "now": "2026-09-05T12:00:00.0000000-04:00",
+          "start": "2026-09-06T00:00:00",
+          "choice": "start",
+          "until": "2026-09-06T00:00:00.0000000-04:00"
+        },
+        {
+          "zone": "Australia/Lord_Howe",
+          "now": "2026-10-03T12:00:00.0000000+10:30",
+          "start": "2026-10-04T02:15:00",
+          "choice": "start",
+          "until": "2026-10-04T02:15:00.0000000+10:30"
+        },
+        {
+          "zone": "Asia/Kolkata",
+          "now": "2026-11-06T09:00:00.0000000+05:30",
+          "start": "2026-11-06T15:00:00",
+          "choice": "start",
+          "until": "2026-11-06T15:00:00.0000000+05:30"
+        }
+      ],
+      "colors": [
+        {
+          "text": "#039be5",
+          "color": "#039be5"
+        },
+        {
+          "text": "#FFFFFF",
+          "color": "#ffffff"
+        },
+        {
+          "text": "#a4BDfc",
+          "color": "#a4bdfc"
+        },
+        {
+          "text": "#000000",
+          "color": "#000000"
+        },
+        {
+          "text": "#fff",
+          "color": "#039be5"
+        },
+        {
+          "text": "039be5",
+          "color": "#039be5"
+        },
+        {
+          "text": "#039be",
+          "color": "#039be5"
+        },
+        {
+          "text": "#039be5f",
+          "color": "#039be5"
+        },
+        {
+          "text": "# 12345",
+          "color": "#012345"
+        },
+        {
+          "text": "#12345 ",
+          "color": "#012345"
+        },
+        {
+          "text": "#\t12345",
+          "color": "#012345"
+        },
+        {
+          "text": "#\n12345",
+          "color": "#012345"
+        },
+        {
+          "text": "#12345\r",
+          "color": "#012345"
+        },
+        {
+          "text": "#  1234",
+          "color": "#001234"
+        },
+        {
+          "text": "#12 345",
+          "color": "#039be5"
+        },
+        {
+          "text": "#\u00A012345",
+          "color": "#039be5"
+        },
+        {
+          "text": "#１２３４５",
+          "color": "#039be5"
+        },
+        {
+          "text": "#12345\u0000",
+          "color": "#012345"
+        },
+        {
+          "text": "#\u000012345",
+          "color": "#039be5"
+        },
+        {
+          "text": "#0x1234",
+          "color": "#039be5"
+        },
+        {
+          "text": "#-12345",
+          "color": "#039be5"
+        },
+        {
+          "text": "#+12345",
+          "color": "#039be5"
+        },
+        {
+          "text": "#ggg000",
+          "color": "#039be5"
+        },
+        {
+          "text": "",
+          "color": "#039be5"
+        },
+        {
+          "text": "#",
+          "color": "#039be5"
+        },
+        {
+          "color": "#039be5"
+        },
+        {
+          "text": "#١٢٣٤٥٦",
+          "color": "#039be5"
+        },
+        {
+          "text": "x039be5",
+          "color": "#039be5"
+        }
+      ]
+    }
+  ]
+}

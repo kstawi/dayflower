@@ -1,0 +1,1988 @@
+{
+  "cases": [
+    {
+      "name": "write: defaults",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "write: every value changed",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 7,
+        "workday_end_hour": 19,
+        "join_lead_minutes": 0,
+        "starting_now_alert": false,
+        "keep_reminders_on_screen": false,
+        "last_calendar": "google:1|primary",
+        "default_calendar": "google:2|team@group.calendar.example.com",
+        "show_declined_events": true,
+        "invitation_notifications": false,
+        "world_clocks": [
+          {
+            "zone_id": "America/New_York",
+            "label": "New York"
+          },
+          {
+            "zone_id": "Asia/Tokyo",
+            "label": ""
+          }
+        ],
+        "run_in_background": false,
+        "background_notice_shown": true
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 7,\r\n  \"workdayEndHour\": 19,\r\n  \"joinLeadMinutes\": 0,\r\n  \"startingNowAlert\": false,\r\n  \"keepRemindersOnScreen\": false,\r\n  \"lastCalendar\": \"google:1|primary\",\r\n  \"defaultCalendar\": \"google:2|team@group.calendar.example.com\",\r\n  \"showDeclinedEvents\": true,\r\n  \"invitationNotifications\": false,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": \"America/New_York\",\r\n      \"label\": \"New York\"\r\n    },\r\n    {\r\n      \"zoneId\": \"Asia/Tokyo\",\r\n      \"label\": \"\"\r\n    }\r\n  ],\r\n  \"runInBackground\": false,\r\n  \"backgroundNoticeShown\": true\r\n}"
+    },
+    {
+      "name": "write: light theme, negative and large numbers",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": -1,
+        "workday_end_hour": 2147483647,
+        "join_lead_minutes": -2147483648,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": -1,\r\n  \"workdayEndHour\": 2147483647,\r\n  \"joinLeadMinutes\": -2147483648,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "write: a theme with no name",
+      "settings": {
+        "theme": "7",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": 7,\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "write: escaping in every kind of text",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008A\u008B\u008C\u008D\u008E\u008F\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009A\u009B\u009C\u009D\u009E\u009F\u00A0¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀź\u2028\u2029​\uFDD0\uFEFF�\uFFFE\uFFFF中\uD83D\uDE00\uDBFF\uDFFF",
+        "default_calendar": "<a href='x'>&amp;</a> + `tick` \"quoted\" back\\slash",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          {
+            "zone_id": "Europe/Warsaw",
+            "label": "Zażółć gęślą jaźń \uD83D\uDE00"
+          },
+          {
+            "zone_id": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008A\u008B\u008C\u008D\u008E\u008F\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009A\u009B\u009C\u009D\u009E\u009F\u00A0¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀź\u2028\u2029​\uFDD0\uFEFF�\uFFFE\uFFFF中\uD83D\uDE00\uDBFF\uDFFF",
+            "label": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008A\u008B\u008C\u008D\u008E\u008F\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009A\u009B\u009C\u009D\u009E\u009F\u00A0¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀź\u2028\u2029​\uFDD0\uFEFF�\uFFFE\uFFFF中\uD83D\uDE00\uDBFF\uDFFF"
+          }
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000B\\f\\r\\u000E\\u000F\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001A\\u001B\\u001C\\u001D\\u001E\\u001F !\\u0022#$%\\u0026\\u0027()*\\u002B,-./0123456789:;\\u003C=\\u003E?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_\\u0060abcdefghijklmnopqrstuvwxyz{|}~\\u007F\\u0080\\u0081\\u0082\\u0083\\u0084\\u0085\\u0086\\u0087\\u0088\\u0089\\u008A\\u008B\\u008C\\u008D\\u008E\\u008F\\u0090\\u0091\\u0092\\u0093\\u0094\\u0095\\u0096\\u0097\\u0098\\u0099\\u009A\\u009B\\u009C\\u009D\\u009E\\u009F\\u00A0\\u00A1\\u00A2\\u00A3\\u00A4\\u00A5\\u00A6\\u00A7\\u00A8\\u00A9\\u00AA\\u00AB\\u00AC\\u00AD\\u00AE\\u00AF\\u00B0\\u00B1\\u00B2\\u00B3\\u00B4\\u00B5\\u00B6\\u00B7\\u00B8\\u00B9\\u00BA\\u00BB\\u00BC\\u00BD\\u00BE\\u00BF\\u00C0\\u00C1\\u00C2\\u00C3\\u00C4\\u00C5\\u00C6\\u00C7\\u00C8\\u00C9\\u00CA\\u00CB\\u00CC\\u00CD\\u00CE\\u00CF\\u00D0\\u00D1\\u00D2\\u00D3\\u00D4\\u00D5\\u00D6\\u00D7\\u00D8\\u00D9\\u00DA\\u00DB\\u00DC\\u00DD\\u00DE\\u00DF\\u00E0\\u00E1\\u00E2\\u00E3\\u00E4\\u00E5\\u00E6\\u00E7\\u00E8\\u00E9\\u00EA\\u00EB\\u00EC\\u00ED\\u00EE\\u00EF\\u00F0\\u00F1\\u00F2\\u00F3\\u00F4\\u00F5\\u00F6\\u00F7\\u00F8\\u00F9\\u00FA\\u00FB\\u00FC\\u00FD\\u00FE\\u00FF\\u0100\\u017A\\u2028\\u2029\\u200B\\uFDD0\\uFEFF\\uFFFD\\uFFFE\\uFFFF\\u4E2D\\uD83D\\uDE00\\uDBFF\\uDFFF\",\r\n  \"defaultCalendar\": \"\\u003Ca href=\\u0027x\\u0027\\u003E\\u0026amp;\\u003C/a\\u003E \\u002B \\u0060tick\\u0060 \\u0022quoted\\u0022 back\\\\slash\",\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": \"Europe/Warsaw\",\r\n      \"label\": \"Za\\u017C\\u00F3\\u0142\\u0107 g\\u0119\\u015Bl\\u0105 ja\\u017A\\u0144 \\uD83D\\uDE00\"\r\n    },\r\n    {\r\n      \"zoneId\": \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000B\\f\\r\\u000E\\u000F\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001A\\u001B\\u001C\\u001D\\u001E\\u001F !\\u0022#$%\\u0026\\u0027()*\\u002B,-./0123456789:;\\u003C=\\u003E?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_\\u0060abcdefghijklmnopqrstuvwxyz{|}~\\u007F\\u0080\\u0081\\u0082\\u0083\\u0084\\u0085\\u0086\\u0087\\u0088\\u0089\\u008A\\u008B\\u008C\\u008D\\u008E\\u008F\\u0090\\u0091\\u0092\\u0093\\u0094\\u0095\\u0096\\u0097\\u0098\\u0099\\u009A\\u009B\\u009C\\u009D\\u009E\\u009F\\u00A0\\u00A1\\u00A2\\u00A3\\u00A4\\u00A5\\u00A6\\u00A7\\u00A8\\u00A9\\u00AA\\u00AB\\u00AC\\u00AD\\u00AE\\u00AF\\u00B0\\u00B1\\u00B2\\u00B3\\u00B4\\u00B5\\u00B6\\u00B7\\u00B8\\u00B9\\u00BA\\u00BB\\u00BC\\u00BD\\u00BE\\u00BF\\u00C0\\u00C1\\u00C2\\u00C3\\u00C4\\u00C5\\u00C6\\u00C7\\u00C8\\u00C9\\u00CA\\u00CB\\u00CC\\u00CD\\u00CE\\u00CF\\u00D0\\u00D1\\u00D2\\u00D3\\u00D4\\u00D5\\u00D6\\u00D7\\u00D8\\u00D9\\u00DA\\u00DB\\u00DC\\u00DD\\u00DE\\u00DF\\u00E0\\u00E1\\u00E2\\u00E3\\u00E4\\u00E5\\u00E6\\u00E7\\u00E8\\u00E9\\u00EA\\u00EB\\u00EC\\u00ED\\u00EE\\u00EF\\u00F0\\u00F1\\u00F2\\u00F3\\u00F4\\u00F5\\u00F6\\u00F7\\u00F8\\u00F9\\u00FA\\u00FB\\u00FC\\u00FD\\u00FE\\u00FF\\u0100\\u017A\\u2028\\u2029\\u200B\\uFDD0\\uFEFF\\uFFFD\\uFFFE\\uFFFF\\u4E2D\\uD83D\\uDE00\\uDBFF\\uDFFF\",\r\n      \"label\": \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000B\\f\\r\\u000E\\u000F\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001A\\u001B\\u001C\\u001D\\u001E\\u001F !\\u0022#$%\\u0026\\u0027()*\\u002B,-./0123456789:;\\u003C=\\u003E?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_\\u0060abcdefghijklmnopqrstuvwxyz{|}~\\u007F\\u0080\\u0081\\u0082\\u0083\\u0084\\u0085\\u0086\\u0087\\u0088\\u0089\\u008A\\u008B\\u008C\\u008D\\u008E\\u008F\\u0090\\u0091\\u0092\\u0093\\u0094\\u0095\\u0096\\u0097\\u0098\\u0099\\u009A\\u009B\\u009C\\u009D\\u009E\\u009F\\u00A0\\u00A1\\u00A2\\u00A3\\u00A4\\u00A5\\u00A6\\u00A7\\u00A8\\u00A9\\u00AA\\u00AB\\u00AC\\u00AD\\u00AE\\u00AF\\u00B0\\u00B1\\u00B2\\u00B3\\u00B4\\u00B5\\u00B6\\u00B7\\u00B8\\u00B9\\u00BA\\u00BB\\u00BC\\u00BD\\u00BE\\u00BF\\u00C0\\u00C1\\u00C2\\u00C3\\u00C4\\u00C5\\u00C6\\u00C7\\u00C8\\u00C9\\u00CA\\u00CB\\u00CC\\u00CD\\u00CE\\u00CF\\u00D0\\u00D1\\u00D2\\u00D3\\u00D4\\u00D5\\u00D6\\u00D7\\u00D8\\u00D9\\u00DA\\u00DB\\u00DC\\u00DD\\u00DE\\u00DF\\u00E0\\u00E1\\u00E2\\u00E3\\u00E4\\u00E5\\u00E6\\u00E7\\u00E8\\u00E9\\u00EA\\u00EB\\u00EC\\u00ED\\u00EE\\u00EF\\u00F0\\u00F1\\u00F2\\u00F3\\u00F4\\u00F5\\u00F6\\u00F7\\u00F8\\u00F9\\u00FA\\u00FB\\u00FC\\u00FD\\u00FE\\u00FF\\u0100\\u017A\\u2028\\u2029\\u200B\\uFDD0\\uFEFF\\uFFFD\\uFFFE\\uFFFF\\u4E2D\\uD83D\\uDE00\\uDBFF\\uDFFF\"\r\n    }\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: the defaults as written",
+      "text": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: an empty object",
+      "text": "{}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: null",
+      "text": "null",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: empty",
+      "text": "",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: white space only",
+      "text": " \r\n",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: truncated",
+      "text": "{\"theme\": \"dark\", \"workdayStartHour\"",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: a comment",
+      "text": "{\n  // mine\n  \"theme\": \"dark\"\n}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: a trailing comma",
+      "text": "{\"theme\": \"dark\",}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: two values",
+      "text": "{} {}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: an array",
+      "text": "[]",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: keys in another case are ignored",
+      "text": "{\"Theme\": \"dark\", \"WORKDAYSTARTHOUR\": 5, \"workdayEndHour\": 20}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 20,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 20,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: unknown keys are ignored",
+      "text": "{\"colour\": \"red\", \"theme\": \"light\", \"nested\": {\"a\": [1, 2, {\"b\": null}]}}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: a key twice, the last wins",
+      "text": "{\"theme\": \"dark\", \"theme\": \"light\", \"workdayStartHour\": 5, \"workdayStartHour\": 6}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 6,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 6,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: keys in another order",
+      "text": "{\"backgroundNoticeShown\": true, \"theme\": \"dark\", \"worldClocks\": [], \"workdayEndHour\": 17}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 17,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": true
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 17,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": true\r\n}"
+    },
+    {
+      "name": "read: escaped key names",
+      "text": "{\"th\\u0065me\": \"dark\"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"dark\"",
+      "text": "{\"theme\": \"dark\"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"Dark\"",
+      "text": "{\"theme\": \"Dark\"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"DARK\"",
+      "text": "{\"theme\": \"DARK\"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"light\"",
+      "text": "{\"theme\": \"light\"}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"system\"",
+      "text": "{\"theme\": \"system\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"System\"",
+      "text": "{\"theme\": \"System\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \" dark\"",
+      "text": "{\"theme\": \" dark\"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"dark \"",
+      "text": "{\"theme\": \"dark \"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"\"",
+      "text": "{\"theme\": \"\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"night\"",
+      "text": "{\"theme\": \"night\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"d\\u0061rk\"",
+      "text": "{\"theme\": \"d\\u0061rk\"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"\\t dark \\n\"",
+      "text": "{\"theme\": \"\\t dark \\n\"}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"dark,light\"",
+      "text": "{\"theme\": \"dark,light\"}",
+      "settings": {
+        "theme": "3",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": 3,\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"Dark, Light\"",
+      "text": "{\"theme\": \"Dark, Light\"}",
+      "settings": {
+        "theme": "3",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": 3,\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"1\"",
+      "text": "{\"theme\": \"1\"}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \" 1 \"",
+      "text": "{\"theme\": \" 1 \"}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"-1\"",
+      "text": "{\"theme\": \"-1\"}",
+      "settings": {
+        "theme": "-1",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": -1,\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"+1\"",
+      "text": "{\"theme\": \"+1\"}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"01\"",
+      "text": "{\"theme\": \"01\"}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme \"0x1\"",
+      "text": "{\"theme\": \"0x1\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 0",
+      "text": "{\"theme\": 0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 1",
+      "text": "{\"theme\": 1}",
+      "settings": {
+        "theme": "Light",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"light\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 2",
+      "text": "{\"theme\": 2}",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 3",
+      "text": "{\"theme\": 3}",
+      "settings": {
+        "theme": "3",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": 3,\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 7",
+      "text": "{\"theme\": 7}",
+      "settings": {
+        "theme": "7",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": 7,\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme -1",
+      "text": "{\"theme\": -1}",
+      "settings": {
+        "theme": "-1",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": -1,\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 2147483648",
+      "text": "{\"theme\": 2147483648}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 1.0",
+      "text": "{\"theme\": 1.0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme 1e0",
+      "text": "{\"theme\": 1e0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme true",
+      "text": "{\"theme\": true}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme null",
+      "text": "{\"theme\": null}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme []",
+      "text": "{\"theme\": []}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: theme {}",
+      "text": "{\"theme\": {}}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 9",
+      "text": "{\"workdayStartHour\": 9}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 9,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 9,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour -0",
+      "text": "{\"workdayStartHour\": -0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 0,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 0,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 0",
+      "text": "{\"workdayStartHour\": 0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 0,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 0,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour -7",
+      "text": "{\"workdayStartHour\": -7}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": -7,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": -7,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 2147483647",
+      "text": "{\"workdayStartHour\": 2147483647}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 2147483647,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 2147483647,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour -2147483648",
+      "text": "{\"workdayStartHour\": -2147483648}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": -2147483648,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": -2147483648,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 2147483648",
+      "text": "{\"workdayStartHour\": 2147483648}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 9.0",
+      "text": "{\"workdayStartHour\": 9.0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 9.5",
+      "text": "{\"workdayStartHour\": 9.5}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 9e0",
+      "text": "{\"workdayStartHour\": 9e0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour 1E1",
+      "text": "{\"workdayStartHour\": 1E1}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour \"9\"",
+      "text": "{\"workdayStartHour\": \"9\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour null",
+      "text": "{\"workdayStartHour\": null}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour true",
+      "text": "{\"workdayStartHour\": true}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: workdayStartHour [9]",
+      "text": "{\"workdayStartHour\": [9]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: startingNowAlert true",
+      "text": "{\"startingNowAlert\": true}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: showDeclinedEvents true",
+      "text": "{\"showDeclinedEvents\": true}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": true,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": true,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: startingNowAlert false",
+      "text": "{\"startingNowAlert\": false}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": false,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": false,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: showDeclinedEvents false",
+      "text": "{\"showDeclinedEvents\": false}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: startingNowAlert \"true\"",
+      "text": "{\"startingNowAlert\": \"true\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: showDeclinedEvents \"true\"",
+      "text": "{\"showDeclinedEvents\": \"true\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: startingNowAlert 1",
+      "text": "{\"startingNowAlert\": 1}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: showDeclinedEvents 1",
+      "text": "{\"showDeclinedEvents\": 1}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: startingNowAlert 0",
+      "text": "{\"startingNowAlert\": 0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: showDeclinedEvents 0",
+      "text": "{\"showDeclinedEvents\": 0}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: startingNowAlert null",
+      "text": "{\"startingNowAlert\": null}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: showDeclinedEvents null",
+      "text": "{\"showDeclinedEvents\": null}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: startingNowAlert True",
+      "text": "{\"startingNowAlert\": True}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: showDeclinedEvents True",
+      "text": "{\"showDeclinedEvents\": True}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar \"google:1|primary\"",
+      "text": "{\"lastCalendar\": \"google:1|primary\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "google:1|primary",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"google:1|primary\",\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar null",
+      "text": "{\"lastCalendar\": null}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar \"\"",
+      "text": "{\"lastCalendar\": \"\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"\",\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar 1",
+      "text": "{\"lastCalendar\": 1}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar true",
+      "text": "{\"lastCalendar\": true}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar []",
+      "text": "{\"lastCalendar\": []}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar \"\\u00e9\\u0026\\/\"",
+      "text": "{\"lastCalendar\": \"\\u00e9\\u0026\\/\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "é&/",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"\\u00E9\\u0026/\",\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: lastCalendar \"\\ud83d\\ude00\"",
+      "text": "{\"lastCalendar\": \"\\ud83d\\ude00\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "\uD83D\uDE00",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"\\uD83D\\uDE00\",\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks []",
+      "text": "{\"worldClocks\": []}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks null",
+      "text": "{\"worldClocks\": null}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": null,\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [null]",
+      "text": "{\"worldClocks\": [null]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          null
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    null\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [{}]",
+      "text": "{\"worldClocks\": [{}]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          {
+            "zone_id": "Etc/UTC",
+            "label": ""
+          }
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": \"Etc/UTC\",\r\n      \"label\": \"\"\r\n    }\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [{\"zoneId\": \"Asia/Tokyo\"}]",
+      "text": "{\"worldClocks\": [{\"zoneId\": \"Asia/Tokyo\"}]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          {
+            "zone_id": "Asia/Tokyo",
+            "label": ""
+          }
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": \"Asia/Tokyo\",\r\n      \"label\": \"\"\r\n    }\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [{\"label\": \"Home\"}]",
+      "text": "{\"worldClocks\": [{\"label\": \"Home\"}]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          {
+            "zone_id": "Etc/UTC",
+            "label": "Home"
+          }
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": \"Etc/UTC\",\r\n      \"label\": \"Home\"\r\n    }\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [{\"zoneId\": null, \"label\": null}]",
+      "text": "{\"worldClocks\": [{\"zoneId\": null, \"label\": null}]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          {}
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": null,\r\n      \"label\": null\r\n    }\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [{\"ZoneId\": \"Asia/Tokyo\", \"Label\": \"Tokyo\"}]",
+      "text": "{\"worldClocks\": [{\"ZoneId\": \"Asia/Tokyo\", \"Label\": \"Tokyo\"}]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          {
+            "zone_id": "Etc/UTC",
+            "label": ""
+          }
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": \"Etc/UTC\",\r\n      \"label\": \"\"\r\n    }\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [{\"zoneId\": \"Asia/Tokyo\", \"label\": \"Tokyo\", \"extra\": 1}]",
+      "text": "{\"worldClocks\": [{\"zoneId\": \"Asia/Tokyo\", \"label\": \"Tokyo\", \"extra\": 1}]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [
+          {
+            "zone_id": "Asia/Tokyo",
+            "label": "Tokyo"
+          }
+        ],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [\r\n    {\r\n      \"zoneId\": \"Asia/Tokyo\",\r\n      \"label\": \"Tokyo\"\r\n    }\r\n  ],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks [{\"zoneId\": 5}]",
+      "text": "{\"worldClocks\": [{\"zoneId\": 5}]}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks {}",
+      "text": "{\"worldClocks\": {}}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: worldClocks \"Asia/Tokyo\"",
+      "text": "{\"worldClocks\": \"Asia/Tokyo\"}",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "threw": "JsonException",
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": null,\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: UTF-8 with a byte-order mark",
+      "hex": "EFBBBF7B227468656D65223A20226461726B222C20226C61737443616C656E646172223A20227A61C5BCC3B3C582C487227D",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "zażółć",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"za\\u017C\\u00F3\\u0142\\u0107\",\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: UTF-16 with a byte-order mark",
+      "hex": "FFFE7B0022007400680065006D00650022003A00200022006400610072006B0022002C00200022006C00610073007400430061006C0065006E0064006100720022003A00200022007A0061007C01F3004201070122007D00",
+      "settings": {
+        "theme": "Dark",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "zażółć",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"dark\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"za\\u017C\\u00F3\\u0142\\u0107\",\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    },
+    {
+      "name": "read: a byte that isn't UTF-8",
+      "hex": "7B226C61737443616C656E646172223A202261FF62227D",
+      "settings": {
+        "theme": "System",
+        "workday_start_hour": 8,
+        "workday_end_hour": 18,
+        "join_lead_minutes": 10,
+        "starting_now_alert": true,
+        "keep_reminders_on_screen": true,
+        "last_calendar": "a�b",
+        "show_declined_events": false,
+        "invitation_notifications": true,
+        "world_clocks": [],
+        "run_in_background": true,
+        "background_notice_shown": false
+      },
+      "saved": "{\r\n  \"theme\": \"system\",\r\n  \"workdayStartHour\": 8,\r\n  \"workdayEndHour\": 18,\r\n  \"joinLeadMinutes\": 10,\r\n  \"startingNowAlert\": true,\r\n  \"keepRemindersOnScreen\": true,\r\n  \"lastCalendar\": \"a\\uFFFDb\",\r\n  \"defaultCalendar\": null,\r\n  \"showDeclinedEvents\": false,\r\n  \"invitationNotifications\": true,\r\n  \"worldClocks\": [],\r\n  \"runInBackground\": true,\r\n  \"backgroundNoticeShown\": false\r\n}"
+    }
+  ]
+}

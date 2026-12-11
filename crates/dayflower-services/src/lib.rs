@@ -7,4 +7,10 @@
 //! their own: the app calls them from its timers (reminders every 10 seconds, sync every 2 minutes) and they ask
 //! [`platform::Platform`] for the time, so tests drive them with a stand-in clock.
 
+mod json;
 pub mod platform;
+pub mod settings;
+mod state;
+
+#[cfg(test)]
+mod golden;

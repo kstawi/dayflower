@@ -1017,7 +1017,12 @@ dependencies = [
 name = "dayflower-services"
 version = "0.7.0"
 dependencies = [
+ "dayflower-core",
+ "dayflower-storage",
  "jiff",
+ "serde_json",
+ "sha2",
+ "tracing",
 ]
 
 [[package]]
