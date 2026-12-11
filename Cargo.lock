@@ -1038,6 +1038,7 @@ dependencies = [
  "dayflower-core",
  "jiff",
  "serde_json",
+ "tracing",
  "windows",
 ]
 

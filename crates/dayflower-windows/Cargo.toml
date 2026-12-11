@@ -13,8 +13,10 @@ publish.workspace = true
 [target.'cfg(windows)'.dependencies]
 # Core's date names and calendars, which `regional` fills from Windows.
 dayflower-core = { path = "../dayflower-core" }
-# The week start's weekday.
+# The week start's weekday and the log's timestamps.
 jiff = { version = "1.1", default-features = false, features = ["std"] }
+# The log file collects the events Core and the other crates write through `tracing` (already in the lock).
+tracing = { version = "0.1", default-features = false, features = ["std"] }
 windows = { version = "0.62", features = [
     "Foundation",
     "Globalization",
