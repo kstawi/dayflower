@@ -118,18 +118,19 @@ crate's `PORTING.md`"):
   ignoring case (`EventActions.cs:325`).
 - **Hand-edited values.** "A settings value the C# app never writes, put in by hand, reads as that setting's default":
   a theme given as a number other than 0 to 2, or as names joined by commas, reads as "system" (C# keeps the number
-  and writes it back); 7 golden cases. "-0.0" and "-0e0" for a whole number read as 0 where .NET refuses the file
-  (serde_json reads "-0", which .NET takes, as the same float): option (a) of the hand-edit question, which listed it
-  and which the owner chose on 2026-12-11; the entry below doesn't name it.
-
-Decided by the project owner on 2026-12-11 (hand-edited files, extending the settings rule): "a world-clock list in
-settings.json with a broken entry (an empty entry, zone or label) reads as an empty list; reminders.json or
-invitations.json holding values the C# app never writes (empty entries, a time without its offset, another text
-encoding) reads as empty, as if nothing had been shown or known yet." So a `null` world-clock list, entry, zone or
-label makes the world clocks read as none (C# keeps the `null` and fails where it's used; 3 golden cases); and a
-`null` dictionary, set or entry in a state file, a moment without an offset (which .NET reads on the PC's clock), or a
-UTF-32 file makes that file read as empty (C# keeps the `null`s and its next check fails; 3 golden cases). All are
-written out in `DECIDED` in `src/tests/golden.rs`.
+  and writes it back); 7 golden cases.
+- **Hand-edited files.** Decided by the project owner on 2026-12-11 (hand-edited files, extending the settings rule):
+  "a world-clock list in settings.json with a broken entry (an empty entry, zone or label) reads as an empty list;
+  reminders.json or invitations.json holding values the C# app never writes (empty entries, a time without its
+  offset, another text encoding) reads as empty, as if nothing had been shown or known yet." So a `null` world-clock
+  list, entry, zone or label makes the world clocks read as none (C# keeps the `null` and fails where it's used; 3
+  golden cases); and a `null` dictionary, set or entry in a state file, a moment without an offset (which .NET reads on
+  the PC's clock), or a UTF-32 file makes that file read as empty (C# keeps the `null`s and its next check fails; 3
+  golden cases). All are written out in `DECIDED` in `src/tests/golden.rs`.
+- **Not named by either entry** (option (a) of the hand-edit question, which the owner chose on 2026-12-11, listed the
+  first): "-0.0" and "-0e0" for a whole number in settings.json read as 0 where .NET refuses the file (serde_json
+  reads "-0", which .NET takes, as the same float); and a UTF-32 settings.json (which .NET detects by its mark) reads
+  as all the defaults where .NET reads it.
 - **Background errors.** "Where the C# app would end on an error in background work (a timer, a call nobody waits
   for), the Rust app logs it and carries on": settings.json or a state file that can't be read for a reason other than
   an `IOException` (no permission, say) gives the defaults; a state file that can't be written; settings that can't be
