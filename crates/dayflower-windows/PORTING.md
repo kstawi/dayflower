@@ -1,13 +1,21 @@
 # Porting notes: `dayflower-windows`
 
-The Windows pieces of the C# app (`src/Dayflower.App`), step 6 of `docs/RUST-PORT.md`. This part covers the PC's
-settings: the display language's day and month names and its calendar, the regional formats, the week start, the
-PC's own time zone, the network, the browser, the log file, and `dayflower_services::platform::Platform`. The unit
-of parity is what .NET gives the C# app on the same Windows: the Rust code reads the same Windows data (Windows' ICU,
-NLS, the registry and Windows' time-zone functions) with .NET's rules, measured against .NET 10 (below). Code that
-follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-PARTY-NOTICES.md`.
+The Windows pieces of the C# app (`src/Dayflower.App`), step 6 of `docs/RUST-PORT.md`, in two halves.
 
-## Items
+- **Settings** (the sections headed "Settings"): the display language's day and month names and its calendar, the
+  regional formats, the week start, the PC's own time zone, the network, the browser, the log file, and
+  `dayflower_services::platform::Platform`. The unit of parity is what .NET gives the C# app on the same Windows: the
+  Rust code reads the same Windows data (Windows' ICU, NLS, the registry and Windows' time-zone functions) with
+  .NET's rules, measured against .NET 10.
+- **Identity with Windows** (the sections headed so): how Windows and the installer know Dayflower: one running
+  copy, notifications and their clicks, starting with Windows, the installer's steps, updates and the taskbar
+  identity. The unit of parity is the identity checklist of section 5, checked by hand on a test install, and, for
+  the notification payloads, golden files recorded from the C# app's Windows App SDK.
+
+Code that follows another project's source (dotnet/runtime, the Windows App SDK, Velopack) says so at the top of
+its file; the licences are in `THIRD-PARTY-NOTICES.md`.
+
+## Settings: items
 
 | C# | Rust | Notes |
 |---|---|---|
@@ -27,7 +35,7 @@ follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-
 | Serilog's file sink (`AppServices.cs:51-57`) | `file_log::start` | Information and worse, `dayflower-YYYYMMDD.log` in the data folder's `logs`, the newest 7 of Serilog's series kept. Each line in the PC's zone as it is then. |
 | `TimeProvider.System` | `Platform::now` | |
 
-## Tests
+## Settings: tests
 
 The C# app has no tests for these parts. The Rust tests (46) are unit tests that run on any Windows; none replays
 data recorded on one PC (those runs are under Verification):
@@ -77,7 +85,7 @@ Some tests read the running machine's Windows data, so a Windows with other data
 code: the golden file and neutral Arabic (ICU and NLS data), Japanese eras (ICU's era list), the Valencian and
 alternate-sort rule (NLS), and the IANA names of two zones.
 
-## Decided differences
+## Settings: decided differences
 
 - **2026-12-10 (question 5) and 2026-12-11 (time zones):** "the PC's own zone follows Windows' own conversion, the
   taskbar clock's, also in those 18 past moments, where the C# app follows .NET's reading. Turning a clock time on
@@ -103,7 +111,7 @@ alternate-sort rule (NLS), and the IANA names of two zones.
     dated before the open file's day goes on into it.
   - Lines from Slint's `log` records aren't written; the C# file had only the app's own lines.
 
-## Quirks kept
+## Settings: quirks kept
 
 - Five Windows zones have no IANA name in Windows' ICU on the recording PC (British Columbia, Alberta, Manitoba,
   Mid-Atlantic, Kamchatka). Their events carry "UTC", as in C#.
@@ -124,7 +132,7 @@ alternate-sort rule (NLS), and the IANA names of two zones.
 - Every network change while the PC has internet access counts as the network coming back, as in C#. A failed query
   reads as offline (C#'s `?.` gives no profile the same way).
 
-## Follow-ups
+## Settings: follow-ups
 
 - **Shortcuts, each noted in the code:**
   - `regional`: .NET's fallback for old names such as `zh-CHS`; BCP 47 extensions in a name; .NET's Taiwan insert
@@ -143,7 +151,7 @@ alternate-sort rule (NLS), and the IANA names of two zones.
   in a Valencian or alternate-sort one; Windows' daylight-saving switch; a change of the PC's zone while the app
   runs; opening the browser; the network coming back.
 
-## Verification
+## Settings: verification
 
 All run on the owner's PC on 2026-12-11, against .NET 10.0.14 with Windows' `icu.dll` (UseNls false). The measuring
 programs and their outputs stay outside the repo; none holds the owner's settings or calendar.
@@ -190,3 +198,197 @@ programs and their outputs stay outside the repo; none holds the owner's setting
 - **The PC's zone and its readers** (ran, release build): a sync's rebuild took 20-25 ms for the slowest zones
   (Chatham Islands, Saint Pierre, Middle East) and 0.3 ms for a one-rule zone; a reader then took 62 ns a call, plus
   0.2-0.7 µs to ask Windows for its answer.
+
+## Identity with Windows: items
+
+| C# | Rust | Notes |
+|---|---|---|
+| `AppIdentity.DefaultName`, `Name` | `app_identity::DEFAULT_NAME`, `name` | |
+| `AppIdentity.InstalledAppId`, `FindInstalledAppId` | `app_identity::installed`, `find_installed` | Velopack's locator from the running program; the ID counts only when it's ASCII letters, digits, `.`, `-` or `_`. `Installed` also carries Windows' app ID, `velopack.<app ID>` (C#'s `VelopackLocator.Current.AppUserModelId`). |
+| `AppIdentity.IsPackaged`, `GetCurrentPackageFullName` | not ported | The MSIX build isn't ported (decided 2026-12-10). |
+| `AppPaths.DataFolder`, `Database`, `LogsFolder`, `DataFolderFor` | `app_paths::data_folder`, `database`, `logs_folder`, `data_folder_for` | `%AppData%` from Windows' known folders, as .NET's `GetFolderPath` takes it; made when first asked for. The MSIX `LocalState` isn't ported. |
+| `Program.Main`: `VelopackApp.Build()...Run()` | `installer::run_hooks` | `set_auto_apply_on_startup(false)` and the two fast callbacks; Velopack exits after a step. |
+| `Program.Main`: `NotificationService.RegisterForClicks()` | `notifications::Notifications::register_for_clicks` | |
+| `Program.RedirectToRunningInstance`, `AppInstance.FindOrRegisterForKey`, `RedirectActivationToAsync` | `instance::start`, `MainCopy::deliver_activations_to`, `Activation` | Own design (the SDK isn't available): see "Own design" below. |
+| `UpdateService.ApplyPendingUpdate` | `updates::apply_pending_update` | |
+| `App.OnLaunched`: `GetActivatedEventArgs()` for a notification start | `Notifications::launch_click` | The click that started the app, waited for up to 2 seconds (the SDK's `c_receiveArgsTimeoutInMSec`), and not delivered a second time, as the SDK keeps it for the launch. |
+| `NotificationService.RegisterForClicks`, `Register` (`Early`, `ActionInvoked`), `Unregister` | `register_for_clicks`, `deliver_clicks_to`, `unregister` | Clicks wait in an early queue until the app says where they go, then arrive in order. |
+| `NotificationService.ShowReminder`, `ShowInvitation`, `ShowNotice` | `impl dayflower_services::platform::Notifier for Notifications` | Payloads from `notifications::payload`; shown through `ToastNotificationManager` under the same app ID, with the same tag and group. |
+| `NotificationService.Parse` | `notifications::payload::parse_click` | |
+| `AppNotificationBuilder`, `AppNotificationButton`, `AppNotificationComboBox` (Windows App SDK 2.6.5) | `payload::reminder`, `invitation`, `notice` | Written as the SDK writes them, checked against the recorded payloads; the 5,120-unit limit and the XML check made by the SDK's builder (through Windows' own XML parser) refuse what it refused. |
+| `AppNotificationActivatedEventArgs.DecodeArguments`, `Decode` | `parse_click` | Every `;` ends a pair, the first `=` splits it, `%25`, `%3B` and `%3D` (upper case only) are decoded; a key given twice keeps the later value. |
+| `AppNotificationManager.Register(name, icon)`: `RegisterUnpackagedApp`, `GetOrCreateComActivatorGuid`, `GetActivatorGuid`, `RegisterAssets`, `RegisterComServer` | `notifications::register` | `DisplayName` and `IconUri` as `REG_EXPAND_SZ`, `CustomActivator` and `LocalServer32` as `REG_SZ`; a registered class is reused unless its `LocalServer32` is missing. `LocalServer32` is always pointed at the running program (risk 7 in section 4, committed 2026-12-10; confirmed 2026-12-11), where the SDK leaves an existing one as it is. Nothing is registered as administrator (the SDK's `IsSupported`) or without the icon (its `ValidateAssets`). |
+| `RetrieveUnpackagedNotificationAppId` | `notifications::own_app_id` | A build that isn't installed gets the SDK's app ID: the process's own, else a GUID kept per program path. It never registers as `velopack.Dayflower` (decided 2026-12-11). |
+| `AppNotificationManager.Activate` and its COM server | `Listener`, `Factory`, `Callback`, `Clicks` | The class object lives on a thread of its own in the multithreaded apartment, which is kept for the life of the process. |
+| `AppNotificationManager.UnregisterAll` | `notifications::unregister_all` | Deletes the app ID's key and its class. |
+| `StartupService.BackgroundArgument` | `startup::BACKGROUND_ARGUMENT` | |
+| `StartupService.GetStateAsync`, `SetEnabledAsync`, `AddRunEntry`, `RemoveRunEntry`, `RunEntryIsThisCopy`, `TurnedOffInWindows` | `startup::state`, `set_enabled`, `add_run_entry`, `remove_run_entry`, `starts`, `turned_off` | `StartupTaskState` becomes `StartupState` (the Run entry gives only Enabled, Disabled and DisabledByUser), and `null` becomes `None`. The `StartupTask` branch isn't ported (MSIX). |
+| `InstallerSteps.AfterInstall`, `BeforeUninstall`, `StopRunningCopies` | `installer::after_install`, `before_uninstall`, `stop_other_copies` | Deleting the first betas' Temp folder of icons isn't ported (decided 2026-12-10). |
+| `UpdateStatus` | `updates::UpdateStatus` | The same six values. |
+| `UpdateService` constructor, `Status`, `ReadyVersion`, `LastChecked`, `Changed` | `updates::Updates::new`, `status`, `ready_version`, `last_checked`, the `changed` callback | The timers stay in the app (`FIRST_CHECK`, `INTERVAL`); `check` waits for the network, so the app runs it off its window's thread. |
+| `UpdateService.CheckAsync`, `RestartToUpdate`, `ApplyAfterExit`, `CreateManager` | `check`, `restart_to_update`, `apply_after_exit`, `create_manager`, `source` | `DAYFLOWER_UPDATE_SOURCE` picks Velopack's web or folder source as C#'s `CreateSimpleSource` picks them. |
+| Velopack's `GithubSource` and `GitBase` (C#) | `updates::github::GithubOverWinHttp` | The newest 10 releases without pre-releases, each release's `releases.<channel>.json`, and each package from the newest release whose feed lists it (the entry Velopack picks; in C# a package keeps its feed's release). Where Velopack's Rust source differs (it skips a feed it can't read, and looks a package up again), C# is followed. |
+| Velopack's `HttpClientFileDownloader` | `winhttp::get` | WinHTTP with Windows' proxy settings and certificates (decided 2026-12-11), after a proxy from `HTTPS_PROXY`, `HTTP_PROXY` or `ALL_PROXY` (with `NO_PROXY`), read by `dayflower_google::ProxySetting` as the Google connection reads it, as HttpClient takes it; a proxy asking for a sign-in gets the address's credentials once per address; a secure address that answered without TLS (a proxy refusing the tunnel) is an error, as on the Google connection. Redirects (300, 301, 302, 303, 307, 308) are followed here, as HttpClient follows them, not by WinHTTP: each address gets its own choice of proxy (`NO_PROXY` again) and its own sign-in, a `Location` is resolved as .NET's `new Uri(address, location)` resolves it (the fragment dropped, a query alone keeping the path, `.` and `..` resolved, user info not sent, IPv6 addresses, a scheme like the current one without `//` taken as relative; checked against .NET 10's own results), a secure address is never followed to a plain one, and at most 50 in a row (`MaxAutomaticRedirections`); an error names the address that failed. The proxy setting is read once, when the GitHub source is made. |
+| `TaskbarIdentity.Apply`, `SetWindowAppId` | `taskbar::apply`, `set_window_app_id` | |
+| `TaskbarIdentity.OurShortcuts`, `ShortcutTarget`, `ResetDatedIcon` | not ported | Decided 2026-12-10. |
+
+## Identity with Windows: own design
+
+- **One running copy.** The Windows App SDK's `AppInstance` keys an unpackaged program's instances by a hash of its
+  path, lowercased (`ComputeAppId`), with named objects in the user's session. The Rust app does the same, with a
+  hash written out (FNV-1a, 64 bits, over the path's UTF-16 units), so every version of the app gives the same name:
+  - the lock is the named mutex `Local\Dayflower-<hash>`, owned by the window's thread for the life of the process;
+  - a copy that ended without letting go leaves the mutex abandoned, which counts as free;
+  - the running copy listens on a message-only window of the class `Dayflower-<hash>`; when the window can't be
+    made, the reason is logged and kept (`MainCopy::not_listening`);
+  - a second copy calls `AllowSetForegroundWindow` and sends one `WM_COPYDATA`. The message is a JSON list of its
+    arguments (so `--background` still keeps the window hidden) or the notification click that started it, plus any
+    clicks that reached it meanwhile. The running copy takes the whole list or none of it. A send that times out ends
+    the handover (`NoAnswer`): the running copy may still take that message, so sending again could deliver it
+    twice. A send that fails otherwise (no window yet) is tried again until the deadline, and no send lasts past
+    it;
+  - a second copy that becomes the running copy while it tries (the other one quit meanwhile) keeps what it took for
+    the handover as its own launch.
+
+  As in C#, the second copy registers for clicks before handing over. The app's callbacks for clicks and launches
+  run on COM's or the window's thread inside a lock: they must return at once, not call back in, and not panic. A running copy that doesn't answer within 5
+  seconds is given up on, and the second copy exits without starting; C# waits with no limit (decided 2026-12-11).
+- **The apartment.** Threads that never joined an apartment (the services') show notifications in the listener's
+  multithreaded apartment, and windows-rs keeps the factories they get. So the apartment is kept for the life of the
+  process (`CoIncrementMTAUsage`), and not torn down when the listener stops. Without that the tests crashed in about
+  one run in four; `showing_still_works_after_unregistering` checks it in a process of its own.
+- **The window's app ID** goes into the window's property store as text from Windows' task allocator, cleared after.
+  With the program's own memory, the store corrupted the heap.
+
+## Identity with Windows: tests
+
+- `tests/corpus_notifications.rs` reads `tests/corpus/notifications.json`, recorded by `dayflower-dev record-corpus`
+  (`tools/Dayflower.DevTool/CorpusNotifications.cs`).
+  - The recorder copies `NotificationService`'s builder calls, call for call, and runs them through the real
+    `AppNotificationBuilder` of the Windows App SDK 2.6.5. Nothing is shown.
+  - The 42 cases cover each kind with every part on and off, XML and argument characters, non-ASCII and non-BMP
+    text, invitation keys around the 64-unit tag (one split inside a surrogate pair), and the payload limit.
+  - Every case gives the same payload, tag and group, or the same error code: `E_FAIL` for the limit, and the XML
+    parser's code for the rest.
+  - Every argument in every payload reads back as written (98 arguments).
+  - 8 cases differ by decision and are written out in the test: 4 Snooze lists, and the 4 reminders the C# builder
+    refused.
+- Unit tests, in each module:
+  - the two clicks measured on 2026-12-10 and the SDK's decoding rules;
+  - the registration on throwaway registry keys (values and their kinds, a class reused, made anew, removed, and an
+    empty class ID that must never name every class);
+  - a development build's app ID;
+  - the early queue and the click that started the app;
+  - a click through the class object, which is called directly. COM's routing to it isn't tested here: the
+    throwaway program of 2026-12-10 proved it with the same registration (`REGCLS_MULTIPLEUSE`, a multithreaded
+    apartment), not with this code;
+  - no notification without registration (`Retry`), none as administrator (`Retry`, no keys written), and a refused
+    one is `Never`; no wait for a launch click when not registered;
+  - the Run entry's command as C# reads it, the Startup apps switch, and the entry written, read and removed on
+    throwaway keys;
+  - the data folder in the roaming folder, deleted once released or left after the last try;
+  - another copy of the program stopped, using a copy of the test program under its own path, so no other test is
+    touched;
+  - a made-up install's app ID, and IDs unsafe as folder names;
+  - updates driven through the real Velopack library on a made-up install, feed and package: up to date, ready,
+    pending at the next start, failed, a failed check keeping a download, and a check while one runs;
+  - the GitHub source and the WinHTTP download against a local server (redirects, an error status, a byte-order
+    mark, a feed that can't be read or downloaded, the newer of two releases listing a package), and the proxy from
+    the environment: used first, given the credentials when it asks (again for a redirect's address), skipped for a
+    host in `NO_PROXY` (also when only a redirect's address is listed), refusing the tunnel to a secure address, and a
+    proxy that can't be used or read failing the download; where a redirect goes (37 cases recorded from .NET 10's `Uri`; never secure to
+    plain) and the limit of 50;
+  - a second launch handed over, an abandoned lock, a copy that doesn't answer, one that becomes the running copy
+    while trying and keeps its launch (started 400 ms late, the order held by the test), a handover taken whole or
+    not at all, a send to a busy copy ending at the deadline and its launch arriving at most once, a send that timed
+    out ending the handover with no second send (counted), a running copy without its
+    window, the message encoding and the pinned name. The copies are threads of one test process; two real processes are a live
+    check;
+  - a window taking the app ID.
+- Every registry test uses its own throwaway key, `Software\DayflowerTests-<GUID>`, and deletes it; temporary files
+  and folders are deleted too, also when a test fails. No test shows a
+  notification, installs anything or touches a real install's keys. The tests don't depend on the machine: they
+  pass with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set to a proxy that can't be used, and as administrator
+  (checked by making `is_elevated` say yes: all pass; nothing else in the crate depends on it). The integrity
+  level's threshold is tested on its own, and a smoke test reads this process's level; reading it from a real
+  administrator's process is a live check.
+- Deliberate breaks: 109 breaks of the code under test, each of which made a test fail; the change was then undone.
+  The harness checked the last 93 compiled before testing. The first 16 were swapped values and removed lines in
+  `payload.rs`, 4 of them checked again for compiling.
+  - For 35 of them, only the test aimed at the break was run, so that test itself was seen failing.
+  - For the other 74, the whole crate's tests ran, so a test failed but which one wasn't recorded. Each test has at
+    least one break aimed at it.
+  - Two breaks weren't caught: a flag the registry read didn't need (the code was simplified), and "the launch is
+    worked out once", which `FnOnce` already guarantees.
+
+## Identity with Windows: decided differences
+
+- 2026-12-10: the MSIX build isn't ported, nor the clean-ups for betas before 0.7.0: pointing shortcuts back from a
+  dated icon (`TaskbarIdentity`) and deleting the Temp folder of icons on uninstall (`InstallerSteps`).
+- 2026-12-11 (C# bugs, fix 3): a notification that isn't shown says so. When the app isn't registered it gives
+  `NotifyError::Retry`, where C# returns without a word. What the SDK's builder refuses (over 5,120 units) gives
+  `NotifyError::Never`.
+- 2026-12-11 (notifications): the Snooze choices are listed 1, 5, 10 and 15 minutes, then "Until it starts", where
+  the C# app's list comes out sorted as text (1, 10, 15, 5 minutes). A reminder whose Join label holds `&`, `<` or
+  `'`, or whose text holds a control character other than tab, line feed and carriage return, is shown: the label
+  is escaped (those three only, so other labels stay as the SDK writes them) and the control characters are dropped
+  from every text. The C# app's builder throws on these and the reminder is never shown.
+- 2026-12-11 (updates): updates are downloaded through WinHTTP, with Velopack's steps and our own GitHub source,
+  following a proxy from the environment first as the C# app's HttpClient and the Rust Google connection do (the
+  coordinator's ruling the same day). `DAYFLOWER_UPDATE_SOURCE` keeps Velopack's own sources.
+- 2026-12-11, decided by the project owner (Windows identity): "a second start gives up after 5 seconds when the
+  running copy holds the lock but doesn't answer, where the C# app waits with no limit; uninstalling carries on past
+  a step that fails and retries deleting the data folder on any error, where the C# app stops at the first failure
+  and retries only some; and uninstalling removes the notification ID's key and its activator's key each on its own,
+  where the C# app's Windows App SDK removes neither when the activator's key is already broken."
+- Section 4, risk 7 (2026-12-10; confirmed 2026-12-11): an existing `LocalServer32` is pointed at the running
+  program.
+
+## Identity with Windows: quirks kept
+
+- An app ID of `.` or `..` passes C#'s character rule, and so passes here; Velopack's own ID rules come first.
+- An invitation's tag is the key's last 64 UTF-16 units, so it can start halfway through a character, as in C#.
+- Control characters in an argument (a reminder's ID, an invitation's key) still make Windows' parser refuse the
+  notification (`Never`), as in C#. So do U+FFFE and U+FFFF in text. Neither comes from Google.
+- The second copy registers for clicks before it hands over, as in C#, so a click can reach it in that moment.
+  Clicks it got are handed over too.
+
+## Identity with Windows: follow-ups
+
+- Live checks, on a test install (the coordinator's):
+  - the registration next to the C# app's;
+  - a click on a reminder, Snooze with a choice, and a click while Dayflower isn't running;
+  - a toast raised by the C# app, clicked after the update;
+  - the toasts' look;
+  - starting with Windows and its switch;
+  - install and uninstall;
+  - an update at the next start;
+  - the taskbar button;
+  - a second launch from Start, at sign-in and by a click;
+  - a real release asset's redirect (github.com to its download host, with a signed query), direct and through a
+    proxy from `HTTPS_PROXY` that asks for a sign-in. Review 3 ran the same path live on another HTTPS redirect
+    (www.github.com to github.com), direct and through a sign-in proxy, with `NO_PROXY` both ways: it passed.
+- Redirect addresses .NET's `Uri` would write differently and that aren't handled here: a backslash inside a
+  relative path (.NET turns it into `/`), and escaping or unescaping of characters in the path or query (sent as
+  received). GitHub's redirects are absolute `https` addresses, so neither applies to updates today.
+- Packaging: the Rust program ships as `current\Dayflower.exe`, with
+  `Assets\Square44x44Logo.targetsize-48_altform-unplated.png` beside it (without it, notifications are unavailable,
+  as in C#).
+- Velopack logs through the `log` crate; the app needs a bridge into its own logging to keep those lines.
+- CI: ring, under the velopack crate, needs `clang` on the PATH for `aarch64-pc-windows-msvc`. The x64 build doesn't.
+- In C#, a notification click that starts Dayflower always shows the window (`App.xaml.cs`, `OnLaunched`), even for
+  Dismiss or Snooze. The app's wiring decides whether the Rust app does the same.
+
+## Identity with Windows: verification
+
+Run on 2026-12-11, Windows x64, on the tree of the last commit of review round 3. Nothing was run live: no notification
+shown, nothing installed or registered for real, no request to an outside address.
+
+- `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`: clean.
+- `cargo test --workspace --locked`, 3 runs in a row: all pass (391 passed, 2 ignored, the 2 being run by their
+  wrappers in a process of their own). The crate's tests 3 more times, and once with `HTTP_PROXY`, `HTTPS_PROXY`
+  and `ALL_PROXY` set to a SOCKS proxy: all pass.
+- `cargo build --workspace --locked --target aarch64-pc-windows-msvc`, with clang on the PATH: builds.
+- `dotnet build Dayflower.slnx -c Release` and `dotnet test --solution Dayflower.slnx -c Release --no-build`: 236
+  of 236 pass.
+- No `Software\DayflowerTests-*` key and no test folder left afterwards.

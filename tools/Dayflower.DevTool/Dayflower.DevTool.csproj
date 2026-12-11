@@ -12,10 +12,27 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
+  <!--
+    record-corpus records the Windows App SDK's notification payloads (CorpusNotifications.cs), so the tool carries the
+    SDK's runtime as the app does: a plain program with the runtime included, built for a processor type (x64 when
+    none is given).
+  -->
+  <PropertyGroup>
+    <Platforms>x64;ARM64</Platforms>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\src\Dayflower.Core\Dayflower.Core.csproj" />
     <ProjectReference Include="..\..\src\Dayflower.Storage\Dayflower.Storage.csproj" />
     <ProjectReference Include="..\..\src\Dayflower.Providers.Google\Dayflower.Providers.Google.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
   </ItemGroup>
 
 </Project>

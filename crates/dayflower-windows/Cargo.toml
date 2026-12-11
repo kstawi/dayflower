@@ -13,25 +13,59 @@ publish.workspace = true
 [target.'cfg(windows)'.dependencies]
 # Core's date names and calendars, which `regional` fills from Windows.
 dayflower-core = { path = "../dayflower-core" }
-# The seam the services reach Windows through (`platform::WindowsPlatform`).
+# The seam the services reach Windows through (`platform::WindowsPlatform`), and the notifications' content.
 dayflower-services = { path = "../dayflower-services" }
+# The proxy from the environment variables, read for updates as the Google connection reads it (decided 2026-12-11).
+dayflower-google = { path = "../dayflower-google" }
 # The week start's weekday, the log's timestamps and the PC's time zone.
 jiff = { version = "1.1", default-features = false, features = ["std"] }
-# The log file collects the events Core and the other crates write through `tracing` (already in the lock).
+# The log file collects the events Core and the other crates write through `tracing`; this crate logs through it too.
 tracing = { version = "0.1", default-features = false, features = ["std"] }
+# Settings read from Windows (regional formats, the zone, the network, the browser) and identity with Windows
+# (notifications and their clicks, the registry, one running copy, the taskbar).
 windows = { version = "0.62", features = [
+    "Data_Xml_Dom",
     "Foundation",
     "Globalization",
     "Networking_Connectivity",
     "System",
     "System_UserProfile",
+    "UI_Notifications",
     "Win32_Foundation",
     "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Networking_WinHttp",
+    "Win32_Security",
+    "Win32_Storage_EnhancedStorage",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_Environment",
+    "Win32_System_LibraryLoader",
     "Win32_System_Registry",
+    "Win32_System_Threading",
     "Win32_System_Time",
+    "Win32_System_Variant",
+    "Win32_UI_Notifications",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
 ] }
+# The COM objects Windows hands notification clicks to (`#[implement]` names this crate).
+windows-core = "0.62"
+# The installer's steps and updates, as the C# app's Velopack package of the same version does them. Its own web
+# connection is used only for a web address in DAYFLOWER_UPDATE_SOURCE (testing); GitHub goes through WinHTTP
+# (decided 2026-12-11). `public-utils` names the package manifest an update source is given.
+velopack = { version = "=1.2.161", features = ["public-utils"] }
+# GitHub's list of releases, read for updates, and the launches a second copy hands over.
+serde_json = "1"
+
+[dev-dependencies]
+# Reads the golden files in tests/corpus (date-names.json, zone-local-reading.json, notifications.json).
+serde_json = "1"
 
 [target.'cfg(windows)'.dev-dependencies]
-# The golden files tests/corpus/date-names.json and zone-local-reading.json.
-serde_json = "1"
+# Made-up update packages and feeds, as Velopack reads them (both already in the lock through velopack).
+sha2 = "0.11"
+zip = { version = "8", default-features = false }
