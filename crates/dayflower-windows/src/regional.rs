@@ -20,7 +20,7 @@ use std::fmt;
 use std::ptr::{null, null_mut};
 
 use dayflower_core::calendar::{CalendarSystem, DateNames};
-use jiff::civil::Weekday;
+use jiff::civil::{Date, Weekday};
 use windows::System::UserProfile::GlobalizationPreferences;
 use windows::Win32::Globalization::{
     self as g, UDateFormatStyle, UDateFormatSymbolType, UErrorCode,
@@ -60,6 +60,9 @@ pub struct CultureDates {
     pub month_genitive_names: Vec<String>,
     pub abbreviated_month_names: Vec<String>,
     pub abbreviated_month_genitive_names: Vec<String>,
+    /// .NET's `InternalGetLeapYearMonthNames`: in the Hebrew calendar, Adar I 6th and Adar II 7th; elsewhere the
+    /// month names.
+    pub leap_year_month_names: Vec<String>,
     /// In .NET's pattern letters.
     pub short_date_pattern: String,
     pub short_time_pattern: String,
@@ -85,7 +88,8 @@ pub struct CultureNotFound(pub String);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum NamesError {
-    /// A calendar Core's `CalendarSystem` has no variant for, by .NET's `CalendarId`.
+    /// A calendar Core's `CalendarSystem` has no variant for, by .NET's `CalendarId`. No culture .NET builds has
+    /// one; a hand-made `CultureDates` can.
     UnsupportedCalendar(u32),
     /// ICU gave fewer than 7 day or 12 month names.
     MissingNames,
@@ -94,20 +98,7 @@ pub enum NamesError {
 impl fmt::Display for NamesError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::UnsupportedCalendar(id) => {
-                let name = match *id {
-                    JAPAN => "Japanese",
-                    TAIWAN => "Taiwan",
-                    KOREA => "Korean",
-                    HIJRI => "Hijri",
-                    HEBREW => "Hebrew",
-                    _ => "unknown",
-                };
-                write!(
-                    f,
-                    "dates can't be written in the {name} calendar (.NET calendar {id}) yet"
-                )
-            }
+            Self::UnsupportedCalendar(id) => write!(f, "no calendar for .NET calendar {id}"),
             Self::MissingNames => f.write_str("Windows gave fewer than 7 day or 12 month names"),
         }
     }
@@ -156,7 +147,8 @@ pub fn regional_format() -> CultureDates {
 }
 
 /// Core's names from what .NET gives a culture. The Gregorian variants .NET has (US English, Arabic, French and the
-/// transliterated ones) take the Gregorian names, as ICU gives them the "gregorian" calendar's.
+/// transliterated ones) take the Gregorian names, as ICU gives them the "gregorian" calendar's. The Japanese
+/// calendar's eras and the Hijri calendar's adjustment are read here, once, as .NET reads them once.
 pub fn date_names(dates: &CultureDates) -> Result<DateNames, NamesError> {
     let calendar = match dates.calendar {
         GREGORIAN
@@ -165,7 +157,16 @@ pub fn date_names(dates: &CultureDates) -> Result<DateNames, NamesError> {
         | GREGORIAN_ARABIC
         | GREGORIAN_XLIT_ENGLISH
         | GREGORIAN_XLIT_FRENCH => CalendarSystem::Gregorian,
+        JAPAN => CalendarSystem::Japanese {
+            era_starts: japanese_era_starts(),
+        },
+        TAIWAN => CalendarSystem::Taiwan,
+        KOREA => CalendarSystem::Korean,
+        HIJRI => CalendarSystem::Hijri {
+            adjustment: hijri_adjustment(add_hijri_date().as_deref()),
+        },
         THAI => CalendarSystem::ThaiBuddhist,
+        HEBREW => CalendarSystem::Hebrew,
         UMALQURA => CalendarSystem::UmAlQura,
         PERSIAN => CalendarSystem::Persian,
         other => return Err(NamesError::UnsupportedCalendar(other)),
@@ -178,11 +179,224 @@ pub fn date_names(dates: &CultureDates) -> Result<DateNames, NamesError> {
     Ok(DateNames {
         calendar,
         day_names: first(&dates.day_names)?,
+        abbreviated_day_names: first(&dates.abbreviated_day_names)?,
         month_names: first(&dates.month_names)?,
         month_genitive_names: first(&dates.month_genitive_names)?,
         abbreviated_month_names: first(&dates.abbreviated_month_names)?,
         abbreviated_month_genitive_names: first(&dates.abbreviated_month_genitive_names)?,
+        leap_year_month_names: first(&dates.leap_year_month_names)?,
     })
+}
+
+/// The Japanese calendar's era starts as .NET reads them once (JapaneseCalendar.cs:67-79): from Windows' ICU, newest
+/// first down to the first era that starts before the calendar's first day, 8 September 1868
+/// (JapaneseCalendar.Icu.cs:13-66); .NET's own five eras when ICU fails.
+fn japanese_era_starts() -> Vec<Date> {
+    icu_japanese_era_starts().unwrap_or_else(|| {
+        [
+            (2019, 5, 1),
+            (1989, 1, 8),
+            (1926, 12, 25),
+            (1912, 7, 30),
+            (1868, 1, 1),
+        ]
+        .map(|(year, month, day)| jiff::civil::date(year, month, day))
+        .to_vec()
+    })
+}
+
+fn icu_japanese_era_starts() -> Option<Vec<Date>> {
+    // .NET reads the era names first and fails without them; one per era up to the latest.
+    let names = icu_symbols(&icu_locale("ja-JP", false)?, JAPAN, g::UDAT_ERAS, 0)?;
+    let first_day = jiff::civil::date(1868, 9, 8);
+    let mut starts = Vec::new();
+    // shortcut: when ICU can't say which era is the latest, .NET gets era 0 (645), which starts before the first
+    // day, so the list is empty and the calendar writes no dates, as here.
+    for era in (0..=latest_japanese_era()).rev() {
+        let start = japanese_era_start(era)?;
+        if start < first_day {
+            break;
+        }
+        // .NET takes the era's name here, and throws when ICU has none.
+        names.get(usize::try_from(era).ok()?)?;
+        starts.push(start);
+    }
+    Some(starts)
+}
+
+const JAPANESE_CALENDAR: &CStr = c"ja_JP@calendar=japanese";
+
+/// pal_calendarData.c:542-555 (GetLatestJapaneseEra): the era of the year 9999; 0 on failure.
+fn latest_japanese_era() -> i32 {
+    let mut status = g::U_ZERO_ERROR;
+    // SAFETY: the locale is null-terminated and the calendar is closed before returning.
+    unsafe {
+        let calendar = g::ucal_open(
+            null(),
+            0,
+            PCSTR(JAPANESE_CALENDAR.as_ptr().cast()),
+            g::UCAL_TRADITIONAL,
+            &mut status,
+        );
+        if failed(status) {
+            return 0;
+        }
+        g::ucal_set(calendar, g::UCAL_EXTENDED_YEAR, 9999);
+        let era = g::ucal_get(calendar as _, g::UCAL_ERA, &mut status);
+        g::ucal_close(calendar);
+        if failed(status) { 0 } else { era }
+    }
+}
+
+/// pal_calendarData.c:563-624 (GetJapaneseEraStartDate): the Gregorian year of the era's year 1, then from 1 January
+/// a month at a time until inside the era, then a day at a time back until outside it, and one day forward.
+fn japanese_era_start(era: i32) -> Option<Date> {
+    let mut status = g::U_ZERO_ERROR;
+    let mut found = None;
+    // SAFETY: as in `latest_japanese_era`.
+    let year = unsafe {
+        let calendar = g::ucal_open(
+            null(),
+            0,
+            PCSTR(JAPANESE_CALENDAR.as_ptr().cast()),
+            g::UCAL_TRADITIONAL,
+            &mut status,
+        );
+        if failed(status) {
+            return None;
+        }
+        let era_of = |status: &mut UErrorCode| g::ucal_get(calendar as _, g::UCAL_ERA, status);
+        g::ucal_set(calendar, g::UCAL_ERA, era);
+        g::ucal_set(calendar, g::UCAL_YEAR, 1);
+        let year = g::ucal_get(calendar as _, g::UCAL_EXTENDED_YEAR, &mut status);
+        if failed(status) {
+            g::ucal_close(calendar);
+            return None;
+        }
+        g::ucal_set(calendar, g::UCAL_MONTH, 0);
+        g::ucal_set(calendar, g::UCAL_DATE, 1);
+        'months: for _ in 0..=12 {
+            if failed(status) {
+                break;
+            }
+            if era_of(&mut status) == era {
+                for _ in 0..31 {
+                    if failed(status) {
+                        break;
+                    }
+                    g::ucal_add(calendar, g::UCAL_DATE, -1, &mut status);
+                    if era_of(&mut status) != era && !failed(status) {
+                        g::ucal_add(calendar, g::UCAL_DATE, 1, &mut status);
+                        let month = g::ucal_get(calendar as _, g::UCAL_MONTH, &mut status) + 1;
+                        let day = g::ucal_get(calendar as _, g::UCAL_DATE, &mut status);
+                        found = (!failed(status)).then_some((month, day));
+                        break 'months;
+                    }
+                }
+            }
+            g::ucal_add(calendar, g::UCAL_MONTH, 1, &mut status);
+        }
+        g::ucal_close(calendar);
+        year
+    };
+    let (month, day) = found?;
+    // .NET's `new DateTime(year, month, day)`.
+    Date::new(
+        year.try_into().ok()?,
+        month.try_into().ok()?,
+        day.try_into().ok()?,
+    )
+    .ok()
+}
+
+/// The user's `AddHijriDate` setting, read where .NET reads it (HijriCalendar.Win32.cs:40-77): `None` without the key,
+/// the value or a text value (.NET's `ToString()` of a number or a list never starts with the value's name, so they
+/// give 0 too). A text value is read as `RegGetValueW` gives it, with environment variables expanded, as .NET's
+/// `GetValue` expands them.
+fn add_hijri_date() -> Option<String> {
+    registry_text(r"Control Panel\International", "AddHijriDate")
+}
+
+/// A text value of a key under `HKEY_CURRENT_USER`, without its closing null.
+fn registry_text(key: &str, value: &str) -> Option<String> {
+    use windows::Win32::System::Registry::{
+        HKEY_CURRENT_USER, RRF_RT_REG_EXPAND_SZ, RRF_RT_REG_SZ, RegGetValueW,
+    };
+    let (key, value) = (wide(key), wide(value));
+    let read = |buffer: Option<&mut [u16]>, bytes: &mut u32| {
+        // SAFETY: the names are null-terminated, and `bytes` is the buffer's length in bytes when there is one.
+        unsafe {
+            RegGetValueW(
+                HKEY_CURRENT_USER,
+                PCWSTR(key.as_ptr()),
+                PCWSTR(value.as_ptr()),
+                RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ,
+                None,
+                buffer.map(|b| b.as_mut_ptr().cast()),
+                Some(&raw mut *bytes),
+            )
+        }
+        .is_ok()
+    };
+    let mut bytes = 0;
+    if !read(None, &mut bytes) {
+        return None;
+    }
+    let mut buffer = vec![0u16; (bytes as usize).div_ceil(2)];
+    if !read(Some(&mut buffer), &mut bytes) {
+        return None;
+    }
+    buffer.truncate(bytes as usize / 2);
+    if buffer.last() == Some(&0) {
+        buffer.pop();
+    }
+    Some(String::from_utf16_lossy(&buffer))
+}
+
+/// .NET's reading of `AddHijriDate` (HijriCalendar.Win32.cs:40-77): text starting with "AddHijriDate" in any letter
+/// case; exactly that is -1, otherwise the rest read as `int.TryParse` reads it (white space around it, a leading
+/// sign, trailing nulls), counted only from -2 to 2. Anything else is 0.
+fn hijri_adjustment(value: Option<&str>) -> i8 {
+    const NAME: &str = "AddHijriDate";
+    let Some(text) = value else {
+        return 0;
+    };
+    // OrdinalIgnoreCase over the first 12 characters: each one's uppercase, so 'ı' counts as 'i' as in .NET.
+    let mut chars = text.chars();
+    let starts_with_name = NAME.chars().all(|n| {
+        chars.next().is_some_and(|c| {
+            let mut upper = c.to_uppercase();
+            upper.next() == Some(n.to_ascii_uppercase()) && upper.next().is_none()
+        })
+    });
+    if !starts_with_name {
+        return 0;
+    }
+    let rest = chars.as_str();
+    if rest.is_empty() {
+        return -1;
+    }
+    // Number.Parsing: .NET's white space is U+0009 to U+000D and U+0020; nulls may only end the text.
+    let white = |c: char| matches!(c, '\t'..='\r' | ' ');
+    let number = rest.trim_end_matches('\0').trim_matches(white);
+    let (negative, digits) = match number.as_bytes().first() {
+        Some(b'-') => (true, &number[1..]),
+        Some(b'+') => (false, &number[1..]),
+        _ => (false, number),
+    };
+    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return 0;
+    }
+    // Leading zeros are fine; a number past -2..2 counts as 0, as one too long for an int does.
+    let digits = digits.trim_start_matches('0');
+    match digits {
+        "" => 0,
+        "1" | "2" => {
+            let n = i8::try_from(digits.as_bytes()[0] - b'0').unwrap_or(0);
+            if negative { -n } else { n }
+        }
+        _ => 0,
+    }
 }
 
 /// What `new CultureInfo(name, useUserOverride).DateTimeFormat` gives. `user_locale` is `None` for no user overrides,
@@ -197,6 +411,16 @@ pub fn date_names(dates: &CultureDates) -> Result<DateNames, NamesError> {
 pub fn culture_dates(
     name: &str,
     user_locale: Option<&str>,
+) -> Result<CultureDates, CultureNotFound> {
+    culture_dates_in(name, user_locale, None)
+}
+
+/// [`culture_dates`], in `calendar` when one is given, as .NET's `DateTimeFormat.Calendar` set by hand gives its
+/// names (the measurements set it to reach every calendar).
+pub(crate) fn culture_dates_in(
+    name: &str,
+    user_locale: Option<&str>,
+    calendar: Option<u32>,
 ) -> Result<CultureDates, CultureNotFound> {
     // CultureData.cs:669-672 and 798-804.
     if name.is_empty() || name.eq_ignore_ascii_case("und") || name == "C" || name == "c" {
@@ -221,7 +445,7 @@ pub fn culture_dates(
     let nls_name = user_locale.filter(|&user| user == windows || user == given);
     let overrides = nls_name.is_some();
 
-    let calendar = default_calendar(nls_name, &locale);
+    let calendar = calendar.unwrap_or_else(|| default_calendar(nls_name, &locale));
     let symbols = |kind, start| icu_symbols(&locale, calendar, kind, start);
     // CalendarData.Icu.cs:367-398: 13 month names, the last empty; Hebrew's leap month comes off the end.
     let months = |kind| {
@@ -239,14 +463,22 @@ pub fn culture_dates(
     };
 
     let mut month_names = months(g::UDAT_STANDALONE_MONTHS);
+    let mut leap_year_month_names = None;
     if calendar == HEBREW
         && let Some((list, Some(leap))) = &mut month_names
     {
-        // CalendarData.Icu.cs:59-72.
+        // CalendarData.Icu.cs:59-72: ICU lists Adar I 6th and Adar 7th, and Adar II 14th.
+        let mut leap_year = list.clone();
+        leap_year[6] = leap.clone();
+        leap_year_month_names = Some(leap_year);
         list[5] = list[6].clone();
         list[6] = leap.clone();
     }
     let month_names = fallback(month_names.map(|m| m.0), &INVARIANT_MONTHS);
+    // CalendarData.cs:154-155.
+    let leap_year_month_names = leap_year_month_names
+        .filter(|list| !list[0].is_empty())
+        .unwrap_or_else(|| month_names.clone());
     let abbreviated_month_names = fallback(
         months(g::UDAT_STANDALONE_SHORT_MONTHS).map(|m| m.0),
         &INVARIANT_ABBREVIATED_MONTHS,
@@ -310,6 +542,7 @@ pub fn culture_dates(
         month_genitive_names,
         abbreviated_month_names,
         abbreviated_month_genitive_names,
+        leap_year_month_names,
         short_date_pattern,
         short_time_pattern,
         am_designator: am,
@@ -362,6 +595,7 @@ fn invariant() -> CultureDates {
         month_genitive_names: list(&INVARIANT_MONTHS),
         abbreviated_month_names: list(&INVARIANT_ABBREVIATED_MONTHS),
         abbreviated_month_genitive_names: list(&INVARIANT_ABBREVIATED_MONTHS),
+        leap_year_month_names: list(&INVARIANT_MONTHS),
         short_date_pattern: "MM/dd/yyyy".to_owned(),
         short_time_pattern: "HH:mm".to_owned(),
         am_designator: "AM".to_owned(),
@@ -1159,7 +1393,7 @@ mod tests {
         assert!(week_start().is_ok());
     }
 
-    /// Each .NET calendar ID gives Core's calendar, or says which one Core can't write yet.
+    /// Each .NET calendar ID gives Core's calendar.
     #[test]
     fn calendars_map_to_core() {
         let names = |calendar| {
@@ -1182,13 +1416,156 @@ mod tests {
         assert_eq!(names(THAI), Ok(CalendarSystem::ThaiBuddhist));
         assert_eq!(names(UMALQURA), Ok(CalendarSystem::UmAlQura));
         assert_eq!(names(PERSIAN), Ok(CalendarSystem::Persian));
-        for id in [JAPAN, TAIWAN, KOREA, HIJRI, HEBREW] {
-            assert_eq!(names(id), Err(NamesError::UnsupportedCalendar(id)), "{id}");
-        }
+        assert_eq!(names(TAIWAN), Ok(CalendarSystem::Taiwan));
+        assert_eq!(names(KOREA), Ok(CalendarSystem::Korean));
+        assert_eq!(names(HEBREW), Ok(CalendarSystem::Hebrew));
         assert_eq!(
-            NamesError::UnsupportedCalendar(JAPAN).to_string(),
-            "dates can't be written in the Japanese calendar (.NET calendar 3) yet"
+            names(JAPAN),
+            Ok(CalendarSystem::Japanese {
+                era_starts: japanese_era_starts()
+            })
         );
+        assert_eq!(
+            names(HIJRI),
+            Ok(CalendarSystem::Hijri {
+                adjustment: hijri_adjustment(add_hijri_date().as_deref())
+            })
+        );
+        // .NET's lunisolar calendars (13 to 21) never reach here: `default_calendar` makes them Gregorian.
+        assert_eq!(names(15), Err(NamesError::UnsupportedCalendar(15)));
+        assert_eq!(
+            NamesError::UnsupportedCalendar(15).to_string(),
+            "no calendar for .NET calendar 15"
+        );
+    }
+
+    /// Windows' ICU lists the eras .NET found on the recording PC (the core-calendars probe and this crate's sweep);
+    /// .NET's own list is the fallback.
+    #[test]
+    fn japanese_eras_come_from_icu() {
+        let date = jiff::civil::date;
+        assert_eq!(
+            icu_japanese_era_starts(),
+            Some(vec![
+                date(2019, 5, 1),
+                date(1989, 1, 8),
+                date(1926, 12, 25),
+                date(1912, 7, 30),
+                date(1868, 9, 8),
+            ])
+        );
+        assert_eq!(japanese_era_start(-1), None);
+        assert_eq!(japanese_era_starts(), icu_japanese_era_starts().unwrap());
+    }
+
+    #[test]
+    fn add_hijri_date_is_read_as_dotnet_reads_it() {
+        for (value, adjustment) in [
+            (None, 0),
+            (Some(""), 0),
+            (Some("AddHijriDate"), -1),
+            (Some("addhijridate"), -1),
+            (Some("ADDHIJRIDATE+2"), 2),
+            (Some("AddHıjriDate+1"), 1),
+            (Some("AddHijriDate+1"), 1),
+            (Some("AddHijriDate-2"), -2),
+            (Some("AddHijriDate2"), 2),
+            (Some("AddHijriDate -1 "), -1),
+            (Some("AddHijriDate\t+01\r\n"), 1),
+            (Some("AddHijriDate+1\0\0"), 1),
+            (Some("AddHijriDate+1\0 "), 0),
+            (Some("AddHijriDate-0"), 0),
+            (Some("AddHijriDate+3"), 0),
+            (Some("AddHijriDate-99999999999"), 0),
+            (Some("AddHijriDate+ 1"), 0),
+            (Some("AddHijriDate1.0"), 0),
+            (Some("AddHijriDate١"), 0),
+            (Some("AddHijriDat"), 0),
+            (Some("+1"), 0),
+            (Some("1"), 0),
+            (Some(" AddHijriDate+1"), 0),
+        ] {
+            assert_eq!(hijri_adjustment(value), adjustment, "{value:?}");
+        }
+    }
+
+    /// The registry reading on a made-up key of this test's own, removed afterwards.
+    #[test]
+    fn registry_text_reads_text_values_only() {
+        use windows::Win32::System::Registry::{
+            HKEY_CURRENT_USER, REG_DWORD, REG_EXPAND_SZ, REG_SZ, RegDeleteTreeW, RegSetKeyValueW,
+        };
+        let key = format!(r"Software\DayflowerTest-regional-{}", std::process::id());
+        let set = |name: &str, kind: u32, data: &[u8]| {
+            let (key, name) = (wide(&key), wide(name));
+            // SAFETY: the names are null-terminated and `data` is as long as given.
+            let status = unsafe {
+                RegSetKeyValueW(
+                    HKEY_CURRENT_USER,
+                    PCWSTR(key.as_ptr()),
+                    PCWSTR(name.as_ptr()),
+                    kind,
+                    Some(data.as_ptr().cast()),
+                    u32::try_from(data.len()).unwrap(),
+                )
+            };
+            assert!(status.is_ok(), "{status:?}");
+        };
+        let text = |s: &str| {
+            wide(s)
+                .iter()
+                .flat_map(|u| u.to_le_bytes())
+                .collect::<Vec<u8>>()
+        };
+        set("plain", REG_SZ.0, &text("AddHijriDate+1"));
+        set(
+            "expanded",
+            REG_EXPAND_SZ.0,
+            &text("AddHijriDate%DAYFLOWER_UNSET_VARIABLE%"),
+        );
+        set("number", REG_DWORD.0, &1u32.to_le_bytes());
+        let read = |name| registry_text(&key, name);
+        let results = (
+            read("plain"),
+            read("expanded"),
+            read("number"),
+            read("missing"),
+        );
+        // SAFETY: the key name is null-terminated; it is this test's own.
+        let deleted = unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, PCWSTR(wide(&key).as_ptr())) };
+        assert!(deleted.is_ok(), "{deleted:?}");
+        assert_eq!(results.0.as_deref(), Some("AddHijriDate+1"));
+        // An unset variable stays as written, as Windows' expansion leaves it.
+        assert_eq!(
+            results.1.as_deref(),
+            Some("AddHijriDate%DAYFLOWER_UNSET_VARIABLE%")
+        );
+        assert_eq!(results.2, None);
+        assert_eq!(results.3, None);
+        assert_eq!(registry_text(&key, "plain"), None);
+    }
+
+    /// .NET's Hebrew month lists: the common year's with Adar 6th, the leap year's with Adar I 6th; Adar II 7th in
+    /// both. Other calendars' leap-year names are the month names.
+    #[test]
+    fn hebrew_leap_year_names_differ_in_the_sixth_month_only() {
+        let hebrew = culture_dates_in("he-IL", None, Some(HEBREW)).unwrap();
+        let (common, leap) = (&hebrew.month_names, &hebrew.leap_year_month_names);
+        assert_eq!(common.len(), 13);
+        assert_ne!(common[5], leap[5]);
+        assert_eq!(
+            (0..13)
+                .filter(|&i| i != 5)
+                .map(|i| &common[i])
+                .collect::<Vec<_>>(),
+            (0..13)
+                .filter(|&i| i != 5)
+                .map(|i| &leap[i])
+                .collect::<Vec<_>>()
+        );
+        let gregorian = culture_dates("he-IL", None).unwrap();
+        assert_eq!(gregorian.leap_year_month_names, gregorian.month_names);
+        assert_eq!(gregorian.month_names[12], "");
     }
 
     /// The names .NET gave, recorded in the repo's golden file. The cultures come from the file.
@@ -1222,6 +1599,16 @@ mod tests {
             };
             assert_eq!(names.calendar, calendar, "{culture}");
             assert_eq!(names.day_names.to_vec(), list("day_names"), "{culture}");
+            assert_eq!(
+                names.abbreviated_day_names.to_vec(),
+                list("abbreviated_day_names"),
+                "{culture}"
+            );
+            assert_eq!(
+                names.leap_year_month_names.to_vec(),
+                list("leap_year_month_names"),
+                "{culture}"
+            );
             assert_eq!(names.month_names.to_vec(), list("month_names"), "{culture}");
             assert_eq!(
                 names.month_genitive_names.to_vec(),
