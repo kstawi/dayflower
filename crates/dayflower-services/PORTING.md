@@ -47,7 +47,7 @@ after what it copies.
 | File | Recorded from | Cases | Rust test | Compared / different |
 |---|---|---|---|---|
 | `tests/corpus/app-settings.json` | A copy of `AppSettings`' properties and options, the real serializer: 5 written (every code point to U+00FF and more in each kind of text), 100 read (as `Load` reads: names, types, numbers, the theme's forms, world clocks, broken files, byte-order marks) | 105 | `src/tests/golden.rs` | 105 / 10 (decided) |
-| `tests/corpus/app-state.json` | Copies of the two state classes, the real serializer: reminders.json 41 (moments with fractions and offsets, escaping in keys, 26 moment texts read), invitations.json 16 (the sets' order after `FindNew` refills them) | 57 | `src/tests/golden.rs` | 57 / 5 (decided) |
+| `tests/corpus/app-state.json` | Copies of the two state classes, the real serializer: reminders.json 44 (moments with fractions and offsets, escaping in keys, 32 moment values read), invitations.json 13 (the sets' order after `FindNew` refills them) | 57 | `src/tests/golden.rs` | 57 / 5 (decided) |
 | `tests/corpus/app-logic.json` | Copies of `IdOf` (6 keys), `When` with TimeText's two calls as markers (57: half-minute ties, ±1 minute, midnight, the year's end, all-day), the snooze time with a named zone for the PC's (27: every choice, the one-minute edge, clock changes in Warsaw, Santiago's midnight, Lord Howe's half hour), `ParseColor` (28) | 118 | `src/tests/golden.rs` | 118 / 0 |
 
 A moment without an offset (or a bare date) in reminders.json is read on the PC's own clock by .NET, so it isn't

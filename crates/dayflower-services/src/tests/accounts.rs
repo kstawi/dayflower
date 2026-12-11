@@ -8,6 +8,7 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 
 use dayflower_core::model::AccountState;
 use dayflower_core::providers::{NewAccount, ProviderError};
@@ -292,23 +293,36 @@ fn a_sign_in_that_doesnt_finish_says_why() {
     );
 }
 
+/// Runs `add_account` on its own thread; how long it took, or a failure if it takes over `limit`.
+fn add_account_within(p: &Pane, limit: Duration, while_running: impl FnOnce()) -> Duration {
+    let accounts = p.accounts.clone();
+    let started = Instant::now();
+    let adding = std::thread::spawn(move || accounts.add_account());
+    while_running();
+    while !adding.is_finished() {
+        assert!(started.elapsed() < limit, "the sign-in didn't stop");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    started.elapsed()
+}
+
 #[test]
 fn a_sign_in_waiting_in_the_browser_can_be_cancelled_and_gives_up_by_itself() {
     let p = pane();
     let (_release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
-    std::thread::scope(|scope| {
-        let adding = scope.spawn(|| p.accounts.add_account());
+    let took = add_account_within(&p, Duration::from_secs(5), || {
         eventually(|| p.sign_ins() == 1);
         p.accounts.cancel_sign_in();
-        adding.join().unwrap();
     });
+    // Cancelled, well before the time limit (five minutes; two seconds under test).
+    assert!(took < Duration::from_secs(1), "{took:?}");
     assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
 
-    // Given up after its time (five minutes; shortened under test).
     let (_release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
-    p.accounts.add_account();
+    let took = add_account_within(&p, Duration::from_secs(10), || {});
+    assert!(took >= Duration::from_secs(2), "{took:?}");
     assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
 }
 
@@ -327,7 +341,8 @@ fn a_second_sign_in_while_one_waits_is_ignored() {
         p.accounts.sign_in_again(ME);
         assert_eq!(p.sign_ins(), 1);
         assert!(p.accounts.view().is_signing_in);
-        release.send(()).unwrap();
+        // Gone already if the time limit passed first.
+        let _ = release.send(());
         adding.join().unwrap();
     });
     assert!(!p.accounts.view().is_signing_in);

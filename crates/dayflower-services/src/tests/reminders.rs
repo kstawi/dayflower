@@ -503,3 +503,26 @@ fn snooze_is_offered_until_the_events_last_minute() {
     assert!(offered("2026-11-06T10:58:59.9+01:00"));
     assert!(!offered("2026-11-06T10:59:00+01:00"));
 }
+
+/// Minutes in the notification are counted on the PC's clock (ReminderScheduler.cs:197-213, `DateTime` arithmetic),
+/// not between moments: in Warsaw's repeated autumn hour, an event at 02:30 on the second pass is 40 real minutes
+/// away at 02:50 on the first, but 20 minutes past on the clock.
+#[test]
+fn minutes_are_counted_on_the_pcs_clock_across_a_clock_change() {
+    let r = Reminders::new("2026-10-25T02:00:00+02:00");
+    r.world.event(&reminding(
+        timed(
+            ME,
+            "primary",
+            "dst",
+            "2026-10-25T02:30:00+01:00",
+            "2026-10-25T03:00:00+01:00",
+        ),
+        &[60],
+    ));
+    r.scheduler.start();
+    assert_eq!(
+        whens(&r.at("2026-10-25T02:50:00+02:00")),
+        ["Started 20 minutes ago · TimeRange(2026-10-25T02:30:00|2026-10-25T03:00:00)"]
+    );
+}

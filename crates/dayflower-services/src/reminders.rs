@@ -97,9 +97,8 @@ impl ReminderScheduler {
         if self.replanning.swap(true, Ordering::AcqRel) {
             return;
         }
-        let planned = self.plan_now();
-        self.replanning.store(false, Ordering::Release);
-        match planned {
+        // The plan is stored before the next replan may start, as C# stores it inside its try and lets go after.
+        match self.plan_now() {
             Ok(plan) => {
                 let now = self.services.platform.now();
                 let next = plan.reminders.iter().find(|r| r.fire_at.timestamp() > now);
@@ -112,6 +111,7 @@ impl ReminderScheduler {
             }
             Err(error) => error!(%error, "Planning reminders failed"),
         }
+        self.replanning.store(false, Ordering::Release);
     }
 
     fn plan_now(&self) -> Result<Plan, DataError> {

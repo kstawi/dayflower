@@ -341,3 +341,37 @@ fn search_lists_upcoming_soonest_first_then_past_latest_first() {
         Err(DataError::MissingCalendar(_))
     ));
 }
+
+/// Search splits upcoming from past on the PC's clock (CalendarDataService.cs:72-74): in Warsaw's repeated autumn
+/// hour, an event ending at 02:40 on the second pass is still to come at 02:50 on the first, but past on the clock.
+#[test]
+fn search_splits_upcoming_from_past_on_the_pcs_clock() {
+    let w = World::new("2026-10-25T02:50:00+02:00");
+    w.account(ME, "me@example.com");
+    w.calendar(ME, "primary", true);
+    let named = |id: &str, start: &str, end: &str| {
+        let mut e = timed(ME, "primary", id, start, end);
+        e.summary = Some(format!("Review {id}"));
+        e
+    };
+    w.event(&named(
+        "earlier",
+        "2026-10-24T09:00:00+02:00",
+        "2026-10-24T10:00:00+02:00",
+    ));
+    w.event(&named(
+        "repeated",
+        "2026-10-25T02:10:00+01:00",
+        "2026-10-25T02:40:00+01:00",
+    ));
+    w.event(&named(
+        "later",
+        "2026-10-26T09:00:00+01:00",
+        "2026-10-26T10:00:00+01:00",
+    ));
+    let data = CalendarData::new(w.services.clone(), || false);
+    assert_eq!(
+        titles(&data.search("review").unwrap()),
+        ["Review later", "Review repeated", "Review earlier"]
+    );
+}

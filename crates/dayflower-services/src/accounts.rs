@@ -28,13 +28,13 @@ const GOOGLE: &str = "google";
 #[cfg(not(test))]
 const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(5 * 60);
 #[cfg(test)]
-const SIGN_IN_TIMEOUT: Duration = Duration::from_millis(300);
+const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// Removing an account waits this long for the provider to withdraw Dayflower's access, then goes on.
 #[cfg(not(test))]
 const REVOKE_TIMEOUT: Duration = Duration::from_secs(10);
 #[cfg(test)]
-const REVOKE_TIMEOUT: Duration = Duration::from_millis(300);
+const REVOKE_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// How a message reads: good news and information hide on their own, warnings and errors stay.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
