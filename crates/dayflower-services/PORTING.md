@@ -1,0 +1,197 @@
+# Porting notes: the app services to `dayflower-services`
+
+Part of step 6 of [docs/RUST-PORT.md](../../docs/RUST-PORT.md): what `src/Dayflower.App/Services` and
+`src/Dayflower.App/Calendar` do in the C# app, without Windows, so it builds and is tested on any system. The parity
+contract (section 2 of the plan) compares the app services with one scripted run on a test install; logic that can be
+separated from Windows gets golden cases recorded from the C# code. The C# services have no tests of their own: each
+behaviour here was read from the C# source and is pinned by a Rust test that cites it.
+
+Windows reaches the services through the traits in `platform` (the coordinator's seam): the clock, the PC's zone, the
+network, the browser and notifications. The window reaches them through `actions::Dialogs` (the questions an edit
+asks, the error dialog, the editor) and `Culture` (date and time texts, which the app takes from Core). The services
+keep no timers and read no clock of their own: the app's timers call in, and the time comes from `Platform`.
+
+## Items
+
+| C# | Rust (`src`) | Notes |
+|---|---|---|
+| `Services/AppSettings.cs`: `AppSettings`, `AppTheme`, `WorldClockEntry` | `settings::{AppSettings, Theme, WorldClockEntry, Settings}` | The file as C# writes it (indented, Windows line ends, camelCase, the theme by name, `null`s written, System.Text.Json's escaping) and reads it (names exactly as written, unknown names ignored, the last of a name twice wins, the theme by name in any case, by number, or as numbers and names joined by commas; a value of the wrong kind makes the whole file read as the defaults). Decoded as `File.ReadAllText` decodes: a UTF-8 or UTF-16 byte-order mark, bytes that aren't UTF-8 replaced. `Settings` is the shared copy: `change` sets and saves, as setting a property and calling `Save`; `SaveAndApply`'s `Changed` event is the app's, which replans and reloads after a change. |
+| `ReminderScheduler.ReminderState` (private) | `state::ReminderState` | reminders.json: `{"Shown":{...},"Snoozed":{...}}`, compact, each moment in its own offset as .NET writes a `DateTimeOffset` (ticks, trailing zeros dropped, the offset always written and its `+` not escaped), read as System.Text.Json reads one (with or without seconds and fraction, `Z` or an offset of up to 14 hours, in the years 1 to 9999). Kept in key order, which may differ from C#'s (fine: section 2). |
+| `InvitationWatcher.State` (private) | `state::InvitationState` | invitations.json: `{"Known":[...],"Seeded":[...]}`, written in the order C#'s sets enumerate after `InvitationWatch.FindNew` refills them: the order the open invitations and the synced accounts come in. |
+| `ReminderScheduler` | `reminders::ReminderScheduler` | `start` (replan, then check), `replan`, `check_due` (the app's ten-second timer), `handle` (Join and Snooze), `find`. Plans with Core's `reminder_planner::plan` and `due`. The notification text is `when`, a copy of C#'s `When`: minutes counted on the PC's clock and rounded half to even as `Math.Round`, the date and time texts from `Culture`. `id_of` is `IdOf`. The snooze time is `snooze_until`: "Until it starts" reads the start's clock time as `new DateTimeOffset(DateTime)` does (`local_moment`, and for a skipped time the offset before the change, .NET's standard offset there); the minutes are read as `int.TryParse`. Three bugs fixed, below. |
+| `InvitationWatcher` | `invitations::InvitationWatcher` | `check` (after each sync), `respond` (Accept, Maybe, Decline from a notification; a series for all its occurrences, the note kept), `find_day`. Uses Core's `invitation_watch::find_new`. Two bugs fixed, below. |
+| `SyncCoordinator` | `sync::{SyncCoordinator, SyncListener, SyncWait}` | One sync at a time on a thread of its own (C#'s `Task.Run`), requests meanwhile folded into one more pass, `sync_now` waitable as C#'s returned task. The pass is a closure (the app passes `SyncEngine::sync_all`); `start`, `request` (the app's two-minute timer), `on_window_activated` (30 seconds after the last good pass), `on_network_changed` (if online), `shutdown`. `Started` and `Completed` are `SyncListener`, called on the sync's thread. A pass that fails is reported (a bug fixed, below). |
+| `EventEditService`, `EditFailedException`, `KnownPerson` | `edits::{EventEditService, EditFailed, KnownPerson}` | `create`, `update`, `delete`, `respond`: offline check first (no sync after it), then the account's connection (kept per account, made again when its saved sign-in changes), the change, the cache (`apply_local_changes`), and a sync requested whatever happened. Errors worded as C#'s catch blocks: sign-in needed (and the account marked), Google's 403, 404 or 410, other refusals ("Google says: …" after the first ": " of its message, or the fallback), offline; anything else "Something went wrong" with its text. `free_busy` and `known_people` (±180 days, addresses ignoring case as .NET's `OrdinalIgnoreCase`, first spelling and latest name, most frequent first, kept until a change). |
+| `JoinService` | `calendar_data::CalendarItem::join` | Opens the meeting as the given account, or the primary copy's; failures are only logged. |
+| `Calendar/CalendarDataService.cs` | `calendar_data::{CalendarData, DataError}` | `load` (the days on the PC's clock read through `local_moment`, the visible calendars' events, Core's resolver, declined ones left out unless shown, Core's merger in account order, spans on the PC's clock, colours, the overlap filter) and `search` (the whole cache indexed once, 1970 to 2200, until `invalidate_search`; upcoming soonest first, then past latest first, on the PC's clock). Where C# throws, a `DataError`. |
+| `Calendar/CalendarItem.cs`: `CalendarItem`, `CalendarCopy` | `calendar_data::{CalendarItem, ItemCopy, Occurrence}` | Owned, so an item outlives its load: each copy holds its occurrence (C#'s `MergedOccurrence` borrows the parsed events in Rust). `title`, `my_response`, `is_repeating`, `accounts`, `editable_copy`, `deletable_copy`, `respondable_copy`, `is_joinable`, and the meeting from whichever copy has one. |
+| `CalendarItemViewModel.ParseColor` | `parse_color`, `Rgb` | `NumberStyles.HexNumber` after the "#": white space either side, NULs at the end. |
+| `Calendar/EventActions.cs` | `actions::EventActions` | `writable_calendars`, `default_calendar`, `new_event`, `create`, `edit`, `move_event`, `delete`, `respond`, `respond_with_note`, `is_online`, the working callback (C#'s `WorkingChanged`). The questions in C#'s order and with its titles, through `Dialogs`; a drag's clock times read through `local_moment`, in the event's own zone or the PC's (`local_zone_id`). |
+| `Views/EditPrompts.cs`, `EventEditor` (the parts `EventActions` uses) | `actions::{Dialogs, EditorSession, EditorSetup, EditorCalendar, NewEventDraft, EditorResult, GuestNotice}` | The window implements `Dialogs`; each method waits for the user. `EditorCalendar` has what `EventActions` uses; its `HasWorkspaceTypes` and `ToString` come with the editor in step 7. |
+| `ViewModels/AccountsViewModel.cs`: `AccountsViewModel`, `AccountItemViewModel`, `CalendarItemViewModel` | `accounts::{Accounts, AccountsView, AccountView, CalendarView, Message, Severity}` | `load` (the list rebuilt only when what it shows changed, then the calendars-changed callback), `add_account`, `sign_in_again`, `cancel_sign_in`, `remove` (confirm, revoke for at most ten seconds, forget), `set_calendar_visible`, `sync_started`, `sync_completed` (the status line), `hide_message`. The window draws `view()`; the six-second message hide is the window's timer calling `hide_message` with the message's number. |
+| `TimeText.LongDate`, `TimeRange`, `DateTime.ToString("t")` | `Culture` | Inputs from the app (Core's display module). `long_date` takes today, which C# reads itself. |
+
+Not ported here: `NotificationService`, `UpdateService`, `StartupService`, `InstallerSteps`, `TaskbarIdentity`,
+`AppIdentity` and `AppPaths` (the Windows crate), `TimeZones` (the PC's zone: `Platform`), `AppServices.Create` and
+`App.xaml.cs`'s wiring (the app). The cache statistics `AccountsViewModel` reads on every load
+(`AccountsViewModel.cs:228-231`) are only visible with no accounts (`MainWindow.xaml:401`), when the fixed "Add a
+Google account to get started" text shows instead, so they aren't read.
+
+## Golden files
+
+Recorded by `dayflower-dev record-corpus` (`tools/Dayflower.DevTool/CorpusApp.cs`). The DevTool doesn't reference
+the app, and the state classes are private, so the recorder copies the three file shapes (and the settings
+serializer's options) and calls the real System.Text.Json; the logic cases call copies of the C# methods, each named
+after what it copies.
+
+| File | Recorded from | Cases | Rust test | Compared / different |
+|---|---|---|---|---|
+| `tests/corpus/app-settings.json` | A copy of `AppSettings`' properties and options, the real serializer: 5 written (every code point to U+00FF and more in each kind of text), 100 read (as `Load` reads: names, types, numbers, the theme's forms, world clocks, broken files, byte-order marks) | 105 | `src/tests/golden.rs` | 105 / 10 (decided) |
+| `tests/corpus/app-state.json` | Copies of the two state classes, the real serializer: reminders.json 41 (moments with fractions and offsets, escaping in keys, 26 moment texts read), invitations.json 16 (the sets' order after `FindNew` refills them) | 57 | `src/tests/golden.rs` | 57 / 5 (decided) |
+| `tests/corpus/app-logic.json` | Copies of `IdOf` (6 keys), `When` with TimeText's two calls as markers (57: half-minute ties, ±1 minute, midnight, the year's end, all-day), the snooze time with a named zone for the PC's (27: every choice, the one-minute edge, clock changes in Warsaw, Santiago's midnight, Lord Howe's half hour), `ParseColor` (28) | 118 | `src/tests/golden.rs` | 118 / 0 |
+
+A moment without an offset (or a bare date) in reminders.json is read on the PC's own clock by .NET, so it isn't
+recorded: the file would depend on the PC that recorded it. Rust refuses it (a hand edit; see below).
+
+## Tests
+
+The C# services have no tests. The Rust tests (`src/tests`, 72) drive each service through stand-ins for Windows
+(clock, zone with .NET's reading of local times, network, browser, notifications), the provider (events parsed from
+registered payloads, scripted answers and sign-ins) and the window (scripted dialogs and editor), over the real
+SQLite cache in a temporary folder. They run on Linux.
+
+| Module | Test file | What's pinned |
+|---|---|---|
+| `sync` | `sync.rs` (6) | folding requests into one more pass, `sync_now` waiting, the 30-second activation rule, the network, a failed pass reported, quitting |
+| `edits` | `edits.rs` (9) | cache and sync after a change, offline, every error's wording, sign-in needed marking the account, a secret that can't be read, the connection per account, each kind of change, known people, free/busy |
+| `calendar_data` | `calendar_data.rs` (6) | visible calendars, declined ones, merging, unreadable events, the PC's days and clock, colours, what an item allows, Join and its lead time, search order and its index |
+| `reminders` | `reminders.rs` (17) | once when due, the "starting now" alert, the toast's content and settings, catching up with the latest, restarts, declined events, snoozing, a new reminder replacing a snooze, Join, the three-day prune, snooze until the event's last minute, and the fixes below |
+| `invitations` | `invitations.rs` (9) | seeding, announcing with the text, a series' next occurrence, the setting, five and a notice, accounts not synced, answering, the day, and the fixes below |
+| `actions` | `actions.rs` (14) | dragging in the event's zone or the PC's (a skipped time read an hour on), all-day drags, the scope and guest questions in order, offline and failures, deleting, declining an invitation, answering with and without a note, creating, the default calendar and the list's order, the editor's draft and re-showing, editing a changed occurrence, guest notices |
+| `accounts` | `accounts.rs` (8) | the list and its rebuilds, adding and signing in again, why a sign-in didn't finish, cancelling and the time limit, a second sign-in, removing, the status line, the message bar |
+| `json` | `json.rs` (2) | "-0", file decoding |
+| golden | `golden.rs` (3) | the three files above |
+
+## Decided differences
+
+C# bugs fixed in Rust by decision (section 7, "C# bugs in the app services"; section 8, 2026-12-11: "the six
+app-service bugs listed in section 7 ... are fixed in the Rust port, each with a test, and each is a decided
+difference from the C# app"). Each test fails on the C# behaviour:
+
+1. A shown reminder that fired over three days ago is forgotten at the next save only if it's no longer planned; C#
+   forgot it at the save that remembered it and showed it every ten seconds until the event ended
+   (`a_reminder_that_fired_days_ago_shows_once`).
+2. The plan reaches from yesterday to 29 days ahead, where C# planned three: Google takes pop-up reminders up to
+   40,320 minutes (four weeks) before an event (its API reference; the C# editor's limit too, `EventEditor.cs:1288`),
+   so every event is planned on the day its earliest reminder can fire (`a_reminder_a_week_ahead_fires_a_week_ahead`).
+   Its consequence (accepted by the coordinator on 2026-12-11 as following from the fix): at the first start after
+   the update, a reminder C# never showed, because its event was more than two days away when it fired, is caught up
+   at once as a missed reminder is (`the_first_start_catches_up_reminders_csharp_never_planned`). Fix 1 is what keeps
+   reminders fired weeks ahead from coming back after three days.
+3. A reminder is remembered as shown only once its notification was shown; one that failed is tried again at each
+   ten-second check, its failure logged once (`a_reminder_that_wasnt_shown_is_tried_again`). The same for a snooze that
+   ran out (`a_snoozed_reminder_that_wasnt_shown_is_tried_again`): "a reminder that wasn't shown is tried again". The
+   seam tells a notification that will never show as it is (`NotifyError::Never`) from one that may later
+   (`Retry`); one that never will is dropped as C# drops any that fails, remembered as shown and logged
+   (`a_reminder_that_will_never_show_is_dropped`).
+4. A sync pass that fails is reported (`SyncListener::completed` with the error), so reminders, invitations and the
+   view reload and the status line leaves "Syncing…" (`a_failed_pass_is_reported`). Its wording, decided 2026-12-11:
+   "after a sync pass that fails, the status line reads "Couldn't sync at {time}. See the log.""
+   (`the_status_line_says_how_the_sync_went`). A failed pass doesn't count for the 30-second activation rule, as in
+   C#.
+5. Hiding the main calendar keeps what was known on it, so showing it again doesn't announce its invitations again;
+   decided 2026-12-11: "invitations that arrived while the main calendar was hidden are announced when it's shown
+   again" (`hiding_the_main_calendar_and_showing_it_again_announces_only_what_arrived_meanwhile`).
+6. One sign-in at a time: decided 2026-12-11, "while a sign-in waits in the browser, Add account and Sign in are
+   disabled" (`AccountsView::is_signing_in`, which the window uses to grey them; one asked for anyway is ignored,
+   `a_second_sign_in_while_one_waits_is_ignored`). And decided the same day: "an invitation whose event can't be read
+   shows the existing "Invitation not found" notice and opens the window without moving to a day"
+   (`an_invitation_that_cant_be_read_is_not_found`); a cache failure there is treated the same.
+
+Differences accepted by the owner (section 8, 2026-12-11: "differences accepted, each written out in the services
+crate's `PORTING.md`"):
+
+- **Error wording.** "Error dialogs give the Rust app's own wording of a technical error where the C# app shows
+  .NET's": "Something went wrong" after an edit and "Couldn't sign in" show the Rust error's text.
+- **The new-event calendar list.** "The calendars in the new-event list sort in the fixed order decided on 2026-12-07
+  for city search" (Core's `cities::invariant_order`: folded name, then name), where C# sorts by the user's culture
+  ignoring case (`EventActions.cs:325`).
+- **Hand-edited values.** "A settings value the C# app never writes, put in by hand, reads as that setting's default":
+  a theme given as a number other than 0 to 2, or as names joined by commas, reads as "system" (C# keeps the number
+  and writes it back); a `null` world-clock list, entry, zone or label makes the world clocks read as none (C# keeps
+  the `null` and fails where it's used). The 10 golden cases are written out in `DECIDED` in `src/tests/golden.rs`.
+  The two state files are read the same way (a reading of this decision, not a separate one): a `null` dictionary or
+  set reads as empty and a `null` entry is left out, where C# keeps them and its next check fails (3 cases); and a
+  moment without an offset, which .NET reads on the PC's clock, makes the file read as broken, as any file .NET
+  can't read does: the state starts empty.
+- **Background errors.** "Where the C# app would end on an error in background work (a timer, a call nobody waits
+  for), the Rust app logs it and carries on": settings.json or a state file that can't be read for a reason other than
+  an `IOException` (no permission, say) gives the defaults; a state file that can't be written; settings that can't be
+  saved when creating an event (the event is still created); the cache failing while marking an account as needing
+  sign-in after an edit (the edit's own message still shows); an account the cache can't remove; showing or hiding a
+  calendar the cache refuses; a snooze past the year 9999. (A sync pass that fails or panics is logged, as C# logs
+  what a pass throws.)
+- **Zone changes.** "A change of the PC's time zone shows at once, where the C# app shows it at its next sync":
+  `Platform::local_zone` is asked each time (C# drops its cached zone before each sync pass, `SyncCoordinator.cs:106`).
+
+Earlier decisions that apply here:
+
+- 2026-12-07, dates end at jiff's last moment: a moment in reminders.json past late on 30 December 9999 makes the file
+  read as broken (2 golden cases, in `DECIDED`); the invitations' year ahead ends there.
+- 2026-12-08, providers and the cache are called with plain calls on a background thread, and cancelling is a flag: a
+  revoke still waiting when an account is removed goes on in the background after the ten seconds, until it's answered
+  or times out, where C# drops it at once; the removal doesn't wait for it.
+- 2026-12-10 and 2026-12-11, the PC's zone: moments are shown on the PC's clock through `Platform::local_zone`
+  (Windows' own conversion) and clock times read through `Platform::local_moment` (.NET's reading, `TimeZones.At`).
+  Core's reminder planner places all-day events in the `TimeZone` it's given (`local_zone`); C# read local midnight
+  as .NET reads it, which differs only in moments of 2025 and before, which the plan never reaches.
+
+## Quirks kept
+
+- The three C# oddities kept for parity (section 7): a replan asked for while one runs is dropped, not queued
+  (`a_replan_asked_for_while_one_runs_is_dropped`); the signing-in bar stays up through the first sync, and
+  "downloading calendars…" can stay until the next one (`an_added_account_is_saved_and_the_bar_stays_up_through_its_first_sync`);
+  the last-used calendar is saved before the provider has the new event (`creating_remembers_the_calendar_even_when_it_fails`).
+- Reminders never come for declined events, whatever "Show declined events" says (`declined_events_never_remind`).
+- "Until it starts" goes through the start's clock time, so for an event starting in the first pass of a repeated
+  autumn hour it snoozes until the second pass, as in C#.
+- Invitation notifications are announced after the state is saved, so one that fails to show isn't tried again (the
+  fixes are about reminders); a failure is logged.
+- A due reminder without its item (only when the two disagree) is remembered as shown without a notification.
+- A search whose index is older than the calendars fails (C#'s `KeyNotFoundException`) until the app drops the index.
+- An edit's connection comes from the provider named before the account ID's ":"; the series of a changed occurrence
+  is parsed by the provider the cache names (C# always uses Google's; there's only Google).
+- The sign-in, and the revoke, use the provider "google", as C# uses `AppServices.Google`.
+
+## Follow-ups
+
+- For the app (step 6 wiring): build `AppServices`; call `ReminderScheduler::check_due` every ten seconds and
+  `SyncCoordinator::request` every two minutes; pass Windows' network changes to `on_network_changed` and window
+  activation to `on_window_activated`; fan `SyncListener::completed` out to the reminders (replan), the invitations
+  (check), the side pane and the view, and `started` to the side pane; replan when settings or calendars change; route
+  notification clicks as `App.xaml.cs:107-135` does (a click that opens a day shows that day's week until step 7,
+  decided 2026-12-11; `find_day` and `find` give the day); show the "still running" notice once (`App.xaml.cs:137-146`);
+  hide the message bar after six seconds; grey Add account and Sign in while `is_signing_in`; and implement `Dialogs`
+  and `Culture`.
+- Step 7: the editor (`Dialogs::open_editor`), with `EditorCalendar`'s editor-only members, free/busy and known people.
+- Search takes no cancel, where C# passes one to skip wasted work while typing: the window drops stale results.
+- UTF-32 settings or state files (which .NET detects by their mark) read as broken; nothing writes them.
+- "-0.0" and "-0e0" read as 0 where .NET refuses them (serde_json reads "-0" as a float); a hand edit only.
+
+## Verification
+
+Run on 2026-12-11, Windows x64:
+
+- `cargo test -p dayflower-services`: 74 tests pass (69 service tests and 3 golden tests in `src/tests`, covering 280
+  golden cases, 15 of them decided; 2 in `json.rs`), five runs in a row the same.
+- Each test was seen failing: 42 deliberate breaks of the code (5 in the JSON writer and readers, 37 across the
+  services, each of the six fixes put back to C#'s behaviour among them), each undone after. 38 were caught at
+  once; four weren't, and their tests were made to catch them: the activation test asserted before a pass could
+  start on its thread, the replan test hung instead of failing, and the snooze-offer and delete tests lacked the
+  boundary case.
+- `dayflower-dev record-corpus` run again over every golden file: nothing changed. `dotnet build Dayflower.slnx -c
+  Release` and `dotnet test` (236 tests) pass, without the OAuth client.
+- The workspace's `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
+  `cargo test --workspace --locked` and `cargo build --workspace --locked --target aarch64-pc-windows-msvc` pass.
+- Not checked here: the services in the running app (the step 6 wiring and the scripted run on a test install are the
+  coordinator's), and the Linux CI job, whose tests these are (they ran on Windows).

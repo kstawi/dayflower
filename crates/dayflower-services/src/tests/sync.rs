@@ -143,6 +143,8 @@ fn window_activation_syncs_only_30_seconds_after_the_last_finished() {
 
     h.platform.advance(SignedDuration::from_secs(30));
     h.sync.on_window_activated();
+    // A pass would start on its own thread; give it the time to.
+    std::thread::sleep(Duration::from_millis(100));
     assert_eq!(h.passes(), 1);
     h.platform.advance(SignedDuration::from_millis(1));
     h.sync.on_window_activated();

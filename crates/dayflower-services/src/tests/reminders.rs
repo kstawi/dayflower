@@ -445,7 +445,8 @@ fn a_replan_asked_for_while_one_runs_is_dropped() {
     let (started, entered) = mpsc::channel();
     let (release, wait) = mpsc::channel();
     *r.world.provider.parse_gate.lock().unwrap() = Some((started, wait));
-    std::thread::scope(|scope| {
+    let late = id_of("google:1|primary|late|2026-11-06T11:00:00Z");
+    let planned_meanwhile = std::thread::scope(|scope| {
         scope.spawn(|| r.scheduler.replan());
         entered.recv().unwrap();
         r.world.event(&reminding(
@@ -459,24 +460,20 @@ fn a_replan_asked_for_while_one_runs_is_dropped() {
             &[10],
         ));
         r.scheduler.replan();
+        let planned = r.scheduler.find(Some(&late)).is_some();
         release.send(()).unwrap();
+        planned
     });
+    // Dropped: it planned nothing, and the replan running kept what it read before.
+    assert!(!planned_meanwhile);
     assert!(
         r.scheduler
             .find(Some(&id_of("google:1|primary|e|2026-11-06T09:00:00Z")))
             .is_some()
     );
-    assert!(
-        r.scheduler
-            .find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z")))
-            .is_none()
-    );
+    assert!(r.scheduler.find(Some(&late)).is_none());
     r.scheduler.replan();
-    assert!(
-        r.scheduler
-            .find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z")))
-            .is_some()
-    );
+    assert!(r.scheduler.find(Some(&late)).is_some());
 }
 
 /// A notification that will never show as it is (the seam's `NotifyError::Never`) is dropped as C# drops any that
@@ -491,4 +488,18 @@ fn a_reminder_that_will_never_show_is_dropped() {
     assert!(r.at("2026-11-06T09:50:00+01:00").is_empty());
     assert!(r.file().contains("@10"));
     assert!(r.check().is_empty());
+}
+
+/// Snooze is offered while the event has more than a minute left (ReminderScheduler.cs:177).
+#[test]
+fn snooze_is_offered_until_the_events_last_minute() {
+    let offered = |now: &str| {
+        let r = Reminders::new(now);
+        r.world.event(&standup());
+        r.scheduler.start();
+        let toasts = r.notifier.reminders.lock().unwrap().clone();
+        toasts[0].offer_snooze
+    };
+    assert!(offered("2026-11-06T10:58:59.9+01:00"));
+    assert!(!offered("2026-11-06T10:59:00+01:00"));
 }

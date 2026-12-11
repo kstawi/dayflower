@@ -280,6 +280,24 @@ fn deleting_asks_once_what_it_needs_to() {
         [Call::Delete(_, EditScope::ThisEvent, false)]
     ));
 
+    // A repeating event asks which occurrences, and that's enough: no confirmation.
+    let a = actions();
+    let item = a.item(&repeating(mine()));
+    a.dialogs
+        .scopes
+        .lock()
+        .unwrap()
+        .push_back(Some(EditScope::AllEvents));
+    a.actions.delete(&item);
+    assert_eq!(
+        a.dialogs.asked(),
+        ["scope: Delete repeating event (true, true)"]
+    );
+    assert!(matches!(
+        &a.sent()[..],
+        [Call::Delete(_, EditScope::AllEvents, false)]
+    ));
+
     let a = actions();
     let item = a.item(&with_guest(repeating(mine())));
     a.dialogs

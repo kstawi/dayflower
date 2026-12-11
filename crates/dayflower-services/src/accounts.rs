@@ -419,7 +419,8 @@ impl Accounts {
         // The request already sent goes on in the background after the ten seconds, until it's answered or times
         // out (decided 2026-12-08); C# dropped it at once.
         let cancel = CancellationToken::new();
-        with_timeout(REVOKE_TIMEOUT, Some(&cancel.clone()), move || {
+        let stop = cancel.clone();
+        with_timeout(REVOKE_TIMEOUT, Some(&stop), move || {
             provider.connect(&account_id, &secret).revoke(&cancel)
         })
         .ok_or("Timed out.")?
