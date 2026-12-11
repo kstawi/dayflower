@@ -418,8 +418,10 @@ Dated changes to this contract and why.
   whether to email guests), the error messages, and closing the window keeping Dayflower running in the background.
   A notification click that opens a day shows that day's week until the Day view comes in step 7.
 - 2026-12-11, measured: a zone built in Rust from Windows' own data, read as .NET reads it, gave .NET's offsets in
-  all 144 Windows zones on the owner's PC, at all 10,864 changes from 1970 to 2061, and with Windows' daylight-saving
-  switch off. .NET's offsets and Windows' own conversion (the taskbar clock's) differ in 18 past moments, all before
+  all 144 Windows zones on the owner's PC, at all 10,864 changes from 1970 to 2061, also with Windows' daylight-saving
+  switch off as .NET builds such a zone (what the taskbar clock does with the switch off isn't checked yet). That
+  data now also keeps summer time in British Columbia and Alberta from November 2026, so the list of zones where
+  Windows is behind IANA in the 2026-12-07 entry may be out of date (not compared line by line). .NET's offsets and Windows' own conversion (the taskbar clock's) differ in 18 past moments, all before
   2026, nearly all an hour around a new year (parts of Russia between 2009 and 2020, Libya 2011, Samoa 2011, a day
   there, North Korea 2014, Venezuela 2007, Morocco 2025, Turks and Caicos 2018, Sao Tome 2018), and agree everywhere
   from 2026 on. Windows' day and month names, calendars and formats, read through ICU as .NET reads them, gave .NET's
