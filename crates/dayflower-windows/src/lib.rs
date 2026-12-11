@@ -8,4 +8,6 @@
 //! names and regional formats. On other systems the crate is empty.
 
 #[cfg(windows)]
+pub mod network;
+#[cfg(windows)]
 pub mod regional;
