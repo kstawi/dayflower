@@ -180,7 +180,9 @@ For the project owner, before the step that needs the answer.
    (`dayflower_core::calendar::DateNames`). Decided on 2026-12-10: from Windows' own ICU, as .NET reads them
    (section 8).
 4. What the app shows where the old app throws and the Rust port returns an error instead: the heading outside a
-   calendar's range (Saudi Arabic outside 30 April 1900 to 16 November 2077, Persian before 22 March 622), a repeat
+   calendar's range (Saudi Arabic outside 30 April 1900 to 16 November 2077, Persian before 22 March 622, and since
+   step 6 the calendars a user can pick: Japanese before 8 September 1868, Taiwan before 1912, Hebrew outside 1
+   January 1583 to 29 September 2239, and the Hijri calendar's first days with an adjustment backwards), a repeat
    rule whose UNTIL day has no 23:59:59 in its zone (Nuuk, Pyongyang), and edits, splits and spans at the ends of
    .NET's dates (`crates/dayflower-core/PORTING.md`, "Follow-ups"). (Before step 7.)
 5. Which rules apply to the PC's own time zone. Section 8 (2026-12-07) has the app follow IANA's zone data; where
@@ -241,7 +243,12 @@ Bugs and improvements found during the port, fixed after parity.
   `yyyy-MM-dd` format gives "Friday, November 6, 2026", and a custom format starting with the weekday (`ddd`) counts
   as day first. It judges whether a week spans two months on the Gregorian dates, so in Saudi Arabic a week can read
   "جمادى الأولى – جمادى الأولى 1448". The Rust port does the same (`crates/dayflower-core/PORTING.md`, "Quirks
-  kept").
+  kept"). Since step 6: in the Hebrew calendar a common year's Adar is written as Adar I wherever an abbreviated month
+  is (a week heading, a repeat rule's until), and a leap year's abbreviated months are the full names; with an
+  adjustment backwards, the Hijri calendar's first days read year 0000 or can't be written.
+- **C# bug in the agenda, for step 7 (found in step 6 by reading, 2026-12-11).** `AgendaView.xaml.cs:118` appends the
+  year to `TimeText.LongDate`, which already writes it for another year, so a past event in another year reads
+  "..., 2025 2025". Step 7 decides whether the Rust agenda copies it.
 - **Shortcut in the Rust recurrence (step 2, 2026-12-07).** A rule repeating hourly or more often that also has a BY
   part (such as BYHOUR) steps through clock readings, so with an INTERVAL above 1 its steps after a clock change are a
   clock interval apart, not a real one. Ical.Net's own output for that case wasn't recorded. Fix it if a real
@@ -455,7 +462,11 @@ Dated changes to this contract and why.
 - 2026-12-11, decided by the project owner (calendars): the calendars a user can choose in Windows' regional
   settings that the C# app then writes dates in (Japanese, Taiwan, Korean, Hebrew and Hijri other than Umm al-Qura)
   are added to Core, so the Rust app writes them as the C# app does, checked with golden files recorded from C#. No
-  language uses them unless the user picks them, with the display language the same as the regional format.
+  language uses them unless the user picks them, with the display language the same as the regional format. Checked
+  against tables recorded out of .NET (each calendar's every day in its range, Hijri with each adjustment) and every
+  pattern the app writes, 0 different; Hijri dates follow .NET's arithmetic step by step, Hebrew dates are worked out
+  from the calendar's own rules. The Japanese era list (from ICU, cut as .NET cuts it) and the Hijri adjustment (the
+  user's `AddHijriDate`) are inputs the Windows crate reads as .NET does.
 - 2026-12-11, decided by the project owner (regional settings): for a regional format whose name ICU writes
   differently from Windows (Valencian Catalan, `ca-ES-valencia`) or with an alternate sort order (14, such as
   `es-ES_tradnl`), the Rust app reads the user's own regional settings, where .NET ignores them and uses the
