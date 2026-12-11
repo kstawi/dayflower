@@ -35,6 +35,8 @@ use dayflower_core::providers::{
 pub use http::{Clock, Environment, Http, HttpError, OpenBrowser, Request, Response, Wait, wait};
 pub use oauth::GoogleOAuthSettings;
 #[cfg(windows)]
+pub use proxy::{Credentials, EnvironmentProxy, ProxyAddress, ProxySetting};
+#[cfg(windows)]
 pub use winhttp::WinHttp;
 
 use api::Api;
