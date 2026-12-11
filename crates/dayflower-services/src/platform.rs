@@ -48,9 +48,9 @@ pub trait Platform: Send + Sync {
 /// Called by the reminder scheduler and the invitation watcher, never with the scheduler's plan and state locks held.
 /// Their checks call it while holding their own one-check-at-a-time lock: a reminder check that finds one running
 /// returns, an invitation check waits for it (as C#'s `SemaphoreSlim` does; that lock spans the check's notifications
-/// and its file write). The invitation watcher's "Invitation not found" notice, from `respond` and `find_day`, is
-/// shown outside a check, with no lock held. It must not wait on the window's thread or call back into the services
-/// while it shows one.
+/// and its file write). The invitation watcher's notices from `respond` and `find_day` ("Couldn't answer …",
+/// "Invitation not found") are shown outside a check, with no lock held. It must not wait on the window's thread or
+/// call back into the services while it shows one.
 pub trait Notifier: Send + Sync {
     /// # Errors
     ///

@@ -91,6 +91,9 @@ struct Due {
     /// For a due reminder, the reminders of its occurrence to remember as shown, with when they fired; `None` for a
     /// snooze that ran out.
     shown: Option<Vec<(String, ZonedDateTime)>>,
+    /// Its snooze when the check started, the one its notification replaces; a snooze made while the check shows is
+    /// kept.
+    snoozed: Option<ZonedDateTime>,
 }
 
 /// The state's text to write, numbered in the order the state changed.
@@ -292,6 +295,7 @@ impl ReminderScheduler {
                     let starting_now = reminder.kind == ReminderKind::StartingNow;
                     due.push(Due {
                         toast: self.toast(&id, item, starting_now, clock, keep_on_screen),
+                        snoozed: state.snoozed.get(&id).cloned(),
                         id,
                         shown: Some(all),
                     });
@@ -316,6 +320,7 @@ impl ReminderScheduler {
                 match plan.items.get(&id).filter(|i| i.span.end > clock) {
                     Some(item) => due.push(Due {
                         toast: self.toast(&id, item, false, clock, keep_on_screen),
+                        snoozed: state.snoozed.get(&id).cloned(),
                         id,
                         shown: None,
                     }),
@@ -346,8 +351,11 @@ impl ReminderScheduler {
                 if let Some(all) = d.shown {
                     state.shown.extend(all);
                 }
-                // A new reminder replaces a snoozed one for the same event.
-                state.snoozed.remove(&d.id);
+                // A new reminder replaces a snoozed one for the same event, but not a snooze clicked while it showed:
+                // C# runs clicks and checks one after another on the window's thread (review 3, finding 1).
+                if state.snoozed.get(&d.id) == d.snoozed.as_ref() {
+                    state.snoozed.remove(&d.id);
+                }
                 changed = true;
             }
             changed.then(|| self.save(&mut state, &plan, reach))

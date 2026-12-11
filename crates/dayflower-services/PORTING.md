@@ -18,7 +18,7 @@ keep no timers and read no clock of their own: the app's timers call in, and the
 | `Services/AppSettings.cs`: `AppSettings`, `AppTheme`, `WorldClockEntry` | `settings::{AppSettings, Theme, WorldClockEntry, Settings}` | The file as C# writes it (indented, Windows line ends, camelCase, the theme by name, `null`s written, System.Text.Json's escaping) and reads it (names exactly as written, unknown names ignored, the last of a name twice wins, the theme by name in any case, by number, or as numbers and names joined by commas; a value of the wrong kind makes the whole file read as the defaults). Decoded as `File.ReadAllText` decodes: a UTF-8 or UTF-16 byte-order mark, bytes that aren't UTF-8 replaced. `Settings` is the shared copy: `change` sets and saves, as setting a property and calling `Save`; `SaveAndApply`'s `Changed` event is the app's, which replans and reloads after a change. |
 | `ReminderScheduler.ReminderState` (private) | `state::ReminderState` | reminders.json: `{"Shown":{...},"Snoozed":{...}}`, compact, each moment in its own offset as .NET writes a `DateTimeOffset` (ticks, trailing zeros dropped, the offset always written and its `+` not escaped), read as System.Text.Json reads one (with or without seconds and fraction, `Z` or an offset of up to 14 hours, in the years 1 to 9999). Kept in key order, which may differ from C#'s (fine: section 2). |
 | `InvitationWatcher.State` (private) | `state::InvitationState` | invitations.json: `{"Known":[...],"Seeded":[...]}`, written in the order C#'s sets enumerate after `InvitationWatch.FindNew` refills them: the order the open invitations and the synced accounts come in. |
-| `ReminderScheduler` | `reminders::ReminderScheduler` | `start` (replan, then check), `replan` (a panic in it is logged and the next replan runs, as C# logs what a replan throws and lets go of its flag in `finally`), `check_due` (the app's ten-second timer), `handle` (Join and Snooze), `find`. What's due is worked out under the scheduler's plan and state locks and shown, and the file written, after letting go of them (`Notifier` must not wait on the window's thread). One check runs at a time, as C#'s timer ran them one after another on the window's thread: a check that finds one running returns, and the next tick catches up (review 2, finding 1: `two_checks_at_once_show_a_reminder_once`); `find` and `handle` don't wait for a check. The file is written only if no newer save was written first (`an_older_save_doesnt_overwrite_a_newer_one`). Plans with Core's `reminder_planner::plan` and `due`. The notification text is `when`, a copy of C#'s `When`: minutes counted on the PC's clock and rounded half to even as `Math.Round`, the date and time texts from `Culture`. `id_of` is `IdOf`. The snooze time is `snooze_until`: "Until it starts" reads the start's clock time as `new DateTimeOffset(DateTime)` does (`local_moment`, and for a skipped time the offset before the change, .NET's standard offset there); the minutes are read as `int.TryParse`. Three bugs fixed, below. |
+| `ReminderScheduler` | `reminders::ReminderScheduler` | `start` (replan, then check), `replan` (a panic in it is logged and the next replan runs, as C# logs what a replan throws and lets go of its flag in `finally`), `check_due` (the app's ten-second timer), `handle` (Join and Snooze), `find`. What's due is worked out under the scheduler's plan and state locks and shown, and the file written, after letting go of them (`Notifier` must not wait on the window's thread). One check runs at a time, as C#'s timer ran them one after another on the window's thread: a check that finds one running returns, and the next tick catches up (review 2, finding 1: `two_checks_at_once_show_a_reminder_once`); `find` and `handle` don't wait for a check, and a snooze clicked while a check shows is kept, as C# runs clicks and checks one after another (review 3, finding 1: `a_snooze_clicked_while_a_check_shows_is_kept`); a check after one that panicked runs (`a_check_after_one_that_panicked_still_runs`). The file is written only if no newer save was written first (`an_older_save_doesnt_overwrite_a_newer_one`). Plans with Core's `reminder_planner::plan` and `due`. The notification text is `when`, a copy of C#'s `When`: minutes counted on the PC's clock and rounded half to even as `Math.Round`, the date and time texts from `Culture`. `id_of` is `IdOf`. The snooze time is `snooze_until`: "Until it starts" reads the start's clock time as `new DateTimeOffset(DateTime)` does (`local_moment`, and for a skipped time the offset before the change, .NET's standard offset there); the minutes are read as `int.TryParse`. Three bugs fixed, below. |
 | `InvitationWatcher` | `invitations::InvitationWatcher` | `check` (after each sync), `respond` (Accept, Maybe, Decline from a notification; a series for all its occurrences, the note kept), `find_day`. Uses Core's `invitation_watch::find_new`. Two bugs fixed, below; an invitation that isn't there opens quietly, as in C#. |
 | `SyncCoordinator` | `sync::{SyncCoordinator, SyncListener, SyncWait, SyncFailure}` | One sync at a time on a thread of its own (C#'s `Task.Run`), requests meanwhile folded into one more pass, `sync_now` waitable as C#'s returned task. The pass is a closure (the app passes `SyncEngine::sync_all`); `start`, `request` (the app's two-minute timer), `on_window_activated` (30 seconds after the last good pass), `on_network_changed` (if online), `shutdown`. Before each pass, `Platform::forget_zone`, as C# calls `TimeZoneInfo.ClearCachedData` (`SyncCoordinator.cs:106`). `Started` and `Completed` are `SyncListener`, called on the sync's thread; a panic in either is logged and the sync goes on, as C# logs what a handler throws, and a run ends (so later requests sync and waits return) however its thread leaves, as C# resets its flag in `finally`. A pass that fails is reported (a bug fixed, below), one that panics too (`SyncFailure::Panicked`). |
 | `EventEditService`, `EditFailedException`, `KnownPerson` | `edits::{EventEditService, EditFailed, KnownPerson}` | `create`, `update`, `delete`, `respond`: offline check first (no sync after it), then the account's connection (kept per account, made again when its saved sign-in changes), the change, the cache (`apply_local_changes`), and a sync requested whatever happened. Errors worded as C#'s catch blocks: sign-in needed (and the account marked), Google's 403, 404 or 410, other refusals ("Google says: …" after the first ": " of its message, or the fallback), offline; anything else "Something went wrong" with its text. `free_busy` and `known_people` (±180 days, addresses ignoring case as .NET's `OrdinalIgnoreCase`, first spelling and latest name, most frequent first, kept until a change). |
@@ -55,20 +55,20 @@ recorded: the file would depend on the PC that recorded it. Rust refuses it (a h
 
 ## Tests
 
-The C# services have no tests. The Rust tests (`src/tests`, 90; 2 more each in `json.rs` and `state.rs`) drive each service through stand-ins for Windows
-(clock, zone with .NET's reading of local times, network, browser, notifications), the provider (events parsed from
-registered payloads, scripted answers and sign-ins) and the window (scripted dialogs and editor), over the real
-SQLite cache in a temporary folder. They run on Linux.
+The C# services have no tests. The Rust tests (`src/tests`, 95; 2 more each in `json.rs` and `state.rs`) drive
+each service through stand-ins for Windows (clock, zone with .NET's reading of local times, network, browser,
+notifications), the provider (events parsed from registered payloads, scripted answers and sign-ins) and the window
+(scripted dialogs and editor), over the real SQLite cache in a temporary folder. They run on Linux.
 
 | Module | Test file | What's pinned |
 |---|---|---|
 | `sync` | `sync.rs` (8) | folding requests into one more pass, the zone forgotten before each, `sync_now` waiting, the 30-second activation rule (a failed pass not counting), the network, a failed pass reported, quitting, a listener that panics, a pass that panics |
 | `edits` | `edits.rs` (10) | cache and sync after a change, offline, every error's wording, sign-in needed marking the account, no saved sign-in, a secret that can't be read, the connection per account, each kind of change, known people, free/busy |
 | `calendar_data` | `calendar_data.rs` (7) | visible calendars, declined ones, merging, unreadable events, the PC's days and clock, colours, what an item allows, Join and its lead time, search order and its index, upcoming and past on the PC's clock across a clock change |
-| `reminders` | `reminders.rs` (25) | minutes on the PC's clock across a clock change, once when due, the "starting now" alert, the toast's content and settings, catching up with the latest, restarts, declined events, snoozing, a new reminder replacing a snooze, Join, forgetting what no plan can reach, snooze until the event's last minute, a replan that panics, a click while a reminder shows, two checks at once, an older save after a newer one, and the fixes below |
+| `reminders` | `reminders.rs` (27) | minutes on the PC's clock across a clock change, once when due, the "starting now" alert, the toast's content and settings, catching up with the latest, restarts, declined events, snoozing, a new reminder replacing a snooze, Join, forgetting what no plan can reach, snooze until the event's last minute, a replan that panics, a click while a reminder shows, two checks at once, a check after one that panicked, a snooze clicked while a check shows, an older save after a newer one, and the fixes below |
 | `invitations` | `invitations.rs` (9) | seeding, announcing with the text, a series' next occurrence, the setting, five and a notice, accounts not synced, answering, the day, one not there opening quietly, and the fixes below |
-| `actions` | `actions.rs` (19) | dragging in the event's zone or the PC's, written with the offset C# gives (a skipped time read an hour on), all-day drags, past the last date, the scope and guest questions in order, offline and failures, deleting, declining an invitation, answering with and without a note, creating, the default calendar and the list's order, the editor's draft and re-showing, editing a changed occurrence (and one whose series can't be read), an edit whose calendar isn't found, guest notices, the saving bar while two changes overlap and after a change that panics |
-| `accounts` | `accounts.rs` (9) | the list and its rebuilds, adding and signing in again, why a sign-in didn't finish, cancelling and the time limit, a second sign-in, a sign-in that panics, removing, the status line, the message bar |
+| `actions` | `actions.rs` (20) | dragging in the event's zone or the PC's, written with the offset C# gives (a skipped time read an hour on), all-day drags, past the last date, the scope and guest questions in order, offline and failures, deleting, declining an invitation, answering with and without a note, creating, the default calendar and the list's order, the editor's draft and re-showing, editing a changed occurrence (and one whose series can't be read), an edit whose calendar isn't found, guest notices, the saving bar while two changes overlap, after a change that panics, and when hiding it panics during that |
+| `accounts` | `accounts.rs` (11) | the list and its rebuilds, adding and signing in again, why a sign-in didn't finish, cancelling and the time limit, a second sign-in, a sign-in that panics (in its first callback, in loading, and in ending during that), removing, the status line, the message bar |
 | `json` | `json.rs` (2) | a negative zero reading as the setting's default, file decoding |
 | `state` | `state.rs` (2) | a time without its offset, and a UTF-32 file, reading as empty |
 | golden | `golden.rs` (3) | the three files above |
@@ -167,7 +167,14 @@ crate's `PORTING.md`"):
   saved when creating an event (the event is still created); the cache failing while marking an account as needing
   sign-in after an edit (the edit's own message still shows); an account the cache can't remove; showing or hiding a
   calendar the cache refuses; a snooze past the year 9999; a panic in a sync listener or a replan (review 1, finding
-  1). (A sync pass that fails or panics is logged and reported, as C# logs what a pass throws.)
+  1). (A sync pass that fails or panics is logged and reported, as C# logs what a pass throws.) Also, a panic from
+  the saving bar's callback as a change ends, or from the side pane's callback as a sign-in ends, after a change or
+  sign-in that ended normally, is logged with its message and the change or sign-in counts as done (review 3,
+  finding 3). C# raises these in `finally` (`EventActions.cs:296-302`, `AccountsViewModel.cs:156-158`): from Edit
+  or Delete (an `async` handler with no catch, `EventDetailsView.cs:195-198`) the exception reaches
+  `App.xaml.cs:33`, which logs it and lets the app end; from Add account or Sign in, CommunityToolkit.Mvvm's async
+  command rethrows it (the toolkit's documented behaviour, not code in this repo); from a drag, C# catches it and
+  carries on too (`MainWindow.xaml.cs:595-609`).
 - **Zone changes.** "A change of the PC's time zone shows at once, where the C# app shows it at its next sync":
   `Platform::local_zone` is asked each time, where C# uses its cached zone until it drops it before a sync pass
   (`SyncCoordinator.cs:106`; the Rust coordinator still calls `Platform::forget_zone` there, so Windows' zone data is
@@ -219,11 +226,11 @@ Earlier decisions that apply here:
 
 ## Verification
 
-Run on 2026-12-11, Windows x64:
+Run on 2026-12-11, and again for review 3 on 2026-12-12, Windows x64:
 
-- `cargo test -p dayflower-services`: 94 tests pass (87 service tests and 3 golden tests in `src/tests`, covering 280
+- `cargo test -p dayflower-services`: 99 tests pass (92 service tests and 3 golden tests in `src/tests`, covering 280
   golden cases, 16 of them decided; 2 each in `json.rs` and `state.rs`), several runs in a row the same, and six
-  copies of the test binary at once with 32 threads each (94 passed in each).
+  copies of the test binary at once with 32 threads each (99 passed in each).
 - Each test was seen failing. Before review 1, two rounds broke the code 88 times, each break run against the whole
   suite, and every test of that time failed under at least one; 5 more breaks hit the JSON writer and readers. Breaks
   first missed, and what changed so they're caught: the activation test asserted before a pass could start on its
@@ -252,16 +259,23 @@ Run on 2026-12-11, Windows x64:
   (`a_panic_during_a_change_takes_the_saving_bar_down`), the sign-in ended after it instead of in a guard
   (`a_panic_during_a_sign_in_ends_it`), and every save written whatever its number
   (`an_older_save_doesnt_overwrite_a_newer_one`, through a test-only hook between a check's save and its write).
-- Not seen failing on their own: the replan's `Release` guard, which its `catch_unwind` covers; either of the
+- Review 3's fixes: 5 more breaks, each run against the whole suite: every shown reminder's snooze removed
+  (`a_snooze_clicked_while_a_check_shows_is_kept`, which also fails on the code before the fix), a poisoned check
+  lock read as running (`a_check_after_one_that_panicked_still_runs`), the sign-in's guard made after its first
+  callback (`a_sign_in_whose_first_callback_panics_ends`), each failing its own test alone; and no `catch_unwind`
+  in the saving bar's guard, or in the sign-in's, which aborts the test binary (`exit code: 0xc0000409`) in the
+  whole suite and with `a_panic_hiding_the_saving_bar_during_another_doesnt_end_the_app` or
+  `a_panic_ending_a_sign_in_during_another_doesnt_end_the_app` run alone.
+- Not seen failing on their own: the replan's `Release` guard, which its `catch_unwind` covers; and either of the
   sync run's two guards (the listener's `catch_unwind` and the end-of-run guard), as each is enough, so only both
-  broken fail `a_listener_that_panics_doesnt_stop_syncing`; and the `catch_unwind` inside the saving bar's and the
-  sign-in's guards, which only matters when the callback itself panics (no test makes it panic: without the
-  `catch_unwind`, a panic there during an unwind would end the test process, not fail a test). The no-saved-sign-in test can't check that the account is
+  broken fail `a_listener_that_panics_doesnt_stop_syncing`. The no-saved-sign-in test can't check that the account is
   marked, as the account isn't in the cache.
 - `dayflower-dev record-corpus` run again over every golden file: nothing changed. `dotnet build Dayflower.slnx -c
   Release` and `dotnet test` (236 tests) pass, without the OAuth client.
 - The workspace's `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
-  `cargo test --workspace --locked` and `cargo build --workspace --locked --target aarch64-pc-windows-msvc` pass.
+  `cargo test --workspace --locked` and `cargo build --workspace --locked --target aarch64-pc-windows-msvc` pass (the
+  ARM64 build with the Build Tools' clang on the PATH, which the velopack crate's `ring` needs; see the Windows
+  crate's `PORTING.md`).
 - Not checked here: the services in the running app (the step 6 wiring and the scripted run on a test install are the
   coordinator's), and Linux: the tests ran on Windows only (WSL on this PC has no Rust toolchain); CI's Linux job runs
   them.

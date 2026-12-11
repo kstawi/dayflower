@@ -514,3 +514,91 @@ fn a_panic_during_a_sign_in_ends_it() {
         .count();
     assert_eq!(sign_ins, 2);
 }
+
+/// Review 3, finding 2: a sign-in whose first callback panics still ends, as the guard starts before that callback.
+#[test]
+fn a_sign_in_whose_first_callback_panics_ends() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    let (sync, _) = quick_sync(world.platform.clone());
+    let panicked = std::sync::atomic::AtomicBool::new(false);
+    let accounts = Accounts::new(
+        world.services.clone(),
+        sync,
+        Arc::new(TestDialogs::default()),
+        Arc::new(TestCulture),
+        move || {
+            if !panicked.swap(true, Ordering::SeqCst) {
+                panic!("the side pane failed");
+            }
+        },
+        || {},
+    );
+    world
+        .provider
+        .sign_ins
+        .lock()
+        .unwrap()
+        .push_back(Ok(new_account()));
+    let first = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| accounts.add_account()));
+    assert!(first.is_err());
+    assert!(!accounts.view().is_signing_in);
+
+    // The panic came before the browser opened; a later sign-in isn't ignored.
+    accounts.add_account();
+    let sign_ins = world
+        .provider
+        .calls()
+        .iter()
+        .filter(|c| matches!(c, Call::SignIn(_)))
+        .count();
+    assert_eq!(sign_ins, 1);
+}
+
+/// Review 3, finding 2: a panic from ending a sign-in while another panic unwinds doesn't end the app (a panic in a
+/// `Drop` during an unwind aborts the process). The caller gets the first panic, and the next sign-in runs.
+#[test]
+fn a_panic_ending_a_sign_in_during_another_doesnt_end_the_app() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    let (sync, _) = quick_sync(world.platform.clone());
+    let armed = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let arm = armed.clone();
+    let replanned = std::sync::atomic::AtomicBool::new(false);
+    let accounts = Accounts::new(
+        world.services.clone(),
+        sync,
+        Arc::new(TestDialogs::default()),
+        Arc::new(TestCulture),
+        move || {
+            if armed.swap(false, Ordering::SeqCst) {
+                panic!("the side pane failed");
+            }
+        },
+        move || {
+            if !replanned.swap(true, Ordering::SeqCst) {
+                arm.store(true, Ordering::SeqCst);
+                panic!("the reminders' replan failed");
+            }
+        },
+    );
+    world
+        .provider
+        .sign_ins
+        .lock()
+        .unwrap()
+        .push_back(Ok(new_account()));
+    let first = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| accounts.add_account()));
+    let panic = first.expect_err("the sign-in panics");
+    assert_eq!(
+        panic.downcast_ref::<&str>(),
+        Some(&"the reminders' replan failed")
+    );
+    assert!(!accounts.view().is_signing_in);
+    accounts.add_account();
+    let sign_ins = world
+        .provider
+        .calls()
+        .iter()
+        .filter(|c| matches!(c, Call::SignIn(_)))
+        .count();
+    assert_eq!(sign_ins, 2);
+}

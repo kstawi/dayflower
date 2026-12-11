@@ -245,7 +245,8 @@ fn tell(call: impl FnOnce()) {
     }
 }
 
-fn message(panic: &(dyn Any + Send)) -> String {
+/// A panic's message, for the log.
+pub(crate) fn message(panic: &(dyn Any + Send)) -> String {
     panic
         .downcast_ref::<&str>()
         .map(|s| (*s).to_owned())

@@ -18,7 +18,7 @@ use dayflower_core::model::{
 use dayflower_core::storage::StoreError;
 use jiff::SignedDuration;
 use jiff::civil::DateTime;
-use tracing::warn;
+use tracing::{error, warn};
 
 use crate::calendar_data::{CalendarItem, ItemCopy, Occurrence};
 use crate::edits::{EditFailed, EventEditService};
@@ -117,8 +117,11 @@ struct Saved<'a>(&'a EventActions);
 
 impl Drop for Saved<'_> {
     fn drop(&mut self) {
-        if catch_unwind(AssertUnwindSafe(|| self.0.working(false))).is_err() {
-            warn!("The saving bar's callback panicked");
+        if let Err(panic) = catch_unwind(AssertUnwindSafe(|| self.0.working(false))) {
+            error!(
+                panic = crate::sync::message(panic.as_ref()),
+                "The saving bar's callback panicked"
+            );
         }
     }
 }

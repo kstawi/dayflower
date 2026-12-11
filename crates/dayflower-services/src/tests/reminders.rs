@@ -771,3 +771,130 @@ fn an_older_save_doesnt_overwrite_a_newer_one() {
     );
     assert!(file.contains("@10"), "{file}");
 }
+
+/// Records every reminder shown, then runs `on_show` with the scheduler and the list so far, with no lock of its own
+/// held.
+struct OnShow {
+    scheduler: std::sync::OnceLock<std::sync::Weak<ReminderScheduler>>,
+    shown: std::sync::Mutex<Vec<String>>,
+    on_show: Box<ShowStep>,
+}
+
+/// What an `OnShow` notifier does after recording a reminder.
+type ShowStep = dyn Fn(&Arc<ReminderScheduler>, &[String]) + Send + Sync;
+
+impl OnShow {
+    /// A scheduler over `world` whose notifier is an `OnShow`.
+    fn scheduler(
+        world: &World,
+        on_show: impl Fn(&Arc<ReminderScheduler>, &[String]) + Send + Sync + 'static,
+    ) -> (Arc<ReminderScheduler>, Arc<Self>) {
+        let notifier = Arc::new(Self {
+            scheduler: std::sync::OnceLock::new(),
+            shown: std::sync::Mutex::new(Vec::new()),
+            on_show: Box::new(on_show),
+        });
+        let scheduler = Arc::new(ReminderScheduler::new(
+            world.services.clone(),
+            Arc::new(Settings::load(&world.folder)),
+            notifier.clone(),
+            Arc::new(TestCulture),
+            world.folder.clone(),
+        ));
+        let _ = notifier.scheduler.set(Arc::downgrade(&scheduler));
+        (scheduler, notifier)
+    }
+}
+
+impl crate::platform::Notifier for OnShow {
+    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), crate::platform::NotifyError> {
+        let shown = {
+            let mut shown = self.shown.lock().unwrap();
+            shown.push(toast.id.clone());
+            shown.clone()
+        };
+        if let Some(scheduler) = self.scheduler.get().and_then(std::sync::Weak::upgrade) {
+            (self.on_show)(&scheduler, &shown);
+        }
+        Ok(())
+    }
+
+    fn show_invitation(
+        &self,
+        _: &crate::platform::InvitationToast,
+    ) -> Result<(), crate::platform::NotifyError> {
+        Ok(())
+    }
+
+    fn show_notice(&self, _: &str, _: &str) -> Result<(), crate::platform::NotifyError> {
+        Ok(())
+    }
+}
+
+/// Review 3, finding 1: a snooze clicked while a check is still showing is kept. C# queues clicks to the window's
+/// thread, where checks run too, so a snooze never lands inside a check. Two reminders are due at once; while the
+/// second shows, the user snoozes the first.
+#[test]
+fn a_snooze_clicked_while_a_check_shows_is_kept() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    world.account(ME, "me@example.com");
+    world.calendar(ME, "primary", true);
+    world.event(&standup());
+    let mut other = standup();
+    other.key = dayflower_core::model::EventKey::new(ME, "primary", "f");
+    other.ical_uid = Some("f@example.com".to_owned());
+    world.event(&other);
+    let (scheduler, notifier) = OnShow::scheduler(&world, |scheduler, shown| {
+        if shown.len() == 2 {
+            let scheduler = scheduler.clone();
+            let first = shown[0].clone();
+            std::thread::spawn(move || {
+                scheduler.handle(&NotificationAction {
+                    action: "snooze".to_owned(),
+                    id: Some(first),
+                    snooze_choice: Some("5".to_owned()),
+                    response: None,
+                });
+            })
+            .join()
+            .unwrap();
+        }
+    });
+    scheduler.start();
+    world.platform.set("2026-11-06T09:50:00+01:00");
+    scheduler.check_due();
+    let first = notifier.shown.lock().unwrap()[0].clone();
+    let file = std::fs::read_to_string(world.folder.join("reminders.json")).unwrap();
+    assert!(
+        file.contains(&format!(r#""{first}":"2026-11-06T09:55:00+01:00""#)),
+        "{file}"
+    );
+
+    world.platform.set("2026-11-06T09:55:30+01:00");
+    scheduler.check_due();
+    assert_eq!(notifier.shown.lock().unwrap()[2..], [first]);
+}
+
+/// Review 3, finding 2: a check that panicked doesn't stop later ones. The panic poisons the one-check-at-a-time lock;
+/// the next check takes it over, and shows the reminder the panic kept from being remembered.
+#[test]
+fn a_check_after_one_that_panicked_still_runs() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    world.account(ME, "me@example.com");
+    world.calendar(ME, "primary", true);
+    world.event(&standup());
+    let (scheduler, notifier) = OnShow::scheduler(&world, |_, shown| {
+        if shown.len() == 1 {
+            panic!("the notifier failed");
+        }
+    });
+    scheduler.start();
+    world.platform.set("2026-11-06T09:50:00+01:00");
+    let first = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| scheduler.check_due()));
+    assert!(first.is_err());
+    scheduler.check_due();
+    scheduler.check_due();
+    let shown = notifier.shown.lock().unwrap();
+    assert_eq!(shown.len(), 2, "{shown:?}");
+    assert_eq!(shown[0], shown[1]);
+}

@@ -544,8 +544,11 @@ impl Drop for SignInEnded<'_> {
                 state.sign_in = None;
             });
         }));
-        if ended.is_err() {
-            warn!("The side pane's callback panicked");
+        if let Err(panic) = ended {
+            error!(
+                panic = crate::sync::message(panic.as_ref()),
+                "The side pane's callback panicked"
+            );
         }
     }
 }
