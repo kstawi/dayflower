@@ -2129,6 +2129,38 @@
       "title": "12月 7981"
     },
     {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "regional": "en-GB",
+      "short_date_pattern": "dd/MM/yyyy",
+      "kind": "Day",
+      "anchor": "2018-01-01",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "regional": "en-GB",
+      "short_date_pattern": "dd/MM/yyyy",
+      "kind": "Month",
+      "anchor": "2018-01-15",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "regional": "en-GB",
+      "short_date_pattern": "dd/MM/yyyy",
+      "kind": "Week",
+      "anchor": "2019-04-30",
+      "title": "4月 – 5月 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "regional": "en-GB",
+      "short_date_pattern": "dd/MM/yyyy",
+      "kind": "Day",
+      "anchor": "2019-05-01",
+      "title": "水曜日, 1 5月 01"
+    },
+    {
       "names": "zh-TW/TaiwanCalendar",
       "regional": "en-GB",
       "short_date_pattern": "dd/MM/yyyy",

@@ -46,7 +46,7 @@ fn every_time_and_date_reads_as_in_csharp() {
             .expect("the golden file is JSON");
     let cases = corpus["cases"].as_array().expect("a list of cases");
     assert!(
-        cases.len() >= 1045,
+        cases.len() >= 1066,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );

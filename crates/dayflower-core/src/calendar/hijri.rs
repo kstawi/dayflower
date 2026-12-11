@@ -19,11 +19,17 @@ const LAST_YEAR: i64 = 9666;
 /// Days in a year before each month.
 const DAYS_BEFORE_MONTH: [i64; 13] = [0, 30, 59, 89, 118, 148, 177, 207, 236, 266, 295, 325, 355];
 
-/// `day` moved by `adjustment` days, as .NET's `GetDatePart` numbers it; `None` where .NET throws.
+/// `day` moved by `adjustment` days, as .NET's `GetDatePart` numbers it; `None` where .NET throws. An adjustment
+/// outside -2 to 2 counts as 0, as .NET's registry reader takes one.
 pub(super) fn hijri(day: Date, adjustment: i8) -> Option<CalendarDate> {
     if day < FIRST_DAY {
         return None;
     }
+    let adjustment = if (-2..=2).contains(&adjustment) {
+        adjustment
+    } else {
+        0
+    };
     let mut days = super::day_number(day) + i64::from(adjustment);
     // An estimate of the year, then a step back or forward; the divisions truncate, as C#'s do.
     let mut year = (days - 227_013) * 30 / 10_631 + 1;

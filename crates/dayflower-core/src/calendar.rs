@@ -163,9 +163,11 @@ pub struct DateNames {
     /// The form a month takes after a day number, such as "listopada" in Polish "6 listopada"; the same as
     /// `month_names` in languages without one.
     pub month_genitive_names: [String; 13],
+    /// In the Hebrew calendar .NET leaves this list as ICU gives it, with Adar I 6th and Adar 7th (the opposite of
+    /// `month_names`), so a common year's abbreviated Adar reads as Adar I, as in the C# app.
     pub abbreviated_month_names: [String; 13],
     /// The abbreviated form after a day number, such as Russian "5 мая" where the plain one is "май". Repeat rule
-    /// descriptions use it; headings don't.
+    /// descriptions and `TimeText::short_date` use it; headings don't.
     pub abbreviated_month_genitive_names: [String; 13],
     /// The names in a Hebrew leap year, Adar I 6th and Adar II 7th; the same as `month_names` in other calendars.
     pub leap_year_month_names: [String; 13],

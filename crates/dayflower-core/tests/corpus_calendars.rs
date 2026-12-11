@@ -69,6 +69,36 @@ fn months(case: &Value) -> Vec<(Date, i32, i8, i8)> {
     months
 }
 
+fn case(calendar: &str) -> Value {
+    let corpus: Value =
+        serde_json::from_str(&std::fs::read_to_string(CORPUS).expect("the golden file is there"))
+            .expect("the golden file is JSON");
+    corpus["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| text(c, "calendar") == calendar)
+        .unwrap_or_else(|| panic!("the {calendar} table"))
+        .clone()
+}
+
+/// The year .NET gave `date` in the Japanese calendar: the Gregorian year plus the offset recorded from the day it
+/// last changed.
+fn dotnet_japanese_year(case: &Value, date: Date) -> i32 {
+    let (_, offset) = case["year_offsets"]
+        .as_array()
+        .expect("the year offsets")
+        .iter()
+        .map(|row| {
+            let (start, offset) = row.as_str().unwrap().split_once(' ').unwrap();
+            (day(start), offset.parse::<i32>().unwrap())
+        })
+        .take_while(|(start, _)| *start <= date)
+        .last()
+        .unwrap_or_else(|| panic!("{date} is in the Japanese calendar"));
+    i32::from(date.year()) + offset
+}
+
 /// The calendar of a case, as .NET names its class; Hijri without an adjustment.
 fn calendar(case: &Value) -> CalendarSystem {
     match text(case, "calendar").as_str() {
@@ -124,15 +154,11 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
             day(&text(case, "max_supported")),
         );
         // Calendars of Gregorian months: the range's ends, every 1 January and 31 December, and for the Japanese one
-        // each era's first day and the day before.
+        // each era's first day and the day before, with the years .NET gave.
         let year = |date: Date| -> i32 {
-            match (&calendar, case["year_offset"].as_i64()) {
-                (_, Some(offset)) => i32::from(date.year()) + i32::try_from(offset).unwrap(),
-                (CalendarSystem::Japanese { era_starts }, _) => {
-                    let start = era_starts.iter().filter(|s| **s <= date).max().unwrap();
-                    i32::from(date.year() - start.year()) + 1
-                }
-                _ => unreachable!("only Gregorian months come here"),
+            match case["year_offset"].as_i64() {
+                Some(offset) => i32::from(date.year()) + i32::try_from(offset).unwrap(),
+                None => dotnet_japanese_year(case, date),
             }
         };
         if case["year_offset"].is_i64() || case["era_starts"].is_array() {
@@ -202,41 +228,23 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
     );
 }
 
-/// The era list may come in any order (.NET lists it newest first); with .NET's own list, used when ICU fails, Meiji
-/// starts on 1 January 1868 but the calendar still on 8 September; with none, nothing can be written.
+/// The era list may come in any order (.NET lists it newest first), and .NET's own list, used when ICU fails (Meiji
+/// from 1 January 1868, the calendar still from 8 September), gives the years .NET gave with ICU's; with none, no
+/// year can be written.
 #[test]
 fn japanese_years_take_any_era_order_and_dotnets_own_list() {
-    let eras = [
-        "1868-09-08",
-        "1912-07-30",
-        "1926-12-25",
-        "1989-01-08",
-        "2019-05-01",
-    ]
-    .map(day);
-    let oldest_first = CalendarSystem::Japanese {
-        era_starts: eras.to_vec(),
-    };
+    let japanese = case("JapaneseCalendar");
     let newest_first = CalendarSystem::Japanese {
-        era_starts: eras.iter().rev().copied().collect(),
+        era_starts: [
+            "2019-05-01",
+            "1989-01-08",
+            "1926-12-25",
+            "1912-07-30",
+            "1868-09-08",
+        ]
+        .map(day)
+        .to_vec(),
     };
-    for date in [
-        "1868-09-08",
-        "1912-07-29",
-        "1912-07-30",
-        "2019-04-30",
-        "2019-05-01",
-        "2026-11-06",
-        "9999-12-31",
-    ] {
-        assert!(oldest_first.date(day(date)).is_ok(), "{date}");
-        assert_eq!(
-            newest_first.date(day(date)),
-            oldest_first.date(day(date)),
-            "{date}"
-        );
-    }
-
     let built_in = CalendarSystem::Japanese {
         era_starts: [
             "2019-05-01",
@@ -248,14 +256,26 @@ fn japanese_years_take_any_era_order_and_dotnets_own_list() {
         .map(day)
         .to_vec(),
     };
-    let first = CalendarDate {
-        year: 1,
-        month: 9,
-        day: 8,
-    };
-    assert_eq!(built_in.date(day("1868-09-08")), Ok(first));
+    for date in [
+        "1868-09-08",
+        "1912-07-29",
+        "1912-07-30",
+        "2019-04-30",
+        "2019-05-01",
+        "2026-11-06",
+        "9999-12-31",
+    ]
+    .map(day)
+    {
+        let want = CalendarDate {
+            year: dotnet_japanese_year(&japanese, date),
+            month: date.month(),
+            day: date.day(),
+        };
+        assert_eq!(newest_first.date(date), Ok(want), "{date}");
+        assert_eq!(built_in.date(date), Ok(want), "{date}");
+    }
     assert!(built_in.date(day("1868-09-07")).is_err());
-    assert_eq!(built_in.date(day("2026-11-06")).unwrap().year, 8);
 
     let none = CalendarSystem::Japanese {
         era_starts: Vec::new(),
@@ -263,38 +283,46 @@ fn japanese_years_take_any_era_order_and_dotnets_own_list() {
     assert!(none.date(day("2026-11-06")).is_err());
 }
 
-/// An adjustment of n days writes the date n days later without one, as the recorder checked on every day of .NET's
-/// range (its first days aside, which titles.json covers): checked here on each month's first day and the day before.
+/// An adjustment of n days writes, on each month's first day and the day before, the date .NET gives n days later
+/// without one (the table), as the recorder checked .NET does on every day of its range; its first days, where that
+/// doesn't hold, are in titles.json. An adjustment outside -2 to 2 counts as 0, as .NET's registry reader takes it.
 #[test]
 fn a_hijri_adjustment_moves_dates_by_its_days() {
-    let corpus: Value =
-        serde_json::from_str(&std::fs::read_to_string(CORPUS).expect("the golden file is there"))
-            .expect("the golden file is JSON");
-    let case = corpus["cases"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|c| text(c, "calendar") == "HijriCalendar")
-        .expect("the Hijri calendar");
-    let plain = CalendarSystem::Hijri { adjustment: 0 };
+    let hijri = case("HijriCalendar");
     let mut compared = 0;
-    for (start, _, _, _) in months(case).into_iter().skip(1) {
-        for adjustment in [-2_i8, -1, 1, 2] {
-            let adjusted = CalendarSystem::Hijri { adjustment };
-            for day in [start, start - 1.day()] {
-                let Ok(moved) = day.checked_sub(i64::from(adjustment).days()) else {
+    let mut previous = None;
+    for (start, year, month, length) in months(&hijri) {
+        let first = CalendarDate {
+            year,
+            month,
+            day: 1,
+        };
+        let days = [
+            Some((start, first)),
+            previous.map(|last| (start - 1.day(), last)),
+        ];
+        for (date, want) in days.into_iter().flatten().filter(|_| year > 1) {
+            for adjustment in [-2_i8, -1, 0, 1, 2, 3, -3, i8::MIN, i8::MAX] {
+                let applied = if (-2..=2).contains(&adjustment) {
+                    adjustment
+                } else {
+                    0
+                };
+                let Ok(moved) = date.checked_sub(i64::from(applied).days()) else {
                     continue;
                 };
-                assert_eq!(
-                    adjusted.date(moved),
-                    plain.date(day),
-                    "{adjustment:+} on {moved}"
-                );
+                let adjusted = CalendarSystem::Hijri { adjustment };
+                assert_eq!(adjusted.date(moved), Ok(want), "{adjustment:+} on {moved}");
                 compared += 1;
             }
         }
+        previous = Some(CalendarDate {
+            year,
+            month,
+            day: length,
+        });
     }
-    eprintln!("hijri adjustments: {compared} days compared");
+    eprintln!("hijri adjustments: {compared} days compared with .NET's");
 }
 
 /// Persian dates .NET's `PersianCalendar` gave for these days (printed on 2026-12-07), checked apart from the leap-year

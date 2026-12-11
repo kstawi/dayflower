@@ -2578,6 +2578,27 @@
       "description": "Daily, until 1 1月 01"
     },
     {
+      "name": "calendar: Japanese with only Reiwa, yearly before it",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2018-01-01",
+      "description": "Annually on 1 1月"
+    },
+    {
+      "name": "calendar: Japanese with only Reiwa, until before it this year",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20180320",
+      "start": "2018-01-10",
+      "description": "Daily, until 20 3月"
+    },
+    {
+      "name": "calendar: Japanese with only Reiwa, until before it next year",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20180320",
+      "start": "2017-12-10",
+      "error": "ArgumentException"
+    },
+    {
       "name": "calendar: ar-SA/HijriCalendar-2 yearly on 0622-07-18",
       "names": "ar-SA/HijriCalendar-2",
       "line": "RRULE:FREQ=YEARLY",

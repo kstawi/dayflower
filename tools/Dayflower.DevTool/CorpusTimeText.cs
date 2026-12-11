@@ -31,7 +31,8 @@ internal static partial class Corpus
 
         void Add(TimeTextCase input, Func<TimeTextCopy, string> call)
         {
-            var text = new TimeTextCopy(NamesCulture(input.Names), input.ShortTimePattern, input.ShortDatePattern, today);
+            var text = new TimeTextCopy(
+                NamesCulture(input.Names), input.ShortTimePattern, input.ShortDatePattern, input.Today is { } t ? Day(t) : today);
             try
             {
                 cases.Add(input with { Text = call(text) });
@@ -65,25 +66,10 @@ internal static partial class Corpus
         // Day names and dates in every display language and calendar, in both orders of day and month, at the edges of
         // its calendar; today is in 2026, so the 2027 days show their year.
         string[] days = ["2026-11-06", "2027-01-01", "2026-05-05", "2026-02-28", "2027-03-01"];
-        var edges = new Dictionary<string, string[]>
-        {
-            ["GregorianCalendar"] = ["0001-01-01", "9999-12-31"],
-            ["ThaiBuddhistCalendar"] = ["0001-01-01", "9999-12-31"],
-            ["PersianCalendar"] = ["0622-03-21", "0622-03-22", "9999-12-31"],
-            ["UmAlQuraCalendar"] = ["1900-04-29", "1900-04-30", "2077-11-16", "2077-11-17"],
-            ["JapaneseCalendar"] = ["1868-09-07", "1868-09-08", "2019-04-30", "2019-05-01", "9999-12-31"],
-            ["TaiwanCalendar"] = ["1911-12-31", "1912-01-01", "1920-06-01", "9999-12-31"],
-            ["KoreanCalendar"] = ["0001-01-01", "9999-12-31"],
-            ["HijriCalendar"] = ["0622-07-17", "0622-07-18", "0622-07-19", "0622-07-20", "9999-12-31"],
-            ["HebrewCalendar"] =
-            [
-                "1582-12-31", "1583-01-01", "2239-09-29", "2239-09-30", "2024-02-20", "2024-03-20", "2025-03-20", "2026-09-12",
-            ],
-        };
         string[] names = ["en-US", "de-DE", "ru-RU", "ja-JP", "th-TH", "ar-SA", "fa-IR", .. OtherCalendars];
         foreach (string n in names)
         {
-            foreach (string day in days.Concat(edges[NamesCulture(n).DateTimeFormat.Calendar.GetType().Name]))
+            foreach (string day in days.Concat(CalendarEdges[NamesCulture(n).DateTimeFormat.Calendar.GetType().Name]))
             {
                 Add(new TimeTextCase("DayName", n, british.Date, british.Time, Day: day), t => t.DayName(Day(day)));
                 foreach (var (date, time) in new[] { british, american })
@@ -93,6 +79,22 @@ internal static partial class Corpus
                 }
             }
         }
+
+        // With only Reiwa, days and months before it are written as usual, and a year can't be: today in 2018.
+        const string reiwaToday = "2018-06-15";
+        foreach (string day in new[] { "2018-01-01", "2019-04-30", "2019-05-01" })
+        {
+            foreach (var (date, time) in new[] { british, american })
+            {
+                Add(new TimeTextCase("LongDate", ReiwaOnly, date, time, Day: day, Today: reiwaToday), t => t.LongDate(Day(day)));
+                Add(new TimeTextCase("ShortDate", ReiwaOnly, date, time, Day: day), t => t.ShortDate(Day(day)));
+            }
+
+            Add(new TimeTextCase("DayName", ReiwaOnly, british.Date, british.Time, Day: day), t => t.DayName(Day(day)));
+        }
+
+        var reiwaSpan = new LocalSpan(Moment("2018-01-01T10:00"), Moment("2018-01-01T11:00"), false);
+        Add(new TimeTextCase("When", ReiwaOnly, british.Date, british.Time, Today: reiwaToday, Start: "2018-01-01T10:00", End: "2018-01-01T11:00", IsAllDay: false), t => t.When(reiwaSpan));
 
         // When an item happens: timed in one day and across days, all day for one day and for several, a moment, a new
         // year's eve; in a few languages and calendars.

@@ -510,6 +510,9 @@ internal static partial class Corpus
         Add("calendar: Japanese yearly on the first day", "ja-JP/JapaneseCalendar", "RRULE:FREQ=YEARLY", "1868-09-08", null);
         Add("calendar: Taiwan yearly on the day before the first", "zh-TW/TaiwanCalendar", "RRULE:FREQ=YEARLY", "1911-12-31", null);
         Add("calendar: Taiwan until the first day", "zh-TW/TaiwanCalendar", "RRULE:FREQ=DAILY;UNTIL=19120101", "1911-12-20", null);
+        Add("calendar: Japanese with only Reiwa, yearly before it", ReiwaOnly, "RRULE:FREQ=YEARLY", "2018-01-01", null);
+        Add("calendar: Japanese with only Reiwa, until before it this year", ReiwaOnly, "RRULE:FREQ=DAILY;UNTIL=20180320", "2018-01-10", null);
+        Add("calendar: Japanese with only Reiwa, until before it next year", ReiwaOnly, "RRULE:FREQ=DAILY;UNTIL=20180320", "2017-12-10", null);
         foreach (string names in OtherCalendars.Where(n => n.Contains("Hijri", StringComparison.Ordinal)))
         {
             foreach (string start in new[] { "0622-07-18", "0622-07-19", "0622-07-20" })

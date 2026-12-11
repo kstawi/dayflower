@@ -36,15 +36,20 @@ internal static partial class Corpus
 
     /// <summary>
     /// A calendar a display language can write dates in, as .NET computes it: its range, and enough to rebuild every
-    /// date in it. Thai, Taiwan and Korean years are Gregorian ones plus <see cref="YearOffset"/>; Japanese years count
-    /// from the latest of <see cref="EraStarts"/>; Persian years have months of 31 days (1 to 6), 30 (7 to 11) and 29
+    /// date in it. Thai, Taiwan and Korean years are Gregorian ones plus <see cref="YearOffset"/>; a Japanese year is
+    /// the Gregorian one plus the offset of the latest of <see cref="YearOffsets"/> ("1912-07-30 -1911"), as .NET gave
+    /// it on every day, and <see cref="EraStarts"/> are the eras' first days; Persian years have months of 31 days (1 to 6), 30 (7 to 11) and 29
     /// or 30 (12, 30 in <see cref="LeapYears"/>, a '1' or '0' per year from <see cref="FirstYear"/>), and Hijri years
     /// (without an adjustment) months of 30 and 29 days in turn, the 12th 30 in a leap year; each Umm al-Qura and
     /// Hebrew year is listed as its first Gregorian day and its month lengths, 12, or 13 in a Hebrew leap year.
     /// </summary>
     private sealed record CalendarTableCase(
         string Calendar, string MinSupported, string MaxSupported, int FirstYear, string FirstDay, int? YearOffset,
-        string? LeapYears, IReadOnlyList<string>? Years, IReadOnlyList<string>? EraStarts = null);
+        string? LeapYears, IReadOnlyList<string>? Years, IReadOnlyList<string>? EraStarts = null,
+        IReadOnlyList<string>? YearOffsets = null);
+
+    /// <summary>A date written with a .NET pattern in a display language and calendar (date-formats.json).</summary>
+    private sealed record DateFormatCase(string Names, string Pattern, string Day, string? Text = null, string? Error = null);
 
     /// <summary>
     /// The calendars a user can pick in Windows' regional settings that the app then writes dates in (decided
@@ -58,7 +63,37 @@ internal static partial class Corpus
         "he-IL/HebrewCalendar", "en-IL/HebrewCalendar",
     ];
 
-    private static readonly Lazy<List<string>> JapaneseEras = new(FindJapaneseEraStarts);
+    private static readonly Lazy<List<string>> JapaneseEras = new(() => FindJapaneseEraStarts(new JapaneseCalendar()));
+
+    /// <summary>
+    /// The Japanese calendar given only Reiwa, as an era list that doesn't reach back to the calendar's first day: .NET
+    /// then writes days and months before Reiwa but not years.
+    /// </summary>
+    private const string ReiwaOnly = "ja-JP/JapaneseCalendar(Reiwa only)";
+
+    /// <summary>
+    /// The day, month and year letters no app pattern uses alone, and other orders, so that the date writer stays .NET's
+    /// for any pattern of them.
+    /// </summary>
+    private static readonly string[] DateFormatPatterns =
+        ["dd MM yy", "d M y yyy yyyyy", "dd.MM.yyyy", "MMMM d", "yyyy MMMM d", "dddd d MMMM", "MMM dd, yy"];
+
+    /// <summary>Days at the edges of each calendar, by .NET's class name, for the date writer's golden cases.</summary>
+    private static readonly Dictionary<string, string[]> CalendarEdges = new()
+    {
+        ["GregorianCalendar"] = ["0001-01-01", "9999-12-31"],
+        ["ThaiBuddhistCalendar"] = ["0001-01-01", "9999-12-31"],
+        ["PersianCalendar"] = ["0622-03-21", "0622-03-22", "9999-12-31"],
+        ["UmAlQuraCalendar"] = ["1900-04-29", "1900-04-30", "2077-11-16", "2077-11-17"],
+        ["JapaneseCalendar"] = ["1868-09-07", "1868-09-08", "2018-01-01", "2019-04-30", "2019-05-01", "9999-12-31"],
+        ["TaiwanCalendar"] = ["1911-12-31", "1912-01-01", "1920-06-01", "9999-12-31"],
+        ["KoreanCalendar"] = ["0001-01-01", "9999-12-31"],
+        ["HijriCalendar"] = ["0622-07-17", "0622-07-18", "0622-07-19", "0622-07-20", "9999-12-31"],
+        ["HebrewCalendar"] =
+        [
+            "1582-12-31", "1583-01-01", "2239-09-29", "2239-09-30", "2024-02-20", "2024-03-20", "2025-03-20", "2026-09-12",
+        ],
+    };
 
     private static readonly CalendarViewKind[] Kinds =
         [CalendarViewKind.Day, CalendarViewKind.Week, CalendarViewKind.Month, CalendarViewKind.Agenda];
@@ -91,7 +126,7 @@ internal static partial class Corpus
         // Display languages: the app's own, the owner's, one with month names that change after a day number, one
         // with other letters, and the three calendars other than the Gregorian one that .NET cultures default to.
         string[] names = ["en-US", "pl-PL", "de-DE", "ru-RU", "ja-JP", "th-TH", "ar-SA", "fa-IR"];
-        Write(folder, "date-names", names.Concat(OtherCalendars).Select(DateNames).ToList());
+        Write(folder, "date-names", names.Concat(OtherCalendars).Append(ReiwaOnly).Select(DateNames).ToList());
 
         var regional = new List<(string Label, CultureInfo Culture)>
         {
@@ -215,6 +250,12 @@ internal static partial class Corpus
         Add(japanese, british, CalendarViewKind.Agenda, "1868-08-20");
         Add(japanese, british, CalendarViewKind.Week, "9999-12-20");
 
+        // With only Reiwa, a heading before it can't write its year.
+        Add(ReiwaOnly, british, CalendarViewKind.Day, "2018-01-01");
+        Add(ReiwaOnly, british, CalendarViewKind.Month, "2018-01-15");
+        Add(ReiwaOnly, british, CalendarViewKind.Week, "2019-04-30");
+        Add(ReiwaOnly, british, CalendarViewKind.Day, "2019-05-01");
+
         // Taiwan: its first day and the day before, years with one, two and three digits, the last day a heading shows.
         const string taiwan = "zh-TW/TaiwanCalendar";
         foreach (string anchor in new[] { "1911-12-31", "1912-01-01", "1920-06-01", "2011-01-01", "9999-12-30" })
@@ -291,6 +332,34 @@ internal static partial class Corpus
         Write(folder, "titles", cases);
     }
 
+    private static void RecordDateFormats(string folder)
+    {
+        // Every pattern in a few display languages and every calendar of date-names.json, at the calendar's edges.
+        var cases = new List<DateFormatCase>();
+        string[] labels = ["en-US", "de-DE", "ru-RU", "ja-JP", "th-TH", "ar-SA", "fa-IR", .. OtherCalendars, ReiwaOnly];
+        foreach (string label in labels)
+        {
+            var culture = NamesCulture(label);
+            var days = new[] { "2026-11-06", "2027-01-01", "2026-05-05" }.Concat(CalendarEdges[culture.DateTimeFormat.Calendar.GetType().Name]);
+            foreach (string pattern in DateFormatPatterns)
+            {
+                foreach (string day in days)
+                {
+                    try
+                    {
+                        cases.Add(new DateFormatCase(label, pattern, day, Text: Day(day).ToString(pattern, culture)));
+                    }
+                    catch (ArgumentException e)
+                    {
+                        cases.Add(new DateFormatCase(label, pattern, day, Error: e.GetType().Name));
+                    }
+                }
+            }
+        }
+
+        Write(folder, "date-formats", cases);
+    }
+
     private static void RecordCalendars(string folder)
     {
         Write(folder, "calendars", new[]
@@ -330,15 +399,21 @@ internal static partial class Corpus
 
         if (calendar is JapaneseCalendar)
         {
-            // Check what the table claims, day by day: Gregorian months and days, and years counted from the latest era.
-            var starts = JapaneseEras.Value.Select(Day).ToList();
+            // .NET's year on every day, kept as the days where its offset from the Gregorian year changes; and check
+            // that months and days are the Gregorian ones.
+            var offsets = new List<string>();
+            int? offset = null;
             for (var day = min; ; day = day.AddDays(1))
             {
-                var start = starts.Last(s => s <= DateOnly.FromDateTime(day));
-                if (calendar.GetYear(day) != day.Year - start.Year + 1 || calendar.GetMonth(day) != day.Month
-                    || calendar.GetDayOfMonth(day) != day.Day)
+                if (calendar.GetYear(day) - day.Year != offset)
                 {
-                    throw new InvalidOperationException($"Japanese date of {day:yyyy-MM-dd} isn't counted from {Text(start)}.");
+                    offset = calendar.GetYear(day) - day.Year;
+                    offsets.Add($"{Range(day)} {offset}");
+                }
+
+                if (calendar.GetMonth(day) != day.Month || calendar.GetDayOfMonth(day) != day.Day)
+                {
+                    throw new InvalidOperationException($"Japanese month or day of {day:yyyy-MM-dd} isn't the Gregorian one.");
                 }
 
                 if (day.Date == max.Date)
@@ -347,7 +422,8 @@ internal static partial class Corpus
                 }
             }
 
-            return new CalendarTableCase(Name, Range(min), Range(max), 1, Range(min), null, null, null, JapaneseEras.Value);
+            return new CalendarTableCase(
+                Name, Range(min), Range(max), 1, Range(min), null, null, null, JapaneseEras.Value, offsets);
         }
 
         if (calendar is HebrewCalendar)
@@ -400,6 +476,12 @@ internal static partial class Corpus
 
         if (calendar is PersianCalendar or HijriCalendar)
         {
+            // Persian months of 31 days, then 30, the last 29 or 30; Hijri months of 30 and 29 in turn, the last 30 in a
+            // leap year.
+            int Length(int year, int month) => calendar is PersianCalendar
+                ? month <= 6 ? 31 : month <= 11 ? 30 : calendar.IsLeapYear(year) ? 30 : 29
+                : month % 2 == 1 || (month == 12 && calendar.IsLeapYear(year)) ? 30 : 29;
+
             int firstYear = calendar.GetYear(min), lastYear = calendar.GetYear(max);
             string first = Text(DateOnly.FromDateTime(calendar.ToDateTime(firstYear, 1, 1, 0, 0, 0, 0)));
             var leap = new StringBuilder();
@@ -423,12 +505,27 @@ internal static partial class Corpus
                 for (int month = 1; month <= 12 && (year < lastYear || month < calendar.GetMonth(max)); month++)
                 {
                     int days = calendar.GetDaysInMonth(year, month);
-                    int expected = calendar is PersianCalendar
-                        ? month <= 6 ? 31 : month <= 11 ? 30 : calendar.IsLeapYear(year) ? 30 : 29
-                        : month % 2 == 1 || (month == 12 && calendar.IsLeapYear(year)) ? 30 : 29;
+                    int expected = Length(year, month);
                     if (days != expected)
                     {
                         throw new InvalidOperationException($"{Name} month {year}-{month} has {days} days, not {expected}.");
+                    }
+                }
+
+                // And every day of the year in the range is the one the table gives, as .NET reads it.
+                var day = start;
+                bool last = false;
+                for (int month = 1; month <= 12 && !last; month++)
+                {
+                    for (int dayOfMonth = 1; dayOfMonth <= Length(year, month) && !last; dayOfMonth++)
+                    {
+                        if (calendar.GetYear(day) != year || calendar.GetMonth(day) != month || calendar.GetDayOfMonth(day) != dayOfMonth)
+                        {
+                            throw new InvalidOperationException($"{Name} date of {day:yyyy-MM-dd} isn't {year}-{month}-{dayOfMonth}.");
+                        }
+
+                        last = day.Date == max.Date;
+                        day = last ? day : day.AddDays(1);
                     }
                 }
 
@@ -485,17 +582,29 @@ internal static partial class Corpus
         }
     }
 
-    /// <summary>The first day of each era of .NET's Japanese calendar, found day by day (.NET keeps its list to itself).</summary>
-    private static List<string> FindJapaneseEraStarts()
+    /// <summary>
+    /// The first day of each era of a .NET Japanese calendar, found day by day (.NET keeps its list to itself); days
+    /// before every era have none.
+    /// </summary>
+    private static List<string> FindJapaneseEraStarts(JapaneseCalendar calendar)
     {
-        var calendar = new JapaneseCalendar();
         var starts = new List<string>();
         int era = 0;
         for (var day = calendar.MinSupportedDateTime; ; day = day.AddDays(1))
         {
-            if (calendar.GetEra(day) != era)
+            int current;
+            try
             {
-                era = calendar.GetEra(day);
+                current = calendar.GetEra(day);
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                current = 0;
+            }
+
+            if (current != era)
+            {
+                era = current;
                 starts.Add(Text(DateOnly.FromDateTime(day)));
             }
 
@@ -518,6 +627,7 @@ internal static partial class Corpus
         culture.DateTimeFormat.Calendar = calendar switch
         {
             "JapaneseCalendar" => new JapaneseCalendar(),
+            "JapaneseCalendar(Reiwa only)" => ReiwaOnlyJapanese(),
             "TaiwanCalendar" => new TaiwanCalendar(),
             "KoreanCalendar" => new KoreanCalendar(),
             "HebrewCalendar" => new HebrewCalendar(),
@@ -526,6 +636,28 @@ internal static partial class Corpus
             _ => throw new ArgumentException($"{calendar} isn't a calendar the golden files use."),
         };
         return culture;
+    }
+
+    /// <summary>
+    /// .NET's Japanese calendar built while its era list (internal, <c>s_japaneseEraInfo</c>) holds only the latest era,
+    /// as a reader that missed the older ones would give; the list is put back at once.
+    /// </summary>
+    private static JapaneseCalendar ReiwaOnlyJapanese()
+    {
+        _ = new JapaneseCalendar();
+        var field = typeof(JapaneseCalendar).GetField("s_japaneseEraInfo", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var all = (Array)field.GetValue(null)!;
+        var latest = Array.CreateInstance(all.GetType().GetElementType()!, 1);
+        latest.SetValue(all.GetValue(0), 0);
+        field.SetValue(null, latest);
+        try
+        {
+            return new JapaneseCalendar();
+        }
+        finally
+        {
+            field.SetValue(null, all);
+        }
     }
 
     /// <summary>.NET's arithmetic Hijri calendar with <paramref name="adjustment"/>, never the recording PC's own.</summary>
@@ -537,7 +669,10 @@ internal static partial class Corpus
         return new DateNamesCase(
             label, format.Calendar.GetType().Name, format.DayNames, format.AbbreviatedDayNames, format.MonthNames,
             format.MonthGenitiveNames, format.AbbreviatedMonthNames, format.AbbreviatedMonthGenitiveNames,
-            LeapYearMonthNames(format), format.Calendar is JapaneseCalendar ? JapaneseEras.Value : null,
+            LeapYearMonthNames(format),
+            format.Calendar is JapaneseCalendar japanese
+                ? label == ReiwaOnly ? FindJapaneseEraStarts(japanese) : JapaneseEras.Value
+                : null,
             (format.Calendar as HijriCalendar)?.HijriAdjustment);
     }
 

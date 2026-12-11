@@ -37,7 +37,7 @@ fn every_recorded_heading_reads_as_in_csharp() {
     let names = common::date_names();
     let cases = read(TITLES);
     assert!(
-        cases.len() >= 1076,
+        cases.len() >= 1080,
         "only {} cases: was the golden file recorded in full?",
         cases.len()
     );

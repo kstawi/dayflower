@@ -4135,6 +4135,48 @@
       "names": "ja-JP/JapaneseCalendar",
       "short_date_pattern": "dd/MM/yyyy",
       "short_time_pattern": "HH:mm",
+      "day": "2018-01-01",
+      "text": "月"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2018-01-01",
+      "today": "2026-06-15",
+      "text": "月曜日, 1 1月 30"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2018-01-01",
+      "text": "1 1月"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2018-01-01",
+      "today": "2026-06-15",
+      "text": "月曜日, 1月 1, 30"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2018-01-01",
+      "text": "1月 1"
+    },
+    {
+      "call": "DayName",
+      "names": "ja-JP/JapaneseCalendar",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
       "day": "2019-04-30",
       "text": "火"
     },
@@ -8119,6 +8161,143 @@
       "short_time_pattern": "h:mm tt",
       "day": "2026-09-12",
       "text": "Tishri א'"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2018-01-01",
+      "today": "2018-06-15",
+      "text": "月曜日, 1 1月"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2018-01-01",
+      "text": "1 1月"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2018-01-01",
+      "today": "2018-06-15",
+      "text": "月曜日, 1月 1"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2018-01-01",
+      "text": "1月 1"
+    },
+    {
+      "call": "DayName",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2018-01-01",
+      "text": "月"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2019-04-30",
+      "today": "2018-06-15",
+      "error": "ArgumentException"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2019-04-30",
+      "text": "30 4月"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2019-04-30",
+      "today": "2018-06-15",
+      "error": "ArgumentException"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2019-04-30",
+      "text": "4月 30"
+    },
+    {
+      "call": "DayName",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2019-04-30",
+      "text": "火"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2019-05-01",
+      "today": "2018-06-15",
+      "text": "水曜日, 1 5月 01"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2019-05-01",
+      "text": "1 5月"
+    },
+    {
+      "call": "LongDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2019-05-01",
+      "today": "2018-06-15",
+      "text": "水曜日, 5月 1, 01"
+    },
+    {
+      "call": "ShortDate",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "M/d/yyyy",
+      "short_time_pattern": "h:mm tt",
+      "day": "2019-05-01",
+      "text": "5月 1"
+    },
+    {
+      "call": "DayName",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "day": "2019-05-01",
+      "text": "水"
+    },
+    {
+      "call": "When",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "short_date_pattern": "dd/MM/yyyy",
+      "short_time_pattern": "HH:mm",
+      "today": "2018-06-15",
+      "start": "2018-01-01T10:00",
+      "end": "2018-01-01T11:00",
+      "is_all_day": false,
+      "text": "月曜日, 1 1月 · 10:00 – 11:00"
     },
     {
       "call": "When",

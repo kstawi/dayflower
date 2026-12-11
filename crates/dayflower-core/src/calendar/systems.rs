@@ -21,8 +21,11 @@ pub enum CalendarSystem {
     ThaiBuddhist,
     UmAlQura,
     Persian,
-    /// Years counted from the start of each era; the era's name isn't written. `era_starts` are the eras' first
-    /// days as Windows' ICU lists them, where .NET reads them (`JapaneseCalendar.Icu.cs`), in any order.
+    /// Gregorian months and days from 8 September 1868, and years counted from the start of each era; the era's
+    /// name isn't written. `era_starts` are the eras' first days in the list .NET keeps, in any order: the eras
+    /// Windows' ICU gives that start on or after 8 September 1868 (`JapaneseCalendar.Icu.cs`), or .NET's own list
+    /// when reading ICU fails (Meiji from 1 January 1868). Core uses the list as given; a day no era covers has no
+    /// year, as in .NET.
     Japanese {
         era_starts: Vec<Date>,
     },
@@ -31,7 +34,8 @@ pub enum CalendarSystem {
     /// Korean (Dangi) years: the Gregorian year plus 2333.
     Korean,
     /// .NET's arithmetic `HijriCalendar` (not Umm al-Qura), its days moved by `adjustment`, -2 to 2: the user's
-    /// `AddHijriDate` setting, which .NET reads from the registry.
+    /// `AddHijriDate` setting, which .NET reads from the registry. Any other value counts as 0, as .NET's reader
+    /// takes a value it can't use (`HijriCalendar.Win32.cs`).
     Hijri {
         adjustment: i8,
     },
@@ -110,6 +114,15 @@ impl CalendarSystem {
         }
     }
 
+    /// `date`'s month and day in this calendar. .NET asks for each part on its own, and in the Japanese calendar only
+    /// the year needs an era (`GregorianCalendarHelper.GetYear`); the month and day need only the calendar's range.
+    pub(super) fn month_and_day(&self, date: Date) -> Result<(i8, i8), DateOutsideCalendar> {
+        match self {
+            Self::Japanese { .. } if date >= JAPANESE_FIRST_DAY => Ok((date.month(), date.day())),
+            _ => self.date(date).map(|parts| (parts.month, parts.day)),
+        }
+    }
+
     /// Whether .NET can name `date`'s weekday in this calendar: only the Japanese and Taiwan calendars check the
     /// date's range for that (`GregorianCalendarHelper.GetDayOfWeek`); the Thai and Korean ones take every date.
     pub(super) fn check_weekday(&self, date: Date) -> Result<(), DateOutsideCalendar> {
@@ -133,7 +146,8 @@ const JAPANESE_FIRST_DAY: Date = date(1868, 9, 8);
 const TAIWAN_FIRST_DAY: Date = date(1912, 1, 1);
 
 /// Years counted from the latest era started by `day`, from the first day .NET takes, whatever era list it has (its
-/// own fallback list starts Meiji on 1 January 1868). None before every era, where .NET throws.
+/// own fallback list starts Meiji on 1 January 1868). None before every era, where .NET throws on the year; see
+/// [`CalendarSystem::month_and_day`] for the rest.
 fn japanese(day: Date, era_starts: &[Date]) -> Option<CalendarDate> {
     let start = era_starts.iter().filter(|start| **start <= day).max()?;
     (day >= JAPANESE_FIRST_DAY).then(|| CalendarDate {

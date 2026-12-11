@@ -20,7 +20,6 @@ impl DateNames {
     /// a date outside the calendar, or a weekday outside the Japanese or Taiwan calendar's range.
     pub(crate) fn format(&self, date: Date, pattern: &str) -> Result<String, DateOutsideCalendar> {
         let pattern: Vec<char> = pattern.chars().collect();
-        let mut parts: Option<CalendarDate> = None;
         let mut text = String::new();
         let mut index = 0;
         while index < pattern.len() {
@@ -52,19 +51,19 @@ impl DateNames {
                 continue;
             }
 
-            let parts = match parts {
-                Some(parts) => parts,
-                None => *parts.insert(self.calendar.date(date)?),
-            };
             let hebrew = self.calendar == CalendarSystem::Hebrew;
+            // .NET asks the calendar for the day, the month and the year apart: in the Japanese calendar only the
+            // year needs an era, and a Hebrew month name needs the year too.
+            let parts = || self.calendar.date(date);
+            let month_and_day = || self.calendar.month_and_day(date);
             match letter {
-                'd' if hebrew => text.push_str(&hebrew_number(i32::from(parts.day))),
-                'd' => text.push_str(&digits(i32::from(parts.day), length)),
+                'd' if hebrew => text.push_str(&hebrew_number(i32::from(parts()?.day))),
+                'd' => text.push_str(&digits(i32::from(month_and_day()?.1), length)),
                 'M' if length <= 2 && hebrew => {
-                    text.push_str(&hebrew_number(i32::from(parts.month)));
+                    text.push_str(&hebrew_number(i32::from(parts()?.month)));
                 }
-                'M' if length <= 2 => text.push_str(&digits(i32::from(parts.month), length)),
-                'M' if hebrew => text.push_str(self.hebrew_month(parts, length == 3)),
+                'M' if length <= 2 => text.push_str(&digits(i32::from(month_and_day()?.0), length)),
+                'M' if hebrew => text.push_str(self.hebrew_month(parts()?, length == 3)),
                 'M' => {
                     let names = match (genitive(&pattern, index, length), length == 3) {
                         (true, true) => &self.abbreviated_month_genitive_names,
@@ -72,7 +71,7 @@ impl DateNames {
                         (false, true) => &self.abbreviated_month_names,
                         (false, false) => &self.month_names,
                     };
-                    text.push_str(&names[month_index(parts.month)]);
+                    text.push_str(&names[month_index(month_and_day()?.0)]);
                 }
                 // .NET's `HasForceTwoDigitYears`: at least two digits, never the year's last two alone.
                 _ if matches!(
@@ -80,11 +79,11 @@ impl DateNames {
                     CalendarSystem::Japanese { .. } | CalendarSystem::Taiwan
                 ) =>
                 {
-                    text.push_str(&digits(parts.year, length.min(2)));
+                    text.push_str(&digits(parts()?.year, length.min(2)));
                 }
-                _ if hebrew => text.push_str(&hebrew_number(parts.year)),
-                _ if length <= 2 => text.push_str(&digits(parts.year % 100, length)),
-                _ => text.push_str(&digits(parts.year, length)),
+                _ if hebrew => text.push_str(&hebrew_number(parts()?.year)),
+                _ if length <= 2 => text.push_str(&digits(parts()?.year % 100, length)),
+                _ => text.push_str(&digits(parts()?.year, length)),
             }
             index += length;
         }
@@ -210,5 +209,100 @@ mod tests {
         ] {
             assert_eq!(hebrew_number(number), text, "{number}");
         }
+    }
+}
+
+/// tests/corpus/date-formats.json, recorded from .NET by `dayflower-dev record-corpus`: patterns the app doesn't write
+/// yet (`dd`, `M` and `MM`, `y`, `yy`, `yyy`, `yyyyy`, other orders) in the names and calendars of date-names.json, at
+/// each calendar's edges. Here because `format` is the crate's own; the names are read as `tests/common` reads them.
+#[cfg(test)]
+mod golden {
+    use std::collections::HashMap;
+
+    use serde_json::Value;
+
+    use crate::calendar::{CalendarSystem, DateNames};
+
+    fn corpus(name: &str) -> Vec<Value> {
+        let path = format!(
+            "{}/../../tests/corpus/{name}.json",
+            env!("CARGO_MANIFEST_DIR")
+        );
+        let corpus: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        corpus["cases"].as_array().unwrap().clone()
+    }
+
+    fn list<const N: usize>(case: &Value, field: &str) -> [String; N] {
+        let names: Vec<String> = case[field]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|n| n.as_str().unwrap().to_owned())
+            .collect();
+        names.try_into().unwrap()
+    }
+
+    fn date_names() -> HashMap<String, DateNames> {
+        corpus("date-names")
+            .iter()
+            .map(|c| {
+                let calendar = match c["calendar"].as_str().unwrap() {
+                    "GregorianCalendar" => CalendarSystem::Gregorian,
+                    "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
+                    "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
+                    "PersianCalendar" => CalendarSystem::Persian,
+                    "JapaneseCalendar" => CalendarSystem::Japanese {
+                        era_starts: c["era_starts"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .map(|d| d.as_str().unwrap().parse().unwrap())
+                            .collect(),
+                    },
+                    "TaiwanCalendar" => CalendarSystem::Taiwan,
+                    "KoreanCalendar" => CalendarSystem::Korean,
+                    "HijriCalendar" => CalendarSystem::Hijri {
+                        adjustment: i8::try_from(c["hijri_adjustment"].as_i64().unwrap()).unwrap(),
+                    },
+                    "HebrewCalendar" => CalendarSystem::Hebrew,
+                    name => panic!("{name:?} is a calendar the port knows"),
+                };
+                let names = DateNames {
+                    calendar,
+                    day_names: list(c, "day_names"),
+                    abbreviated_day_names: list(c, "abbreviated_day_names"),
+                    month_names: list(c, "month_names"),
+                    month_genitive_names: list(c, "month_genitive_names"),
+                    abbreviated_month_names: list(c, "abbreviated_month_names"),
+                    abbreviated_month_genitive_names: list(c, "abbreviated_month_genitive_names"),
+                    leap_year_month_names: list(c, "leap_year_month_names"),
+                };
+                (c["culture"].as_str().unwrap().to_owned(), names)
+            })
+            .collect()
+    }
+
+    #[test]
+    fn every_recorded_pattern_reads_as_in_dotnet() {
+        let names = date_names();
+        let cases = corpus("date-formats");
+        assert!(cases.len() >= 910, "only {} cases", cases.len());
+        let mut differences = Vec::new();
+        for case in &cases {
+            let text = |field: &str| case[field].as_str().unwrap().to_owned();
+            let rust = names[&text("names")]
+                .format(text("day").parse().unwrap(), &text("pattern"))
+                .ok();
+            let dotnet = case["text"].as_str().map(str::to_owned);
+            if rust != dotnet {
+                differences.push(format!("{case}\n  .NET: {dotnet:?}\n  Rust: {rust:?}"));
+            }
+        }
+        eprintln!(
+            "date-formats: {} cases compared, {} different",
+            cases.len(),
+            differences.len()
+        );
+        assert!(differences.is_empty(), "{}", differences.join("\n"));
     }
 }
