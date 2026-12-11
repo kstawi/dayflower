@@ -17,6 +17,16 @@ pub trait Platform: Send + Sync {
     /// needed, so a change of zone is picked up.
     fn local_zone(&self) -> TimeZone;
 
+    /// The PC's own time zone's IANA name, as C#'s `TimeZones.LocalId` gives it: what new and moved events carry to
+    /// Google.
+    fn local_zone_id(&self) -> String;
+
+    /// A clock time in the PC's own time zone turned into a moment, as C#'s `TimeZones.At(clock, null)` turns it
+    /// (decided 2026-12-11): .NET's reading of local times, a skipped time moved an hour later. The result has the
+    /// offset C# gives it, as a fixed offset, like a `DateTimeOffset`; a moment shown as a clock time uses
+    /// [`local_zone`](Self::local_zone) instead.
+    fn local_moment(&self, clock: jiff::civil::DateTime) -> jiff::Zoned;
+
     /// Whether the PC has a network connection, as Windows' `NetworkInformation` says.
     fn is_online(&self) -> bool;
 
