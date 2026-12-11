@@ -2092,6 +2092,616 @@
       "offsets": [
         "Etc/GMT+5 0001-01-01T03:00:00Z -05:00"
       ]
+    },
+    {
+      "name": "ja-JP/JapaneseCalendar: RRULE:FREQ=YEARLY",
+      "names": "ja-JP/JapaneseCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11月",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP/JapaneseCalendar: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ja-JP/JapaneseCalendar",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 金曜日, until 18 12月",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ja-JP/JapaneseCalendar: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ja-JP/JapaneseCalendar",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11月, until 5 5月 09",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "zh-TW/TaiwanCalendar: RRULE:FREQ=YEARLY",
+      "names": "zh-TW/TaiwanCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11月",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "zh-TW/TaiwanCalendar: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "zh-TW/TaiwanCalendar",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 星期五, until 18 12月",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "zh-TW/TaiwanCalendar: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "zh-TW/TaiwanCalendar",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11月, until 5 5月 116",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ko-KR/KoreanCalendar: RRULE:FREQ=YEARLY",
+      "names": "ko-KR/KoreanCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11월",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ko-KR/KoreanCalendar: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ko-KR/KoreanCalendar",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on 금요일, until 18 12월",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ko-KR/KoreanCalendar: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ko-KR/KoreanCalendar",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 6 11월, until 5 5월 4360",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar-2: RRULE:FREQ=YEARLY",
+      "names": "ar-SA/HijriCalendar-2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 24 جمادى الأولى",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar-2: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ar-SA/HijriCalendar-2",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الجمعة, until 7 رجب",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar-2: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ar-SA/HijriCalendar-2",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 24 جمادى الأولى, until 27 ذو القعدة 1448",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar-1: RRULE:FREQ=YEARLY",
+      "names": "ar-SA/HijriCalendar-1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 25 جمادى الأولى",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar-1: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ar-SA/HijriCalendar-1",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الجمعة, until 8 رجب",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar-1: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ar-SA/HijriCalendar-1",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 25 جمادى الأولى, until 28 ذو القعدة 1448",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+0: RRULE:FREQ=YEARLY",
+      "names": "ar-SA/HijriCalendar+0",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 26 جمادى الأولى",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+0: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ar-SA/HijriCalendar+0",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الجمعة, until 9 رجب",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+0: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ar-SA/HijriCalendar+0",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 26 جمادى الأولى, until 29 ذو القعدة 1448",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+1: RRULE:FREQ=YEARLY",
+      "names": "ar-SA/HijriCalendar+1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 27 جمادى الأولى",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+1: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ar-SA/HijriCalendar+1",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الجمعة, until 10 رجب",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+1: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ar-SA/HijriCalendar+1",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 27 جمادى الأولى, until 30 ذو القعدة 1448",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+2: RRULE:FREQ=YEARLY",
+      "names": "ar-SA/HijriCalendar+2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 28 جمادى الأولى",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+2: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "ar-SA/HijriCalendar+2",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on الجمعة, until 11 رجب",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "ar-SA/HijriCalendar+2: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "ar-SA/HijriCalendar+2",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on 28 جمادى الأولى, until 1 ذو الحجة 1448",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "he-IL/HebrewCalendar: RRULE:FREQ=YEARLY",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on כ\"ו חשוון",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "he-IL/HebrewCalendar: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on יום שישי, until ח' טבת",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "he-IL/HebrewCalendar: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on כ\"ו חשוון, until כ\"ח ניסן תשפ\"ז",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-IL/HebrewCalendar: RRULE:FREQ=YEARLY",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on כ\"ו Heshvan",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-IL/HebrewCalendar: RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261218",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Weekly on Friday, until ח' Tevet",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "en-IL/HebrewCalendar: RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY;UNTIL=20270505",
+      "start": "2026-11-06T10:00:00+01:00",
+      "time_zone": "Europe/Warsaw",
+      "description": "Annually on כ\"ו Heshvan, until כ\"ח Nisan תשפ\"ז",
+      "offsets": [
+        "Europe/Warsaw 2026-11-06T09:00:00Z +01:00"
+      ]
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar yearly in Adar I",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2024-02-20",
+      "description": "Annually on י\"א אדר א׳"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar yearly in Adar II",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2024-03-20",
+      "description": "Annually on י' אדר ב׳"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar yearly in a common year's Adar",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2025-03-20",
+      "description": "Annually on כ' אדר"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar yearly in a common year's Nisan",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2025-04-15",
+      "description": "Annually on י\"ז ניסן"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar until Adar II this year",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20240320",
+      "start": "2024-01-10",
+      "description": "Daily, until י' אדר ב׳"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar until Adar I this year",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20240220",
+      "start": "2024-01-10",
+      "description": "Daily, until י\"א אדר א׳"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar until a common year's Adar next year",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20250320",
+      "start": "2024-11-06",
+      "description": "Daily, until כ' אדר א׳ תשפ\"ה"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar until a common year's Heshvan",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20241116",
+      "start": "2024-10-20",
+      "description": "Daily, until ט\"ו חשון"
+    },
+    {
+      "name": "hebrew: he-IL/HebrewCalendar until past the last day",
+      "names": "he-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=22391001",
+      "start": "2239-09-01",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar yearly in Adar I",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2024-02-20",
+      "description": "Annually on י\"א Adar I"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar yearly in Adar II",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2024-03-20",
+      "description": "Annually on י' Adar II"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar yearly in a common year's Adar",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2025-03-20",
+      "description": "Annually on כ' Adar"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar yearly in a common year's Nisan",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2025-04-15",
+      "description": "Annually on י\"ז Nisan"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar until Adar II this year",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20240320",
+      "start": "2024-01-10",
+      "description": "Daily, until י' Adar II"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar until Adar I this year",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20240220",
+      "start": "2024-01-10",
+      "description": "Daily, until י\"א Adar I"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar until a common year's Adar next year",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20250320",
+      "start": "2024-11-06",
+      "description": "Daily, until כ' Adar I תשפ\"ה"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar until a common year's Heshvan",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20241116",
+      "start": "2024-10-20",
+      "description": "Daily, until ט\"ו Heshvan"
+    },
+    {
+      "name": "hebrew: en-IL/HebrewCalendar until past the last day",
+      "names": "en-IL/HebrewCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=22391001",
+      "start": "2239-09-01",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "calendar: Japanese yearly on the day before the first",
+      "names": "ja-JP/JapaneseCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "calendar: Japanese yearly on the first day",
+      "names": "ja-JP/JapaneseCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "1868-09-08",
+      "description": "Annually on 8 9月"
+    },
+    {
+      "name": "calendar: Taiwan yearly on the day before the first",
+      "names": "zh-TW/TaiwanCalendar",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "calendar: Taiwan until the first day",
+      "names": "zh-TW/TaiwanCalendar",
+      "line": "RRULE:FREQ=DAILY;UNTIL=19120101",
+      "start": "1911-12-20",
+      "description": "Daily, until 1 1月 01"
+    },
+    {
+      "name": "calendar: Japanese with only Reiwa, yearly before it",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "2018-01-01",
+      "description": "Annually on 1 1月"
+    },
+    {
+      "name": "calendar: Japanese with only Reiwa, until before it this year",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20180320",
+      "start": "2018-01-10",
+      "description": "Daily, until 20 3月"
+    },
+    {
+      "name": "calendar: Japanese with only Reiwa, until before it next year",
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "line": "RRULE:FREQ=DAILY;UNTIL=20180320",
+      "start": "2017-12-10",
+      "error": "ArgumentException"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar-2 yearly on 0622-07-18",
+      "names": "ar-SA/HijriCalendar-2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-18",
+      "description": "Annually on 28 ذو الحجة"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar-2 yearly on 0622-07-19",
+      "names": "ar-SA/HijriCalendar-2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar-2 yearly on 0622-07-20",
+      "names": "ar-SA/HijriCalendar-2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-20",
+      "description": "Annually on 1 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar-1 yearly on 0622-07-18",
+      "names": "ar-SA/HijriCalendar-1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar-1 yearly on 0622-07-19",
+      "names": "ar-SA/HijriCalendar-1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-19",
+      "description": "Annually on 1 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar-1 yearly on 0622-07-20",
+      "names": "ar-SA/HijriCalendar-1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-20",
+      "description": "Annually on 2 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+0 yearly on 0622-07-18",
+      "names": "ar-SA/HijriCalendar+0",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-18",
+      "description": "Annually on 1 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+0 yearly on 0622-07-19",
+      "names": "ar-SA/HijriCalendar+0",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-19",
+      "description": "Annually on 2 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+0 yearly on 0622-07-20",
+      "names": "ar-SA/HijriCalendar+0",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-20",
+      "description": "Annually on 3 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+1 yearly on 0622-07-18",
+      "names": "ar-SA/HijriCalendar+1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-18",
+      "description": "Annually on 2 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+1 yearly on 0622-07-19",
+      "names": "ar-SA/HijriCalendar+1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-19",
+      "description": "Annually on 3 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+1 yearly on 0622-07-20",
+      "names": "ar-SA/HijriCalendar+1",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-20",
+      "description": "Annually on 4 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+2 yearly on 0622-07-18",
+      "names": "ar-SA/HijriCalendar+2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-18",
+      "description": "Annually on 3 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+2 yearly on 0622-07-19",
+      "names": "ar-SA/HijriCalendar+2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-19",
+      "description": "Annually on 4 محرم"
+    },
+    {
+      "name": "calendar: ar-SA/HijriCalendar+2 yearly on 0622-07-20",
+      "names": "ar-SA/HijriCalendar+2",
+      "line": "RRULE:FREQ=YEARLY",
+      "start": "0622-07-20",
+      "description": "Annually on 5 محرم"
     }
   ]
 }

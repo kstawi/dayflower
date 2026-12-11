@@ -462,7 +462,7 @@ fn every_description_reads_as_in_csharp() {
     let names = common::date_names();
     compare(
         "editing-describe",
-        209,
+        279,
         &[],
         0,
         |case| match case.get("description") {
