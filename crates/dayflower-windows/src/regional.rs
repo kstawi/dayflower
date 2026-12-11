@@ -1578,53 +1578,74 @@ mod tests {
         let json: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
         let cases = json["cases"].as_array().unwrap();
-        assert_eq!(cases.len(), 8);
+        assert!(cases.len() >= 8, "{}", cases.len());
         for case in cases {
-            let culture = case["culture"].as_str().unwrap();
-            let names = date_names(&culture_dates(culture, None).unwrap()).unwrap();
-            let list = |key: &str| -> Vec<String> {
-                case[key]
+            // "ja-JP" in its own calendar, or "ja-JP/JapaneseCalendar" in one set by hand.
+            let key = case["culture"].as_str().unwrap();
+            let (culture, set_by_hand) =
+                key.split_once('/').map_or((key, false), |(c, _)| (c, true));
+            let id = match case["calendar"].as_str().unwrap() {
+                "GregorianCalendar" => GREGORIAN,
+                "JapaneseCalendar" => JAPAN,
+                "TaiwanCalendar" => TAIWAN,
+                "KoreanCalendar" => KOREA,
+                "HijriCalendar" => HIJRI,
+                "ThaiBuddhistCalendar" => THAI,
+                "HebrewCalendar" => HEBREW,
+                "UmAlQuraCalendar" => UMALQURA,
+                "PersianCalendar" => PERSIAN,
+                other => panic!("{other}"),
+            };
+            let dates = culture_dates_in(culture, None, set_by_hand.then_some(id)).unwrap();
+            assert_eq!(dates.calendar, id, "{key}");
+            let names = date_names(&dates).unwrap();
+            // The recorder set the Hijri adjustment by hand; the names don't depend on it.
+            if let (CalendarSystem::Japanese { era_starts }, Some(recorded)) =
+                (&names.calendar, case.get("era_starts"))
+            {
+                let mut era_starts: Vec<String> =
+                    era_starts.iter().map(ToString::to_string).collect();
+                let mut recorded: Vec<String> = recorded
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|v| v.as_str().unwrap().to_owned())
+                    .collect();
+                era_starts.sort();
+                recorded.sort();
+                assert_eq!(era_starts, recorded, "{key}");
+            }
+            let list = |field: &str| -> Vec<String> {
+                case[field]
                     .as_array()
                     .unwrap()
                     .iter()
                     .map(|v| v.as_str().unwrap().to_owned())
                     .collect()
             };
-            let calendar = match case["calendar"].as_str().unwrap() {
-                "GregorianCalendar" => CalendarSystem::Gregorian,
-                "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
-                "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
-                "PersianCalendar" => CalendarSystem::Persian,
-                other => panic!("{other}"),
-            };
-            assert_eq!(names.calendar, calendar, "{culture}");
-            assert_eq!(names.day_names.to_vec(), list("day_names"), "{culture}");
-            assert_eq!(
-                names.abbreviated_day_names.to_vec(),
-                list("abbreviated_day_names"),
-                "{culture}"
-            );
-            assert_eq!(
-                names.leap_year_month_names.to_vec(),
-                list("leap_year_month_names"),
-                "{culture}"
-            );
-            assert_eq!(names.month_names.to_vec(), list("month_names"), "{culture}");
-            assert_eq!(
-                names.month_genitive_names.to_vec(),
-                list("month_genitive_names"),
-                "{culture}"
-            );
-            assert_eq!(
-                names.abbreviated_month_names.to_vec(),
-                list("abbreviated_month_names"),
-                "{culture}"
-            );
-            assert_eq!(
-                names.abbreviated_month_genitive_names.to_vec(),
-                list("abbreviated_month_genitive_names"),
-                "{culture}"
-            );
+            for (field, ours) in [
+                ("day_names", names.day_names.to_vec()),
+                (
+                    "abbreviated_day_names",
+                    names.abbreviated_day_names.to_vec(),
+                ),
+                ("month_names", names.month_names.to_vec()),
+                ("month_genitive_names", names.month_genitive_names.to_vec()),
+                (
+                    "abbreviated_month_names",
+                    names.abbreviated_month_names.to_vec(),
+                ),
+                (
+                    "abbreviated_month_genitive_names",
+                    names.abbreviated_month_genitive_names.to_vec(),
+                ),
+                (
+                    "leap_year_month_names",
+                    names.leap_year_month_names.to_vec(),
+                ),
+            ] {
+                assert_eq!(ours, list(field), "{key} {field}");
+            }
         }
     }
 
