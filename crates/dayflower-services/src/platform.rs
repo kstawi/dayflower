@@ -45,11 +45,12 @@ pub trait Platform: Send + Sync {
 
 /// Shows notifications: `ShowReminder`, `ShowInvitation` and `ShowNotice` of the C# `NotificationService`.
 ///
-/// Called on a background thread, inside a check of the reminder scheduler or the invitation watcher. Each holds its
-/// own one-check-at-a-time lock meanwhile: a reminder check that finds one running returns, an invitation check waits
-/// for it (as C#'s `SemaphoreSlim` does; that lock spans the check's notifications and its file write). The reminder
-/// scheduler's plan and state locks aren't held. It must not wait on the window's thread or call back into the
-/// services while it shows one.
+/// Called by the reminder scheduler and the invitation watcher, never with the scheduler's plan and state locks held.
+/// Their checks call it while holding their own one-check-at-a-time lock: a reminder check that finds one running
+/// returns, an invitation check waits for it (as C#'s `SemaphoreSlim` does; that lock spans the check's notifications
+/// and its file write). The invitation watcher's "Invitation not found" notice, from `respond` and `find_day`, is
+/// shown outside a check, with no lock held. It must not wait on the window's thread or call back into the services
+/// while it shows one.
 pub trait Notifier: Send + Sync {
     /// # Errors
     ///

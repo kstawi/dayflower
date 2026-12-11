@@ -265,8 +265,8 @@ impl ReminderScheduler {
         let platform = &*self.services.platform;
         let now = platform.now();
         let clock = crate::clock(platform);
-        // Read before the locks: changing the settings writes settings.json under the settings' own lock, and the
-        // reach asks the platform.
+        // Read before the plan and state locks: changing the settings writes settings.json under the settings' own
+        // lock, and the reach asks the platform.
         let keep_on_screen = self.settings.get().keep_reminders_on_screen;
         let reach = self.reach();
 

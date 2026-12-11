@@ -252,9 +252,11 @@ Run on 2026-12-11, Windows x64:
   (`a_panic_during_a_change_takes_the_saving_bar_down`), the sign-in ended after it instead of in a guard
   (`a_panic_during_a_sign_in_ends_it`), and every save written whatever its number
   (`an_older_save_doesnt_overwrite_a_newer_one`, through a test-only hook between a check's save and its write).
-- Not seen failing on their own: the replan's `Release` guard, which its `catch_unwind` covers; and either of the
+- Not seen failing on their own: the replan's `Release` guard, which its `catch_unwind` covers; either of the
   sync run's two guards (the listener's `catch_unwind` and the end-of-run guard), as each is enough, so only both
-  broken fail `a_listener_that_panics_doesnt_stop_syncing`. The no-saved-sign-in test can't check that the account is
+  broken fail `a_listener_that_panics_doesnt_stop_syncing`; and the `catch_unwind` inside the saving bar's and the
+  sign-in's guards, which only matters when the callback itself panics (no test makes it panic: without the
+  `catch_unwind`, a panic there during an unwind would end the test process, not fail a test). The no-saved-sign-in test can't check that the account is
   marked, as the account isn't in the cache.
 - `dayflower-dev record-corpus` run again over every golden file: nothing changed. `dotnet build Dayflower.slnx -c
   Release` and `dotnet test` (236 tests) pass, without the OAuth client.
