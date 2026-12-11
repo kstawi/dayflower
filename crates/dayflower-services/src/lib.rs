@@ -76,7 +76,7 @@ pub(crate) fn day_start(platform: &dyn Platform, day: Date) -> Timestamp {
     if (2..=9998).contains(&day.year()) {
         platform
             .local_moment(day.to_datetime(Time::midnight()))
-            .timestamp()
+            .map_or(Timestamp::MAX, |moment| moment.timestamp())
     } else {
         // At the ends of the dates there are, Core's own copy clamps as C# does.
         local_days::start_utc(day, &platform.local_zone())
@@ -85,18 +85,20 @@ pub(crate) fn day_start(platform: &dyn Platform, day: Date) -> Timestamp {
 
 /// A clock time of the PC's as C#'s `new DateTimeOffset(DateTime)` reads it: as `local_moment`, except that a time
 /// skipped by a clock change keeps its clock time at the offset before the change, the zone's standard offset that
-/// .NET's `GetUtcOffset` gives for a skipped time.
-pub(crate) fn local_reading(platform: &dyn Platform, clock: DateTime) -> ZonedDateTime {
-    let moment = platform.local_moment(clock);
+/// .NET's `GetUtcOffset` gives for a skipped time. `None` past jiff's last moment (decided 2026-12-07).
+pub(crate) fn local_reading(platform: &dyn Platform, clock: DateTime) -> Option<ZonedDateTime> {
+    let moment = platform.local_moment(clock)?;
     if moment.datetime() == clock {
-        return moment;
+        return Some(moment);
     }
-    match platform.local_zone().to_ambiguous_timestamp(clock).offset() {
-        AmbiguousOffset::Gap { before, .. } => before
-            .to_timestamp(clock)
-            .map_or(moment, |at| at.to_zoned_datetime(TimeZone::fixed(before))),
-        _ => moment,
-    }
+    Some(
+        match platform.local_zone().to_ambiguous_timestamp(clock).offset() {
+            AmbiguousOffset::Gap { before, .. } => before
+                .to_timestamp(clock)
+                .map_or(moment, |at| at.to_zoned_datetime(TimeZone::fixed(before))),
+            _ => moment,
+        },
+    )
 }
 
 /// How dates and times read in notifications and the side pane, which depends on the user's language and regional

@@ -111,6 +111,8 @@ fn requests_while_syncing_fold_into_one_more_pass() {
     wait.wait();
     assert_eq!(h.passes(), 2);
     assert_eq!(h.events(), ["started", "completed", "completed"]);
+    // Windows' zone data is read again before each pass (SyncCoordinator.cs:106).
+    assert_eq!(h.platform.forgotten.load(Ordering::SeqCst), 2);
 }
 
 #[test]

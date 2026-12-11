@@ -168,8 +168,10 @@ impl SyncCoordinator {
 fn run_syncs(inner: &Inner) {
     inner.listener.started();
     loop {
-        // C# drops its zone cache before each pass so a changed zone shows; Platform reads the zone afresh every
-        // time instead, so a change shows at once (an accepted difference, 2026-12-11).
+        // As C#'s TimeZoneInfo.ClearCachedData: Windows' zone data is read again. A change of the PC's zone itself
+        // shows at once, as `local_zone` is asked each time, where C# waits for this (an accepted difference,
+        // 2026-12-11).
+        inner.platform.forget_zone();
         let result = {
             let mut pass = inner.pass.lock().unwrap_or_else(PoisonError::into_inner);
             catch_unwind(AssertUnwindSafe(|| pass(&inner.shutdown)))

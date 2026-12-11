@@ -117,20 +117,16 @@ fn dragging_an_event_saves_its_new_times_in_its_own_zone() {
     assert_eq!(target.event, event);
     assert_eq!(*scope, EditScope::ThisEvent);
     assert!(!notify);
-    // The PC's clock time read as C# reads it, in the PC's offset, named with the event's zone.
+    // The PC's clock time read as C# reads it, in the PC's offset, named with the event's zone; written out, as
+    // Google gets it.
+    let written = |time: &Option<EventTime>| time.as_ref().unwrap().to_string();
     assert_eq!(
-        edit.start,
-        Some(EventTime::at(
-            at("2026-11-06T12:00:00+01:00"),
-            Some("America/New_York")
-        ))
+        written(&edit.start),
+        "2026-11-06T12:00:00+01:00 [America/New_York]"
     );
     assert_eq!(
-        edit.end,
-        Some(EventTime::at(
-            at("2026-11-06T13:30:00+01:00"),
-            Some("America/New_York")
-        ))
+        written(&edit.end),
+        "2026-11-06T13:30:00+01:00 [America/New_York]"
     );
     assert!(a.dialogs.asked().is_empty());
     assert_eq!(*a.working.lock().unwrap(), [true, false]);
@@ -150,12 +146,10 @@ fn an_event_without_a_zone_gets_the_pcs_and_a_skipped_time_is_read_an_hour_on() 
     let [Call::Update(_, edit, ..)] = &a.sent()[..] else {
         panic!()
     };
+    // Written out, as Google gets it: the offset counts, not only the moment.
     assert_eq!(
-        edit.start,
-        Some(EventTime::at(
-            at("2027-03-28T03:30:00+02:00"),
-            Some("Europe/Warsaw")
-        ))
+        edit.start.as_ref().unwrap().to_string(),
+        "2027-03-28T03:30:00+02:00 [Europe/Warsaw]"
     );
     assert_eq!(
         edit.end,
@@ -575,4 +569,16 @@ fn guest_notices_follow_what_the_edit_does_to_guests() {
         [format!("notify: {:?}", GuestNotice::Invitation)]
     );
     assert_eq!(a.sent().len(), 2);
+}
+
+/// Past jiff's last moment, where the Rust app's dates end (decided 2026-12-07), a drag isn't saved and snaps back.
+#[test]
+fn a_drag_past_the_last_date_there_is_snaps_back() {
+    let a = actions();
+    let item = a.item(&mine());
+    assert!(
+        !a.actions
+            .move_event(&item, clock("9999-12-31T10:00"), clock("9999-12-31T11:00"))
+    );
+    assert!(a.sent().is_empty());
 }

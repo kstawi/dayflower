@@ -329,7 +329,7 @@ pub(crate) fn snooze_until(
             .checked_add(SignedDuration::from_mins(1))
             .is_ok_and(|later| start > later)
     {
-        return Some(crate::local_reading(platform, start));
+        return crate::local_reading(platform, start);
     }
     let minutes = choice.and_then(parse_int).unwrap_or(5);
     crate::now(platform)

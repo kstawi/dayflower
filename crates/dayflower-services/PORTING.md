@@ -20,7 +20,7 @@ keep no timers and read no clock of their own: the app's timers call in, and the
 | `InvitationWatcher.State` (private) | `state::InvitationState` | invitations.json: `{"Known":[...],"Seeded":[...]}`, written in the order C#'s sets enumerate after `InvitationWatch.FindNew` refills them: the order the open invitations and the synced accounts come in. |
 | `ReminderScheduler` | `reminders::ReminderScheduler` | `start` (replan, then check), `replan`, `check_due` (the app's ten-second timer), `handle` (Join and Snooze), `find`. Plans with Core's `reminder_planner::plan` and `due`. The notification text is `when`, a copy of C#'s `When`: minutes counted on the PC's clock and rounded half to even as `Math.Round`, the date and time texts from `Culture`. `id_of` is `IdOf`. The snooze time is `snooze_until`: "Until it starts" reads the start's clock time as `new DateTimeOffset(DateTime)` does (`local_moment`, and for a skipped time the offset before the change, .NET's standard offset there); the minutes are read as `int.TryParse`. Three bugs fixed, below. |
 | `InvitationWatcher` | `invitations::InvitationWatcher` | `check` (after each sync), `respond` (Accept, Maybe, Decline from a notification; a series for all its occurrences, the note kept), `find_day`. Uses Core's `invitation_watch::find_new`. Two bugs fixed, below. |
-| `SyncCoordinator` | `sync::{SyncCoordinator, SyncListener, SyncWait}` | One sync at a time on a thread of its own (C#'s `Task.Run`), requests meanwhile folded into one more pass, `sync_now` waitable as C#'s returned task. The pass is a closure (the app passes `SyncEngine::sync_all`); `start`, `request` (the app's two-minute timer), `on_window_activated` (30 seconds after the last good pass), `on_network_changed` (if online), `shutdown`. `Started` and `Completed` are `SyncListener`, called on the sync's thread. A pass that fails is reported (a bug fixed, below). |
+| `SyncCoordinator` | `sync::{SyncCoordinator, SyncListener, SyncWait}` | One sync at a time on a thread of its own (C#'s `Task.Run`), requests meanwhile folded into one more pass, `sync_now` waitable as C#'s returned task. The pass is a closure (the app passes `SyncEngine::sync_all`); `start`, `request` (the app's two-minute timer), `on_window_activated` (30 seconds after the last good pass), `on_network_changed` (if online), `shutdown`. Before each pass, `Platform::forget_zone`, as C# calls `TimeZoneInfo.ClearCachedData` (`SyncCoordinator.cs:106`). `Started` and `Completed` are `SyncListener`, called on the sync's thread. A pass that fails is reported (a bug fixed, below). |
 | `EventEditService`, `EditFailedException`, `KnownPerson` | `edits::{EventEditService, EditFailed, KnownPerson}` | `create`, `update`, `delete`, `respond`: offline check first (no sync after it), then the account's connection (kept per account, made again when its saved sign-in changes), the change, the cache (`apply_local_changes`), and a sync requested whatever happened. Errors worded as C#'s catch blocks: sign-in needed (and the account marked), Google's 403, 404 or 410, other refusals ("Google says: …" after the first ": " of its message, or the fallback), offline; anything else "Something went wrong" with its text. `free_busy` and `known_people` (±180 days, addresses ignoring case as .NET's `OrdinalIgnoreCase`, first spelling and latest name, most frequent first, kept until a change). |
 | `JoinService` | `calendar_data::CalendarItem::join` | Opens the meeting as the given account, or the primary copy's; failures are only logged. |
 | `Calendar/CalendarDataService.cs` | `calendar_data::{CalendarData, DataError}` | `load` (the days on the PC's clock read through `local_moment`, the visible calendars' events, Core's resolver, declined ones left out unless shown, Core's merger in account order, spans on the PC's clock, colours, the overlap filter) and `search` (the whole cache indexed once, 1970 to 2200, until `invalidate_search`; upcoming soonest first, then past latest first, on the PC's clock). Where C# throws, a `DataError`. |
@@ -55,19 +55,19 @@ recorded: the file would depend on the PC that recorded it. Rust refuses it (a h
 
 ## Tests
 
-The C# services have no tests. The Rust tests (`src/tests`, 72) drive each service through stand-ins for Windows
+The C# services have no tests. The Rust tests (`src/tests`, 75) drive each service through stand-ins for Windows
 (clock, zone with .NET's reading of local times, network, browser, notifications), the provider (events parsed from
 registered payloads, scripted answers and sign-ins) and the window (scripted dialogs and editor), over the real
 SQLite cache in a temporary folder. They run on Linux.
 
 | Module | Test file | What's pinned |
 |---|---|---|
-| `sync` | `sync.rs` (6) | folding requests into one more pass, `sync_now` waiting, the 30-second activation rule, the network, a failed pass reported, quitting |
+| `sync` | `sync.rs` (6) | folding requests into one more pass, the zone forgotten before each, `sync_now` waiting, the 30-second activation rule, the network, a failed pass reported, quitting |
 | `edits` | `edits.rs` (9) | cache and sync after a change, offline, every error's wording, sign-in needed marking the account, a secret that can't be read, the connection per account, each kind of change, known people, free/busy |
-| `calendar_data` | `calendar_data.rs` (6) | visible calendars, declined ones, merging, unreadable events, the PC's days and clock, colours, what an item allows, Join and its lead time, search order and its index |
-| `reminders` | `reminders.rs` (17) | once when due, the "starting now" alert, the toast's content and settings, catching up with the latest, restarts, declined events, snoozing, a new reminder replacing a snooze, Join, the three-day prune, snooze until the event's last minute, and the fixes below |
+| `calendar_data` | `calendar_data.rs` (7) | visible calendars, declined ones, merging, unreadable events, the PC's days and clock, colours, what an item allows, Join and its lead time, search order and its index, upcoming and past on the PC's clock across a clock change |
+| `reminders` | `reminders.rs` (18) | minutes on the PC's clock across a clock change, once when due, the "starting now" alert, the toast's content and settings, catching up with the latest, restarts, declined events, snoozing, a new reminder replacing a snooze, Join, the three-day prune, snooze until the event's last minute, and the fixes below |
 | `invitations` | `invitations.rs` (9) | seeding, announcing with the text, a series' next occurrence, the setting, five and a notice, accounts not synced, answering, the day, and the fixes below |
-| `actions` | `actions.rs` (14) | dragging in the event's zone or the PC's (a skipped time read an hour on), all-day drags, the scope and guest questions in order, offline and failures, deleting, declining an invitation, answering with and without a note, creating, the default calendar and the list's order, the editor's draft and re-showing, editing a changed occurrence, guest notices |
+| `actions` | `actions.rs` (15) | dragging in the event's zone or the PC's, written with the offset C# gives (a skipped time read an hour on), all-day drags, past the last date, the scope and guest questions in order, offline and failures, deleting, declining an invitation, answering with and without a note, creating, the default calendar and the list's order, the editor's draft and re-showing, editing a changed occurrence, guest notices |
 | `accounts` | `accounts.rs` (8) | the list and its rebuilds, adding and signing in again, why a sign-in didn't finish, cancelling and the time limit, a second sign-in, removing, the status line, the message bar |
 | `json` | `json.rs` (2) | "-0", file decoding |
 | golden | `golden.rs` (3) | the three files above |
@@ -132,12 +132,16 @@ crate's `PORTING.md`"):
   calendar the cache refuses; a snooze past the year 9999. (A sync pass that fails or panics is logged, as C# logs
   what a pass throws.)
 - **Zone changes.** "A change of the PC's time zone shows at once, where the C# app shows it at its next sync":
-  `Platform::local_zone` is asked each time (C# drops its cached zone before each sync pass, `SyncCoordinator.cs:106`).
+  `Platform::local_zone` is asked each time, where C# uses its cached zone until it drops it before a sync pass
+  (`SyncCoordinator.cs:106`; the Rust coordinator still calls `Platform::forget_zone` there, so Windows' zone data is
+  read again).
 
 Earlier decisions that apply here:
 
 - 2026-12-07, dates end at jiff's last moment: a moment in reminders.json past late on 30 December 9999 makes the file
-  read as broken (2 golden cases, in `DECIDED`); the invitations' year ahead ends there.
+  read as broken (2 golden cases, in `DECIDED`); the invitations' year ahead ends there; a drag to a clock time past it
+  (`Platform::local_moment` gives none) isn't saved and snaps back, where C# saves it
+  (`a_drag_past_the_last_date_there_is_snaps_back`); a view's day past it starts at jiff's last moment.
 - 2026-12-08, providers and the cache are called with plain calls on a background thread, and cancelling is a flag: a
   revoke still waiting when an account is removed goes on in the background after the ten seconds, until it's answered
   or times out, where C# drops it at once; the removal doesn't wait for it.
@@ -182,16 +186,20 @@ Earlier decisions that apply here:
 
 Run on 2026-12-11, Windows x64:
 
-- `cargo test -p dayflower-services`: 74 tests pass (69 service tests and 3 golden tests in `src/tests`, covering 280
+- `cargo test -p dayflower-services`: 77 tests pass (72 service tests and 3 golden tests in `src/tests`, covering 280
   golden cases, 15 of them decided; 2 in `json.rs`), five runs in a row the same.
-- Each test was seen failing: 42 deliberate breaks of the code (5 in the JSON writer and readers, 37 across the
-  services, each of the six fixes put back to C#'s behaviour among them), each undone after. 38 were caught at
-  once; four weren't, and their tests were made to catch them: the activation test asserted before a pass could
-  start on its thread, the replan test hung instead of failing, and the snooze-offer and delete tests lacked the
-  boundary case.
+- Each test was seen failing. The last two rounds broke the code 88 times (each of the six fixes put back to C#'s
+  behaviour among them, Core's own checks where a behaviour rests on them), each break run against the whole suite
+  and undone after, and every one of the 77 tests failed under at least one; 5 more breaks earlier hit the JSON writer
+  and readers. Breaks first missed, and what changed so they're caught: the activation test asserted before a pass
+  could start on its thread; the replan test hung instead of failing; the snooze-offer and delete tests lacked the
+  boundary case; the cancel test couldn't tell a cancel from the time limit; the drag tests compared moments, not the
+  offset Google gets; and declined events are kept from reminding in three places (the services' load and two checks
+  in Core's planner), so only all three broken at once show it.
 - `dayflower-dev record-corpus` run again over every golden file: nothing changed. `dotnet build Dayflower.slnx -c
   Release` and `dotnet test` (236 tests) pass, without the OAuth client.
 - The workspace's `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
   `cargo test --workspace --locked` and `cargo build --workspace --locked --target aarch64-pc-windows-msvc` pass.
 - Not checked here: the services in the running app (the step 6 wiring and the scripted run on a test install are the
-  coordinator's), and the Linux CI job, whose tests these are (they ran on Windows).
+  coordinator's), and Linux: the tests ran on Windows only (WSL on this PC has no Rust toolchain); CI's Linux job runs
+  them.

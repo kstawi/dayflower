@@ -59,6 +59,8 @@ pub struct TestPlatform {
     pub online: AtomicBool,
     pub opened: Mutex<Vec<String>>,
     pub browser_fails: AtomicBool,
+    /// How often the zone was forgotten (each sync pass).
+    pub forgotten: AtomicUsize,
 }
 
 impl TestPlatform {
@@ -69,6 +71,7 @@ impl TestPlatform {
             online: AtomicBool::new(true),
             opened: Mutex::new(Vec::new()),
             browser_fails: AtomicBool::new(false),
+            forgotten: AtomicUsize::new(0),
         })
     }
 
@@ -96,7 +99,7 @@ impl Platform for TestPlatform {
     }
 
     /// .NET's `TimeZones.At(clock, null)`: a skipped time an hour later, a repeated one the later (standard) pass.
-    fn local_moment(&self, clock: DateTime) -> ZonedDateTime {
+    fn local_moment(&self, clock: DateTime) -> Option<ZonedDateTime> {
         let zone = self.local_zone();
         let offset = |clock: DateTime| match zone.to_ambiguous_timestamp(clock).offset() {
             AmbiguousOffset::Unambiguous { offset } => Some(offset),
@@ -110,10 +113,13 @@ impl Platform for TestPlatform {
                 (later, offset(later).unwrap())
             }
         };
-        offset
-            .to_timestamp(clock)
-            .unwrap()
-            .to_zoned_datetime(TimeZone::fixed(offset))
+        let moment = offset.to_timestamp(clock).ok()?;
+        Some(moment.to_zoned_datetime(TimeZone::fixed(offset)))
+    }
+
+    fn forget_zone(&self) {
+        self.forgotten
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     }
 
     fn is_online(&self) -> bool {

@@ -317,9 +317,16 @@ impl EventActions {
                 .start
                 .zone()
                 .map_or_else(|| platform.local_zone_id(), str::to_owned);
+            let (Some(start), Some(end)) =
+                (platform.local_moment(start), platform.local_moment(end))
+            else {
+                // Past jiff's last moment, where the Rust app's dates end (decided 2026-12-07); C# saves it there.
+                warn!("A time past the last date there is; the event stays where it was");
+                return false;
+            };
             EventEdit {
-                start: Some(EventTime::at(platform.local_moment(start), Some(&zone))),
-                end: Some(EventTime::at(platform.local_moment(end), Some(&zone))),
+                start: Some(EventTime::at(start, Some(&zone))),
+                end: Some(EventTime::at(end, Some(&zone))),
                 ..EventEdit::default()
             }
         };
