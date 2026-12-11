@@ -17,6 +17,16 @@ pub trait Platform: Send + Sync {
     /// needed, so a change of zone is picked up.
     fn local_zone(&self) -> TimeZone;
 
+    /// The PC's own time zone's IANA name, as C#'s `TimeZones.LocalId` gives it: what new and moved events carry to
+    /// Google.
+    fn local_zone_id(&self) -> String;
+
+    /// A clock time in the PC's own time zone turned into a moment, as C#'s `TimeZones.At(clock, null)` turns it
+    /// (decided 2026-12-11): .NET's reading of local times, a skipped time moved an hour later. The result has the
+    /// offset C# gives it, as a fixed offset, like a `DateTimeOffset`; a moment shown as a clock time uses
+    /// [`local_zone`](Self::local_zone) instead.
+    fn local_moment(&self, clock: jiff::civil::DateTime) -> jiff::ZonedDateTime;
+
     /// Whether the PC has a network connection, as Windows' `NetworkInformation` says.
     fn is_online(&self) -> bool;
 
@@ -32,21 +42,42 @@ pub trait Platform: Send + Sync {
 pub trait Notifier: Send + Sync {
     /// # Errors
     ///
-    /// Why it wasn't shown, so the reminder can be tried again (a C# bug fixed by decision, 2026-12-11).
-    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), String>;
+    /// Why it wasn't shown, so a reminder that may show later is tried again (a C# bug fixed by decision,
+    /// 2026-12-11).
+    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), NotifyError>;
 
     /// # Errors
     ///
     /// Why it wasn't shown.
-    fn show_invitation(&self, toast: &InvitationToast) -> Result<(), String>;
+    fn show_invitation(&self, toast: &InvitationToast) -> Result<(), NotifyError>;
 
     /// A plain notice, such as "Dayflower is still running".
     ///
     /// # Errors
     ///
     /// Why it wasn't shown.
-    fn show_notice(&self, title: &str, text: &str) -> Result<(), String>;
+    fn show_notice(&self, title: &str, text: &str) -> Result<(), NotifyError>;
 }
+
+/// Why a notification wasn't shown.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum NotifyError {
+    /// It may show if tried again, such as before the app has registered for notifications.
+    Retry(String),
+    /// It never will as it is, such as one too long for Windows to show; the C# app drops it, and so does the Rust
+    /// one rather than trying again every check.
+    Never(String),
+}
+
+impl std::fmt::Display for NotifyError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Retry(reason) | Self::Never(reason) => f.write_str(reason),
+        }
+    }
+}
+
+impl std::error::Error for NotifyError {}
 
 /// A reminder, as the C# `ReminderToast` record holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]

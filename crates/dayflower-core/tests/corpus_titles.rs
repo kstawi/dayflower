@@ -8,17 +8,11 @@
 
 mod common;
 
-use std::collections::HashMap;
-
 use common::view_kind;
-use dayflower_core::calendar::{CalendarPeriod, CalendarSystem, DateNames, PeriodTitleFormatter};
+use dayflower_core::calendar::{CalendarPeriod, PeriodTitleFormatter};
 use jiff::civil::Weekday;
 use serde_json::Value;
 
-const NAMES: &str = concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/../../tests/corpus/date-names.json"
-);
 const TITLES: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/corpus/titles.json"
@@ -38,45 +32,9 @@ fn text(value: &Value, field: &str) -> String {
         .to_owned()
 }
 
-fn list<const N: usize>(value: &Value, field: &str) -> [String; N] {
-    let names: Vec<String> = value[field]
-        .as_array()
-        .unwrap_or_else(|| panic!("{field} in {value}"))
-        .iter()
-        .map(|n| n.as_str().unwrap().to_owned())
-        .collect();
-    names
-        .try_into()
-        .unwrap_or_else(|n: Vec<_>| panic!("{field} has {} names, not {N}", n.len()))
-}
-
-/// A calendar as .NET names its class.
-fn calendar(name: &str) -> CalendarSystem {
-    match name {
-        "GregorianCalendar" => CalendarSystem::Gregorian,
-        "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
-        "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
-        "PersianCalendar" => CalendarSystem::Persian,
-        _ => panic!("{name:?} is a calendar the port knows"),
-    }
-}
-
 #[test]
 fn every_recorded_heading_reads_as_in_csharp() {
-    let names: HashMap<String, DateNames> = read(NAMES)
-        .iter()
-        .map(|c| {
-            let names = DateNames {
-                calendar: calendar(&text(c, "calendar")),
-                day_names: list(c, "day_names"),
-                month_names: list(c, "month_names"),
-                month_genitive_names: list(c, "month_genitive_names"),
-                abbreviated_month_names: list(c, "abbreviated_month_names"),
-                abbreviated_month_genitive_names: list(c, "abbreviated_month_genitive_names"),
-            };
-            (text(c, "culture"), names)
-        })
-        .collect();
+    let names = common::date_names();
     let cases = read(TITLES);
     assert!(
         cases.len() >= 180,

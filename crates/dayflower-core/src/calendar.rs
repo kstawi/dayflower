@@ -146,20 +146,26 @@ pub fn start_of_week(date: Date, first_day_of_week: Weekday) -> Date {
 }
 
 /// Day and month names in one language, as the system lists them, for the calendar that language writes dates in.
+/// The month lists are .NET's: 13 names, the last empty in a calendar of 12 months.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DateNames {
     pub calendar: CalendarSystem,
     /// Sunday first, as .NET and Windows list them.
     pub day_names: [String; 7],
-    /// The calendar's first month first.
-    pub month_names: [String; 12],
+    /// Sunday first.
+    pub abbreviated_day_names: [String; 7],
+    /// The calendar's first month first. In the Hebrew calendar these are the names for a common year, where .NET
+    /// puts Adar 6th and Adar II 7th.
+    pub month_names: [String; 13],
     /// The form a month takes after a day number, such as "listopada" in Polish "6 listopada"; the same as
     /// `month_names` in languages without one.
-    pub month_genitive_names: [String; 12],
-    pub abbreviated_month_names: [String; 12],
+    pub month_genitive_names: [String; 13],
+    pub abbreviated_month_names: [String; 13],
     /// The abbreviated form after a day number, such as Russian "5 мая" where the plain one is "май". Repeat rule
     /// descriptions use it; headings don't.
-    pub abbreviated_month_genitive_names: [String; 12],
+    pub abbreviated_month_genitive_names: [String; 13],
+    /// The names in a Hebrew leap year, Adar I 6th and Adar II 7th; the same as `month_names` in other calendars.
+    pub leap_year_month_names: [String; 13],
 }
 
 /// Formats the heading above a calendar view: "Friday, 6 November 2026", "November 2026" or "Oct – Nov 2026".
