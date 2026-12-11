@@ -163,7 +163,7 @@ pub fn date_names() -> HashMap<String, DateNames> {
                     .to_owned()
             };
             let names = DateNames {
-                calendar: calendar(&text("calendar")),
+                calendar: calendar(c),
                 day_names: names(c, "day_names"),
                 abbreviated_day_names: names(c, "abbreviated_day_names"),
                 month_names: names(c, "month_names"),
@@ -177,14 +177,29 @@ pub fn date_names() -> HashMap<String, DateNames> {
         .collect()
 }
 
-/// A calendar as .NET names its class.
-fn calendar(name: &str) -> CalendarSystem {
-    match name {
+/// The calendar of a names entry, as .NET names its class, with its era starts or adjustment.
+fn calendar(case: &serde_json::Value) -> CalendarSystem {
+    match case["calendar"].as_str().unwrap() {
         "GregorianCalendar" => CalendarSystem::Gregorian,
         "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
         "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
         "PersianCalendar" => CalendarSystem::Persian,
-        _ => panic!("{name:?} is a calendar the port knows"),
+        "JapaneseCalendar" => CalendarSystem::Japanese {
+            era_starts: case["era_starts"]
+                .as_array()
+                .expect("the era starts")
+                .iter()
+                .map(|d| d.as_str().unwrap().parse().unwrap())
+                .collect(),
+        },
+        "TaiwanCalendar" => CalendarSystem::Taiwan,
+        "KoreanCalendar" => CalendarSystem::Korean,
+        "HijriCalendar" => CalendarSystem::Hijri {
+            adjustment: i8::try_from(case["hijri_adjustment"].as_i64().expect("the adjustment"))
+                .unwrap(),
+        },
+        "HebrewCalendar" => CalendarSystem::Hebrew,
+        name => panic!("{name:?} is a calendar the port knows"),
     }
 }
 

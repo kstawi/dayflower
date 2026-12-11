@@ -8,6 +8,8 @@ use std::fmt;
 
 use jiff::civil::{Date, date};
 
+use super::{hebrew, hijri};
+
 /// The calendar a display language writes dates in. Most use the Gregorian one; in .NET, Thai defaults to the Thai
 /// Buddhist calendar, Saudi Arabic to the Umm al-Qura one, and Persian (and Pashto and a few others) to the Persian
 /// one. The Japanese, Taiwan, Korean, Hijri and Hebrew calendars are used only when the user picks one in Windows'
@@ -19,8 +21,11 @@ pub enum CalendarSystem {
     ThaiBuddhist,
     UmAlQura,
     Persian,
-    /// Years counted from the start of each era; the era's name isn't written. `era_starts` are the eras' first
-    /// days as Windows' ICU lists them, where .NET reads them (`JapaneseCalendar.Icu.cs`), in any order.
+    /// Gregorian months and days from 8 September 1868, and years counted from the start of each era; the era's
+    /// name isn't written. `era_starts` are the eras' first days in the list .NET keeps, in any order: the eras
+    /// Windows' ICU gives that start on or after 8 September 1868 (`JapaneseCalendar.Icu.cs`), or .NET's own list
+    /// when reading ICU fails (Meiji from 1 January 1868). Core uses the list as given; a day no era covers has no
+    /// year, as in .NET.
     Japanese {
         era_starts: Vec<Date>,
     },
@@ -29,7 +34,8 @@ pub enum CalendarSystem {
     /// Korean (Dangi) years: the Gregorian year plus 2333.
     Korean,
     /// .NET's arithmetic `HijriCalendar` (not Umm al-Qura), its days moved by `adjustment`, -2 to 2: the user's
-    /// `AddHijriDate` setting, which .NET reads from the registry.
+    /// `AddHijriDate` setting, which .NET reads from the registry. Any other value counts as 0, as .NET's reader
+    /// takes a value it can't use (`HijriCalendar.Win32.cs`).
     Hijri {
         adjustment: i8,
     },
@@ -67,7 +73,11 @@ impl std::error::Error for DateOutsideCalendar {}
 
 impl CalendarSystem {
     /// `date` as this calendar numbers it, within the range .NET gives the calendar (tests/corpus/calendars.json):
-    /// Thai Buddhist from 1 January 1, Persian from 22 March 622, Umm al-Qura from 30 April 1900 to 16 November 2077.
+    /// Thai Buddhist from 1 January 1, Persian from 22 March 622, Umm al-Qura from 30 April 1900 to 16 November 2077,
+    /// Japanese from 8 September 1868, Taiwan from 1 January 1912, Korean from 1 January 1, Hijri from 18 July 622
+    /// (where an adjustment backwards gives year 0 on one of the first days and nothing on another, as .NET does) and
+    /// Hebrew from 1 January 1583 to 29 September 2239. A Japanese day no era covers is an error here, since it has no
+    /// year, though .NET writes its day and month (`month_and_day`).
     pub fn date(&self, date: Date) -> Result<CalendarDate, DateOutsideCalendar> {
         let outside = || DateOutsideCalendar {
             date,
@@ -87,14 +97,65 @@ impl CalendarSystem {
             Self::ThaiBuddhist => Err(outside()),
             Self::Persian => persian(date).ok_or_else(outside),
             Self::UmAlQura => um_al_qura(date).ok_or_else(outside),
-            // Not written yet: an error, as before these calendars were added.
-            Self::Japanese { .. }
-            | Self::Taiwan
-            | Self::Korean
-            | Self::Hijri { .. }
-            | Self::Hebrew => Err(outside()),
+            Self::Japanese { era_starts } => japanese(date, era_starts).ok_or_else(outside),
+            Self::Taiwan if date >= TAIWAN_FIRST_DAY => Ok(CalendarDate {
+                year: i32::from(date.year()) - 1911,
+                month: date.month(),
+                day: date.day(),
+            }),
+            Self::Taiwan => Err(outside()),
+            Self::Korean if date.year() >= 1 => Ok(CalendarDate {
+                year: i32::from(date.year()) + 2333,
+                month: date.month(),
+                day: date.day(),
+            }),
+            Self::Korean => Err(outside()),
+            Self::Hijri { adjustment } => hijri::hijri(date, *adjustment).ok_or_else(outside),
+            Self::Hebrew => hebrew::hebrew(date).ok_or_else(outside),
         }
     }
+
+    /// `date`'s month and day in this calendar. .NET asks for each part on its own, and in the Japanese calendar only
+    /// the year needs an era (`GregorianCalendarHelper.GetYear`); the month and day need only the calendar's range.
+    pub(super) fn month_and_day(&self, date: Date) -> Result<(i8, i8), DateOutsideCalendar> {
+        match self {
+            Self::Japanese { .. } if date >= JAPANESE_FIRST_DAY => Ok((date.month(), date.day())),
+            _ => self.date(date).map(|parts| (parts.month, parts.day)),
+        }
+    }
+
+    /// Whether .NET can name `date`'s weekday in this calendar: only the Japanese and Taiwan calendars check the
+    /// date's range for that (`GregorianCalendarHelper.GetDayOfWeek`); the Thai and Korean ones take every date.
+    pub(super) fn check_weekday(&self, date: Date) -> Result<(), DateOutsideCalendar> {
+        let first = match self {
+            Self::Japanese { .. } => JAPANESE_FIRST_DAY,
+            Self::Taiwan => TAIWAN_FIRST_DAY,
+            _ => return Ok(()),
+        };
+        if date >= first {
+            Ok(())
+        } else {
+            Err(DateOutsideCalendar {
+                date,
+                calendar: self.clone(),
+            })
+        }
+    }
+}
+
+const JAPANESE_FIRST_DAY: Date = date(1868, 9, 8);
+const TAIWAN_FIRST_DAY: Date = date(1912, 1, 1);
+
+/// Years counted from the latest era started by `day`, from the first day .NET takes, whatever era list it has (its
+/// own fallback list starts Meiji on 1 January 1868). None before every era, where .NET throws on the year; see
+/// [`CalendarSystem::month_and_day`] for the rest.
+fn japanese(day: Date, era_starts: &[Date]) -> Option<CalendarDate> {
+    let start = era_starts.iter().filter(|start| **start <= day).max()?;
+    (day >= JAPANESE_FIRST_DAY).then(|| CalendarDate {
+        year: i32::from(day.year() - start.year()) + 1,
+        month: day.month(),
+        day: day.day(),
+    })
 }
 
 /// Months 1 to 6 have 31 days, 7 to 11 have 30, and 12 has 30 in a leap year and 29 otherwise.
