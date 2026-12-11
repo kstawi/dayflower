@@ -24,7 +24,7 @@ Decided by the project owner on 2026-12-03.
 | Timing and place | After 0.7.0. The `rust-port` branch of this repo, merged from `main` as it moves. The C# app gets bug fixes only until the Rust app replaces it; a fix made in C# meanwhile also gets a corpus case (section 3). |
 | Repeating events | Decided by the project owner on 2026-12-07, after trying three set-ups against the golden files: the [rrule](https://crates.io/crates/rrule) crate steps through the rule patterns, and [jiff](https://crates.io/crates/jiff) does every date, time and time zone, with its zone data compiled in. rrule brings chrono and chrono-tz, which RUSTSEC lists as unmaintained (RUSTSEC-2026-0543, RUSTSEC-2026-0555, no fixed version); the port only gives rrule wall-clock times written as UTC, so chrono-tz's frozen zone data (2025b) is never used. Look again when rrule moves off chrono, or when a jiff-based rule crate (such as `occur`, 0.1.1 when tried) is mature; the default `cargo deny` set-up stopped reporting the two notices once neither crate was a direct dependency. |
 | Network | Decided by the project owner on 2026-12-09: the Rust app reaches Google through Windows' own web connection (WinHTTP), so a company proxy (manual, detected or set by a script) and certificates from Windows' store keep working after the update. The C# app's HttpClient has its own HTTP code over sockets, with the same Windows proxy settings and Windows' TLS and certificates; it also takes a proxy from the `HTTPS_PROXY`, `HTTP_PROXY` and `ALL_PROXY` environment variables first, and the Rust app does the same (decided 2026-12-09, section 8). It's Windows-only code behind the provider's small HTTP interface; Mac and Linux get their own later. |
-| Toolchain | Stable Rust with the MSVC target, which needs Microsoft's C++ Build Tools (command line only, no Visual Studio). Installed when step 0 starts. Packing the installer still uses Velopack's `vpk`, which needs the .NET SDK on the build machine; the app itself ships without .NET. |
+| Toolchain | Stable Rust with the MSVC target, which needs Microsoft's C++ Build Tools (command line only, no Visual Studio). Installed when step 0 starts. Building the ARM64 version also needs the Build Tools' C++ Clang compiler, which the velopack crate's dependencies use (added on 2026-12-11). Packing the installer still uses Velopack's `vpk`, which needs the .NET SDK on the build machine; the app itself ships without .NET. |
 
 ## 2. Parity contract
 
@@ -481,3 +481,20 @@ Dated changes to this contract and why.
   the C# app never writes, put in by hand, reads as that setting's default; where the C# app would end on an error
   in background work (a timer, a call nobody waits for), the Rust app logs it and carries on; a change of the PC's
   time zone shows at once, where the C# app shows it at its next sync.
+- 2026-12-11, decided by the project owner (hand-edited files, extending the settings rule above): a world-clock list
+  in settings.json with a broken entry (an empty entry, zone or label) reads as an empty list; reminders.json or
+  invitations.json holding values the C# app never writes (empty entries, a time without its offset, another text
+  encoding) reads as empty, as if nothing had been shown or known yet.
+- 2026-12-11, decided by the project owner (updates): the Rust app downloads updates through Windows' own connection
+  (WinHTTP), as it reaches Google (2026-12-09), so a company proxy and Windows' certificates work as they do for the
+  C# app's updates. Velopack's Rust library keeps the install, uninstall and update steps, given an update source of
+  our own over WinHTTP that follows Velopack's GitHub source; `DAYFLOWER_UPDATE_SOURCE`, for testing, keeps
+  Velopack's own folder and web sources. The library's own connection would ignore both.
+- 2026-12-11, decided by the project owner (toolchain): the Build Tools' C++ Clang compiler is installed on the
+  owner's PC so the ARM64 version builds with the velopack crate (its encryption code needs clang).
+- 2026-12-11, decided by the project owner (notifications, after recording the C# app's payloads from the Windows
+  App SDK 2.6.5 it ships): the Snooze choices are listed 1, 5, 10 and 15 minutes, then "Until it starts", where the
+  C# app's list comes out sorted as text (1, 10, 15, 5 minutes); and a reminder whose Join label holds `&`, `<` or
+  `'`, or whose text holds a control character other than tab, line feed and carriage return, is shown (the label
+  escaped, the control characters dropped), where the C# app's notification builder throws and the reminder is never
+  shown.
