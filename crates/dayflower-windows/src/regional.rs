@@ -311,27 +311,32 @@ fn japanese_era_start(era: i32) -> Option<Date> {
 
 /// The user's `AddHijriDate` setting, read where .NET reads it (HijriCalendar.Win32.cs:40-77): `None` without the key,
 /// the value or a text value (.NET's `ToString()` of a number or a list never starts with the value's name, so they
-/// give 0 too). A text value is read as `RegGetValueW` gives it, with environment variables expanded, as .NET's
-/// `GetValue` expands them.
+/// give 0 too).
 fn add_hijri_date() -> Option<String> {
     registry_text(r"Control Panel\International", "AddHijriDate")
 }
 
-/// A text value of a key under `HKEY_CURRENT_USER`, without its closing null.
+/// A text value of a key under `HKEY_CURRENT_USER`, as .NET's `RegistryKey.GetValue` gives it: the stored text less
+/// one closing null, and for an expandable one, the text up to its first null with environment variables expanded
+/// (`Environment.ExpandEnvironmentVariables`, which hands Windows' `ExpandEnvironmentStringsW` the text).
 fn registry_text(key: &str, value: &str) -> Option<String> {
+    use windows::Win32::System::Environment::ExpandEnvironmentStringsW;
     use windows::Win32::System::Registry::{
-        HKEY_CURRENT_USER, RRF_RT_REG_EXPAND_SZ, RRF_RT_REG_SZ, RegGetValueW,
+        HKEY_CURRENT_USER, REG_EXPAND_SZ, REG_VALUE_TYPE, RRF_NOEXPAND, RRF_RT_REG_EXPAND_SZ,
+        RRF_RT_REG_SZ, RegGetValueW,
     };
     let (key, value) = (wide(key), wide(value));
-    let read = |buffer: Option<&mut [u16]>, bytes: &mut u32| {
+    let mut kind = REG_VALUE_TYPE(0);
+    let mut read = |buffer: Option<&mut [u16]>, bytes: &mut u32| {
         // SAFETY: the names are null-terminated, and `bytes` is the buffer's length in bytes when there is one.
         unsafe {
             RegGetValueW(
                 HKEY_CURRENT_USER,
                 PCWSTR(key.as_ptr()),
                 PCWSTR(value.as_ptr()),
-                RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ,
-                None,
+                // Unexpanded, so the size Windows reports is the stored one.
+                RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ | RRF_NOEXPAND,
+                Some(&raw mut kind),
                 buffer.map(|b| b.as_mut_ptr().cast()),
                 Some(&raw mut *bytes),
             )
@@ -350,7 +355,19 @@ fn registry_text(key: &str, value: &str) -> Option<String> {
     if buffer.last() == Some(&0) {
         buffer.pop();
     }
-    Some(String::from_utf16_lossy(&buffer))
+    if kind != REG_EXPAND_SZ {
+        return Some(String::from_utf16_lossy(&buffer));
+    }
+    let end = buffer.iter().position(|&c| c == 0).unwrap_or(buffer.len());
+    buffer.truncate(end);
+    buffer.push(0);
+    // SAFETY: `buffer` is null-terminated; the first call asks for the length, the second gets a buffer of it.
+    unsafe {
+        let length = ExpandEnvironmentStringsW(PCWSTR(buffer.as_ptr()), None);
+        let mut expanded = vec![0u16; length as usize];
+        let written = ExpandEnvironmentStringsW(PCWSTR(buffer.as_ptr()), Some(&mut expanded));
+        (written > 0 && written <= length).then(|| until_nul(&expanded))
+    }
 }
 
 /// .NET's reading of `AddHijriDate` (HijriCalendar.Win32.cs:40-77): text starting with "AddHijriDate" in any letter
@@ -361,18 +378,15 @@ fn hijri_adjustment(value: Option<&str>) -> i8 {
     let Some(text) = value else {
         return 0;
     };
-    // OrdinalIgnoreCase over the first 12 characters: each one's uppercase, so 'ı' counts as 'i' as in .NET.
-    let mut chars = text.chars();
-    let starts_with_name = NAME.chars().all(|n| {
-        chars.next().is_some_and(|c| {
-            let mut upper = c.to_uppercase();
-            upper.next() == Some(n.to_ascii_uppercase()) && upper.next().is_none()
-        })
-    });
-    if !starts_with_name {
+    // OrdinalIgnoreCase over the first 12 characters. Of the letters outside ASCII, only 'ı' and 'ſ' uppercase to
+    // ASCII ones, and .NET doesn't match 'ı' with 'i' (measured), so ASCII's case is the whole rule here.
+    if !text
+        .get(..NAME.len())
+        .is_some_and(|start| start.eq_ignore_ascii_case(NAME))
+    {
         return 0;
     }
-    let rest = chars.as_str();
+    let rest = &text[NAME.len()..];
     if rest.is_empty() {
         return -1;
     }
@@ -1466,7 +1480,7 @@ mod tests {
             (Some("AddHijriDate"), -1),
             (Some("addhijridate"), -1),
             (Some("ADDHIJRIDATE+2"), 2),
-            (Some("AddHıjriDate+1"), 1),
+            (Some("AddHıjriDate+1"), 0),
             (Some("AddHijriDate+1"), 1),
             (Some("AddHijriDate-2"), -2),
             (Some("AddHijriDate2"), 2),
@@ -1521,7 +1535,7 @@ mod tests {
         set(
             "expanded",
             REG_EXPAND_SZ.0,
-            &text("AddHijriDate%DAYFLOWER_UNSET_VARIABLE%"),
+            &text("AddHijriDate%SystemRoot%%DAYFLOWER_UNSET_VARIABLE%"),
         );
         set("number", REG_DWORD.0, &1u32.to_le_bytes());
         let read = |name| registry_text(&key, name);
@@ -1535,10 +1549,13 @@ mod tests {
         let deleted = unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, PCWSTR(wide(&key).as_ptr())) };
         assert!(deleted.is_ok(), "{deleted:?}");
         assert_eq!(results.0.as_deref(), Some("AddHijriDate+1"));
-        // An unset variable stays as written, as Windows' expansion leaves it.
+        // A set variable is expanded, and an unset one stays as written, as Windows' expansion leaves it.
+        let system_root = std::env::var("SystemRoot").unwrap();
         assert_eq!(
-            results.1.as_deref(),
-            Some("AddHijriDate%DAYFLOWER_UNSET_VARIABLE%")
+            results.1,
+            Some(format!(
+                "AddHijriDate{system_root}%DAYFLOWER_UNSET_VARIABLE%"
+            ))
         );
         assert_eq!(results.2, None);
         assert_eq!(results.3, None);

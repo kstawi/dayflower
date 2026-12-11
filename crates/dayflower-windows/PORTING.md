@@ -29,7 +29,7 @@ follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-
 
 ## Tests
 
-The C# app has no tests for these parts. The Rust tests (32) are unit tests that run on any Windows; none replays
+The C# app has no tests for these parts. The Rust tests (33) are unit tests that run on any Windows; none replays
 data recorded on one PC (those runs are under Verification):
 
 - `regional`: .NET's pattern letters and re-escaping; the time separator; 24-hour; the week start; the calendar
@@ -40,8 +40,8 @@ data recorded on one PC (those runs are under Verification):
 - `zone`: zones built from made-up rules against Windows' one-rule conversion (changes, footer, 1601, a
   23:59:59.999 change, a southern rule); zones built on the machine running the test (every 12th zone it has and its
   own) against its own Windows conversion; the daylight-saving switch off; a zone without a key; `At` for skipped,
-  repeated and fractional clock times, with the switch off and past jiff's last moment; .NET's last resort;
-  `iana_id` and `local_zone_id`.
+  repeated and fractional clock times, with the switch off and past jiff's last moment; the zone from the rule in
+  Windows' answer alone; .NET's last resort; `iana_id` and `local_zone_id`.
 - `platform`, `network`, `file_log`: the zone kept and built again, a failure; network state and its watch; addresses
   as Windows reads them (no browser is opened); log levels, layout, a new day's file and the 7 kept.
 
@@ -93,8 +93,9 @@ alternate-sort rule (NLS), and the IANA names of two zones.
 - **Shortcuts, each noted in the code:**
   - `regional`: .NET's fallback for old names such as `zh-CHS`; BCP 47 extensions in a name; .NET's Taiwan insert
     for `zh-TW`, which can't change the default.
-  - `zone`: for a zone without a key, .NET's search for a registered zone with the same rule; and when Windows' data
-    for the zone can't be read, .NET's tries in between before its last resort.
+  - `zone` and `platform`: .NET's search for a registered zone with the same rule as Windows' answer, which .NET
+    makes for a zone without a key, or when the key's data gives no zone, before it falls back to the answer's own
+    rule (then the same without daylight saving, then its last resort), as the Rust app does.
   - `file_log`: Serilog's numbered files when another process holds the day's file; spans.
 - **`Platform::local_moment` panics past jiff's last moment** (late on 30 December 9999 UTC), which the last week of
   9999 in the week view can reach. An `Option` there would let the services refuse it as decided on 2026-12-07.
@@ -122,12 +123,21 @@ programs and their outputs stay outside the repo; none holds the owner's setting
   al-Qura 6, Hebrew 4, Japanese, Taiwan, Korean and Thai 2 each), 89,442 values, 0 differing. The Japanese era starts
   and the Hijri adjustment are the same as .NET's.
 - **`TryConvertWindowsIdToIanaId`:** all 144 Windows zones and 10 made-up and edge IDs, 0 differing.
+- **`TimeZones.LocalId`'s own expression** (`HasIanaId ? Id : IANA name ?? "UTC"`) for every Windows zone as
+  `TimeZoneInfo.FindSystemTimeZoneById` gives it, and for .NET's last resort: 145, 0 differing.
+- **`AddHijriDate`'s parsing:** .NET's two calls (`string.Compare` ignoring case, `int.TryParse`) on 22 texts, the
+  same as `hijri_adjustment` (the registry itself was left alone).
 - **The zone (time-zone measurement, by the code this crate brings in):**
   - **Windows' own conversion against the built zones**, in all 144 zones: 10,838 changes from 1970 to 2061 against
     10,838, 0 differing. 58,301 changes from 1601 to 1969, 0 zones differing. jiff's exact transitions match in 144
     of 144 zones.
   - **`At` against .NET's recorded `TimeZones.At`:** 3,543,670 clock times, 0 differing in skipped, repeated or the
     moment.
+  - **Replayed again against this crate's `zone.rs` itself:**
+    - Windows' recorded changes: 144 zones, 10,982 lines (each zone's first state and its changes), 0 differing at
+      each change or the second before.
+    - .NET's recorded `At` results, switch-off zones included: 3,543,670 clock times, 0 differing.
+    - Windows' own conversion with the switch off isn't compared: the zone follows .NET's offset there, as decided.
   - **Why these replays aren't repo tests:** they replay one Windows installation's data, so they would fail on a
     Windows with other data. .NET's `At` reads a custom zone the same way, so made-up rules could be recorded from
     C#. But how .NET turns Windows' yearly data into its rules is private to .NET, so a custom zone could check only

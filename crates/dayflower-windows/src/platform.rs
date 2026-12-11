@@ -33,8 +33,8 @@ impl WindowsPlatform {
         self.zone_for(zone::current())
     }
 
-    /// The zone for Windows' answer, built only when the answer differs from the last one. When Windows can't say
-    /// or its data can't be read, .NET's last resort, logged.
+    /// The zone for Windows' answer, built only when the answer differs from the last one. When Windows can't say,
+    /// .NET's last resort, logged.
     fn zone_for(&self, info: io::Result<DYNAMIC_TIME_ZONE_INFORMATION>) -> Arc<zone::LocalZone> {
         let info = match info {
             Ok(info) => info,
@@ -53,10 +53,25 @@ impl WindowsPlatform {
         {
             return Arc::clone(zone);
         }
-        let zone = Arc::new(zone::zone_from(&info).unwrap_or_else(|error| {
-            tracing::error!(%error, "The PC's time zone couldn't be read from Windows");
-            zone::LocalZone::unknown()
-        }));
+        // As .NET's GetLocalTimeZone: the key's zone, else the rule in Windows' answer, else that rule without daylight
+        // saving, else its last resort. shortcut: .NET's search for a registered zone with the answer's rule, between
+        // the first two, isn't made; add it if a PC is found whose key Windows can't read.
+        let zone = zone::zone_from(&info)
+            .or_else(|error| {
+                tracing::error!(%error, "The PC's time zone couldn't be read from Windows' data for it");
+                zone::zone_from_answer(&info)
+            })
+            .or_else(|_| {
+                zone::zone_from_answer(&DYNAMIC_TIME_ZONE_INFORMATION {
+                    DynamicDaylightTimeDisabled: true,
+                    ..info
+                })
+            })
+            .unwrap_or_else(|error| {
+                tracing::error!(%error, "The PC's time zone couldn't be read from Windows' answer either");
+                zone::LocalZone::unknown()
+            });
+        let zone = Arc::new(zone);
         *cache = Some((info, Arc::clone(&zone)));
         zone
     }

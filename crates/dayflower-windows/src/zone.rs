@@ -125,12 +125,27 @@ impl LocalZone {
 ///
 /// # Errors
 ///
-/// When Windows' data for the zone can't be read or its conversion fails. .NET then tries a registered zone with
-/// the same rule and the answer's own rule before its last resort; this one goes straight to [`LocalZone::unknown`].
+/// When Windows' data for the zone can't be read or its conversion fails. .NET then falls back to the rule in the
+/// answer itself: [`zone_from_answer`].
 pub fn zone_from(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> io::Result<LocalZone> {
+    build(info, true)
+}
+
+/// The zone from the rule in Windows' answer alone, without the key's data: .NET's `GetLocalTimeZoneFromWin32Data`
+/// (TimeZoneInfo.Win32.cs), which it takes when the key gives no zone, and again with daylight saving off if that
+/// fails, before its last resort ([`LocalZone::unknown`]).
+///
+/// # Errors
+///
+/// When Windows' one-rule conversion fails or the offset is out of range.
+pub fn zone_from_answer(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> io::Result<LocalZone> {
+    build(info, false)
+}
+
+fn build(info: &DYNAMIC_TIME_ZONE_INFORMATION, use_key: bool) -> io::Result<LocalZone> {
     let key = key_name(info);
     // The key's own rule, as .NET reads it (one registry value; enumerating every zone costs ~40 ms).
-    let registered = if key.is_empty() {
+    let registered = if key.is_empty() || !use_key {
         None
     } else {
         registry_tzi(&key)?
@@ -1210,6 +1225,36 @@ mod tests {
             u16::from(b't'),
         ]);
         assert_eq!(zone_from(&named).unwrap().id, "Test");
+    }
+
+    /// .NET's fallback when the key gives no zone: the answer's own rule, named by its standard name.
+    #[test]
+    fn the_answers_own_rule_leaves_the_key_out() {
+        let info = current().unwrap();
+        let zone = zone_from_answer(&info).unwrap();
+        let standard = utf16_until_null(&info.StandardName);
+        assert_eq!(
+            zone.id,
+            if standard.is_empty() {
+                "Local".to_owned()
+            } else {
+                standard
+            }
+        );
+        if !info.DynamicDaylightTimeDisabled {
+            for s in [
+                "2027-01-15T12:00:00Z",
+                "2027-07-01T12:00:00Z",
+                "1990-07-01T00:00:00Z",
+            ] {
+                let t = ts(s).as_second();
+                assert_eq!(
+                    off(&zone.tz, s),
+                    static_offset(&tzi_struct(&Tzi::from(&info)), t).unwrap(),
+                    "{s}"
+                );
+            }
+        }
     }
 
     #[test]
