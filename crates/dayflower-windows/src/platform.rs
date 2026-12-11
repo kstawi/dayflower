@@ -5,7 +5,8 @@
 //! What the services need from Windows (`dayflower_services::platform::Platform`).
 
 use std::io;
-use std::sync::{Arc, Mutex};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use dayflower_services::platform::Platform;
 use jiff::tz::TimeZone;
@@ -18,11 +19,14 @@ use crate::{network, zone};
 ///
 /// The PC's zone is built once and kept while Windows gives the same answer for it: each call asks Windows again
 /// (`GetDynamicTimeZoneInformation`, cheap) and builds the zone anew when the answer changed, so a change of zone or
-/// of the daylight-saving switch shows at once. Each sync also forgets it ([`Platform::forget_zone`]), as the C# app
-/// drops .NET's zone at every sync, so an update of Windows' time-zone data is read then.
+/// of the daylight-saving switch shows at once. Each sync also builds it again ([`Platform::forget_zone`]), as the C#
+/// app drops .NET's zone at every sync, so an update of Windows' time-zone data is read then; that build runs on the
+/// sync's thread, not on whichever thread asks next.
 #[derive(Default)]
 pub struct WindowsPlatform {
     zone: Mutex<Option<(DYNAMIC_TIME_ZONE_INFORMATION, Arc<zone::LocalZone>)>>,
+    /// Whether Windows' last answer was a failure, so it's logged once, not on every call.
+    failing: AtomicBool,
 }
 
 impl WindowsPlatform {
@@ -34,48 +38,72 @@ impl WindowsPlatform {
         self.zone_for(zone::current())
     }
 
-    /// The zone for Windows' answer, built only when the answer differs from the last one. When Windows can't say,
-    /// .NET's last resort, logged.
-    fn zone_for(&self, info: io::Result<DYNAMIC_TIME_ZONE_INFORMATION>) -> Arc<zone::LocalZone> {
-        let info = match info {
-            Ok(info) => info,
-            Err(error) => {
-                tracing::error!(%error, "Windows didn't say the PC's time zone");
-                return Arc::new(zone::LocalZone::unknown());
-            }
-        };
+    fn cache(
+        &self,
+    ) -> MutexGuard<'_, Option<(DYNAMIC_TIME_ZONE_INFORMATION, Arc<zone::LocalZone>)>> {
         // A poisoned lock only means a build panicked; the cached value is still whole.
-        let mut cache = self
-            .zone
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        self.zone.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// The zone for Windows' answer, built only when the answer differs from the last one. When Windows can't say,
+    /// .NET's last resort.
+    fn zone_for(&self, info: io::Result<DYNAMIC_TIME_ZONE_INFORMATION>) -> Arc<zone::LocalZone> {
+        let Some(info) = self.answer(info) else {
+            return Arc::new(zone::LocalZone::unknown());
+        };
+        let mut cache = self.cache();
         if let Some((cached, zone)) = cache.as_ref()
             && *cached == info
         {
             return Arc::clone(zone);
         }
-        // As .NET's GetLocalTimeZone: the key's zone, else the rule in Windows' answer, else that rule without daylight
-        // saving, else its last resort. shortcut: .NET's search for a registered zone with the answer's rule, between
-        // the first two, isn't made; add it if a PC is found whose key Windows can't read.
-        let zone = zone::zone_from(&info)
-            .or_else(|error| {
-                tracing::error!(%error, "The PC's time zone couldn't be read from Windows' data for it");
-                zone::zone_from_answer(&info)
-            })
-            .or_else(|_| {
-                zone::zone_from_answer(&DYNAMIC_TIME_ZONE_INFORMATION {
-                    DynamicDaylightTimeDisabled: true,
-                    ..info
-                })
-            })
-            .unwrap_or_else(|error| {
-                tracing::error!(%error, "The PC's time zone couldn't be read from Windows' answer either");
-                zone::LocalZone::unknown()
-            });
-        let zone = Arc::new(zone);
+        let zone = Arc::new(build(&info));
         *cache = Some((info, Arc::clone(&zone)));
         zone
     }
+
+    /// Windows' answer, or `None` when it fails, logged once until Windows answers again.
+    fn answer(
+        &self,
+        info: io::Result<DYNAMIC_TIME_ZONE_INFORMATION>,
+    ) -> Option<DYNAMIC_TIME_ZONE_INFORMATION> {
+        match info {
+            Ok(info) => {
+                self.failing.store(false, Ordering::Relaxed);
+                Some(info)
+            }
+            Err(error) => {
+                if !self.failing.swap(true, Ordering::Relaxed) {
+                    tracing::error!(%error, "Windows didn't say the PC's time zone");
+                }
+                None
+            }
+        }
+    }
+
+    /// [`Platform::forget_zone`] with Windows' answer given.
+    fn rebuild(&self, info: io::Result<DYNAMIC_TIME_ZONE_INFORMATION>) {
+        let Some(info) = self.answer(info) else {
+            *self.cache() = None;
+            return;
+        };
+        // Built before the lock is taken, so a reader meanwhile gets the old zone without waiting.
+        let zone = Arc::new(build(&info));
+        *self.cache() = Some((info, zone));
+    }
+}
+
+/// As .NET's GetLocalTimeZone: the key's zone, else the rule in Windows' answer, else its last resort.
+fn build(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> zone::LocalZone {
+    zone::zone_from(info)
+        .or_else(|error| {
+            tracing::error!(%error, "The PC's time zone couldn't be read from Windows' data for it");
+            zone::zone_from_answer(info)
+        })
+        .unwrap_or_else(|error| {
+            tracing::error!(%error, "The PC's time zone couldn't be read from Windows' answer either");
+            zone::LocalZone::unknown()
+        })
 }
 
 impl Platform for WindowsPlatform {
@@ -95,11 +123,9 @@ impl Platform for WindowsPlatform {
         self.zone().at(clock)
     }
 
+    /// Builds the zone again from Windows' answer now, on the calling thread (the sync's), and swaps it in.
     fn forget_zone(&self) {
-        *self
-            .zone
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner) = None;
+        self.rebuild(zone::current());
     }
 
     fn is_online(&self) -> bool {
@@ -114,6 +140,7 @@ impl Platform for WindowsPlatform {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::AtomicUsize;
 
     #[test]
     fn the_pcs_zone_is_windows_own_and_kept_while_windows_says_the_same() {
@@ -128,11 +155,14 @@ mod tests {
         assert_eq!(platform.local_zone_id(), zone::local_zone_id(&windows.id));
         let clock = jiff::civil::date(2026, 7, 1).at(12, 0, 0, 0);
         assert_eq!(platform.local_moment(clock), windows.at(clock));
-        // Asked again with the same answer, the zone isn't built again; after a sync forgets it, it is.
+        // Asked again with the same answer, the zone isn't built again. A sync builds it again, itself: the next
+        // reader gets that very zone, not one it builds.
         let kept = platform.zone();
         assert!(Arc::ptr_eq(&kept, &platform.zone()));
         platform.forget_zone();
+        let built_by_the_sync = Arc::clone(&platform.cache().as_ref().unwrap().1);
         let rebuilt = platform.zone();
+        assert!(Arc::ptr_eq(&built_by_the_sync, &rebuilt));
         assert!(!Arc::ptr_eq(&kept, &rebuilt));
         assert_eq!(rebuilt.tz.to_offset(now), kept.tz.to_offset(now));
         // Past jiff's last moment there's none, as decided on 2026-12-07.
@@ -161,5 +191,46 @@ mod tests {
         );
         // The cache still holds the last zone Windows gave.
         assert!(Arc::ptr_eq(&second, &platform.zone_for(Ok(info))));
+    }
+
+    /// Counts the events logged while it's the default.
+    struct Count(Arc<AtomicUsize>);
+
+    impl tracing::Subscriber for Count {
+        fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
+            true
+        }
+        fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id {
+            tracing::span::Id::from_u64(1)
+        }
+        fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
+        fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
+        fn event(&self, _: &tracing::Event<'_>) {
+            self.0.fetch_add(1, Ordering::Relaxed);
+        }
+        fn enter(&self, _: &tracing::span::Id) {}
+        fn exit(&self, _: &tracing::span::Id) {}
+    }
+
+    #[test]
+    fn windows_failing_is_logged_once_and_a_syncs_zone_goes_to_the_readers_as_built() {
+        let platform = WindowsPlatform::new();
+        // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
+        let mut info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
+        let events = Arc::new(AtomicUsize::new(0));
+        tracing::subscriber::with_default(Count(Arc::clone(&events)), || {
+            for _ in 0..3 {
+                platform.zone_for(Err(io::Error::other("made up")));
+            }
+            assert_eq!(events.load(Ordering::Relaxed), 1);
+            platform.zone_for(Ok(info));
+            platform.zone_for(Err(io::Error::other("made up")));
+            assert_eq!(events.load(Ordering::Relaxed), 2);
+        });
+        info.Bias = -60;
+        platform.rebuild(Ok(info));
+        let built = Arc::clone(&platform.cache().as_ref().unwrap().1);
+        assert!(Arc::ptr_eq(&built, &platform.zone_for(Ok(info))));
+        assert_eq!(built.tz.to_offset(Timestamp::UNIX_EPOCH).seconds(), 3600);
     }
 }
