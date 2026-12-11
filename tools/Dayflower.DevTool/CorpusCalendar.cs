@@ -3,6 +3,7 @@
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
 using System.Globalization;
+using System.Reflection;
 using System.Text;
 using Dayflower.Core.Calendar;
 
@@ -21,9 +22,14 @@ internal static partial class Corpus
         string Kind, string Anchor, string FirstDayOfWeek, string Start, string End, string GridStart, string GridEnd,
         string NextAnchor, string PreviousAnchor);
 
+    /// <summary>
+    /// The names a culture's DateTimeFormatInfo has, as .NET lists them: month lists of 13, the last empty in a
+    /// calendar of 12 months, and the internal list of a leap year's month names (Hebrew's differ).
+    /// </summary>
     private sealed record DateNamesCase(
-        string Culture, string Calendar, string[] DayNames, string[] MonthNames, string[] MonthGenitiveNames,
-        string[] AbbreviatedMonthNames, string[] AbbreviatedMonthGenitiveNames);
+        string Culture, string Calendar, string[] DayNames, string[] AbbreviatedDayNames, string[] MonthNames,
+        string[] MonthGenitiveNames, string[] AbbreviatedMonthNames, string[] AbbreviatedMonthGenitiveNames,
+        string[] LeapYearMonthNames);
 
     private sealed record TitleCase(
         string Names, string Regional, string ShortDatePattern, string Kind, string Anchor, string? Title, string? Error);
@@ -247,8 +253,18 @@ internal static partial class Corpus
     {
         var format = culture.DateTimeFormat;
         return new DateNamesCase(
-            culture.Name, format.Calendar.GetType().Name, format.DayNames, format.MonthNames[..12],
-            format.MonthGenitiveNames[..12], format.AbbreviatedMonthNames[..12], format.AbbreviatedMonthGenitiveNames[..12]);
+            culture.Name, format.Calendar.GetType().Name, format.DayNames, format.AbbreviatedDayNames, format.MonthNames,
+            format.MonthGenitiveNames, format.AbbreviatedMonthNames, format.AbbreviatedMonthGenitiveNames,
+            LeapYearMonthNames(format));
+    }
+
+    /// <summary>.NET's internal list of month names in a leap year, which only the Hebrew calendar has its own of.</summary>
+    private static string[] LeapYearMonthNames(DateTimeFormatInfo format)
+    {
+        var names = (string[])typeof(DateTimeFormatInfo)
+            .GetMethod("InternalGetLeapYearMonthNames", BindingFlags.NonPublic | BindingFlags.Instance)!
+            .Invoke(format, null)!;
+        return names.Length == 13 ? names : throw new InvalidOperationException($"{names.Length} leap year month names.");
     }
 
     private static CultureInfo WithShortDate(string name, string pattern)

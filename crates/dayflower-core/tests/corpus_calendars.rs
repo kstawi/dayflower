@@ -80,7 +80,7 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
 
     let mut compared = 0;
     let mut differences = Vec::new();
-    let mut check = |calendar: CalendarSystem, date: Date, want: Option<CalendarDate>| {
+    let mut check = |calendar: &CalendarSystem, date: Date, want: Option<CalendarDate>| {
         compared += 1;
         let got = calendar.date(date).ok();
         if got != want {
@@ -106,7 +106,7 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
                     month: d.month(),
                     day: d.day(),
                 };
-                check(calendar, d, Some(parts));
+                check(&calendar, d, Some(parts));
             }
         }
         for (start, year, month, previous_length) in month_starts(case) {
@@ -114,7 +114,7 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
                 break;
             }
             check(
-                calendar,
+                &calendar,
                 start,
                 Some(CalendarDate {
                     year,
@@ -133,13 +133,13 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
                     month,
                     day: previous_length,
                 };
-                check(calendar, start - 1.day(), Some(last));
+                check(&calendar, start - 1.day(), Some(last));
             }
         }
         // Just outside the range: the day before the first, and the day after the last if there is one.
-        check(calendar, min - 1.day(), None);
+        check(&calendar, min - 1.day(), None);
         if let Ok(after) = max.checked_add(1.day()) {
-            check(calendar, after, None);
+            check(&calendar, after, None);
         }
     }
 
