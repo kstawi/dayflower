@@ -14,8 +14,10 @@ using System.Reflection;
 /// .NET makes the zone's rules from Windows' data with its own private `CreateAdjustmentRuleFromTimeZoneInformation`,
 /// called here by reflection for each made-up year, and puts them together as its `TryCreateAdjustmentRules` does
 /// (copied below: the first year's rule reaches back to the year 1, the last one's on to 9999). The zone is then made
-/// with TimeZoneInfo.CreateCustomTimeZone, which takes the same constructor as a zone read from the registry, and is
-/// read through the same GetUtcOffset and IsInvalidTime. Nothing here depends on the machine's own zones.
+/// with TimeZoneInfo.CreateCustomTimeZone, which goes to the private constructor a zone read from the registry goes
+/// to; GetUtcOffset of an unspecified time and IsInvalidTime use only the zone's base offset and rules, whatever made
+/// it. Nothing here depends on the machine's own zones, but it does depend on those private .NET names (10.0.14): if
+/// a later .NET renames them, recording stops with an error.
 /// </remarks>
 internal static partial class Corpus
 {

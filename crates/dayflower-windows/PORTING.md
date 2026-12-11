@@ -29,7 +29,7 @@ follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-
 
 ## Tests
 
-The C# app has no tests for these parts. The Rust tests (41) are unit tests that run on any Windows; none replays
+The C# app has no tests for these parts. The Rust tests (43) are unit tests that run on any Windows; none replays
 data recorded on one PC (those runs are under Verification):
 
 - `regional`: .NET's pattern letters and re-escaping; the time separator; 24-hour; the week start; the calendar
@@ -49,7 +49,8 @@ data recorded on one PC (those runs are under Verification):
     and whose unreadable rule falls back to its standard offset; `At` past jiff's last moment; .NET's last resort;
     too many offsets for TZif; `iana_id` and `local_zone_id`.
 - `platform`, `network`, `file_log`: the zone kept, built again on a new answer and by a sync for the readers, a
-  failure logged once; network state and its watch, a panic in its callback kept there; addresses as Windows reads
+  failure of Windows' answer and a build that keeps going wrong each logged once, and a log that asks for the zone
+  while a build is logged; network state and its watch, a panic in its callback kept there; addresses as Windows reads
   them (no browser is opened), and an error Windows has no text for; log levels, layout, a change of zone, a new day's
   file and Serilog's 7 kept.
 
@@ -73,8 +74,8 @@ alternate-sort rule (NLS), and the IANA names of two zones.
   - So a `ca-ES-valencia` display language with the same regional format takes the user's settings too. This is
     within the decision (confirmed 2026-12-11), and nothing visible changes today: the display language's settings
     reach only its calendar, and Windows offers Catalan only the Gregorian one (measured).
-  - `x-IV_mathan` is reached too. It's covered by the same decision as an alternate sort (Windows' own flags say so),
-    and it can only be reached by name: Windows' settings don't offer it as a regional format.
+  - `x-IV_mathan` is reached too. It's covered by the same decision as an alternate sort (Windows' own flags say so).
+    Whether Windows' settings offer it as a regional format isn't checked; the review judged they don't.
   - Measured, the rule changes 38 values in 16 names (below).
 - **2026-12-07 (dates end where jiff's do):** `LocalZone::at` and `Platform::local_moment` give no moment for a
   clock time past late on 30 December 9999 UTC (`None`), where C# still has one.
@@ -96,7 +97,8 @@ alternate-sort rule (NLS), and the IANA names of two zones.
 - A repeated clock time reads as standard time, and a skipped one moves on an hour (`TimeZones.At`). In a skipped hour
   that runs into the new year, only the part before midnight counts as skipped, as .NET reads it (recorded).
 - Without a key (a custom zone set by a program, or a key Windows can't read), the zone keeps the daylight saving in
-  Windows' answer whatever the switch says, and drops it only when that rule can't be read, as .NET does.
+  Windows' answer whatever the switch says, as .NET does. It drops it only when Windows or jiff refuses the rule;
+  .NET drops it when its own checks of the rule throw. The two sets of refused rules may differ (not checked).
 - A preferred UI language list longer than 85 characters, nulls included, gives the invariant culture's English
   names, as in .NET.
 - The log keeps Serilog's series: `dayflower-` and 8 digits, then `_` and 3 or more digits when Serilog numbered a
@@ -157,10 +159,12 @@ programs and their outputs stay outside the repo; none holds the owner's setting
     instead, recorded by `dayflower-dev record-corpus` (`tools/Dayflower.DevTool/CorpusZones.cs`):
     - .NET makes each year's rule from the made-up data with its own private `CreateAdjustmentRuleFromTimeZoneInformation`
       (called by reflection), and the recorder puts them together as `TryCreateAdjustmentRules` does (copied);
-    - the zone is made with `TimeZoneInfo.CreateCustomTimeZone`, which takes the same constructor as a zone read from
-      the registry, and is read through the same `GetUtcOffset` and `IsInvalidTime` of an unspecified time, so .NET's
-      path for it is the registry zone's;
-    - `TimeZones.At`'s four lines are copied into the recorder.
+    - the zone is made with `TimeZoneInfo.CreateCustomTimeZone`, which goes to the private constructor a registry
+      zone goes to, and `GetUtcOffset` of an unspecified time and `IsInvalidTime` use only the zone's base offset and
+      rules, whatever made it (read in .NET 10.0.14's source). The same Rust reading gives 0 differing on the registry
+      zones' recordings above and on these;
+    - `TimeZones.At`'s four lines are copied into the recorder;
+    - the recorder depends on .NET's private names, so a later .NET that renames them stops it with an error.
 - **The PC's zone and its readers** (ran, release build): a sync's rebuild took 20-25 ms for the slowest zones
   (Chatham Islands, Saint Pierre, Middle East) and 0.3 ms for a one-rule zone; a reader then took 62 ns a call, plus
   0.2-0.7 µs to ask Windows for its answer.
