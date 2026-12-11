@@ -488,3 +488,9 @@ Dated changes to this contract and why.
   Velopack's own folder and web sources. The library's own connection would ignore both.
 - 2026-12-11, decided by the project owner (toolchain): the Build Tools' C++ Clang compiler is installed on the
   owner's PC so the ARM64 version builds with the velopack crate (its encryption code needs clang).
+- 2026-12-11, decided by the project owner (notifications, after recording the C# app's payloads from the Windows
+  App SDK 2.6.5 it ships): the Snooze choices are listed 1, 5, 10 and 15 minutes, then "Until it starts", where the
+  C# app's list comes out sorted as text (1, 10, 15, 5 minutes); and a reminder whose Join label holds `&`, `<` or
+  `'`, or whose text holds a control character other than tab, line feed and carriage return, is shown (the label
+  escaped, the control characters dropped), where the C# app's notification builder throws and the reminder is never
+  shown.
