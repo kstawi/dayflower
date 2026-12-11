@@ -27,7 +27,7 @@ use sha2::{Digest, Sha256};
 use tracing::{error, info, warn};
 
 use crate::calendar_data::{CalendarData, CalendarItem, DataError};
-use crate::platform::{Notifier, NotificationAction, Platform, ReminderToast};
+use crate::platform::{NotificationAction, Notifier, NotifyError, Platform, ReminderToast};
 use crate::settings::Settings;
 use crate::state::ReminderState;
 use crate::{AppServices, Culture};
@@ -182,7 +182,7 @@ impl ReminderScheduler {
                     item.span.start,
                     action.snooze_choice.as_deref(),
                 ) else {
-                    // TODO(owner Q9): C# throws past the year 9999.
+                    // C# throws here, in a call nobody waits for; logged instead (an accepted difference, 2026-12-11).
                     error!(id, "The snooze time is past the last date there is");
                     return;
                 };
@@ -219,7 +219,7 @@ impl ReminderScheduler {
             if let Some(item) = plan.items.get(&id) {
                 let starting_now = reminder.kind == ReminderKind::StartingNow;
                 if !self.show(&id, item, starting_now, clock) {
-                    // Not shown: nothing is remembered, so the next check tries again (fixed by decision).
+                    // Not shown yet: nothing is remembered, so the next check tries again (fixed by decision).
                     continue;
                 }
                 shown_now.insert(id.clone());
@@ -259,7 +259,8 @@ impl ReminderScheduler {
         }
     }
 
-    /// Shows a reminder's notification; whether it was shown.
+    /// Shows a reminder's notification; whether it's done with: shown, or never going to show as it is (dropped, as C#
+    /// drops any that fails). One that may show later isn't, so it's tried again at the next check.
     fn show(&self, id: &str, item: &CalendarItem, starting_now: bool, clock: DateTime) -> bool {
         let location = item.event().location.as_deref().filter(|l| {
             !l.trim().is_empty()
@@ -287,11 +288,16 @@ impl ReminderScheduler {
                 failing.remove(id);
                 true
             }
-            Err(reason) => {
+            Err(NotifyError::Retry(reason)) => {
                 if failing.insert(id.to_owned()) {
                     warn!(id, %reason, "Showing a reminder failed; trying again at each check");
                 }
                 false
+            }
+            Err(NotifyError::Never(reason)) => {
+                failing.remove(id);
+                error!(id, %reason, "A reminder can't be shown; dropping it");
+                true
             }
         }
     }
@@ -345,7 +351,12 @@ fn parse_int(text: &str) -> Option<i32> {
 /// A reminder's notification text, as C#'s `When`: "In 5 minutes · 09:00 – 10:00", "Starting now · …", "Started 3
 /// minutes ago · …", "Later today", "Tomorrow" or the date; "Today · All day" for an all-day event. Minutes are
 /// counted on the PC's clock and rounded half to even, as .NET's `Math.Round`.
-pub(crate) fn when(span: &LocalSpan, starting_now: bool, now: DateTime, culture: &dyn Culture) -> String {
+pub(crate) fn when(
+    span: &LocalSpan,
+    starting_now: bool,
+    now: DateTime,
+    culture: &dyn Culture,
+) -> String {
     let today = now.date();
     let tomorrow = today.tomorrow().ok();
     if span.is_all_day_like() {

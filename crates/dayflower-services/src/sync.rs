@@ -138,7 +138,7 @@ impl SyncCoordinator {
 
     /// The window came to the front: sync, unless one is running or the last finished under 30 seconds ago. Not
     /// before the first one has finished: start-up already syncs.
-    // TODO(owner Q1): whether a failed pass counts as "finished" here; it doesn't, as in C#.
+    // A failed pass doesn't count as finished here, as in C#.
     pub fn on_window_activated(&self) {
         let state = self.inner.state();
         let now = self.inner.platform.now();
@@ -168,10 +168,8 @@ impl SyncCoordinator {
 fn run_syncs(inner: &Inner) {
     inner.listener.started();
     loop {
-        inner.state().pending = false;
-        // C#'s zone cache is dropped before each pass so a changed zone shows; Platform reads the zone afresh
-        // every time instead.
-        // TODO(owner Q10): so a change of zone shows at once, where C# waits for the next sync.
+        // C# drops its zone cache before each pass so a changed zone shows; Platform reads the zone afresh every
+        // time instead, so a change shows at once (an accepted difference, 2026-12-11).
         let result = {
             let mut pass = inner.pass.lock().unwrap_or_else(PoisonError::into_inner);
             catch_unwind(AssertUnwindSafe(|| pass(&inner.shutdown)))
@@ -189,6 +187,8 @@ fn run_syncs(inner: &Inner) {
             Err(_) => error!("Sync run failed: the pass panicked"),
         }
 
+        // A request since this pass started asks for one more. C# clears the flag as a pass starts, before
+        // anything can ask again; here it's cleared where it's read, which is the same.
         let mut state = inner.state();
         if !state.pending || inner.shutdown.is_cancelled() {
             state.syncing = false;
@@ -196,5 +196,6 @@ fn run_syncs(inner: &Inner) {
             inner.finished.notify_all();
             return;
         }
+        state.pending = false;
     }
 }

@@ -71,7 +71,11 @@ impl Harness {
     }
 
     fn good(&self) {
-        self.results.send(Ok(SyncReport { accounts: Vec::new() })).unwrap();
+        self.results
+            .send(Ok(SyncReport {
+                accounts: Vec::new(),
+            }))
+            .unwrap();
     }
 
     fn passes(&self) -> usize {
@@ -176,7 +180,6 @@ fn a_failed_pass_is_reported() {
     assert_eq!(h.events(), ["started", "failed: disk I/O error"]);
 
     // A failed pass isn't "finished" for window activation, as in C#.
-    // TODO(owner Q1): whether it should be.
     h.platform.advance(SignedDuration::from_mins(5));
     h.sync.on_window_activated();
     assert_eq!(h.passes(), 1);

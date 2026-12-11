@@ -9,9 +9,11 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use dayflower_core::display::cities::invariant_order;
 use dayflower_core::editing::{EditScope, EventEdit, Rsvp};
 use dayflower_core::model::{
-    AccountState, AttendeeResponse, CalendarAccess, CalendarEvent, CalendarRecord, EventKey, EventTime,
+    AccountState, AttendeeResponse, CalendarAccess, CalendarEvent, CalendarRecord, EventKey,
+    EventTime,
 };
 use dayflower_core::storage::StoreError;
 use jiff::SignedDuration;
@@ -21,7 +23,7 @@ use tracing::warn;
 use crate::calendar_data::{CalendarItem, ItemCopy, Occurrence};
 use crate::edits::{EditFailed, EventEditService};
 use crate::settings::Settings;
-use crate::{AppServices, Culture, Rgb, parse_color};
+use crate::{AppServices, Rgb, parse_color};
 
 /// What a guest email is about.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -46,7 +48,11 @@ pub trait Dialogs: Send + Sync {
 
     /// An answer to an invitation with a note for the organiser, starting from the current ones; `None` when
     /// cancelled. The note comes back trimmed.
-    fn ask_rsvp_with_note(&self, current: Option<AttendeeResponse>, comment: Option<&str>) -> Option<Rsvp>;
+    fn ask_rsvp_with_note(
+        &self,
+        current: Option<AttendeeResponse>,
+        comment: Option<&str>,
+    ) -> Option<Rsvp>;
 
     /// An error, with OK.
     fn show_error(&self, title: &str, text: &str);
@@ -111,7 +117,6 @@ pub struct EventActions {
     edits: Arc<EventEditService>,
     settings: Arc<Settings>,
     dialogs: Arc<dyn Dialogs>,
-    culture: Arc<dyn Culture>,
     on_working: Box<dyn Fn(bool) + Send + Sync>,
     working: AtomicUsize,
 }
@@ -124,7 +129,6 @@ impl EventActions {
         edits: Arc<EventEditService>,
         settings: Arc<Settings>,
         dialogs: Arc<dyn Dialogs>,
-        culture: Arc<dyn Culture>,
         on_working: impl Fn(bool) + Send + Sync + 'static,
     ) -> Self {
         Self {
@@ -132,7 +136,6 @@ impl EventActions {
             edits,
             settings,
             dialogs,
-            culture,
             on_working: Box::new(on_working),
             working: AtomicUsize::new(0),
         }
@@ -189,7 +192,9 @@ impl EventActions {
         let mut draft = draft.unwrap_or_else(|| {
             let now = crate::clock(&*self.services.platform);
             let hour = now.date().to_datetime(jiff::civil::Time::midnight());
-            let at = |hours: i8| hour.saturating_add(SignedDuration::from_hours(i64::from(now.hour() + hours)));
+            let at = |hours: i8| {
+                hour.saturating_add(SignedDuration::from_hours(i64::from(now.hour() + hours)))
+            };
             NewEventDraft {
                 start: at(1),
                 end: at(2),
@@ -231,12 +236,17 @@ impl EventActions {
             .settings
             .change(|s| s.last_calendar = Some(calendar.setting()))
         {
-            // TODO(owner Q9): C# lets this error through, and nothing is created.
+            // C# lets this error through, and nothing is created; logged instead (an accepted difference,
+            // 2026-12-11).
             warn!(%error, "Couldn't save the settings");
         }
         self.run(|| {
-            self.edits
-                .create(&calendar.calendar.account_id, &calendar.calendar.id, edit, notify)
+            self.edits.create(
+                &calendar.calendar.account_id,
+                &calendar.calendar.id,
+                edit,
+                notify,
+            )
         })
     }
 
@@ -364,7 +374,12 @@ impl EventActions {
 
     /// Answers an invitation, asking first which occurrences for a repeating one. An existing note is kept unless
     /// `comment` gives a new one.
-    pub fn respond(&self, item: &CalendarItem, response: AttendeeResponse, comment: Option<String>) {
+    pub fn respond(
+        &self,
+        item: &CalendarItem,
+        response: AttendeeResponse,
+        comment: Option<String>,
+    ) {
         let Some(copy) = item.respondable_copy() else {
             return;
         };
@@ -375,7 +390,10 @@ impl EventActions {
         let target = copy.occurrence.target();
         let mut scope = EditScope::ThisEvent;
         if target.is_repeating() {
-            match self.dialogs.ask_scope("Reply to repeating event", true, false) {
+            match self
+                .dialogs
+                .ask_scope("Reply to repeating event", true, false)
+            {
                 Some(chosen) => scope = chosen,
                 None => return,
             }
@@ -475,11 +493,12 @@ impl EventActions {
                 .iter()
                 .filter(|c| c.account_id == account.id)
                 .collect();
-            // Stable, as LINQ's OrderByDescending().ThenBy() is.
+            // Stable, as LINQ's OrderByDescending().ThenBy() is. Names in the fixed order decided for city search on
+            // 2026-12-07, where C# compares them in the user's culture (an accepted difference, 2026-12-11).
             own.sort_by(|a, b| {
                 b.is_primary
                     .cmp(&a.is_primary)
-                    .then_with(|| self.culture.compare_names(&a.name, &b.name))
+                    .then_with(|| invariant_order(&a.name, &b.name))
             });
             result.extend(own.into_iter().map(|c| EditorCalendar {
                 calendar: c.clone(),
@@ -491,18 +510,23 @@ impl EventActions {
     }
 
     fn load_event(&self, key: &EventKey) -> Option<CalendarEvent> {
-        let parsed = self.services.store.event(key).map_err(|e| e.to_string()).and_then(|stored| {
-            let Some(stored) = stored else {
-                return Ok(None);
-            };
-            let Some(provider) = self.services.provider(&stored.provider_id) else {
-                return Ok(None);
-            };
-            provider
-                .parse_event(&key.account_id, &key.calendar_id, &stored.payload)
-                .map(Some)
-                .map_err(|e| e.to_string())
-        });
+        let parsed = self
+            .services
+            .store
+            .event(key)
+            .map_err(|e| e.to_string())
+            .and_then(|stored| {
+                let Some(stored) = stored else {
+                    return Ok(None);
+                };
+                let Some(provider) = self.services.provider(&stored.provider_id) else {
+                    return Ok(None);
+                };
+                provider
+                    .parse_event(&key.account_id, &key.calendar_id, &stored.payload)
+                    .map(Some)
+                    .map_err(|e| e.to_string())
+            });
         parsed.unwrap_or_else(|error| {
             warn!(series = %key.event_id, %error, "Couldn't read the series");
             None

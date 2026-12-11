@@ -1,0 +1,442 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+//! `AccountsViewModel.cs`: the side pane's list, signing in and removing accounts, showing and hiding calendars, the
+//! sync status line and the message bar.
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::{Arc, Mutex};
+
+use dayflower_core::model::AccountState;
+use dayflower_core::providers::{NewAccount, ProviderError};
+use dayflower_core::storage::{CalendarStore, StoreError};
+use dayflower_core::sync::{AccountSyncResult, SyncError, SyncOutcome, SyncReport};
+
+use super::common::*;
+use crate::accounts::{Accounts, Message, Severity};
+use crate::sync::{SyncCoordinator, SyncListener, SyncResult};
+
+struct Pane {
+    world: World,
+    dialogs: Arc<TestDialogs>,
+    accounts: Arc<Accounts>,
+    calendars_changed: Arc<AtomicUsize>,
+    /// Lets each sync pass finish.
+    passes: Sender<()>,
+}
+
+/// Tells the side pane about syncs, as the app does.
+struct ToPane(Arc<Mutex<Option<Arc<Accounts>>>>);
+
+impl SyncListener for ToPane {
+    fn started(&self) {
+        if let Some(pane) = &*self.0.lock().unwrap() {
+            pane.sync_started();
+        }
+    }
+
+    fn completed(&self, result: &SyncResult) {
+        let pane = self.0.lock().unwrap().clone();
+        if let Some(pane) = pane {
+            pane.sync_completed(result);
+        }
+    }
+}
+
+fn pane() -> Pane {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    let dialogs = Arc::new(TestDialogs::default());
+    let (passes, next): (Sender<()>, Receiver<()>) = mpsc::channel();
+    let next = Mutex::new(next);
+    let target = Arc::new(Mutex::new(None));
+    let sync = Arc::new(SyncCoordinator::new(
+        Box::new(move |_| {
+            next.lock().unwrap().recv().unwrap();
+            Ok(SyncReport {
+                accounts: Vec::new(),
+            })
+        }),
+        world.platform.clone(),
+        ToPane(target.clone()),
+    ));
+    let calendars_changed = Arc::new(AtomicUsize::new(0));
+    let counted = calendars_changed.clone();
+    let accounts = Arc::new(Accounts::new(
+        world.services.clone(),
+        sync,
+        dialogs.clone(),
+        Arc::new(TestCulture),
+        || {},
+        move || {
+            counted.fetch_add(1, Ordering::SeqCst);
+        },
+    ));
+    *target.lock().unwrap() = Some(accounts.clone());
+    Pane {
+        world,
+        dialogs,
+        accounts,
+        calendars_changed,
+        passes,
+    }
+}
+
+impl Pane {
+    fn message(&self) -> Option<Message> {
+        self.accounts.view().message
+    }
+
+    fn says(&self) -> Option<(Severity, String, String, bool)> {
+        self.message()
+            .map(|m| (m.severity, m.title, m.text, m.hides_by_itself))
+    }
+
+    fn sign_ins(&self) -> usize {
+        self.world
+            .provider
+            .calls()
+            .iter()
+            .filter(|c| matches!(c, Call::SignIn(_)))
+            .count()
+    }
+}
+
+fn says(
+    severity: Severity,
+    title: &str,
+    text: &str,
+    hides: bool,
+) -> Option<(Severity, String, String, bool)> {
+    Some((severity, title.to_owned(), text.to_owned(), hides))
+}
+
+fn new_account() -> NewAccount {
+    NewAccount {
+        account_id: "google:9".to_owned(),
+        email: "new@example.com".to_owned(),
+        display_name: Some("New".to_owned()),
+        secret: "refresh".to_owned(),
+    }
+}
+
+#[test]
+fn the_list_is_rebuilt_only_when_what_it_shows_changed() {
+    let p = pane();
+    p.world.account(ME, "me@example.com");
+    p.world.calendar(ME, "primary", true);
+    p.accounts.load().unwrap();
+    let view = p.accounts.view();
+    assert!(view.has_accounts());
+    assert_eq!(view.accounts[0].calendars[0].name, "Me");
+    assert_eq!(p.calendars_changed.load(Ordering::SeqCst), 1);
+    p.accounts.load().unwrap();
+    assert_eq!(p.calendars_changed.load(Ordering::SeqCst), 1);
+
+    p.accounts.set_calendar_visible(ME, "primary", false);
+    assert!(!p.world.store.calendars(None).unwrap()[0].is_visible);
+    assert!(!p.accounts.view().accounts[0].calendars[0].is_visible);
+    assert_eq!(p.calendars_changed.load(Ordering::SeqCst), 2);
+    p.accounts.load().unwrap();
+    assert_eq!(p.calendars_changed.load(Ordering::SeqCst), 2);
+
+    p.world
+        .store
+        .set_account_state(ME, AccountState::NeedsSignIn)
+        .unwrap();
+    p.accounts.load().unwrap();
+    let account = &p.accounts.view().accounts[0];
+    assert!(account.needs_sign_in);
+    assert_eq!(
+        account.sign_in_message(),
+        "Google stopped accepting the saved sign-in for me@example.com."
+    );
+    assert_eq!(p.calendars_changed.load(Ordering::SeqCst), 3);
+}
+
+/// The signing-in bar stays up until the first sync finishes, as in C# (kept for parity, docs/RUST-PORT.md
+/// section 7, AccountsViewModel.cs:140 and :158).
+#[test]
+fn an_added_account_is_saved_and_the_bar_stays_up_through_its_first_sync() {
+    let p = pane();
+    p.world
+        .provider
+        .sign_ins
+        .lock()
+        .unwrap()
+        .push_back(Ok(new_account()));
+    std::thread::scope(|scope| {
+        let adding = scope.spawn(|| p.accounts.add_account());
+        eventually(|| p.message().is_some());
+        assert!(p.accounts.view().is_signing_in);
+        assert_eq!(
+            p.says(),
+            says(
+                Severity::Success,
+                "Account added",
+                "new@example.com: downloading calendars…",
+                false
+            )
+        );
+        p.passes.send(()).unwrap();
+        adding.join().unwrap();
+    });
+    let view = p.accounts.view();
+    assert!(!view.is_signing_in);
+    // The sync finished while still signing in, so "downloading calendars…" stays until the next one.
+    assert!(view.message.is_some());
+    // The stand-in sync reports no accounts.
+    assert_eq!(view.sync_status, "");
+    let account = &p.world.store.accounts().unwrap()[0];
+    assert_eq!(
+        (account.id.as_str(), account.provider_id.as_str()),
+        ("google:9", "google")
+    );
+    assert_eq!(
+        p.world.store.account_secret("google:9").unwrap().unwrap(),
+        b"refresh"
+    );
+    assert_eq!(p.world.provider.calls()[0], Call::SignIn(None));
+
+    // Signing in again suggests the address, and says so.
+    p.world
+        .provider
+        .sign_ins
+        .lock()
+        .unwrap()
+        .push_back(Ok(new_account()));
+    p.passes.send(()).unwrap();
+    p.accounts.sign_in_again("google:9");
+    assert_eq!(
+        p.says(),
+        says(
+            Severity::Success,
+            "Signed in again",
+            "new@example.com: downloading calendars…",
+            false
+        )
+    );
+    assert!(
+        p.world
+            .provider
+            .calls()
+            .contains(&Call::SignIn(Some("new@example.com".to_owned())))
+    );
+
+    // The next sync hides it, once no sign-in runs.
+    p.world.platform.set("2026-11-06T09:05:00+01:00");
+    p.accounts.sync_completed(&Ok(SyncReport {
+        accounts: Vec::new(),
+    }));
+    assert!(p.message().is_none());
+}
+
+#[test]
+fn a_sign_in_that_doesnt_finish_says_why() {
+    let p = pane();
+    let tried = |answer: Result<NewAccount, ProviderError>| {
+        p.world.provider.sign_ins.lock().unwrap().push_back(answer);
+        p.accounts.add_account();
+        assert!(!p.accounts.view().is_signing_in);
+        p.says()
+    };
+    let cancelled = says(
+        Severity::Informational,
+        "Sign-in cancelled",
+        "Nothing was changed.",
+        true,
+    );
+    assert_eq!(tried(Err(ProviderError::Cancelled)), cancelled);
+    assert_eq!(
+        tried(Err(ProviderError::TimedOut(
+            "The request timed out.".to_owned()
+        ))),
+        cancelled
+    );
+    assert_eq!(
+        tried(Err(ProviderError::MissingPermissions(vec![
+            "calendar".to_owned()
+        ]))),
+        says(
+            Severity::Warning,
+            "Calendar access is needed",
+            "Dayflower needs to see your calendar list and events. Sign in again and leave those boxes ticked.",
+            false
+        )
+    );
+    // The error's own wording, where C# shows .NET's (an accepted difference, 2026-12-11).
+    assert_eq!(
+        tried(Err(ProviderError::Offline(
+            "No such host is known.".to_owned()
+        ))),
+        says(
+            Severity::Error,
+            "Couldn't sign in",
+            "No such host is known.",
+            false
+        )
+    );
+    assert!(p.world.store.accounts().unwrap().is_empty());
+
+    p.world.provider.configured.store(false, Ordering::Relaxed);
+    p.accounts.add_account();
+    assert_eq!(
+        p.says(),
+        says(
+            Severity::Error,
+            "Can't sign in",
+            "This build of Dayflower has no Google sign-in client. See docs/google-cloud-setup.md.",
+            false
+        )
+    );
+}
+
+#[test]
+fn a_sign_in_waiting_in_the_browser_can_be_cancelled_and_gives_up_by_itself() {
+    let p = pane();
+    let (_release, hold) = mpsc::channel::<()>();
+    *p.world.provider.hold.lock().unwrap() = Some(hold);
+    std::thread::scope(|scope| {
+        let adding = scope.spawn(|| p.accounts.add_account());
+        eventually(|| p.sign_ins() == 1);
+        p.accounts.cancel_sign_in();
+        adding.join().unwrap();
+    });
+    assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
+
+    // Given up after its time (five minutes; shortened under test).
+    let (_release, hold) = mpsc::channel::<()>();
+    *p.world.provider.hold.lock().unwrap() = Some(hold);
+    p.accounts.add_account();
+    assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
+}
+
+/// Fixed by decision (docs/RUST-PORT.md, section 7, bug 6): two sign-ins at once shared one cancellation and the
+/// second's clean-up threw. While one waits in the browser, Add account and Sign in are disabled (decided
+/// 2026-12-11): the view says so, and one asked for anyway is ignored.
+#[test]
+fn a_second_sign_in_while_one_waits_is_ignored() {
+    let p = pane();
+    let (release, hold) = mpsc::channel::<()>();
+    *p.world.provider.hold.lock().unwrap() = Some(hold);
+    std::thread::scope(|scope| {
+        let adding = scope.spawn(|| p.accounts.add_account());
+        eventually(|| p.accounts.view().is_signing_in && p.sign_ins() == 1);
+        p.accounts.add_account();
+        p.accounts.sign_in_again(ME);
+        assert_eq!(p.sign_ins(), 1);
+        assert!(p.accounts.view().is_signing_in);
+        release.send(()).unwrap();
+        adding.join().unwrap();
+    });
+    assert!(!p.accounts.view().is_signing_in);
+    assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
+}
+
+#[test]
+fn removing_an_account_asks_then_revokes_and_forgets_it_whatever_the_provider_says() {
+    let p = pane();
+    p.world.account(ME, "me@example.com");
+    p.world.calendar(ME, "primary", true);
+    p.accounts.load().unwrap();
+    p.dialogs.confirm.lock().unwrap().extend([false, true]);
+    p.accounts.remove(ME);
+    assert_eq!(p.world.store.accounts().unwrap().len(), 1);
+    // The revoke is held past its time (ten seconds; shortened under test): the account goes anyway.
+    let (_release, hold) = mpsc::channel::<()>();
+    *p.world.provider.hold.lock().unwrap() = Some(hold);
+    p.accounts.remove(ME);
+    assert_eq!(
+        p.dialogs.asked(),
+        ["confirm: Remove me@example.com? / Dayflower forgets this account and the events it saved on this PC. Nothing changes in your Google calendar. / Remove";
+            2]
+    );
+    assert!(p.world.store.accounts().unwrap().is_empty());
+    assert!(!p.accounts.view().has_accounts());
+    eventually(|| p.world.provider.calls().contains(&Call::Revoke));
+    assert_eq!(
+        p.world.provider.calls()[0],
+        Call::Connect(ME.to_owned(), "secret".to_owned())
+    );
+}
+
+fn report(outcomes: &[SyncOutcome]) -> SyncResult {
+    Ok(SyncReport {
+        accounts: outcomes
+            .iter()
+            .map(|&outcome| AccountSyncResult {
+                account_id: ME.to_owned(),
+                outcome,
+                calendars_synced: 0,
+                events_changed: 0,
+                failed_calendars: Vec::new(),
+                error: None,
+            })
+            .collect(),
+    })
+}
+
+#[test]
+fn the_status_line_says_how_the_sync_went() {
+    let p = pane();
+    let status = |result: SyncResult| {
+        p.accounts.sync_started();
+        assert_eq!(p.accounts.view().sync_status, "Syncing…");
+        p.accounts.sync_completed(&result);
+        p.accounts.view().sync_status
+    };
+    assert_eq!(status(report(&[])), "");
+    assert_eq!(
+        status(report(&[SyncOutcome::Offline, SyncOutcome::Offline])),
+        "Offline. Showing events saved on this PC."
+    );
+    assert_eq!(
+        status(report(&[SyncOutcome::Offline, SyncOutcome::Synced])),
+        "Synced at 09:00"
+    );
+    assert_eq!(
+        status(report(&[SyncOutcome::NeedsSignIn])),
+        "Synced at 09:00"
+    );
+    assert_eq!(
+        status(report(&[SyncOutcome::Synced, SyncOutcome::PartlySynced])),
+        "Synced at 09:00, with problems. See the log."
+    );
+    assert_eq!(
+        status(report(&[SyncOutcome::Failed])),
+        "Synced at 09:00, with problems. See the log."
+    );
+    // Fixed by decision (docs/RUST-PORT.md, section 7, bug 4), worded as decided on 2026-12-11.
+    assert_eq!(
+        status(Err(SyncError::Store(StoreError {
+            message: "disk I/O error".to_owned()
+        }))),
+        "Couldn't sync at 09:00. See the log."
+    );
+}
+
+#[test]
+fn a_message_hides_only_if_it_is_still_the_one_showing() {
+    let p = pane();
+    p.world
+        .provider
+        .sign_ins
+        .lock()
+        .unwrap()
+        .push_back(Err(ProviderError::Cancelled));
+    p.accounts.add_account();
+    let first = p.message().unwrap().number;
+    p.world
+        .provider
+        .sign_ins
+        .lock()
+        .unwrap()
+        .push_back(Err(ProviderError::Cancelled));
+    p.accounts.add_account();
+    let second = p.message().unwrap().number;
+    p.accounts.hide_message(first);
+    assert!(p.message().is_some());
+    p.accounts.hide_message(second);
+    assert!(p.message().is_none());
+}

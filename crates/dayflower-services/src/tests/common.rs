@@ -4,7 +4,6 @@
 
 //! Stand-ins for Windows, the provider, the secret protector and the window, and a cache in a temporary folder.
 
-use std::cmp::Ordering;
 use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicUsize};
@@ -27,7 +26,7 @@ use jiff::tz::{AmbiguousOffset, TimeZone};
 use jiff::{SignedDuration, Timestamp, ZonedDateTime};
 
 use crate::actions::{Dialogs, EditorResult, EditorSession, EditorSetup, GuestNotice};
-use crate::platform::{InvitationToast, Notifier, Platform, ReminderToast};
+use crate::platform::{InvitationToast, Notifier, NotifyError, Platform, ReminderToast};
 use crate::{AppServices, Culture};
 
 pub const ME: &str = "google:1";
@@ -45,7 +44,8 @@ pub fn at(iso: &str) -> ZonedDateTime {
 
 /// "2026-11-06T09:00" as a clock time.
 pub fn clock(text: &str) -> DateTime {
-    text.parse().unwrap_or_else(|e| panic!("{text:?} is a clock time: {e}"))
+    text.parse()
+        .unwrap_or_else(|e| panic!("{text:?} is a clock time: {e}"))
 }
 
 pub fn day(text: &str) -> Date {
@@ -78,7 +78,7 @@ impl TestPlatform {
 
     pub fn advance(&self, by: SignedDuration) {
         let mut now = lock(&self.now);
-        *now = *now + by;
+        *now += by;
     }
 }
 
@@ -121,7 +121,10 @@ impl Platform for TestPlatform {
     }
 
     fn open_in_browser(&self, url: &str) -> Result<(), String> {
-        if self.browser_fails.load(std::sync::atomic::Ordering::Relaxed) {
+        if self
+            .browser_fails
+            .load(std::sync::atomic::Ordering::Relaxed)
+        {
             return Err("Windows couldn't open the browser.".to_owned());
         }
         lock(&self.opened).push(url.to_owned());
@@ -137,26 +140,32 @@ pub struct TestNotifier {
     pub notices: Mutex<Vec<(String, String)>>,
     /// How many reminders still fail before one is shown.
     pub failures: AtomicUsize,
+    /// Whether the failures are ones that will never show.
+    pub never: AtomicBool,
 }
 
 impl Notifier for TestNotifier {
-    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), String> {
+    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), NotifyError> {
         let failing = self.failures.load(std::sync::atomic::Ordering::Relaxed);
         if failing > 0 {
             self.failures
                 .store(failing - 1, std::sync::atomic::Ordering::Relaxed);
-            return Err("Notifications aren't registered.".to_owned());
+            return Err(if self.never.load(std::sync::atomic::Ordering::Relaxed) {
+                NotifyError::Never("The text is too long.".to_owned())
+            } else {
+                NotifyError::Retry("Notifications aren't registered.".to_owned())
+            });
         }
         lock(&self.reminders).push(toast.clone());
         Ok(())
     }
 
-    fn show_invitation(&self, toast: &InvitationToast) -> Result<(), String> {
+    fn show_invitation(&self, toast: &InvitationToast) -> Result<(), NotifyError> {
         lock(&self.invitations).push(toast.clone());
         Ok(())
     }
 
-    fn show_notice(&self, title: &str, text: &str) -> Result<(), String> {
+    fn show_notice(&self, title: &str, text: &str) -> Result<(), NotifyError> {
         lock(&self.notices).push((title.to_owned(), text.to_owned()));
         Ok(())
     }
@@ -178,10 +187,6 @@ impl Culture for TestCulture {
     fn short_time(&self, time: DateTime) -> String {
         format!("{:02}:{:02}", time.hour(), time.minute())
     }
-
-    fn compare_names(&self, a: &str, b: &str) -> Ordering {
-        a.to_lowercase().cmp(&b.to_lowercase())
-    }
 }
 
 /// A clock time as C#'s "yyyy-MM-ddTHH:mm:ss.FFFFFFF" writes it.
@@ -195,6 +200,7 @@ pub fn wall(time: DateTime) -> String {
 
 /// What the provider's API was asked, in order.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[allow(clippy::large_enum_variant)] // a test's record of calls
 pub enum Call {
     Connect(String, String),
     Create(String, EventEdit, bool),
@@ -377,8 +383,11 @@ impl CalendarConnection for TestConnection {
         notify_guests: bool,
         _: &CancellationToken,
     ) -> Result<Vec<EventChange>, ProviderError> {
-        self.0
-            .write(Call::Create(calendar_id.to_owned(), edit.clone(), notify_guests))
+        self.0.write(Call::Create(
+            calendar_id.to_owned(),
+            edit.clone(),
+            notify_guests,
+        ))
     }
 
     fn update_event(
@@ -389,8 +398,12 @@ impl CalendarConnection for TestConnection {
         notify_guests: bool,
         _: &CancellationToken,
     ) -> Result<Vec<EventChange>, ProviderError> {
-        self.0
-            .write(Call::Update(target.clone(), edit.clone(), scope, notify_guests))
+        self.0.write(Call::Update(
+            target.clone(),
+            edit.clone(),
+            scope,
+            notify_guests,
+        ))
     }
 
     fn delete_event(
@@ -400,7 +413,8 @@ impl CalendarConnection for TestConnection {
         notify_guests: bool,
         _: &CancellationToken,
     ) -> Result<Vec<EventChange>, ProviderError> {
-        self.0.write(Call::Delete(target.clone(), scope, notify_guests))
+        self.0
+            .write(Call::Delete(target.clone(), scope, notify_guests))
     }
 
     fn respond(
@@ -497,7 +511,11 @@ impl Dialogs for TestDialogs {
         lock(&self.confirm).pop_front().expect("a confirm answer")
     }
 
-    fn ask_rsvp_with_note(&self, current: Option<AttendeeResponse>, comment: Option<&str>) -> Option<Rsvp> {
+    fn ask_rsvp_with_note(
+        &self,
+        current: Option<AttendeeResponse>,
+        comment: Option<&str>,
+    ) -> Option<Rsvp> {
         lock(&self.asked).push(format!("rsvp: {current:?} {comment:?}"));
         lock(&self.rsvp).pop_front().expect("an rsvp answer")
     }
@@ -589,7 +607,11 @@ impl World {
         let calendar = CalendarRecord {
             account_id: account.to_owned(),
             id: id.to_owned(),
-            name: if primary { "Me".to_owned() } else { format!("Calendar {id}") },
+            name: if primary {
+                "Me".to_owned()
+            } else {
+                format!("Calendar {id}")
+            },
             time_zone: Some("Europe/Warsaw".to_owned()),
             background_color: Some("#039be5".to_owned()),
             foreground_color: None,
@@ -658,7 +680,13 @@ pub fn timed(account: &str, calendar: &str, id: &str, start: &str, end: &str) ->
 }
 
 /// An all-day event from `first` up to (not including) `after_last`.
-pub fn all_day(account: &str, calendar: &str, id: &str, first: &str, after_last: &str) -> CalendarEvent {
+pub fn all_day(
+    account: &str,
+    calendar: &str,
+    id: &str,
+    first: &str,
+    after_last: &str,
+) -> CalendarEvent {
     let mut event = CalendarEvent::new(
         EventKey::new(account, calendar, id),
         EventTime::all_day(day(first)),
@@ -715,7 +743,9 @@ pub fn meeting(mut event: CalendarEvent) -> CalendarEvent {
 }
 
 /// A sync whose passes succeed at once, counting them.
-pub fn quick_sync(platform: Arc<TestPlatform>) -> (Arc<crate::sync::SyncCoordinator>, Arc<AtomicUsize>) {
+pub fn quick_sync(
+    platform: Arc<TestPlatform>,
+) -> (Arc<crate::sync::SyncCoordinator>, Arc<AtomicUsize>) {
     struct Silent;
     impl crate::sync::SyncListener for Silent {
         fn started(&self) {}
@@ -726,7 +756,9 @@ pub fn quick_sync(platform: Arc<TestPlatform>) -> (Arc<crate::sync::SyncCoordina
     let sync = crate::sync::SyncCoordinator::new(
         Box::new(move |_| {
             counted.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-            Ok(dayflower_core::sync::SyncReport { accounts: Vec::new() })
+            Ok(dayflower_core::sync::SyncReport {
+                accounts: Vec::new(),
+            })
         }),
         platform,
         Silent,

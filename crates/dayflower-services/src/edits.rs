@@ -154,9 +154,12 @@ impl EventEditService {
         scope: EditScope,
         notify_guests: bool,
     ) -> Result<(), EditFailed> {
-        self.run(&target.event.key.account_id, target.calendar_id(), "update", |c, cancel| {
-            c.update_event(target, edit, scope, notify_guests, cancel)
-        })
+        self.run(
+            &target.event.key.account_id,
+            target.calendar_id(),
+            "update",
+            |c, cancel| c.update_event(target, edit, scope, notify_guests, cancel),
+        )
     }
 
     /// # Errors
@@ -168,18 +171,29 @@ impl EventEditService {
         scope: EditScope,
         notify_guests: bool,
     ) -> Result<(), EditFailed> {
-        self.run(&target.event.key.account_id, target.calendar_id(), "delete", |c, cancel| {
-            c.delete_event(target, scope, notify_guests, cancel)
-        })
+        self.run(
+            &target.event.key.account_id,
+            target.calendar_id(),
+            "delete",
+            |c, cancel| c.delete_event(target, scope, notify_guests, cancel),
+        )
     }
 
     /// # Errors
     ///
     /// [`EditFailed`] with what to tell the user.
-    pub fn respond(&self, target: &EventTarget, rsvp: &Rsvp, scope: EditScope) -> Result<(), EditFailed> {
-        self.run(&target.event.key.account_id, target.calendar_id(), "respond", |c, cancel| {
-            c.respond(target, rsvp, scope, cancel)
-        })
+    pub fn respond(
+        &self,
+        target: &EventTarget,
+        rsvp: &Rsvp,
+        scope: EditScope,
+    ) -> Result<(), EditFailed> {
+        self.run(
+            &target.event.key.account_id,
+            target.calendar_id(),
+            "respond",
+            |c, cancel| c.respond(target, rsvp, scope, cancel),
+        )
     }
 
     /// When the given people are busy, seen from `account_id`; `None` when it can't be found out (offline, or a
@@ -286,7 +300,10 @@ impl EventEditService {
         account_id: &str,
         calendar_id: &str,
         what: &str,
-        action: impl FnOnce(&dyn CalendarConnection, &CancellationToken) -> Result<Vec<EventChange>, ProviderError>,
+        action: impl FnOnce(
+            &dyn CalendarConnection,
+            &CancellationToken,
+        ) -> Result<Vec<EventChange>, ProviderError>,
     ) -> Result<(), EditFailed> {
         if !self.services.platform.is_online() {
             return Err(EditFailed::offline());
@@ -320,7 +337,8 @@ impl EventEditService {
                     .store
                     .set_account_state(account_id, AccountState::NeedsSignIn)
                 {
-                    // TODO(owner Q9): C# lets this error through in place of the message below.
+                    // C# lets this error through in place of the message below; logged instead (an accepted
+                    // difference, 2026-12-11).
                     error!(%error, "Couldn't mark the account as needing sign-in");
                 }
                 EditFailed::new(
@@ -328,12 +346,17 @@ impl EventEditService {
                     "Google stopped accepting this account's saved sign-in. Sign in again from the side pane, then try once more.",
                 )
             }
-            Failure::Provider(ProviderError::Refused { status, message, .. }) => {
+            Failure::Provider(ProviderError::Refused {
+                status, message, ..
+            }) => {
                 warn!(what, status, %message, "Google refused the change");
                 match status {
                     403 => EditFailed::new(
                         "Google didn't allow that",
-                        explain(&message, "You may not have permission to change this event."),
+                        explain(
+                            &message,
+                            "You may not have permission to change this event.",
+                        ),
                     ),
                     404 | 410 => EditFailed::new(
                         "The event is gone",
@@ -354,7 +377,7 @@ impl EventEditService {
             }
             other => {
                 error!(what, error = %other, "Couldn't change the event");
-                // TODO(owner Q6): the error's own text, which differs from .NET's.
+                // The error's own wording, where C# shows .NET's (an accepted difference, 2026-12-11).
                 EditFailed::new("Something went wrong", other.to_string())
             }
         }
@@ -362,9 +385,13 @@ impl EventEditService {
 
     /// A connection per account, made again when its saved sign-in changes.
     fn connect(&self, account_id: &str) -> Result<Arc<dyn CalendarConnection>, Failure> {
-        let secret = self.services.store.account_secret(account_id)?.ok_or_else(|| {
-            ProviderError::SignInRequired("The account has no saved sign-in.".to_owned())
-        })?;
+        let secret = self
+            .services
+            .store
+            .account_secret(account_id)?
+            .ok_or_else(|| {
+                ProviderError::SignInRequired("The account has no saved sign-in.".to_owned())
+            })?;
         let mut connections = self
             .connections
             .lock()

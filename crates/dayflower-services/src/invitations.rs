@@ -88,8 +88,7 @@ impl InvitationWatcher {
         let loaded = self.load(&now)?;
         let mut state = InvitationState::load(&self.folder);
         // Fixed by decision: what was known on a hidden main calendar stays known, so showing it again doesn't
-        // announce it again.
-        // TODO(owner Q2): invitations that arrive while it's hidden are announced when it's shown again.
+        // announce it again; invitations that arrived while it was hidden are announced then (decided 2026-12-11).
         let kept: Vec<String> = state
             .known
             .iter()
@@ -168,7 +167,7 @@ impl InvitationWatcher {
             return;
         };
         let Some(e) = self.load_event(&key) else {
-            // TODO(owner Q5): also what an invitation that can't be read shows.
+            // Also for an invitation that can't be read (decided 2026-12-11).
             self.notice(
                 "Invitation not found",
                 "It may have been cancelled or moved. Open Dayflower to see your calendar.",
@@ -194,7 +193,10 @@ impl InvitationWatcher {
         match self.edits.respond(&target, &rsvp, scope) {
             Ok(()) => info!(key = ?key, response, "Answered from a notification"),
             Err(failed) => self.notice(
-                &format!("Couldn't answer “{}”", e.summary.as_deref().unwrap_or_default()),
+                &format!(
+                    "Couldn't answer “{}”",
+                    e.summary.as_deref().unwrap_or_default()
+                ),
                 &format!("{}. {}", failed.title, failed.message),
             ),
         }
@@ -202,7 +204,7 @@ impl InvitationWatcher {
 
     /// The day an invitation is on (its next occurrence's, for a series), to open the calendar there; `None` when it
     /// can't be found.
-    // TODO(owner Q5): an invitation that can't be read opens the window without moving to a day.
+    // An invitation that can't be read opens the window without moving to a day (decided 2026-12-11).
     pub fn find_day(&self, key: Option<&str>) -> Option<Date> {
         let e = self.load_event(&key.and_then(event_key)?)?;
         let now = crate::now(&*self.services.platform);
@@ -258,7 +260,9 @@ impl InvitationWatcher {
             }
             match provider.parse_event(&key.account_id, &key.calendar_id, &stored.payload) {
                 Ok(event) => events.push(event),
-                Err(error) => warn!(event = %key.event_id, %error, "Skipping unreadable cached event"),
+                Err(error) => {
+                    warn!(event = %key.event_id, %error, "Skipping unreadable cached event")
+                }
             }
         }
         Ok(Loaded {
@@ -297,7 +301,9 @@ impl InvitationWatcher {
         let zone = self.services.platform.local_zone();
         let today = crate::clock(&*self.services.platform).date();
         let text = match (&start, &end) {
-            (EventTime::Day(day), _) => format!("{} · All day", self.culture.long_date(*day, today)),
+            (EventTime::Day(day), _) => {
+                format!("{} · All day", self.culture.long_date(*day, today))
+            }
             (EventTime::At { moment, .. }, _) => {
                 let local = zone.to_datetime(moment.timestamp());
                 let end_local = end

@@ -44,7 +44,11 @@ impl Reminders {
         }
     }
 
-    fn scheduler(world: &World, notifier: &Arc<TestNotifier>, settings: &Arc<Settings>) -> ReminderScheduler {
+    fn scheduler(
+        world: &World,
+        notifier: &Arc<TestNotifier>,
+        settings: &Arc<Settings>,
+    ) -> ReminderScheduler {
         ReminderScheduler::new(
             world.services.clone(),
             settings.clone(),
@@ -84,7 +88,13 @@ const RANGE: &str = "TimeRange(2026-11-06T10:00:00|2026-11-06T11:00:00)";
 
 /// 10:00 to 11:00 in Warsaw on 6 November, a Meet call in Room 1, with the calendar's 10-minute default.
 fn standup() -> dayflower_core::model::CalendarEvent {
-    let mut event = meeting(timed(ME, "primary", "e", "2026-11-06T10:00:00+01:00", "2026-11-06T11:00:00+01:00"));
+    let mut event = meeting(timed(
+        ME,
+        "primary",
+        "e",
+        "2026-11-06T10:00:00+01:00",
+        "2026-11-06T11:00:00+01:00",
+    ));
     event.location = Some(" Room 1 ".to_owned());
     event
 }
@@ -142,7 +152,8 @@ fn the_settings_shape_the_notifications() {
     // A web address isn't a place: the meeting's service is shown instead; and no snooze in the event's last minute.
     assert_eq!(shown[0].detail.as_deref(), Some("Google Meet"));
     assert!(!shown[0].offer_snooze);
-    assert_eq!(shown[0].when, format!("Started 59 minutes ago · {RANGE}"));
+    // 59.5 minutes, rounded half to even as .NET's Math.Round.
+    assert_eq!(shown[0].when, format!("Started 60 minutes ago · {RANGE}"));
 }
 
 #[test]
@@ -150,7 +161,10 @@ fn missed_reminders_are_caught_up_once_with_the_latest() {
     let r = Reminders::new("2026-11-06T09:00:00+01:00");
     r.world.event(&reminding(standup(), &[30, 10]));
     r.scheduler.start();
-    assert_eq!(whens(&r.at("2026-11-06T09:55:00+01:00")), [format!("In 5 minutes · {RANGE}")]);
+    assert_eq!(
+        whens(&r.at("2026-11-06T09:55:00+01:00")),
+        [format!("In 5 minutes · {RANGE}")]
+    );
     assert!(r.file().contains("@30") && r.file().contains("@10"));
     assert!(r.check().is_empty());
 }
@@ -169,7 +183,9 @@ fn shown_reminders_are_remembered_across_restarts() {
 #[test]
 fn declined_events_never_remind() {
     let r = Reminders::new("2026-11-06T09:00:00+01:00");
-    r.settings.change(|s| s.show_declined_events = true).unwrap();
+    r.settings
+        .change(|s| s.show_declined_events = true)
+        .unwrap();
     let mut event = invitation(standup(), "me@example.com");
     event.attendees[0].response = AttendeeResponse::Declined;
     r.world.event(&event);
@@ -194,20 +210,33 @@ fn a_snooze_shows_the_reminder_again_unless_the_event_ended() {
     let id = r.at("2026-11-06T09:50:00.5+01:00")[0].id.clone();
 
     snooze(&r, &id, Some("1"));
-    assert!(r.file().contains(r#""Snoozed":{"0"#) || r.file().contains(&format!(r#""{id}":"2026-11-06T09:51:00.5+01:00""#)));
+    assert!(
+        r.file().contains(r#""Snoozed":{"0"#)
+            || r.file()
+                .contains(&format!(r#""{id}":"2026-11-06T09:51:00.5+01:00""#))
+    );
     assert!(r.at("2026-11-06T09:51:00+01:00").is_empty());
-    assert_eq!(whens(&r.at("2026-11-06T09:51:00.5+01:00")), [format!("In 9 minutes · {RANGE}")]);
+    assert_eq!(
+        whens(&r.at("2026-11-06T09:51:00.5+01:00")),
+        [format!("In 9 minutes · {RANGE}")]
+    );
     assert!(r.file().ends_with(r#""Snoozed":{}}"#));
 
     // "Until it starts" snoozes until the start, in the PC's offset (ReminderScheduler.cs:106-108).
     snooze(&r, &id, Some("start"));
-    assert!(r.file().contains(&format!(r#""{id}":"2026-11-06T10:00:00+01:00""#)));
+    assert!(
+        r.file()
+            .contains(&format!(r#""{id}":"2026-11-06T10:00:00+01:00""#))
+    );
 
     // Snoozed past the end: dropped without a notification.
     snooze(&r, &id, Some("15"));
     r.world.platform.set("2026-11-06T09:51:01+01:00");
     snooze(&r, &id, None);
-    assert!(r.file().contains(&format!(r#""{id}":"2026-11-06T09:56:01+01:00""#)));
+    assert!(
+        r.file()
+            .contains(&format!(r#""{id}":"2026-11-06T09:56:01+01:00""#))
+    );
     snooze(&r, &id, Some("90"));
     let shown = r.notifier.reminders.lock().unwrap().len();
     r.world.platform.set("2026-11-06T11:30:00+01:00");
@@ -219,7 +248,16 @@ fn a_snooze_shows_the_reminder_again_unless_the_event_ended() {
 #[test]
 fn a_new_reminder_replaces_a_snooze() {
     let r = Reminders::new("2026-11-06T09:00:00+01:00");
-    r.world.event(&reminding(timed(ME, "primary", "e", "2026-11-06T10:00:00+01:00", "2026-11-06T11:00:00+01:00"), &[30, 10]));
+    r.world.event(&reminding(
+        timed(
+            ME,
+            "primary",
+            "e",
+            "2026-11-06T10:00:00+01:00",
+            "2026-11-06T11:00:00+01:00",
+        ),
+        &[30, 10],
+    ));
     r.scheduler.start();
     let id = r.at("2026-11-06T09:30:00+01:00")[0].id.clone();
     snooze(&r, &id, Some("start"));
@@ -252,11 +290,20 @@ fn join_from_a_reminder_opens_the_meeting() {
 fn a_reminder_that_fired_days_ago_shows_once() {
     let r = Reminders::new("2026-11-06T09:00:00+01:00");
     r.world.event(&reminding(
-        timed(ME, "primary", "long", "2026-11-02T09:00:00+01:00", "2026-11-08T09:00:00+01:00"),
+        timed(
+            ME,
+            "primary",
+            "long",
+            "2026-11-02T09:00:00+01:00",
+            "2026-11-08T09:00:00+01:00",
+        ),
         &[10],
     ));
     r.scheduler.start();
-    assert_eq!(whens(&r.notifier.reminders.lock().unwrap()), ["LongDate(2026-11-02) · All day"]);
+    assert_eq!(
+        whens(&r.notifier.reminders.lock().unwrap()),
+        ["LongDate(2026-11-02) · All day"]
+    );
     r.world.platform.advance(SignedDuration::from_secs(10));
     assert!(r.check().is_empty());
     r.world.platform.advance(SignedDuration::from_hours(24));
@@ -283,12 +330,22 @@ fn shown_reminders_no_longer_planned_are_forgotten_after_three_days() {
 
     std::fs::write(
         r.world.folder.join("reminders.json"),
-        r#"{"Shown":{"kept@10":"2026-11-03T10:00:00+01:00"},"Snoozed":{}}"#,
+        // Exactly three days before the save below: kept, as C# drops only what's older.
+        r#"{"Shown":{"kept@10":"2026-11-03T10:50:00+01:00"},"Snoozed":{}}"#,
     )
     .unwrap();
     let mut r = r;
     r.restart();
-    r.world.event(&reminding(timed(ME, "primary", "f", "2026-11-06T11:00:00+01:00", "2026-11-06T12:00:00+01:00"), &[10]));
+    r.world.event(&reminding(
+        timed(
+            ME,
+            "primary",
+            "f",
+            "2026-11-06T11:00:00+01:00",
+            "2026-11-06T12:00:00+01:00",
+        ),
+        &[10],
+    ));
     r.scheduler.replan();
     r.at("2026-11-06T10:50:00+01:00");
     assert!(r.file().contains("kept@10"));
@@ -300,7 +357,13 @@ fn shown_reminders_no_longer_planned_are_forgotten_after_three_days() {
 fn a_reminder_a_week_ahead_fires_a_week_ahead() {
     let r = Reminders::new("2026-11-09T10:00:00+01:00");
     r.world.event(&reminding(
-        timed(ME, "primary", "w", "2026-11-16T10:00:00+01:00", "2026-11-16T11:00:00+01:00"),
+        timed(
+            ME,
+            "primary",
+            "w",
+            "2026-11-16T10:00:00+01:00",
+            "2026-11-16T11:00:00+01:00",
+        ),
         &[7 * 24 * 60],
     ));
     r.scheduler.start();
@@ -316,11 +379,23 @@ fn a_reminder_a_week_ahead_fires_a_week_ahead() {
 fn the_first_start_catches_up_reminders_csharp_never_planned() {
     let r = Reminders::new("2026-11-06T09:00:00+01:00");
     r.world.event(&reminding(
-        timed(ME, "primary", "far", "2026-11-16T10:00:00+01:00", "2026-11-16T11:00:00+01:00"),
+        timed(
+            ME,
+            "primary",
+            "far",
+            "2026-11-16T10:00:00+01:00",
+            "2026-11-16T11:00:00+01:00",
+        ),
         &[14 * 24 * 60],
     ));
     r.world.event(&reminding(
-        timed(ME, "primary", "beyond", "2026-12-07T10:00:00+01:00", "2026-12-07T11:00:00+01:00"),
+        timed(
+            ME,
+            "primary",
+            "beyond",
+            "2026-12-07T10:00:00+01:00",
+            "2026-12-07T11:00:00+01:00",
+        ),
         &[14 * 24 * 60],
     ));
     r.scheduler.start();
@@ -374,14 +449,46 @@ fn a_replan_asked_for_while_one_runs_is_dropped() {
         scope.spawn(|| r.scheduler.replan());
         entered.recv().unwrap();
         r.world.event(&reminding(
-            timed(ME, "primary", "late", "2026-11-06T12:00:00+01:00", "2026-11-06T13:00:00+01:00"),
+            timed(
+                ME,
+                "primary",
+                "late",
+                "2026-11-06T12:00:00+01:00",
+                "2026-11-06T13:00:00+01:00",
+            ),
             &[10],
         ));
         r.scheduler.replan();
         release.send(()).unwrap();
     });
-    assert!(r.scheduler.find(Some(&id_of("google:1|primary|e|2026-11-06T09:00:00Z"))).is_some());
-    assert!(r.scheduler.find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z"))).is_none());
+    assert!(
+        r.scheduler
+            .find(Some(&id_of("google:1|primary|e|2026-11-06T09:00:00Z")))
+            .is_some()
+    );
+    assert!(
+        r.scheduler
+            .find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z")))
+            .is_none()
+    );
     r.scheduler.replan();
-    assert!(r.scheduler.find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z"))).is_some());
+    assert!(
+        r.scheduler
+            .find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z")))
+            .is_some()
+    );
+}
+
+/// A notification that will never show as it is (the seam's `NotifyError::Never`) is dropped as C# drops any that
+/// fails: remembered as shown, not tried again.
+#[test]
+fn a_reminder_that_will_never_show_is_dropped() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    r.notifier.never.store(true, Ordering::Relaxed);
+    r.notifier.failures.store(1, Ordering::Relaxed);
+    assert!(r.at("2026-11-06T09:50:00+01:00").is_empty());
+    assert!(r.file().contains("@10"));
+    assert!(r.check().is_empty());
 }

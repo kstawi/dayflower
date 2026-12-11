@@ -123,14 +123,23 @@ impl AppSettings {
             format!("\"workdayEndHour\": {}", self.workday_end_hour),
             format!("\"joinLeadMinutes\": {}", self.join_lead_minutes),
             format!("\"startingNowAlert\": {}", self.starting_now_alert),
-            format!("\"keepRemindersOnScreen\": {}", self.keep_reminders_on_screen),
+            format!(
+                "\"keepRemindersOnScreen\": {}",
+                self.keep_reminders_on_screen
+            ),
             format!("\"lastCalendar\": {}", text(&self.last_calendar)),
             format!("\"defaultCalendar\": {}", text(&self.default_calendar)),
             format!("\"showDeclinedEvents\": {}", self.show_declined_events),
-            format!("\"invitationNotifications\": {}", self.invitation_notifications),
+            format!(
+                "\"invitationNotifications\": {}",
+                self.invitation_notifications
+            ),
             format!("\"worldClocks\": {clocks}"),
             format!("\"runInBackground\": {}", self.run_in_background),
-            format!("\"backgroundNoticeShown\": {}", self.background_notice_shown),
+            format!(
+                "\"backgroundNoticeShown\": {}",
+                self.background_notice_shown
+            ),
         ]
         .map(|line| format!("  {line}"))
         .join(",\r\n");
@@ -158,11 +167,15 @@ impl AppSettings {
                 "workdayEndHour" => settings.workday_end_hour = json::int32(value)?,
                 "joinLeadMinutes" => settings.join_lead_minutes = json::int32(value)?,
                 "startingNowAlert" => settings.starting_now_alert = json::boolean(value)?,
-                "keepRemindersOnScreen" => settings.keep_reminders_on_screen = json::boolean(value)?,
+                "keepRemindersOnScreen" => {
+                    settings.keep_reminders_on_screen = json::boolean(value)?
+                }
                 "lastCalendar" => settings.last_calendar = json::text(value)?,
                 "defaultCalendar" => settings.default_calendar = json::text(value)?,
                 "showDeclinedEvents" => settings.show_declined_events = json::boolean(value)?,
-                "invitationNotifications" => settings.invitation_notifications = json::boolean(value)?,
+                "invitationNotifications" => {
+                    settings.invitation_notifications = json::boolean(value)?
+                }
                 "worldClocks" => settings.world_clocks = world_clocks(value)?,
                 "runInBackground" => settings.run_in_background = json::boolean(value)?,
                 "backgroundNoticeShown" => settings.background_notice_shown = json::boolean(value)?,
@@ -181,7 +194,8 @@ impl AppSettings {
                 warn!(path = %path.display(), "settings.json can't be read; using the defaults");
                 Self::default()
             }),
-            // TODO(owner Q9): C# lets an error other than an IOException (no permission, say) through, ending the app.
+            // C# lets an error other than an IOException (no permission, say) through, ending the app; logged
+            // instead (an accepted difference, 2026-12-11).
             Err(error) => {
                 warn!(path = %path.display(), %error, "settings.json can't be read; using the defaults");
                 Self::default()
@@ -201,7 +215,8 @@ impl AppSettings {
 
 /// .NET's `JsonStringEnumConverter` reading the theme: a name in any case, a number, or text holding numbers or names
 /// joined by commas (combined, as `Enum.Parse` combines them), white space around each part ignored.
-// TODO(owner Q8): a number other than 0 to 2, which C# keeps (and writes back as a number), reads as System here.
+// A number other than 0 to 2, which C# keeps (and writes back as a number), reads as System: a value C# never writes,
+// put in by hand, reads as the setting's default (an accepted difference, 2026-12-11).
 fn theme(value: &Value) -> Result<Theme, Unreadable> {
     let number = match value {
         Value::Number(_) => json::int32(value)?,
@@ -209,17 +224,18 @@ fn theme(value: &Value) -> Result<Theme, Unreadable> {
             let mut combined = 0;
             for part in text.split(',') {
                 let part = part.trim();
-                combined |= if part.starts_with(|c: char| c.is_ascii_digit() || c == '+' || c == '-') {
-                    part.parse::<i32>().map_err(|_| Unreadable)?
-                } else if part.eq_ignore_ascii_case("system") {
-                    0
-                } else if part.eq_ignore_ascii_case("light") {
-                    1
-                } else if part.eq_ignore_ascii_case("dark") {
-                    2
-                } else {
-                    return Err(Unreadable);
-                };
+                combined |=
+                    if part.starts_with(|c: char| c.is_ascii_digit() || c == '+' || c == '-') {
+                        part.parse::<i32>().map_err(|_| Unreadable)?
+                    } else if part.eq_ignore_ascii_case("system") {
+                        0
+                    } else if part.eq_ignore_ascii_case("light") {
+                        1
+                    } else if part.eq_ignore_ascii_case("dark") {
+                        2
+                    } else {
+                        return Err(Unreadable);
+                    };
             }
             combined
         }
@@ -232,8 +248,10 @@ fn theme(value: &Value) -> Result<Theme, Unreadable> {
     })
 }
 
-// TODO(owner Q8): C# keeps a `null` list, a `null` entry and a `null` zone or label (and fails later where they're
-// used); here a `null` list reads as empty, a `null` entry is left out and a `null` zone or label is its default.
+/// The world clocks. C# keeps a `null` list, a `null` entry, and a `null` zone or label, none of which it writes (and
+/// fails later where they're used); any of them makes the whole list read as its default, empty: a value C# never
+/// writes, put in by hand, reads as the setting's default (an accepted difference, 2026-12-11). A value of the wrong
+/// kind still makes the file unreadable, as in C#.
 fn world_clocks(value: &Value) -> Result<Vec<WorldClockEntry>, Unreadable> {
     let entries = match value {
         Value::Null => return Ok(Vec::new()),
@@ -241,23 +259,31 @@ fn world_clocks(value: &Value) -> Result<Vec<WorldClockEntry>, Unreadable> {
         _ => return Err(Unreadable),
     };
     let mut clocks = Vec::new();
+    let mut by_hand = false;
     for entry in entries {
         let fields: &Map<String, Value> = match entry {
-            Value::Null => continue,
+            Value::Null => {
+                by_hand = true;
+                continue;
+            }
             Value::Object(fields) => fields,
             _ => return Err(Unreadable),
         };
         let mut clock = WorldClockEntry::default();
         for (name, value) in fields {
-            match name.as_str() {
-                "zoneId" => clock.zone_id = json::text(value)?.unwrap_or_else(|| "Etc/UTC".to_owned()),
-                "label" => clock.label = json::text(value)?.unwrap_or_default(),
-                _ => {}
+            let field = match name.as_str() {
+                "zoneId" => &mut clock.zone_id,
+                "label" => &mut clock.label,
+                _ => continue,
+            };
+            match json::text(value)? {
+                Some(text) => *field = text,
+                None => by_hand = true,
             }
         }
         clocks.push(clock);
     }
-    Ok(clocks)
+    Ok(if by_hand { Vec::new() } else { clocks })
 }
 
 /// The settings the whole app shares, read once at start-up and saved on every change.

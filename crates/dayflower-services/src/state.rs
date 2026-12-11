@@ -76,7 +76,8 @@ impl ReminderState {
     }
 }
 
-// TODO(owner Q8): C# keeps a `null` dictionary (and fails at the next check); it reads as empty here.
+// C# keeps a `null` dictionary, which it never writes, and fails at the next check; it reads as empty here, as a
+// hand-edited setting reads as its default (accepted differences, 2026-12-11).
 fn moments(value: &Value) -> Result<BTreeMap<String, ZonedDateTime>, Unreadable> {
     let entries: &Map<String, Value> = match value {
         Value::Null => return Ok(BTreeMap::new()),
@@ -144,8 +145,9 @@ impl InvitationState {
 }
 
 /// A `HashSet<string>` as .NET reads it: each entry once, in the order first met.
-// TODO(owner Q8): C# keeps a `null` set (and fails when it's used) and a `null` entry; here a `null` set reads as
-// empty and a `null` entry is left out.
+// C# keeps a `null` set (and fails when it's used) and a `null` entry, neither of which it writes; here a `null` set
+// reads as empty and a `null` entry is left out, as a hand-edited setting reads as its default (accepted differences,
+// 2026-12-11).
 fn set(value: &Value) -> Result<Vec<String>, Unreadable> {
     let entries = match value {
         Value::Null => return Ok(Vec::new()),
@@ -170,7 +172,8 @@ fn load<T: Default>(folder: &Path, name: &str, read: fn(&str) -> Result<T, Unrea
         Ok(None) => T::default(),
         // C# starts afresh without a log line.
         Ok(Some(text)) => read(&text).unwrap_or_default(),
-        // TODO(owner Q9): C# lets an error other than an IOException (no permission, say) through, ending the app.
+        // C# lets an error other than an IOException (no permission, say) through, ending the app; logged instead
+        // (an accepted difference, 2026-12-11).
         Err(error) => {
             warn!(path = %path.display(), %error, "Couldn't read the saved state; starting afresh");
             T::default()
@@ -178,7 +181,8 @@ fn load<T: Default>(folder: &Path, name: &str, read: fn(&str) -> Result<T, Unrea
     }
 }
 
-// TODO(owner Q9): C# catches only IOException here; another error (no permission, say) ends the app.
+// C# catches only IOException here, and another error (no permission, say) ends the app; logged instead (an
+// accepted difference, 2026-12-11).
 fn save(folder: &Path, name: &str, text: &str) {
     let path = folder.join(name);
     if let Err(error) = std::fs::write(&path, text) {

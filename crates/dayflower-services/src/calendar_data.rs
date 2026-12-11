@@ -143,9 +143,7 @@ impl CalendarItem {
     /// Whether Join shows on the event in the time grid: from `lead` before the start until the end, on the PC's
     /// clock.
     pub fn is_joinable(&self, now: DateTime, lead: SignedDuration) -> bool {
-        self.meeting.is_some()
-            && now >= self.span.start.saturating_sub(lead)
-            && now < self.span.end
+        self.meeting.is_some() && now >= self.span.start.saturating_sub(lead) && now < self.span.end
     }
 
     /// Opens the meeting in the browser, as `account_email` for Google Meet (the primary copy's account when `None`).
@@ -399,10 +397,12 @@ impl Loaded {
         let occurrences = resolve(&self.events, self.from, self.to, |e, error| {
             warn!(event = %e.key.event_id, %error, "Skipping event: its repeat rule can't be read");
         });
-        Ok(merge(occurrences, &self.context, &self.zone, show_declined)?
-            .into_iter()
-            .filter(|(_, span)| span.overlaps_days(self.first, self.after_last))
-            .collect())
+        Ok(
+            merge(occurrences, &self.context, &self.zone, show_declined)?
+                .into_iter()
+                .filter(|(_, span)| span.overlaps_days(self.first, self.after_last))
+                .collect(),
+        )
     }
 
     /// The owned item of one merged occurrence.
@@ -494,9 +494,11 @@ fn item_of(
 /// The event's own colour if its provider knows it, otherwise its calendar's.
 fn color_of(event: &CalendarEvent, calendar: &CalendarRecord, services: &AppServices) -> Rgb {
     let provider_id = calendar.account_id.split(':').next().unwrap_or_default();
-    let own = event
-        .color_id
-        .as_deref()
-        .and_then(|id| services.provider(provider_id)?.event_color(id).map(str::to_owned));
+    let own = event.color_id.as_deref().and_then(|id| {
+        services
+            .provider(provider_id)?
+            .event_color(id)
+            .map(str::to_owned)
+    });
     parse_color(own.as_deref().or(calendar.background_color.as_deref()))
 }

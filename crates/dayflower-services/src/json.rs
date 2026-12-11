@@ -11,9 +11,9 @@ use std::fmt::Write as _;
 use std::io;
 use std::path::Path;
 
+use jiff::ZonedDateTime;
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::{Offset, TimeZone};
-use jiff::ZonedDateTime;
 use serde_json::Value;
 
 /// A file .NET would refuse to read (it throws `JsonException`), so the app starts from its defaults.
@@ -89,15 +89,15 @@ pub(crate) fn moment(value: &ZonedDateTime) -> String {
 /// 2026-12-07, docs/RUST-PORT.md section 8). Kept in its own offset.
 ///
 /// A time without an offset, or a bare date, .NET reads on the PC's own clock; C# never writes one.
-// TODO(owner Q8): a hand-written time without an offset is refused here; C# reads it on the PC's clock.
+// Refused here, so the file reads as broken: a hand edit only, which reads as the default (an accepted difference,
+// 2026-12-11).
 pub(crate) fn parse_moment(text: &str) -> Option<ZonedDateTime> {
     let bytes = text.as_bytes();
     let digits = |from: usize, count: usize| -> Option<i32> {
         let part = bytes.get(from..from + count)?;
-        part.iter().all(u8::is_ascii_digit).then(|| {
-            part.iter()
-                .fold(0, |n, &b| n * 10 + i32::from(b - b'0'))
-        })
+        part.iter()
+            .all(u8::is_ascii_digit)
+            .then(|| part.iter().fold(0, |n, &b| n * 10 + i32::from(b - b'0')))
     };
     let at = |i: usize, c: u8| bytes.get(i) == Some(&c);
     if !(at(4, b'-') && at(7, b'-') && at(10, b'T') && at(13, b':')) {
@@ -144,10 +144,21 @@ pub(crate) fn parse_moment(text: &str) -> Option<ZonedDateTime> {
     if hour > 23 || minute > 59 || second > 59 {
         return None;
     }
-    let date = Date::new(year.try_into().ok()?, month.try_into().ok()?, day.try_into().ok()?).ok()?;
+    let date = Date::new(
+        year.try_into().ok()?,
+        month.try_into().ok()?,
+        day.try_into().ok()?,
+    )
+    .ok()?;
     let clock = DateTime::from_parts(
         date,
-        Time::new(hour.try_into().ok()?, minute.try_into().ok()?, second.try_into().ok()?, nanos).ok()?,
+        Time::new(
+            hour.try_into().ok()?,
+            minute.try_into().ok()?,
+            second.try_into().ok()?,
+            nanos,
+        )
+        .ok()?,
     );
     let offset = Offset::from_seconds(offset_seconds).ok()?;
     let moment = offset.to_timestamp(clock).ok()?;

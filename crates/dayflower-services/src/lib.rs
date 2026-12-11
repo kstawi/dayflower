@@ -31,7 +31,6 @@ pub mod sync;
 #[cfg(test)]
 mod tests;
 
-use std::cmp::Ordering;
 use std::sync::Arc;
 
 use dayflower_core::display::local_days;
@@ -111,10 +110,6 @@ pub trait Culture: Send + Sync {
 
     /// The regional short time, as C#'s `DateTime.ToString("t", CultureInfo.CurrentCulture)`, for "Synced at …".
     fn short_time(&self, time: DateTime) -> String;
-
-    /// The order of calendar names in the new-event calendar list, as C#'s `StringComparer.CurrentCultureIgnoreCase`.
-    // TODO(owner Q7): the comparison the app passes here.
-    fn compare_names(&self, a: &str, b: &str) -> Ordering;
 }
 
 /// A colour, as the screens draw it.

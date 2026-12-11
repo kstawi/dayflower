@@ -4,12 +4,15 @@
 
 //! The golden files recorded from C# by `tools/Dayflower.DevTool/CorpusApp.cs`: settings.json
 //! (`tests/corpus/app-settings.json`), reminders.json and invitations.json (`app-state.json`), and copies of small
-//! pieces of the app's logic (`app-logic.json`). Every case must come out the same in Rust, apart from those listed
-//! in `PENDING` with the open question that settles them.
+//! pieces of the app's logic (`app-logic.json`). Every case must come out the same in Rust, apart from those the
+//! project owner decided (docs/RUST-PORT.md, section 8), listed in `DECIDED` with the decision; each of those is
+//! checked to give the decided result instead.
 
-use serde_json::Value;
+use std::collections::BTreeMap;
 
 use dayflower_core::display::LocalSpan;
+use jiff::ZonedDateTime;
+use serde_json::Value;
 
 use super::common::{TestCulture, TestPlatform, clock};
 use crate::json;
@@ -17,22 +20,38 @@ use crate::reminders::{id_of, snooze_until, when};
 use crate::settings::{AppSettings, Theme, WorldClockEntry};
 use crate::state::{InvitationState, ReminderState};
 
-/// Cases whose C# result Rust can't hold, waiting for the owner's answer (docs/RUST-PORT.md, question Q8 of step 6:
-/// files only a hand edit makes). Each is checked to still differ, so an answer that changes them is noticed.
-const PENDING: &[&str] = &[
-    "read: theme \"dark,light\"",
-    "read: theme \"Dark, Light\"",
-    "read: theme \"-1\"",
-    "read: theme 3",
-    "read: theme 7",
-    "read: theme -1",
-    "write: a theme with no name",
-    "read: worldClocks null",
-    "read: worldClocks [null]",
-    "read: worldClocks [{\"zoneId\": null, \"label\": null}]",
-    "read: a null dictionary",
-    "read: a null set",
-    "read: a null entry",
+/// 2026-12-11, accepted difference: a value C# never writes, put in by hand, reads as that setting's default.
+const HAND_EDIT: &str = "2026-12-11: a hand-edited value C# never writes reads as the default";
+
+/// 2026-12-07: the Rust app's dates end where jiff's do, late on 30 December 9999.
+const LAST_DATE: &str = "2026-12-07: dates end at jiff's last moment, late on 30 December 9999";
+
+/// The cases decided to differ from C#, with the decision.
+const DECIDED: &[(&str, &str)] = &[
+    ("write: a theme with no name", HAND_EDIT),
+    ("read: theme \"dark,light\"", HAND_EDIT),
+    ("read: theme \"Dark, Light\"", HAND_EDIT),
+    ("read: theme \"-1\"", HAND_EDIT),
+    ("read: theme 3", HAND_EDIT),
+    ("read: theme 7", HAND_EDIT),
+    ("read: theme -1", HAND_EDIT),
+    ("read: worldClocks null", HAND_EDIT),
+    ("read: worldClocks [null]", HAND_EDIT),
+    (
+        "read: worldClocks [{\"zoneId\": null, \"label\": null}]",
+        HAND_EDIT,
+    ),
+    ("read: a null dictionary", HAND_EDIT),
+    ("read: a null set", HAND_EDIT),
+    ("read: a null entry", HAND_EDIT),
+    (
+        "write: moments with their own offsets and fractions",
+        LAST_DATE,
+    ),
+    (
+        "read: the moment \"9999-12-31T23:59:59.9999999+00:00\"",
+        LAST_DATE,
+    ),
 ];
 
 fn corpus(name: &str) -> Vec<Value> {
@@ -57,25 +76,40 @@ fn bytes(case: &Value) -> Vec<u8> {
     }
 }
 
-/// The settings a case lists, or `None` where Rust can't hold them.
-fn settings(values: &Value) -> Option<AppSettings> {
+/// What Rust should hold for the settings a case lists: C#'s, or the default where a hand edit put in a value C#
+/// never writes. The reason, when it isn't C#'s.
+fn settings(values: &Value) -> (AppSettings, Option<&'static str>) {
     let int = |name: &str| i32::try_from(values[name].as_i64().unwrap()).unwrap();
     let flag = |name: &str| values[name].as_bool().unwrap();
     let text = |name: &str| values[name].as_str().map(str::to_owned);
-    let mut clocks = Vec::new();
-    for clock in values["world_clocks"].as_array()? {
-        clocks.push(WorldClockEntry {
-            zone_id: clock.get("zone_id")?.as_str()?.to_owned(),
-            label: clock.get("label")?.as_str()?.to_owned(),
+    let mut decided = None;
+    let theme = match values["theme"].as_str().unwrap() {
+        "System" => Theme::System,
+        "Light" => Theme::Light,
+        "Dark" => Theme::Dark,
+        _ => {
+            decided = Some(HAND_EDIT);
+            Theme::System
+        }
+    };
+    let clocks: Option<Vec<WorldClockEntry>> =
+        values["world_clocks"].as_array().and_then(|clocks| {
+            clocks
+                .iter()
+                .map(|c| {
+                    Some(WorldClockEntry {
+                        zone_id: c.get("zone_id")?.as_str()?.to_owned(),
+                        label: c.get("label")?.as_str()?.to_owned(),
+                    })
+                })
+                .collect()
         });
-    }
-    Some(AppSettings {
-        theme: match values["theme"].as_str().unwrap() {
-            "System" => Theme::System,
-            "Light" => Theme::Light,
-            "Dark" => Theme::Dark,
-            _ => return None,
-        },
+    let world_clocks = clocks.unwrap_or_else(|| {
+        decided = Some(HAND_EDIT);
+        Vec::new()
+    });
+    let settings = AppSettings {
+        theme,
         workday_start_hour: int("workday_start_hour"),
         workday_end_hour: int("workday_end_hour"),
         join_lead_minutes: int("join_lead_minutes"),
@@ -85,34 +119,34 @@ fn settings(values: &Value) -> Option<AppSettings> {
         default_calendar: text("default_calendar"),
         show_declined_events: flag("show_declined_events"),
         invitation_notifications: flag("invitation_notifications"),
-        world_clocks: clocks,
+        world_clocks,
         run_in_background: flag("run_in_background"),
         background_notice_shown: flag("background_notice_shown"),
-    })
+    };
+    (settings, decided)
 }
 
-/// Cases the project owner decided differ from C# (docs/RUST-PORT.md, section 8), with the decision.
-const DECIDED: &[(&str, &str)] = &[
-    (
-        "write: moments with their own offsets and fractions",
-        "2026-12-07: dates end at jiff's last moment, late on 30 December 9999; a snooze until 31 December 9999 can't be held",
-    ),
-    (
-        "read: the moment \"9999-12-31T23:59:59.9999999+00:00\"",
-        "2026-12-07: the same; the file reads as broken, as one .NET can't read does",
-    ),
-];
-
-/// Runs `check` on every case, gathering failures; a pending or decided case must fail, and is reported if it passes.
-fn check_all(cases: &[Value], check: impl Fn(&Value) -> Result<(), String>) -> usize {
+/// Runs `check` on every case: it gives the reason a case differs from C#, if it does, which must be the one listed
+/// in `DECIDED`; failures are gathered.
+fn check_all(
+    cases: &[Value],
+    check: impl Fn(&Value) -> Result<Option<&'static str>, String>,
+) -> usize {
     let mut failures = Vec::new();
     for case in cases {
         let name = case["name"].as_str().unwrap();
-        let differs = PENDING.contains(&name) || DECIDED.iter().any(|(n, _)| *n == name);
-        match (check(case), differs) {
-            (Err(why), false) => failures.push(format!("{name}: {why}")),
-            (Ok(()), true) => failures.push(format!("{name}: passes, so it no longer differs")),
-            _ => {}
+        let listed = DECIDED
+            .iter()
+            .find(|(n, _)| *n == name)
+            .map(|(_, why)| *why);
+        match check(case) {
+            Err(why) => failures.push(format!("{name}: {why}")),
+            Ok(decided) if decided != listed => {
+                failures.push(format!(
+                    "{name}: differs by {decided:?}, listed as {listed:?}"
+                ));
+            }
+            Ok(_) => {}
         }
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
@@ -123,38 +157,63 @@ fn check_all(cases: &[Value], check: impl Fn(&Value) -> Result<(), String>) -> u
 fn settings_json_is_written_and_read_as_csharp_does() {
     let cases = corpus("app-settings");
     let count = check_all(&cases, |case| {
-        let expected = settings(&case["settings"]).ok_or("C#'s settings can't be held")?;
-        let threw = case["threw"].as_str();
+        let (expected, decided) = settings(&case["settings"]);
+        let saved = case["saved"].as_str().unwrap();
         if case["text"].is_null() && case["hex"].is_null() {
             // A write case; what's written must also read back the same.
+            if decided.is_some() {
+                // Rust can't hold what C# wrote; reading it gives the default.
+                let read = AppSettings::from_json(saved).map_err(|_| "can't read C#'s file")?;
+                return (read == expected)
+                    .then_some(decided)
+                    .ok_or(format!("read {read:?}"));
+            }
             let written = expected.to_json();
-            if written != case["saved"].as_str().unwrap() {
+            if written != saved {
                 return Err(format!("wrote {written:?}"));
             }
             let read = AppSettings::from_json(&written).map_err(|_| "can't read it back")?;
-            return (read == expected).then_some(()).ok_or(format!("read back {read:?}"));
+            return (read == expected)
+                .then_some(None)
+                .ok_or(format!("read back {read:?}"));
         }
+
         let folder = temp_folder();
         std::fs::write(folder.join("settings.json"), bytes(case)).unwrap();
         let read = AppSettings::load(&folder);
-        let failed = AppSettings::from_json(&json::read_file(&folder.join("settings.json")).unwrap().unwrap()).is_err();
+        let text = json::read_file(&folder.join("settings.json"))
+            .unwrap()
+            .unwrap();
         std::fs::remove_dir_all(&folder).unwrap();
+        let failed = AppSettings::from_json(&text).is_err();
+        let threw = case["threw"].as_str();
         if failed != threw.is_some() {
             return Err(format!("failed: {failed}, C# threw {threw:?}"));
         }
         if read != expected {
             return Err(format!("read {read:?}"));
         }
-        let saved = read.to_json();
-        (saved == case["saved"].as_str().unwrap()).then_some(()).ok_or(format!("saved {saved:?}"))
+        let written = read.to_json();
+        let wanted = if decided.is_some() {
+            expected.to_json()
+        } else {
+            saved.to_owned()
+        };
+        (written == wanted)
+            .then_some(decided)
+            .ok_or(format!("saved {written:?}"))
     });
     assert_eq!(count, 105);
 }
 
-/// The values of a moment dictionary as C# listed them: [key, moment with all seven digits of its ticks].
-fn moments(values: &Value) -> Option<Vec<(String, String)>> {
-    let mut result: Vec<(String, String)> = values
-        .as_array()?
+/// The values of a moment dictionary as C# listed them: [key, moment with all seven digits of its ticks], sorted; a
+/// `null` dictionary as empty, as decided.
+fn moments(values: &Value, decided: &mut Option<&'static str>) -> Vec<(String, String)> {
+    let Some(pairs) = values.as_array() else {
+        *decided = Some(HAND_EDIT);
+        return Vec::new();
+    };
+    let mut result: Vec<(String, String)> = pairs
         .iter()
         .map(|pair| {
             (
@@ -164,10 +223,28 @@ fn moments(values: &Value) -> Option<Vec<(String, String)>> {
         })
         .collect();
     result.sort();
-    Some(result)
+    result
 }
 
-fn ticks_text(at: &jiff::ZonedDateTime) -> String {
+/// A set as C# listed it; a `null` set as empty and `null` entries left out, as decided.
+fn set(values: &Value, decided: &mut Option<&'static str>) -> Vec<String> {
+    let Some(entries) = values.as_array() else {
+        *decided = Some(HAND_EDIT);
+        return Vec::new();
+    };
+    entries
+        .iter()
+        .filter_map(|v| {
+            let entry = v.as_str().map(str::to_owned);
+            if entry.is_none() {
+                *decided = Some(HAND_EDIT);
+            }
+            entry
+        })
+        .collect()
+}
+
+fn ticks_text(at: &ZonedDateTime) -> String {
     let text = json::moment(at);
     // C#'s listing writes every digit of the ticks; ours drops trailing zeros and the point. Put them back.
     let (clock, offset) = text.split_at(text.len() - 6);
@@ -176,7 +253,7 @@ fn ticks_text(at: &jiff::ZonedDateTime) -> String {
 }
 
 /// Two compact files with the same entries: exact when each dictionary has at most one entry (key order may differ
-/// from C#'s otherwise), and the same values either way.
+/// from C#'s otherwise, which is fine: docs/RUST-PORT.md section 2), and the same values either way.
 fn same_file(written: &str, expected: &str) -> Result<(), String> {
     let parsed = |text: &str| serde_json::from_str::<Value>(text).unwrap();
     let one_each = parsed(expected)
@@ -190,86 +267,91 @@ fn same_file(written: &str, expected: &str) -> Result<(), String> {
     Ok(())
 }
 
+fn reminders_case(case: &Value) -> Result<Option<&'static str>, String> {
+    let mut decided = None;
+    let shown = moments(&case["shown"], &mut decided);
+    let snoozed = moments(&case["snoozed"], &mut decided);
+    let state = match case["text"].as_str() {
+        Some(text) => {
+            let read = ReminderState::from_json(text);
+            let threw = case["threw"].as_str();
+            if read.is_err() != threw.is_some() {
+                // A moment past jiff's last can't be read, where C# reads it.
+                if read.is_err() && shown.iter().any(|(_, at)| at.starts_with("9999-12-31")) {
+                    return Ok(Some(LAST_DATE));
+                }
+                return Err(format!("read {read:?}, C# threw {threw:?}"));
+            }
+            read.unwrap_or_default()
+        }
+        None => {
+            // A write case: the state from the values listed.
+            let state_of = |pairs: &[(String, String)]| -> Option<BTreeMap<String, ZonedDateTime>> {
+                pairs
+                    .iter()
+                    .map(|(k, at)| Some((k.clone(), json::parse_moment(at)?)))
+                    .collect()
+            };
+            match (state_of(&shown), state_of(&snoozed)) {
+                (Some(shown), Some(snoozed)) => ReminderState { shown, snoozed },
+                _ => return Ok(Some(LAST_DATE)),
+            }
+        }
+    };
+    let listed = |values: &BTreeMap<String, ZonedDateTime>| {
+        values
+            .iter()
+            .map(|(k, at)| (k.clone(), ticks_text(at)))
+            .collect::<Vec<_>>()
+    };
+    if listed(&state.shown) != shown || listed(&state.snoozed) != snoozed {
+        return Err(format!("read {state:?}"));
+    }
+    if decided.is_none() {
+        same_file(&state.to_json(), case["saved"].as_str().unwrap())?;
+    }
+    Ok(decided)
+}
+
+fn invitations_case(case: &Value) -> Result<Option<&'static str>, String> {
+    let mut decided = None;
+    let expected = InvitationState {
+        known: set(&case["known"], &mut decided),
+        seeded: set(&case["seeded"], &mut decided),
+    };
+    let state = match case["text"].as_str() {
+        Some(text) => {
+            let read = InvitationState::from_json(text);
+            let threw = case["threw"].as_str();
+            if read.is_err() != threw.is_some() {
+                return Err(format!("read {read:?}, C# threw {threw:?}"));
+            }
+            read.unwrap_or_default()
+        }
+        None => expected.clone(),
+    };
+    if state != expected {
+        return Err(format!("read {state:?}"));
+    }
+    // Sets are written in C#'s order, so the text is exact.
+    let written = state.to_json();
+    if decided.is_none() && written != case["saved"].as_str().unwrap() {
+        return Err(format!("wrote {written:?}"));
+    }
+    Ok(decided)
+}
+
 #[test]
 fn reminders_and_invitations_json_are_written_and_read_as_csharp_does() {
     let cases = corpus("app-state");
     let count = check_all(&cases, |case| {
-        let text = case["text"].as_str();
-        let threw = case["threw"].as_str();
-        let saved = case["saved"].as_str().unwrap();
         if case["file"] == "reminders" {
-            let state = match text {
-                Some(text) => {
-                    let read = ReminderState::from_json(text);
-                    if read.is_err() != threw.is_some() {
-                        return Err(format!("read {read:?}, C# threw {threw:?}"));
-                    }
-                    read.unwrap_or_default()
-                }
-                None => {
-                    // A write case: build the state from the values listed.
-                    let state_of = |values: &Value| {
-                        moments(values)
-                            .unwrap_or_default()
-                            .into_iter()
-                            .map(|(k, at)| Some((k, json::parse_moment(&at)?)))
-                            .collect::<Option<_>>()
-                            .ok_or("a moment Rust can't hold")
-                    };
-                    ReminderState {
-                        shown: state_of(&case["shown"])?,
-                        snoozed: state_of(&case["snoozed"])?,
-                    }
-                }
-            };
-            let listed = |values: &std::collections::BTreeMap<String, jiff::ZonedDateTime>| {
-                values.iter().map(|(k, at)| (k.clone(), ticks_text(at))).collect::<Vec<_>>()
-            };
-            let expected_shown = moments(&case["shown"]).ok_or("C#'s Shown is null")?;
-            let expected_snoozed = moments(&case["snoozed"]).ok_or("C#'s Snoozed is null")?;
-            if listed(&state.shown) != expected_shown || listed(&state.snoozed) != expected_snoozed {
-                return Err(format!("read {state:?}"));
-            }
-            same_file(&state.to_json(), saved)
+            reminders_case(case)
         } else {
-            let list = |values: &Value| -> Option<Vec<String>> {
-                values.as_array()?.iter().map(|v| v.as_str().map(str::to_owned)).collect()
-            };
-            let expected = InvitationState {
-                known: list(&case["known"]).ok_or("C#'s Known can't be held")?,
-                seeded: list(&case["seeded"]).ok_or("C#'s Seeded can't be held")?,
-            };
-            let state = match text {
-                Some(text) => {
-                    let read = InvitationState::from_json(text);
-                    if read.is_err() != threw.is_some() {
-                        return Err(format!("read {read:?}, C# threw {threw:?}"));
-                    }
-                    read.unwrap_or_default()
-                }
-                None => expected.clone(),
-            };
-            if state != expected {
-                return Err(format!("read {state:?}"));
-            }
-            // Sets are written in C#'s order, so the text is exact.
-            let written = state.to_json();
-            (written == saved).then_some(()).ok_or(format!("wrote {written:?}"))
+            invitations_case(case)
         }
     });
     assert_eq!(count, 57);
-}
-
-fn temp_folder() -> std::path::PathBuf {
-    use std::sync::atomic::{AtomicUsize, Ordering};
-    static NEXT: AtomicUsize = AtomicUsize::new(0);
-    let folder = std::env::temp_dir().join(format!(
-        "dayflower-services-golden-{}-{}",
-        std::process::id(),
-        NEXT.fetch_add(1, Ordering::Relaxed)
-    ));
-    std::fs::create_dir_all(&folder).unwrap();
-    folder
 }
 
 #[test]
@@ -301,15 +383,35 @@ fn copied_logic_gives_what_csharp_gives() {
     let snoozes = list("snooze");
     for c in &snoozes {
         let platform = TestPlatform::new(&text(c, "zone"), &text(c, "now"));
-        let until = snooze_until(&*platform, clock(&text(c, "start")), c["choice"].as_str()).unwrap();
+        let until =
+            snooze_until(&*platform, clock(&text(c, "start")), c["choice"].as_str()).unwrap();
         assert_eq!(ticks_text(&until), text(c, "until"), "{c}");
     }
 
     let colors = list("colors");
     for c in &colors {
         let rgb = crate::parse_color(c["text"].as_str());
-        assert_eq!(format!("#{:02x}{:02x}{:02x}", rgb.r, rgb.g, rgb.b), text(c, "color"), "{c}");
+        assert_eq!(
+            format!("#{:02x}{:02x}{:02x}", rgb.r, rgb.g, rgb.b),
+            text(c, "color"),
+            "{c}"
+        );
     }
 
-    assert_eq!((ids.len(), whens.len(), snoozes.len(), colors.len()), (6, 57, 27, 28));
+    assert_eq!(
+        (ids.len(), whens.len(), snoozes.len(), colors.len()),
+        (6, 57, 27, 28)
+    );
+}
+
+fn temp_folder() -> std::path::PathBuf {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    let folder = std::env::temp_dir().join(format!(
+        "dayflower-services-golden-{}-{}",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    ));
+    std::fs::create_dir_all(&folder).unwrap();
+    folder
 }

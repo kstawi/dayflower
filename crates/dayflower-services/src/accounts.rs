@@ -69,7 +69,10 @@ pub struct AccountView {
 impl AccountView {
     /// The warning under an account that needs signing in again.
     pub fn sign_in_message(&self) -> String {
-        format!("Google stopped accepting the saved sign-in for {}.", self.email)
+        format!(
+            "Google stopped accepting the saved sign-in for {}.",
+            self.email
+        )
     }
 }
 
@@ -238,7 +241,12 @@ impl Accounts {
     /// Signs in through the browser and saves the account, then waits for the sync that downloads its calendars; the
     /// "signing in" bar stays up until that sync finishes, as in C# (kept for parity, docs/RUST-PORT.md section 7).
     fn sign_in(&self, login_hint: Option<&str>) {
-        let Some(provider) = self.services.provider(GOOGLE).filter(|p| p.is_configured()).cloned() else {
+        let Some(provider) = self
+            .services
+            .provider(GOOGLE)
+            .filter(|p| p.is_configured())
+            .cloned()
+        else {
             self.show_message(
                 Severity::Error,
                 "Can't sign in",
@@ -252,8 +260,8 @@ impl Accounts {
         {
             let mut state = self.state();
             // Fixed by decision: one sign-in at a time; C#'s second sign-in shared the first's cancellation and
-            // failed in its clean-up.
-            // TODO(owner Q4): a second sign-in while one runs is ignored.
+            // failed in its clean-up. While one waits in the browser the window disables Add account and Sign in
+            // (`AccountsView::is_signing_in`; decided 2026-12-11); one asked for anyway is ignored.
             if state.sign_in.is_some() {
                 return;
             }
@@ -279,7 +287,7 @@ impl Accounts {
             ),
             Err(other) => {
                 error!(error = %other, "Sign-in failed");
-                // TODO(owner Q6): the error's own text, which differs from .NET's.
+                // The error's own wording, where C# shows .NET's (an accepted difference, 2026-12-11).
                 self.show_message(Severity::Error, "Couldn't sign in", &other.to_string(), false);
             }
         }
@@ -313,10 +321,15 @@ impl Accounts {
         self.save(provider.id(), &account)
             .map_err(ProviderError::Other)?;
         info!(account = %account.account_id, "Signed in");
-        self.load().map_err(|e| ProviderError::Other(e.to_string()))?;
+        self.load()
+            .map_err(|e| ProviderError::Other(e.to_string()))?;
         self.show_message(
             Severity::Success,
-            if existing { "Signed in again" } else { "Account added" },
+            if existing {
+                "Signed in again"
+            } else {
+                "Account added"
+            },
             &format!("{}: downloading calendars…", account.email),
             true,
         );
@@ -373,7 +386,7 @@ impl Accounts {
             warn!(account = account_id, %error, "Couldn't revoke access");
         }
         if let Err(error) = self.services.store.remove_account(account_id) {
-            // TODO(owner Q9): C# lets this error through.
+            // C# lets this error through; logged instead (an accepted difference, 2026-12-11).
             error!(account = account_id, %error, "Couldn't remove the account");
             return;
         }
@@ -416,7 +429,12 @@ impl Accounts {
     /// Shows or hides a calendar.
     pub fn set_calendar_visible(&self, account_id: &str, calendar_id: &str, visible: bool) {
         self.change(|state| {
-            for calendar in state.view.accounts.iter_mut().flat_map(|a| &mut a.calendars) {
+            for calendar in state
+                .view
+                .accounts
+                .iter_mut()
+                .flat_map(|a| &mut a.calendars)
+            {
                 if calendar.account_id == account_id && calendar.id == calendar_id {
                     calendar.is_visible = visible;
                 }
@@ -428,7 +446,7 @@ impl Accounts {
             .set_calendar_visible(account_id, calendar_id, visible)
         {
             Ok(()) => (self.on_calendars_changed)(),
-            // TODO(owner Q9): C# loses this error (it isn't awaited).
+            // C# loses this error, as nothing waits for it; logged here.
             Err(error) => error!(%error, "Couldn't show or hide the calendar"),
         }
     }
@@ -459,8 +477,8 @@ impl Accounts {
                 format!("Synced at {time}, with problems. See the log.")
             }
             Ok(_) => format!("Synced at {time}"),
-            // Fixed by decision: C# never reported a pass that failed, so this stayed on "Syncing…".
-            // TODO(owner Q1): the wording.
+            // Fixed by decision: C# never reported a pass that failed, so this stayed on "Syncing…"; the wording
+            // decided 2026-12-11.
             Err(_) => format!("Couldn't sync at {time}. See the log."),
         };
         self.change(|state| {
@@ -479,7 +497,12 @@ impl Accounts {
     /// Hides message `number`, if it's still the one showing (the window's six-second timer).
     pub fn hide_message(&self, number: u64) {
         self.change(|state| {
-            if state.view.message.as_ref().is_some_and(|m| m.number == number) {
+            if state
+                .view
+                .message
+                .as_ref()
+                .is_some_and(|m| m.number == number)
+            {
                 state.view.message = None;
             }
         });

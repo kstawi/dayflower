@@ -52,7 +52,13 @@ fn summary(text: &str) -> EventEdit {
 #[test]
 fn a_change_goes_into_the_cache_and_a_sync_follows() {
     let e = edits();
-    let created = timed(ME, "primary", "new", "2026-11-07T09:00:00+01:00", "2026-11-07T10:00:00+01:00");
+    let created = timed(
+        ME,
+        "primary",
+        "new",
+        "2026-11-07T09:00:00+01:00",
+        "2026-11-07T10:00:00+01:00",
+    );
     let payload = e.world.provider.payload(&created);
     e.world.provider.answer(Ok(vec![EventChange {
         event_id: "new".to_owned(),
@@ -62,7 +68,9 @@ fn a_change_goes_into_the_cache_and_a_sync_follows() {
         }),
     }]));
 
-    e.edits.create(ME, "primary", &summary("New"), false).unwrap();
+    e.edits
+        .create(ME, "primary", &summary("New"), false)
+        .unwrap();
 
     assert_eq!(
         e.world.provider.calls(),
@@ -71,7 +79,13 @@ fn a_change_goes_into_the_cache_and_a_sync_follows() {
             Call::Create("primary".to_owned(), summary("New"), false)
         ]
     );
-    assert!(e.world.store.event(&EventKey::new(ME, "primary", "new")).unwrap().is_some());
+    assert!(
+        e.world
+            .store
+            .event(&EventKey::new(ME, "primary", "new"))
+            .unwrap()
+            .is_some()
+    );
     assert_eq!(e.changed.load(Ordering::SeqCst), 1);
     eventually(|| e.syncs.load(Ordering::SeqCst) >= 1);
 }
@@ -80,7 +94,10 @@ fn a_change_goes_into_the_cache_and_a_sync_follows() {
 fn offline_nothing_is_sent_and_no_sync_follows() {
     let e = edits();
     e.world.platform.online.store(false, Ordering::Relaxed);
-    let failed = e.edits.create(ME, "primary", &summary("New"), false).unwrap_err();
+    let failed = e
+        .edits
+        .create(ME, "primary", &summary("New"), false)
+        .unwrap_err();
     assert_eq!(failed.title, "You're offline");
     assert_eq!(
         failed.message,
@@ -95,7 +112,10 @@ fn offline_nothing_is_sent_and_no_sync_follows() {
 fn failure(error: ProviderError) -> EditFailed {
     let e = edits();
     e.world.provider.answer(Err(error));
-    let failed = e.edits.create(ME, "primary", &summary("New"), false).unwrap_err();
+    let failed = e
+        .edits
+        .create(ME, "primary", &summary("New"), false)
+        .unwrap_err();
     // Whatever happened, a sync follows (EventEditService.cs:170-174); nothing changed.
     eventually(|| e.syncs.load(Ordering::SeqCst) >= 1);
     assert_eq!(e.changed.load(Ordering::SeqCst), 0);
@@ -120,26 +140,47 @@ fn refused(status: u16, message: &str) -> ProviderError {
 #[test]
 fn errors_are_worded_as_csharp_words_them() {
     assert_eq!(
-        failure(refused(403, "Google Calendar API error 403 (forbidden): You need to have writer access")),
-        worded("Google didn't allow that", "Google says: You need to have writer access")
+        failure(refused(
+            403,
+            "Google Calendar API error 403 (forbidden): You need to have writer access"
+        )),
+        worded(
+            "Google didn't allow that",
+            "Google says: You need to have writer access"
+        )
     );
     assert_eq!(
         failure(refused(403, "Google Calendar API error 403 (forbidden): ")),
-        worded("Google didn't allow that", "You may not have permission to change this event.")
+        worded(
+            "Google didn't allow that",
+            "You may not have permission to change this event."
+        )
     );
     assert_eq!(
         failure(refused(403, "Forbidden")),
-        worded("Google didn't allow that", "You may not have permission to change this event.")
+        worded(
+            "Google didn't allow that",
+            "You may not have permission to change this event."
+        )
     );
     for status in [404, 410] {
         assert_eq!(
             failure(refused(status, "Google Calendar API error: Not Found")),
-            worded("The event is gone", "It was deleted or moved elsewhere. Dayflower is syncing to catch up.")
+            worded(
+                "The event is gone",
+                "It was deleted or moved elsewhere. Dayflower is syncing to catch up."
+            )
         );
     }
     assert_eq!(
-        failure(refused(500, "Google Calendar API error 500: Backend Error: try later")),
-        worded("Google couldn't save that", "Google says: Backend Error: try later")
+        failure(refused(
+            500,
+            "Google Calendar API error 500: Backend Error: try later"
+        )),
+        worded(
+            "Google couldn't save that",
+            "Google says: Backend Error: try later"
+        )
     );
     assert_eq!(
         failure(refused(400, "Bad Request")),
@@ -147,9 +188,12 @@ fn errors_are_worded_as_csharp_words_them() {
     );
     assert_eq!(
         failure(ProviderError::Offline("No such host is known.".to_owned())),
-        worded("Couldn't reach Google", "Check your internet connection and try again.")
+        worded(
+            "Couldn't reach Google",
+            "Check your internet connection and try again."
+        )
     );
-    // TODO(owner Q6): the error's own text, which differs from .NET's.
+    // The error's own wording, where C# shows .NET's (an accepted difference, 2026-12-11).
     assert_eq!(
         failure(ProviderError::TimedOut("The request timed out.".to_owned())),
         worded("Something went wrong", "The request timed out.")
@@ -159,10 +203,13 @@ fn errors_are_worded_as_csharp_words_them() {
 #[test]
 fn a_refused_sign_in_marks_the_account() {
     let e = edits();
-    e.world
-        .provider
-        .answer(Err(ProviderError::SignInRequired("invalid_grant".to_owned())));
-    let failed = e.edits.create(ME, "primary", &summary("New"), false).unwrap_err();
+    e.world.provider.answer(Err(ProviderError::SignInRequired(
+        "invalid_grant".to_owned(),
+    )));
+    let failed = e
+        .edits
+        .create(ME, "primary", &summary("New"), false)
+        .unwrap_err();
     assert_eq!(
         failed,
         worded(
@@ -170,7 +217,10 @@ fn a_refused_sign_in_marks_the_account() {
             "Google stopped accepting this account's saved sign-in. Sign in again from the side pane, then try once more."
         )
     );
-    assert_eq!(e.world.store.accounts().unwrap()[0].state, AccountState::NeedsSignIn);
+    assert_eq!(
+        e.world.store.accounts().unwrap()[0].state,
+        AccountState::NeedsSignIn
+    );
 }
 
 #[test]
@@ -180,8 +230,14 @@ fn a_secret_that_cant_be_read_is_something_that_went_wrong() {
         .store
         .save_account(&e.world.store.accounts().unwrap()[0], b"broken")
         .unwrap();
-    let failed = e.edits.create(ME, "primary", &summary("New"), false).unwrap_err();
-    assert_eq!(failed, worded("Something went wrong", "The data is invalid."));
+    let failed = e
+        .edits
+        .create(ME, "primary", &summary("New"), false)
+        .unwrap_err();
+    assert_eq!(
+        failed,
+        worded("Something went wrong", "The data is invalid.")
+    );
 }
 
 #[test]
@@ -211,7 +267,13 @@ fn a_connection_is_kept_per_account_until_its_sign_in_changes() {
 #[test]
 fn every_kind_of_change_reaches_the_provider() {
     let e = edits();
-    let event = timed(ME, "primary", "e", "2026-11-07T09:00:00+01:00", "2026-11-07T10:00:00+01:00");
+    let event = timed(
+        ME,
+        "primary",
+        "e",
+        "2026-11-07T09:00:00+01:00",
+        "2026-11-07T10:00:00+01:00",
+    );
     let target = dayflower_core::editing::EventTarget {
         event: event.clone(),
         original_start: None,
@@ -222,9 +284,15 @@ fn every_kind_of_change_reaches_the_provider() {
         response: dayflower_core::model::AttendeeResponse::Accepted,
         comment: None,
     };
-    e.edits.update(&target, &summary("x"), EditScope::AllEvents, true).unwrap();
-    e.edits.delete(&target, EditScope::ThisAndFollowing, false).unwrap();
-    e.edits.respond(&target, &rsvp, EditScope::ThisEvent).unwrap();
+    e.edits
+        .update(&target, &summary("x"), EditScope::AllEvents, true)
+        .unwrap();
+    e.edits
+        .delete(&target, EditScope::ThisAndFollowing, false)
+        .unwrap();
+    e.edits
+        .respond(&target, &rsvp, EditScope::ThisEvent)
+        .unwrap();
     assert_eq!(
         e.world.provider.calls()[1..],
         [
@@ -247,7 +315,13 @@ fn guest(email: &str, name: Option<&str>) -> Attendee {
 #[test]
 fn known_people_are_counted_ignoring_case_most_frequent_first() {
     let e = edits();
-    let mut one = timed(ME, "primary", "1", "2026-11-02T09:00:00+01:00", "2026-11-02T10:00:00+01:00");
+    let mut one = timed(
+        ME,
+        "primary",
+        "1",
+        "2026-11-02T09:00:00+01:00",
+        "2026-11-02T10:00:00+01:00",
+    );
     one.attendees = vec![
         guest("Bob@Example.com", None),
         guest("ann@example.com", Some("Ann")),
@@ -259,9 +333,24 @@ fn known_people_are_counted_ignoring_case_most_frequent_first() {
             ..Attendee::default()
         },
     ];
-    let mut two = timed(ME, "primary", "2", "2026-11-03T09:00:00+01:00", "2026-11-03T10:00:00+01:00");
-    two.attendees = vec![guest("bob@example.com", Some("Bob")), guest("ME@EXAMPLE.COM", None)];
-    let mut far = timed(ME, "primary", "3", "2027-06-01T09:00:00+01:00", "2027-06-01T10:00:00+01:00");
+    let mut two = timed(
+        ME,
+        "primary",
+        "2",
+        "2026-11-03T09:00:00+01:00",
+        "2026-11-03T10:00:00+01:00",
+    );
+    two.attendees = vec![
+        guest("bob@example.com", Some("Bob")),
+        guest("ME@EXAMPLE.COM", None),
+    ];
+    let mut far = timed(
+        ME,
+        "primary",
+        "3",
+        "2027-06-01T09:00:00+01:00",
+        "2027-06-01T10:00:00+01:00",
+    );
     far.attendees = vec![guest("far@example.com", None)];
     for event in [&one, &two, &far] {
         e.world.event(event);
@@ -284,7 +373,13 @@ fn known_people_are_counted_ignoring_case_most_frequent_first() {
 
     // Kept until a change is made.
     e.world.event(&far.clone());
-    let mut more = timed(ME, "primary", "4", "2026-11-04T09:00:00+01:00", "2026-11-04T10:00:00+01:00");
+    let mut more = timed(
+        ME,
+        "primary",
+        "4",
+        "2026-11-04T09:00:00+01:00",
+        "2026-11-04T10:00:00+01:00",
+    );
     more.attendees = vec![guest("new@example.com", None)];
     e.world.event(&more);
     assert_eq!(e.edits.known_people().unwrap().len(), 2);
@@ -301,14 +396,26 @@ fn free_busy_is_none_when_it_cant_be_found_out() {
     assert!(e.edits.free_busy(ME, &[], from, to, &none).is_none());
     assert!(e.world.provider.calls().is_empty());
 
-    assert_eq!(e.edits.free_busy(ME, &emails, from, to, &none).unwrap().len(), 1);
+    assert_eq!(
+        e.edits
+            .free_busy(ME, &emails, from, to, &none)
+            .unwrap()
+            .len(),
+        1
+    );
 
-    e.world.provider.answer(Err(ProviderError::Offline("down".to_owned())));
+    e.world
+        .provider
+        .answer(Err(ProviderError::Offline("down".to_owned())));
     assert!(e.edits.free_busy(ME, &emails, from, to, &none).is_none());
 
     let cancelled = CancellationToken::new();
     cancelled.cancel();
-    assert!(e.edits.free_busy(ME, &emails, from, to, &cancelled).is_none());
+    assert!(
+        e.edits
+            .free_busy(ME, &emails, from, to, &cancelled)
+            .is_none()
+    );
 
     e.world.platform.online.store(false, Ordering::Relaxed);
     let calls = e.world.provider.calls().len();
