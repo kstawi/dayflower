@@ -25,7 +25,7 @@ pub trait Platform: Send + Sync {
     /// (decided 2026-12-11): .NET's reading of local times, a skipped time moved an hour later. The result has the
     /// offset C# gives it, as a fixed offset, like a `DateTimeOffset`; a moment shown as a clock time uses
     /// [`local_zone`](Self::local_zone) instead.
-    fn local_moment(&self, clock: jiff::civil::DateTime) -> jiff::Zoned;
+    fn local_moment(&self, clock: jiff::civil::DateTime) -> jiff::ZonedDateTime;
 
     /// Whether the PC has a network connection, as Windows' `NetworkInformation` says.
     fn is_online(&self) -> bool;
