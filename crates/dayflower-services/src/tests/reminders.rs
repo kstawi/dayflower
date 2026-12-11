@@ -1,0 +1,387 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+//! `ReminderScheduler.cs`: planning, what's due, the notification's content, snoozing, Join, the state across
+//! restarts, and the three bugs fixed by decision.
+
+use std::sync::Arc;
+use std::sync::atomic::Ordering;
+use std::sync::mpsc;
+
+use dayflower_core::model::AttendeeResponse;
+use jiff::SignedDuration;
+
+use super::common::*;
+use crate::platform::{NotificationAction, ReminderToast};
+use crate::reminders::{ReminderScheduler, id_of};
+use crate::settings::Settings;
+
+struct Reminders {
+    world: World,
+    notifier: Arc<TestNotifier>,
+    settings: Arc<Settings>,
+    scheduler: ReminderScheduler,
+}
+
+impl Reminders {
+    fn new(now: &str) -> Self {
+        let world = World::new(now);
+        world.account(ME, "me@example.com");
+        world.calendar(ME, "primary", true);
+        Self::with(world)
+    }
+
+    fn with(world: World) -> Self {
+        let notifier = Arc::new(TestNotifier::default());
+        let settings = Arc::new(Settings::load(&world.folder));
+        let scheduler = Self::scheduler(&world, &notifier, &settings);
+        Self {
+            world,
+            notifier,
+            settings,
+            scheduler,
+        }
+    }
+
+    fn scheduler(world: &World, notifier: &Arc<TestNotifier>, settings: &Arc<Settings>) -> ReminderScheduler {
+        ReminderScheduler::new(
+            world.services.clone(),
+            settings.clone(),
+            notifier.clone(),
+            Arc::new(TestCulture),
+            world.folder.clone(),
+        )
+    }
+
+    /// Makes a new scheduler over the same folder, as a restart does.
+    fn restart(&mut self) {
+        self.scheduler = Self::scheduler(&self.world, &self.notifier, &self.settings);
+    }
+
+    /// Sets the clock and checks what's due; the toasts shown by that check.
+    fn at(&self, now: &str) -> Vec<ReminderToast> {
+        self.world.platform.set(now);
+        self.check()
+    }
+
+    fn check(&self) -> Vec<ReminderToast> {
+        let before = self.notifier.reminders.lock().unwrap().len();
+        self.scheduler.check_due();
+        self.notifier.reminders.lock().unwrap()[before..].to_vec()
+    }
+
+    fn file(&self) -> String {
+        std::fs::read_to_string(self.world.folder.join("reminders.json")).unwrap_or_default()
+    }
+}
+
+fn whens(toasts: &[ReminderToast]) -> Vec<&str> {
+    toasts.iter().map(|t| t.when.as_str()).collect()
+}
+
+const RANGE: &str = "TimeRange(2026-11-06T10:00:00|2026-11-06T11:00:00)";
+
+/// 10:00 to 11:00 in Warsaw on 6 November, a Meet call in Room 1, with the calendar's 10-minute default.
+fn standup() -> dayflower_core::model::CalendarEvent {
+    let mut event = meeting(timed(ME, "primary", "e", "2026-11-06T10:00:00+01:00", "2026-11-06T11:00:00+01:00"));
+    event.location = Some(" Room 1 ".to_owned());
+    event
+}
+
+#[test]
+fn a_reminder_shows_once_when_due_and_a_meeting_again_when_it_starts() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    assert!(r.check().is_empty());
+
+    let id = id_of("google:1|primary|e|2026-11-06T09:00:00Z");
+    assert_eq!(
+        r.at("2026-11-06T09:50:00+01:00"),
+        [ReminderToast {
+            id: id.clone(),
+            title: "Event e".to_owned(),
+            when: format!("In 10 minutes · {RANGE}"),
+            detail: Some("Room 1".to_owned()),
+            join_label: Some("Join Google Meet".to_owned()),
+            keep_on_screen: true,
+            offer_snooze: true,
+        }]
+    );
+    assert!(r.at("2026-11-06T09:50:10+01:00").is_empty());
+    assert_eq!(
+        r.file(),
+        r#"{"Shown":{"google:1|primary|e|2026-11-06T09:00:00Z@10":"2026-11-06T09:50:00+01:00"},"Snoozed":{}}"#
+    );
+
+    // The "starting now" alert, for a meeting (StartingNowAlert, ReminderScheduler.cs:76).
+    let starting = r.at("2026-11-06T10:00:00+01:00");
+    assert_eq!(whens(&starting), [format!("Starting now · {RANGE}")]);
+    assert_eq!(starting[0].id, id);
+    assert!(r.scheduler.find(Some(&id)).is_some());
+    assert!(r.scheduler.find(Some("0000000000000000")).is_none());
+}
+
+#[test]
+fn the_settings_shape_the_notifications() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.settings
+        .change(|s| {
+            s.keep_reminders_on_screen = false;
+            s.starting_now_alert = false;
+        })
+        .unwrap();
+    let mut event = standup();
+    event.location = Some("https://example.com/room".to_owned());
+    r.world.event(&event);
+    r.scheduler.start();
+    let shown = r.at("2026-11-06T10:59:30+01:00");
+    assert_eq!(shown.len(), 1);
+    assert!(!shown[0].keep_on_screen);
+    // A web address isn't a place: the meeting's service is shown instead; and no snooze in the event's last minute.
+    assert_eq!(shown[0].detail.as_deref(), Some("Google Meet"));
+    assert!(!shown[0].offer_snooze);
+    assert_eq!(shown[0].when, format!("Started 59 minutes ago · {RANGE}"));
+}
+
+#[test]
+fn missed_reminders_are_caught_up_once_with_the_latest() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&reminding(standup(), &[30, 10]));
+    r.scheduler.start();
+    assert_eq!(whens(&r.at("2026-11-06T09:55:00+01:00")), [format!("In 5 minutes · {RANGE}")]);
+    assert!(r.file().contains("@30") && r.file().contains("@10"));
+    assert!(r.check().is_empty());
+}
+
+#[test]
+fn shown_reminders_are_remembered_across_restarts() {
+    let mut r = Reminders::new("2026-11-06T09:50:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    assert_eq!(r.notifier.reminders.lock().unwrap().len(), 1);
+    r.restart();
+    r.scheduler.start();
+    assert_eq!(r.notifier.reminders.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn declined_events_never_remind() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.settings.change(|s| s.show_declined_events = true).unwrap();
+    let mut event = invitation(standup(), "me@example.com");
+    event.attendees[0].response = AttendeeResponse::Declined;
+    r.world.event(&event);
+    r.scheduler.start();
+    assert!(r.at("2026-11-06T09:50:00+01:00").is_empty());
+}
+
+fn snooze(r: &Reminders, id: &str, choice: Option<&str>) {
+    r.scheduler.handle(&NotificationAction {
+        action: "snooze".to_owned(),
+        id: Some(id.to_owned()),
+        snooze_choice: choice.map(str::to_owned),
+        response: None,
+    });
+}
+
+#[test]
+fn a_snooze_shows_the_reminder_again_unless_the_event_ended() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    let id = r.at("2026-11-06T09:50:00.5+01:00")[0].id.clone();
+
+    snooze(&r, &id, Some("1"));
+    assert!(r.file().contains(r#""Snoozed":{"0"#) || r.file().contains(&format!(r#""{id}":"2026-11-06T09:51:00.5+01:00""#)));
+    assert!(r.at("2026-11-06T09:51:00+01:00").is_empty());
+    assert_eq!(whens(&r.at("2026-11-06T09:51:00.5+01:00")), [format!("In 9 minutes · {RANGE}")]);
+    assert!(r.file().ends_with(r#""Snoozed":{}}"#));
+
+    // "Until it starts" snoozes until the start, in the PC's offset (ReminderScheduler.cs:106-108).
+    snooze(&r, &id, Some("start"));
+    assert!(r.file().contains(&format!(r#""{id}":"2026-11-06T10:00:00+01:00""#)));
+
+    // Snoozed past the end: dropped without a notification.
+    snooze(&r, &id, Some("15"));
+    r.world.platform.set("2026-11-06T09:51:01+01:00");
+    snooze(&r, &id, None);
+    assert!(r.file().contains(&format!(r#""{id}":"2026-11-06T09:56:01+01:00""#)));
+    snooze(&r, &id, Some("90"));
+    let shown = r.notifier.reminders.lock().unwrap().len();
+    r.world.platform.set("2026-11-06T11:30:00+01:00");
+    r.scheduler.check_due();
+    assert_eq!(r.notifier.reminders.lock().unwrap().len(), shown);
+    assert!(r.file().ends_with(r#""Snoozed":{}}"#));
+}
+
+#[test]
+fn a_new_reminder_replaces_a_snooze() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&reminding(timed(ME, "primary", "e", "2026-11-06T10:00:00+01:00", "2026-11-06T11:00:00+01:00"), &[30, 10]));
+    r.scheduler.start();
+    let id = r.at("2026-11-06T09:30:00+01:00")[0].id.clone();
+    snooze(&r, &id, Some("start"));
+    assert_eq!(r.at("2026-11-06T09:50:00+01:00").len(), 1);
+    assert!(r.file().ends_with(r#""Snoozed":{}}"#));
+    assert!(r.at("2026-11-06T10:00:00+01:00").is_empty());
+}
+
+#[test]
+fn join_from_a_reminder_opens_the_meeting() {
+    let r = Reminders::new("2026-11-06T09:50:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    let id = r.notifier.reminders.lock().unwrap()[0].id.clone();
+    r.scheduler.handle(&NotificationAction {
+        action: "join".to_owned(),
+        id: Some(id),
+        snooze_choice: None,
+        response: None,
+    });
+    assert_eq!(
+        *r.world.platform.opened.lock().unwrap(),
+        ["https://meet.google.com:443/abc-defg-hij?authuser=me%40example.com"]
+    );
+}
+
+/// Fixed by decision (docs/RUST-PORT.md, section 7, bug 1): C# forgot a shown reminder that fired over three days
+/// ago at the same save that remembered it, so it was due again at every check until the event ended.
+#[test]
+fn a_reminder_that_fired_days_ago_shows_once() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&reminding(
+        timed(ME, "primary", "long", "2026-11-02T09:00:00+01:00", "2026-11-08T09:00:00+01:00"),
+        &[10],
+    ));
+    r.scheduler.start();
+    assert_eq!(whens(&r.notifier.reminders.lock().unwrap()), ["LongDate(2026-11-02) · All day"]);
+    r.world.platform.advance(SignedDuration::from_secs(10));
+    assert!(r.check().is_empty());
+    r.world.platform.advance(SignedDuration::from_hours(24));
+    assert!(r.check().is_empty());
+    assert!(r.file().contains("@10"));
+}
+
+#[test]
+fn shown_reminders_no_longer_planned_are_forgotten_after_three_days() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    world.account(ME, "me@example.com");
+    world.calendar(ME, "primary", true);
+    std::fs::write(
+        world.folder.join("reminders.json"),
+        r#"{"Shown":{"gone@10":"2026-11-03T09:00:00+01:00","recent@10":"2026-11-03T09:00:01+01:00"},"Snoozed":{}}"#,
+    )
+    .unwrap();
+    let r = Reminders::with(world);
+    r.world.event(&standup());
+    r.scheduler.start();
+    r.at("2026-11-06T09:50:00+01:00");
+    // "gone" fired 3 days and 50 minutes ago at the save; "recent" a second later, still over three days.
+    assert!(!r.file().contains("gone") && !r.file().contains("recent"));
+
+    std::fs::write(
+        r.world.folder.join("reminders.json"),
+        r#"{"Shown":{"kept@10":"2026-11-03T10:00:00+01:00"},"Snoozed":{}}"#,
+    )
+    .unwrap();
+    let mut r = r;
+    r.restart();
+    r.world.event(&reminding(timed(ME, "primary", "f", "2026-11-06T11:00:00+01:00", "2026-11-06T12:00:00+01:00"), &[10]));
+    r.scheduler.replan();
+    r.at("2026-11-06T10:50:00+01:00");
+    assert!(r.file().contains("kept@10"));
+}
+
+/// Fixed by decision (docs/RUST-PORT.md, section 7, bug 2): C# planned only to three days ahead, so a reminder set
+/// further ahead fired when its event entered the plan, two days before it.
+#[test]
+fn a_reminder_a_week_ahead_fires_a_week_ahead() {
+    let r = Reminders::new("2026-11-09T10:00:00+01:00");
+    r.world.event(&reminding(
+        timed(ME, "primary", "w", "2026-11-16T10:00:00+01:00", "2026-11-16T11:00:00+01:00"),
+        &[7 * 24 * 60],
+    ));
+    r.scheduler.start();
+    assert_eq!(
+        whens(&r.notifier.reminders.lock().unwrap()),
+        ["LongDate(2026-11-16) · TimeRange(2026-11-16T10:00:00|2026-11-16T11:00:00)"]
+    );
+}
+
+/// The wider plan's consequence (docs/RUST-PORT.md, section 7, bug 2): at the first start, a reminder C# never
+/// showed (its event was more than two days away when it fired) is caught up at once, as a missed one is.
+#[test]
+fn the_first_start_catches_up_reminders_csharp_never_planned() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&reminding(
+        timed(ME, "primary", "far", "2026-11-16T10:00:00+01:00", "2026-11-16T11:00:00+01:00"),
+        &[14 * 24 * 60],
+    ));
+    r.world.event(&reminding(
+        timed(ME, "primary", "beyond", "2026-12-07T10:00:00+01:00", "2026-12-07T11:00:00+01:00"),
+        &[14 * 24 * 60],
+    ));
+    r.scheduler.start();
+    assert_eq!(
+        whens(&r.notifier.reminders.lock().unwrap()),
+        ["LongDate(2026-11-16) · TimeRange(2026-11-16T10:00:00|2026-11-16T11:00:00)"]
+    );
+}
+
+/// Fixed by decision (docs/RUST-PORT.md, section 7, bug 3): C# remembered a reminder as shown before trying its
+/// notification, so one that failed was never tried again.
+#[test]
+fn a_reminder_that_wasnt_shown_is_tried_again() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    r.notifier.failures.store(2, Ordering::Relaxed);
+    assert!(r.at("2026-11-06T09:50:00+01:00").is_empty());
+    assert!(r.check().is_empty());
+    assert!(!r.file().contains("@10"));
+    assert_eq!(r.check().len(), 1);
+    assert!(r.file().contains("@10"));
+    assert!(r.check().is_empty());
+}
+
+/// Decided 2026-12-11 with fix 3: a snooze whose notification fails is kept and tried again.
+#[test]
+fn a_snoozed_reminder_that_wasnt_shown_is_tried_again() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    r.scheduler.start();
+    let id = r.at("2026-11-06T09:50:00+01:00")[0].id.clone();
+    snooze(&r, &id, Some("1"));
+    r.notifier.failures.store(1, Ordering::Relaxed);
+    assert!(r.at("2026-11-06T09:51:00+01:00").is_empty());
+    assert!(r.file().contains(&id));
+    assert_eq!(r.check().len(), 1);
+    assert!(r.file().ends_with(r#""Snoozed":{}}"#));
+}
+
+/// Kept for parity (docs/RUST-PORT.md, section 7): a replan asked for while one runs is dropped, not queued
+/// (ReminderScheduler.cs:60-63).
+#[test]
+fn a_replan_asked_for_while_one_runs_is_dropped() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    let (started, entered) = mpsc::channel();
+    let (release, wait) = mpsc::channel();
+    *r.world.provider.parse_gate.lock().unwrap() = Some((started, wait));
+    std::thread::scope(|scope| {
+        scope.spawn(|| r.scheduler.replan());
+        entered.recv().unwrap();
+        r.world.event(&reminding(
+            timed(ME, "primary", "late", "2026-11-06T12:00:00+01:00", "2026-11-06T13:00:00+01:00"),
+            &[10],
+        ));
+        r.scheduler.replan();
+        release.send(()).unwrap();
+    });
+    assert!(r.scheduler.find(Some(&id_of("google:1|primary|e|2026-11-06T09:00:00Z"))).is_some());
+    assert!(r.scheduler.find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z"))).is_none());
+    r.scheduler.replan();
+    assert!(r.scheduler.find(Some(&id_of("google:1|primary|late|2026-11-06T11:00:00Z"))).is_some());
+}

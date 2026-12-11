@@ -9,7 +9,11 @@
 
 use serde_json::Value;
 
+use dayflower_core::display::LocalSpan;
+
+use super::common::{TestCulture, TestPlatform, clock};
 use crate::json;
+use crate::reminders::{id_of, snooze_until, when};
 use crate::settings::{AppSettings, Theme, WorldClockEntry};
 use crate::state::{InvitationState, ReminderState};
 
@@ -266,4 +270,46 @@ fn temp_folder() -> std::path::PathBuf {
     ));
     std::fs::create_dir_all(&folder).unwrap();
     folder
+}
+
+#[test]
+fn copied_logic_gives_what_csharp_gives() {
+    let case = &corpus("app-logic")[0];
+    let list = |name: &str| case[name].as_array().unwrap().clone();
+    let text = |c: &Value, name: &str| c[name].as_str().unwrap().to_owned();
+
+    let ids = list("ids");
+    for c in &ids {
+        assert_eq!(id_of(&text(c, "key")), text(c, "id"), "{c}");
+    }
+
+    let whens = list("when");
+    for c in &whens {
+        let span = LocalSpan {
+            start: clock(&text(c, "start")),
+            end: clock(&text(c, "end")),
+            is_all_day: c["all_day"].as_bool().unwrap(),
+        };
+        let starting_now = c["starting_now"].as_bool().unwrap();
+        assert_eq!(
+            when(&span, starting_now, clock(&text(c, "now")), &TestCulture),
+            text(c, "text"),
+            "{c}"
+        );
+    }
+
+    let snoozes = list("snooze");
+    for c in &snoozes {
+        let platform = TestPlatform::new(&text(c, "zone"), &text(c, "now"));
+        let until = snooze_until(&*platform, clock(&text(c, "start")), c["choice"].as_str()).unwrap();
+        assert_eq!(ticks_text(&until), text(c, "until"), "{c}");
+    }
+
+    let colors = list("colors");
+    for c in &colors {
+        let rgb = crate::parse_color(c["text"].as_str());
+        assert_eq!(format!("#{:02x}{:02x}{:02x}", rgb.r, rgb.g, rgb.b), text(c, "color"), "{c}");
+    }
+
+    assert_eq!((ids.len(), whens.len(), snoozes.len(), colors.len()), (6, 57, 27, 28));
 }

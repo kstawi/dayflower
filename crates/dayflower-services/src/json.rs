@@ -207,11 +207,11 @@ pub(crate) fn read_file(path: &Path) -> io::Result<Option<String>> {
 // writes them.
 fn decode(bytes: &[u8]) -> String {
     let utf16 = |little: bool| {
-        let units = bytes[2..].chunks_exact(2).map(|pair| {
+        let units = bytes[2..].as_chunks::<2>().0.iter().map(|&pair| {
             if little {
-                u16::from_le_bytes([pair[0], pair[1]])
+                u16::from_le_bytes(pair)
             } else {
-                u16::from_be_bytes([pair[0], pair[1]])
+                u16::from_be_bytes(pair)
             }
         });
         char::decode_utf16(units)
