@@ -102,7 +102,8 @@ pub(crate) fn local_reading(platform: &dyn Platform, clock: DateTime) -> Option<
 }
 
 /// How dates and times read in notifications and the side pane, which depends on the user's language and regional
-/// format. The app passes Core's version.
+/// format. The app passes Core's version. The reminder scheduler calls it under its own locks, so it must not call back
+/// into the services or wait on the window's thread.
 pub trait Culture: Send + Sync {
     /// C#'s `TimeText.LongDate`: "Friday, 6 November", with the year when `day` isn't in `today`'s year.
     fn long_date(&self, day: Date, today: Date) -> String;

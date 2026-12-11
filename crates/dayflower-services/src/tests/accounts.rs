@@ -293,18 +293,24 @@ fn a_sign_in_that_doesnt_finish_says_why() {
     );
 }
 
-/// Runs `add_account` on its own thread and `while_running` beside it; how long the sign-in took to end after that,
-/// or a failure if it takes over `limit`.
-fn add_account_within(p: &Pane, limit: Duration, while_running: impl FnOnce()) -> Duration {
+/// Runs `add_account` on its own thread and `while_running` beside it, failing if it takes over `limit`. How long it
+/// took from its start (at least as long as its time limit ran), and from the end of `while_running` (no longer than
+/// it took to stop after a Cancel).
+fn add_account_within(
+    p: &Pane,
+    limit: Duration,
+    while_running: impl FnOnce(),
+) -> (Duration, Duration) {
     let accounts = p.accounts.clone();
+    let spawned = Instant::now();
     let adding = std::thread::spawn(move || accounts.add_account());
     while_running();
-    let started = Instant::now();
+    let after = Instant::now();
     while !adding.is_finished() {
-        assert!(started.elapsed() < limit, "the sign-in didn't stop");
+        assert!(spawned.elapsed() < limit, "the sign-in didn't stop");
         std::thread::sleep(Duration::from_millis(5));
     }
-    started.elapsed()
+    (spawned.elapsed(), after.elapsed())
 }
 
 #[test]
@@ -312,7 +318,7 @@ fn a_sign_in_waiting_in_the_browser_can_be_cancelled_and_gives_up_by_itself() {
     let p = pane();
     let (_release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
-    let took = add_account_within(&p, Duration::from_secs(30), || {
+    let (_, took) = add_account_within(&p, Duration::from_secs(30), || {
         eventually(|| p.sign_ins() == 1);
         p.accounts.cancel_sign_in();
     });
@@ -325,7 +331,7 @@ fn a_sign_in_waiting_in_the_browser_can_be_cancelled_and_gives_up_by_itself() {
         .set_limits(Duration::from_secs(2), Duration::from_secs(2));
     let (_release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
-    let took = add_account_within(&p, Duration::from_secs(30), || {});
+    let (took, _) = add_account_within(&p, Duration::from_secs(30), || {});
     assert!(took >= Duration::from_secs(2), "{took:?}");
     assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
 }
@@ -338,17 +344,19 @@ fn a_second_sign_in_while_one_waits_is_ignored() {
     let p = pane();
     let (release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
-    std::thread::scope(|scope| {
+    // What's seen while the first waits, asserted after letting it go, so a failure doesn't leave it waiting.
+    let (sign_ins, still_signing_in) = std::thread::scope(|scope| {
         let adding = scope.spawn(|| p.accounts.add_account());
         eventually(|| p.accounts.view().is_signing_in && p.sign_ins() == 1);
         p.accounts.add_account();
         p.accounts.sign_in_again(ME);
-        assert_eq!(p.sign_ins(), 1);
-        assert!(p.accounts.view().is_signing_in);
-        // Gone already if the time limit passed first.
+        let seen = (p.sign_ins(), p.accounts.view().is_signing_in);
         let _ = release.send(());
         adding.join().unwrap();
+        seen
     });
+    assert_eq!(sign_ins, 1);
+    assert!(still_signing_in);
     assert!(!p.accounts.view().is_signing_in);
     assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
 }

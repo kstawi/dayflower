@@ -85,13 +85,16 @@ difference from the C# app"). Each test fails on the C# behaviour:
    its calendar is hidden, so showing it again doesn't repeat it (review 1, finding 3:
    `a_reminder_isnt_shown_again_after_its_calendar_is_hidden_and_shown`); kept while planned, so an event under way
    for months doesn't repeat its reminder either (`a_reminder_of_an_event_running_for_months_shows_once`); forgotten
-   past the reach (`shown_reminders_are_forgotten_once_no_plan_can_reach_them`).
+   past the reach (`shown_reminders_are_forgotten_once_no_plan_can_reach_them`). One case still repeats once: an
+   event under way for longer than the reach, whose calendar is hidden across a save, shows its reminder again when
+   the calendar is shown.
 2. Decided 2026-12-11 (how fix 2 behaves): "the reminders are planned four weeks and a day ahead, Google's longest
    reminder, so each fires at its own time; the first start after the update, or after the PC was off for days, shows
    once each reminder of the next four weeks that came due meanwhile, as the C# app already does for those it
    planned." Google takes pop-up reminders up to 40,320 minutes (four weeks) before an event (its API reference; the
-   C# editor's limit too, `EventEditor.cs:1288`). The plan runs from yesterday up to today plus 30 days, so a
-   four-week reminder fires on time even where a spring clock change puts its day 29 days before the event's (review
+   C# editor's limit too, `EventEditor.cs:1288`). The plan runs from yesterday up to, not including, today plus 30
+   days, so the last planned day is today plus 29: four weeks and a day, as the entry says, even where a spring clock
+   change puts a four-week reminder's day 29 days before its event's (review
    1, finding 4: `a_four_week_reminder_fires_on_time_across_the_spring_change`); C# planned three
    (`a_reminder_a_week_ahead_fires_a_week_ahead`, and the start-up catch-up,
    `the_first_start_catches_up_reminders_csharp_never_planned`). Fix 1 is what keeps reminders fired weeks ahead from
@@ -207,14 +210,21 @@ Run on 2026-12-11, Windows x64:
 
 - `cargo test -p dayflower-services`: 90 tests pass (83 service tests and 3 golden tests in `src/tests`, covering 280
   golden cases, 16 of them decided; 2 each in `json.rs` and `state.rs`), several runs in a row the same.
-- Each test was seen failing. The last two rounds broke the code 88 times (each of the six fixes put back to C#'s
-  behaviour among them, Core's own checks where a behaviour rests on them), each break run against the whole suite
-  and undone after, and every one of the 77 tests failed under at least one; 5 more breaks earlier hit the JSON writer
-  and readers. Breaks first missed, and what changed so they're caught: the activation test asserted before a pass
-  could start on its thread; the replan test hung instead of failing; the snooze-offer and delete tests lacked the
-  boundary case; the cancel test couldn't tell a cancel from the time limit; the drag tests compared moments, not the
-  offset Google gets; and declined events are kept from reminding in three places (the services' load and two checks
-  in Core's planner), so only all three broken at once show it.
+- Each test was seen failing. Before review 1, two rounds broke the code 88 times, each break run against the whole
+  suite, and every test of that time failed under at least one; 5 more breaks hit the JSON writer and readers. Breaks
+  first missed, and what changed so they're caught: the activation test asserted before a pass could start on its
+  thread; the replan test hung instead of failing; the snooze-offer and delete tests lacked the boundary case; the
+  cancel test couldn't tell a cancel from the time limit; the drag tests compared moments, not the offset Google gets;
+  and declined events are kept from reminding in three places (the services' load and two checks in Core's planner),
+  so only all three broken at once show it.
+- After review 1 rewrote the due check, the prune, the sync run and the invitation reader, each of the six decided
+  fixes was put back to C#'s behaviour again, against the whole suite, and each failed its own test: fix 1 (forgotten
+  after 72 hours, planned or not) `a_reminder_that_fired_days_ago_shows_once` and three more; fix 2 (three days) the
+  week-ahead, start-up catch-up and four-week tests; fix 3 (remembered whether shown or not) both "tried again"
+  tests, and a `Never` retried fails `a_reminder_that_will_never_show_is_dropped`; fix 4 (no report for a failed pass)
+  `a_failed_pass_is_reported`; fix 5 its hide-and-show test; fix 6a `a_second_sign_in_while_one_waits_is_ignored`,
+  which first hung instead (its assertion fired while the first sign-in was held, and nothing let it go; it now
+  asserts after letting go); fix 6b `an_invitation_that_cant_be_read_is_not_found`.
 - Review 1's fixes: 17 more breaks, each run against the whole suite and each caught by its own test: a listener
   panic with neither guard, a panicking pass not reported, a panicking replan not caught, the prune without its
   planned guard and with the old three-day rule, 29 and 11 days ahead, a failed pass counted for activation, a time
@@ -222,6 +232,10 @@ Run on 2026-12-11, Windows x64:
   opening an unreadable invitation silently, negative offsets written as positive (which the golden write case now
   catches), and the three branches the review found untested. Two breaks needed fixing themselves: one didn't
   compile, and one held the lock to the end, so its own thread locked it twice.
+- Not seen failing on their own: the replan's `Release` guard, which its `catch_unwind` covers; and either of the
+  sync run's two guards (the listener's `catch_unwind` and the end-of-run guard), as each is enough, so only both
+  broken fail `a_listener_that_panics_doesnt_stop_syncing`. The no-saved-sign-in test can't check that the account is
+  marked, as the account isn't in the cache.
 - `dayflower-dev record-corpus` run again over every golden file: nothing changed. `dotnet build Dayflower.slnx -c
   Release` and `dotnet test` (236 tests) pass, without the OAuth client.
 - The workspace's `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,

@@ -244,6 +244,8 @@ impl ReminderScheduler {
         let platform = &*self.services.platform;
         let now = platform.now();
         let clock = crate::clock(platform);
+        // Read before the locks: changing the settings writes settings.json under the settings' own lock.
+        let keep_on_screen = self.settings.get().keep_reminders_on_screen;
 
         // What's due, under the locks.
         let (due, mut changed) = {
@@ -266,7 +268,7 @@ impl ReminderScheduler {
                 if let Some(item) = plan.items.get(&id) {
                     let starting_now = reminder.kind == ReminderKind::StartingNow;
                     due.push(Due {
-                        toast: self.toast(&id, item, starting_now, clock),
+                        toast: self.toast(&id, item, starting_now, clock, keep_on_screen),
                         id,
                         shown: Some(all),
                     });
@@ -290,7 +292,7 @@ impl ReminderScheduler {
                 }
                 match plan.items.get(&id).filter(|i| i.span.end > clock) {
                     Some(item) => due.push(Due {
-                        toast: self.toast(&id, item, false, clock),
+                        toast: self.toast(&id, item, false, clock, keep_on_screen),
                         id,
                         shown: None,
                     }),
@@ -339,6 +341,7 @@ impl ReminderScheduler {
         item: &CalendarItem,
         starting_now: bool,
         clock: DateTime,
+        keep_on_screen: bool,
     ) -> ReminderToast {
         let location = item.event().location.as_deref().filter(|l| {
             !l.trim().is_empty()
@@ -355,7 +358,7 @@ impl ReminderScheduler {
                 .map(|l| l.trim().to_owned())
                 .or_else(|| item.meeting.as_ref().map(|m| m.provider_name().to_owned())),
             join_label: item.meeting.as_ref().map(|m| m.join_label()),
-            keep_on_screen: self.settings.get().keep_reminders_on_screen,
+            keep_on_screen,
             offer_snooze: clock
                 .checked_add(SignedDuration::from_mins(1))
                 .is_ok_and(|later| item.span.end > later),
