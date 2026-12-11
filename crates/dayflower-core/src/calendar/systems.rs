@@ -10,27 +10,44 @@ use jiff::civil::{Date, date};
 
 /// The calendar a display language writes dates in. Most use the Gregorian one; in .NET, Thai defaults to the Thai
 /// Buddhist calendar, Saudi Arabic to the Umm al-Qura one, and Persian (and Pashto and a few others) to the Persian
-/// one.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+/// one. The Japanese, Taiwan, Korean, Hijri and Hebrew calendars are used only when the user picks one in Windows'
+/// regional settings, with the display language the same as the regional format (decided 2026-12-11).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 pub enum CalendarSystem {
     #[default]
     Gregorian,
     ThaiBuddhist,
     UmAlQura,
     Persian,
+    /// Years counted from the start of each era; the era's name isn't written. `era_starts` are the eras' first
+    /// days as Windows' ICU lists them, where .NET reads them (`JapaneseCalendar.Icu.cs`), in any order.
+    Japanese {
+        era_starts: Vec<Date>,
+    },
+    /// Republic of China years: the Gregorian year less 1911, from 1 January 1912.
+    Taiwan,
+    /// Korean (Dangi) years: the Gregorian year plus 2333.
+    Korean,
+    /// .NET's arithmetic `HijriCalendar` (not Umm al-Qura), its days moved by `adjustment`, -2 to 2: the user's
+    /// `AddHijriDate` setting, which .NET reads from the registry.
+    Hijri {
+        adjustment: i8,
+    },
+    Hebrew,
 }
 
 /// A day as a calendar numbers it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct CalendarDate {
     pub year: i32,
-    /// 1 to 12.
+    /// 1 to 12, or to 13 in a Hebrew leap year, as .NET numbers them: in a Hebrew leap year 6 is Adar I and 7 Adar
+    /// II, in a common year 6 is Adar and 7 Nisan.
     pub month: i8,
     pub day: i8,
 }
 
 /// A day outside the dates a calendar can write, where .NET throws.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DateOutsideCalendar {
     pub date: Date,
     pub calendar: CalendarSystem,
@@ -51,10 +68,10 @@ impl std::error::Error for DateOutsideCalendar {}
 impl CalendarSystem {
     /// `date` as this calendar numbers it, within the range .NET gives the calendar (tests/corpus/calendars.json):
     /// Thai Buddhist from 1 January 1, Persian from 22 March 622, Umm al-Qura from 30 April 1900 to 16 November 2077.
-    pub fn date(self, date: Date) -> Result<CalendarDate, DateOutsideCalendar> {
-        let outside = DateOutsideCalendar {
+    pub fn date(&self, date: Date) -> Result<CalendarDate, DateOutsideCalendar> {
+        let outside = || DateOutsideCalendar {
             date,
-            calendar: self,
+            calendar: self.clone(),
         };
         match self {
             Self::Gregorian => Ok(CalendarDate {
@@ -67,9 +84,15 @@ impl CalendarSystem {
                 month: date.month(),
                 day: date.day(),
             }),
-            Self::ThaiBuddhist => Err(outside),
-            Self::Persian => persian(date).ok_or(outside),
-            Self::UmAlQura => um_al_qura(date).ok_or(outside),
+            Self::ThaiBuddhist => Err(outside()),
+            Self::Persian => persian(date).ok_or_else(outside),
+            Self::UmAlQura => um_al_qura(date).ok_or_else(outside),
+            // Not written yet: an error, as before these calendars were added.
+            Self::Japanese { .. }
+            | Self::Taiwan
+            | Self::Korean
+            | Self::Hijri { .. }
+            | Self::Hebrew => Err(outside()),
         }
     }
 }

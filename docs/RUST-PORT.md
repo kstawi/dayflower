@@ -467,3 +467,17 @@ Dated changes to this contract and why.
   of the check, in the owner's personal account only, without guests, and deleted right after each check. The
   update applied after quitting is checked in step 7, with the Settings page's Quit; step 6 checks the other two
   (restart to update, and an update at the next start).
+- 2026-12-11, correcting the entry above: "Restart to update" is a button on the Settings page too, so it is also
+  checked in step 7. Step 6 checks the update applied at the next start. (The question put to the owner said step 6
+  would check restart to update; that was wrong.)
+- 2026-12-11, decided by the project owner (how the fixes in section 7 behave): after a sync pass that fails, the
+  status line reads "Couldn't sync at {time}. See the log."; invitations that arrived while the main calendar was
+  hidden are announced when it's shown again; an invitation whose event can't be read shows the existing
+  "Invitation not found" notice and opens the window without moving to a day; while a sign-in waits in the browser,
+  Add account and Sign in are disabled.
+- 2026-12-11, decided by the project owner (differences accepted, each written out in the services crate's
+  `PORTING.md`): error dialogs give the Rust app's own wording of a technical error where the C# app shows .NET's;
+  the calendars in the new-event list sort in the fixed order decided on 2026-12-07 for city search; a settings value
+  the C# app never writes, put in by hand, reads as that setting's default; where the C# app would end on an error
+  in background work (a timer, a call nobody waits for), the Rust app logs it and carries on; a change of the PC's
+  time zone shows at once, where the C# app shows it at its next sync.
