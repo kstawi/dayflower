@@ -22,7 +22,8 @@ pub fn is_online() -> bool {
 
 /// Calls `back` each time Windows reports a network change after which the PC has internet access, as the C# app's
 /// `SyncCoordinator` does (SyncCoordinator.cs:55, :129-136): on every such change, not only when it was offline
-/// before. `back` runs on a Windows thread pool thread. The watch ends when the returned value is dropped.
+/// before. `back` runs on a Windows thread pool thread; a panic in it is logged there and goes no further, since it
+/// mustn't unwind into Windows. The watch ends when the returned value is dropped.
 ///
 /// # Errors
 ///
@@ -32,11 +33,18 @@ pub fn on_network_back(
 ) -> windows::core::Result<NetworkWatch> {
     let handler = NetworkStatusChangedEventHandler::new(move |_| {
         if is_online() {
-            back();
+            guarded(&back);
         }
         Ok(())
     });
     NetworkInformation::NetworkStatusChanged(&handler).map(NetworkWatch)
+}
+
+/// Runs `back`, catching a panic so it can't unwind into Windows' callback.
+fn guarded(back: &dyn Fn()) {
+    if std::panic::catch_unwind(std::panic::AssertUnwindSafe(back)).is_err() {
+        tracing::error!("Hearing that the network came back panicked");
+    }
 }
 
 /// Hears network changes until dropped (see [`on_network_back`]).
@@ -52,23 +60,36 @@ impl Drop for NetworkWatch {
 }
 
 /// Opens a web address in the user's browser, as the C# app's `OpenInBrowserAsync` does with
-/// `Launcher.LaunchUriAsync` (AppServices.cs:87-93). The launch runs on a thread of its own, waited for, so a caller
-/// on the window's thread doesn't wait on itself.
+/// `Launcher.LaunchUriAsync` (AppServices.cs:87-93).
+///
+/// It waits until Windows has launched the browser (C# awaited it), so callers must not be on the window's thread:
+/// the window would freeze meanwhile, perhaps until the user answers a "choose an app" prompt. The launch itself runs
+/// on a thread of its own.
 ///
 /// # Errors
 ///
-/// Windows' reason when the address can't be read or the launch fails, and C#'s message when Windows says it didn't
-/// open the browser.
+/// Windows' reason when the address can't be read or the launch fails (its code when Windows has no text for it), and
+/// C#'s message when Windows says it didn't open the browser.
 pub fn open_in_browser(url: &str) -> Result<(), String> {
     let url = HSTRING::from(url);
     let launched = std::thread::spawn(move || Launcher::LaunchUriAsync(&uri(&url)?)?.join())
         .join()
         .map_err(|_| "opening the browser panicked".to_owned())?
-        .map_err(|e| e.message())?;
+        .map_err(|e| reason(&e))?;
     if launched {
         Ok(())
     } else {
         Err("Windows couldn't open the browser.".to_owned())
+    }
+}
+
+/// Windows' text for an error, or its code when Windows has none.
+fn reason(error: &windows::core::Error) -> String {
+    let message = error.message();
+    if message.is_empty() {
+        format!("Windows error {:#010x}", error.code().0)
+    } else {
+        message
     }
 }
 
@@ -87,6 +108,28 @@ mod tests {
         let _ = is_online();
         let watch = on_network_back(|| {}).unwrap();
         drop(watch);
+    }
+
+    #[test]
+    fn a_panic_in_the_callback_stays_there() {
+        guarded(&|| panic!("made up"));
+        let called = std::sync::atomic::AtomicBool::new(false);
+        guarded(&|| called.store(true, std::sync::atomic::Ordering::Relaxed));
+        assert!(called.load(std::sync::atomic::Ordering::Relaxed));
+    }
+
+    #[test]
+    fn an_error_windows_has_no_text_for_reads_as_its_code() {
+        // A customer-defined code, which Windows has no text for.
+        let made_up = windows::core::Error::from_hresult(windows::core::HRESULT(
+            0xA000_1234_u32.cast_signed(),
+        ));
+        assert_eq!(reason(&made_up), "Windows error 0xa0001234");
+        let known = windows::core::Error::from_hresult(windows::core::HRESULT(
+            0x8007_0005_u32.cast_signed(),
+        ));
+        assert_eq!(reason(&known), known.message());
+        assert!(!reason(&known).is_empty());
     }
 
     /// Only the address is checked here: a test never opens the browser.
