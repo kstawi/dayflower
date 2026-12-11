@@ -13,3 +13,5 @@ pub mod file_log;
 pub mod network;
 #[cfg(windows)]
 pub mod regional;
+#[cfg(windows)]
+pub mod zone;
