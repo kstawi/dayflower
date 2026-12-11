@@ -18,7 +18,8 @@ use crate::{network, zone};
 ///
 /// The PC's zone is built once and kept while Windows gives the same answer for it: each call asks Windows again
 /// (`GetDynamicTimeZoneInformation`, cheap) and builds the zone anew when the answer changed, so a change of zone or
-/// of the daylight-saving switch shows at once. The C# app drops .NET's zone at every sync instead.
+/// of the daylight-saving switch shows at once. Each sync also forgets it ([`Platform::forget_zone`]), as the C# app
+/// drops .NET's zone at every sync, so an update of Windows' time-zone data is read then.
 #[derive(Default)]
 pub struct WindowsPlatform {
     zone: Mutex<Option<(DYNAMIC_TIME_ZONE_INFORMATION, Arc<zone::LocalZone>)>>,
@@ -90,13 +91,15 @@ impl Platform for WindowsPlatform {
         zone::local_zone_id(&self.zone().id)
     }
 
-    /// # Panics
-    ///
-    /// Past jiff's last moment (late on 30 December 9999 UTC), where C# still gives one.
-    fn local_moment(&self, clock: jiff::civil::DateTime) -> ZonedDateTime {
-        self.zone()
-            .at(clock)
-            .unwrap_or_else(|| panic!("{clock} is past the last moment the app can hold"))
+    fn local_moment(&self, clock: jiff::civil::DateTime) -> Option<ZonedDateTime> {
+        self.zone().at(clock)
+    }
+
+    fn forget_zone(&self) {
+        *self
+            .zone
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = None;
     }
 
     fn is_online(&self) -> bool {
@@ -124,9 +127,19 @@ mod tests {
         );
         assert_eq!(platform.local_zone_id(), zone::local_zone_id(&windows.id));
         let clock = jiff::civil::date(2026, 7, 1).at(12, 0, 0, 0);
-        assert_eq!(platform.local_moment(clock), windows.at(clock).unwrap());
-        // Asked again with the same answer, the zone isn't built again.
-        assert!(Arc::ptr_eq(&platform.zone(), &platform.zone()));
+        assert_eq!(platform.local_moment(clock), windows.at(clock));
+        // Asked again with the same answer, the zone isn't built again; after a sync forgets it, it is.
+        let kept = platform.zone();
+        assert!(Arc::ptr_eq(&kept, &platform.zone()));
+        platform.forget_zone();
+        let rebuilt = platform.zone();
+        assert!(!Arc::ptr_eq(&kept, &rebuilt));
+        assert_eq!(rebuilt.tz.to_offset(now), kept.tz.to_offset(now));
+        // Past jiff's last moment there's none, as decided on 2026-12-07.
+        assert_eq!(
+            platform.local_moment(jiff::civil::date(9999, 12, 31).at(23, 59, 0, 0)),
+            None
+        );
     }
 
     #[test]

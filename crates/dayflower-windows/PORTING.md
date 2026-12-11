@@ -20,7 +20,7 @@ follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-
 | `TimeZoneInfo.Local`, shown as clock times (`CalendarDataService`, `ReminderScheduler`, `TimeZones.WallTime`) | `zone::current`, `zone::zone_from`, `LocalZone::tz`, `Platform::local_zone` | Windows' own conversion, the taskbar clock's (decided). |
 | `TimeZones.At(clock, null)` | `LocalZone::at`, `Platform::local_moment` | .NET's reading of a local clock time, ported from `TimeZoneInfo.cs`. |
 | `TimeZones.LocalId` (`TimeZoneInfo.TryConvertWindowsIdToIanaId`) | `zone::local_zone_id`, `zone::iana_id`, `Platform::local_zone_id` | .NET's rules over Windows' ICU. |
-| `TimeZoneInfo.ClearCachedData` at each sync (`SyncCoordinator.cs:106`) | `WindowsPlatform`'s kept zone | Windows is asked again on each call and the zone built again when its answer changes. |
+| `TimeZoneInfo.ClearCachedData` at each sync (`SyncCoordinator.cs:106`) | `Platform::forget_zone`, `WindowsPlatform`'s kept zone | Windows is asked again on each call and the zone built again when its answer changes, so a change of zone or of the daylight-saving switch shows at once; each sync also forgets the zone, as C# does, so an update of Windows' time-zone data is read then. |
 | `EventEditService.IsOnline` | `network::is_online`, `Platform::is_online` | |
 | `NetworkInformation.NetworkStatusChanged` (`SyncCoordinator.cs:55`, `:129-136`) | `network::on_network_back` | The app connects it to the services' sync request. |
 | `AppServices.OpenInBrowserAsync` (`Launcher.LaunchUriAsync`) | `network::open_in_browser`, `Platform::open_in_browser` | On a thread of its own, so a caller on the window's thread doesn't wait on itself; C#'s message when Windows says no. |
@@ -67,9 +67,8 @@ alternate-sort rule (NLS), and the IANA names of two zones.
     reach only its calendar, and Windows offers Catalan only the Gregorian one (measured).
   - `x-IV_mathan` is reached too: it's an alternate sort by Windows' own flags.
   - Measured, the rule changes 38 values in 16 names (below).
-- **2026-12-07 (dates end where jiff's do):** `LocalZone::at` has no moment for a clock time past late on
-  30 December 9999 UTC, where C# still has one. `Platform::local_moment` must return a moment, so it panics there;
-  see Follow-ups.
+- **2026-12-07 (dates end where jiff's do):** `LocalZone::at` and `Platform::local_moment` give no moment for a
+  clock time past late on 30 December 9999 UTC (`None`), where C# still has one.
 - **Log wording and layout (section 2, "Differences that are fine"):**
   - Lines read `yyyy-MM-dd HH:mm:ss.fff +hh:mm [INF] target: message name=value`, the target being the Rust module.
   - Times are in the zone the app passes at start, read once.
@@ -97,10 +96,6 @@ alternate-sort rule (NLS), and the IANA names of two zones.
     makes for a zone without a key, or when the key's data gives no zone, before it falls back to the answer's own
     rule (then the same without daylight saving, then its last resort), as the Rust app does.
   - `file_log`: Serilog's numbered files when another process holds the day's file; spans.
-- **`Platform::local_moment` panics past jiff's last moment** (late on 30 December 9999 UTC), which the last week of
-  9999 in the week view can reach. An `Option` there would let the services refuse it as decided on 2026-12-07.
-- **A Windows time-zone update** that changes a year other than the one Windows' answer describes is picked up at the
-  next start, where C# picks it up at the next sync.
 - **Hand checks:** a user's own short date, short time, long time, AM/PM and calendar, in the user's own format and
   in a Valencian or alternate-sort one; Windows' daylight-saving switch; a change of the PC's zone while the app
   runs; opening the browser; the network coming back.
