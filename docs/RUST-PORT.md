@@ -481,6 +481,10 @@ Dated changes to this contract and why.
   the C# app never writes, put in by hand, reads as that setting's default; where the C# app would end on an error
   in background work (a timer, a call nobody waits for), the Rust app logs it and carries on; a change of the PC's
   time zone shows at once, where the C# app shows it at its next sync.
+- 2026-12-11, decided by the project owner (hand-edited files, extending the settings rule above): a world-clock list
+  in settings.json with a broken entry (an empty entry, zone or label) reads as an empty list; reminders.json or
+  invitations.json holding values the C# app never writes (empty entries, a time without its offset, another text
+  encoding) reads as empty, as if nothing had been shown or known yet.
 - 2026-12-11, decided by the project owner (updates): the Rust app downloads updates through Windows' own connection
   (WinHTTP), as it reaches Google (2026-12-09), so a company proxy and Windows' certificates work as they do for the
   C# app's updates. Velopack's Rust library keeps the install, uninstall and update steps, given an update source of
