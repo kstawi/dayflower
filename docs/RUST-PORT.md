@@ -246,6 +246,27 @@ Bugs and improvements found during the port, fixed after parity.
   part (such as BYHOUR) steps through clock readings, so with an INTERVAL above 1 its steps after a clock change are a
   clock interval apart, not a real one. Ical.Net's own output for that case wasn't recorded. Fix it if a real
   calendar has such a rule.
+- **C# bugs in the app services, fixed in Rust by decision (found in step 6 by reading, 2026-12-11; none run).**
+  See section 8. In `src/Dayflower.App`:
+  1. A reminder of an occurrence still in the plan whose reminder fired more than 3 days ago is due again every 10
+     seconds until the event ends: saving drops shown entries older than 3 days, the one just marked included
+     (`ReminderScheduler.cs:130-133`, `:250-254`). It hits timed events over about 3 days long and multi-day all-day
+     events with their own reminders.
+  2. The plan only covers yesterday to three days ahead (`ReminderScheduler.cs:67-68`), so a reminder set earlier than
+     that before its event fires when the event enters the plan, two days before it.
+  3. A reminder is marked shown before its notification is tried, and a failed or unregistered notification is
+     never retried (`ReminderScheduler.cs:130-133`, `:179-182`; `NotificationService.cs:115-118`).
+  4. A sync pass that throws only logs it (`SyncCoordinator.cs:116-119`): `Completed` never fires, so the status stays
+     "Syncing…" and reminders, invitations and the view aren't refreshed until a later pass succeeds.
+  5. Hiding the main calendar forgets its invitations but not the account (`InvitationWatcher.cs:121-124`,
+     `InvitationWatch.cs:53-54`), so showing it again announces every pending invitation again (up to 5 and a notice).
+  6. Two sign-ins at once share one cancellation source, and the second's clean-up throws
+     (`AccountsViewModel.cs:127`, `:159-160`); answering or opening an invitation whose event can't be read throws
+     from `async void` code (`InvitationWatcher.cs:81`, `:103`, `:145-151`; `App.xaml.cs:45`, `:85`).
+- **C# oddities in the app services, kept for parity (found in step 6 by reading, 2026-12-11).** A replan asked for
+  while one runs is dropped, not queued (`ReminderScheduler.cs:60-63`), so the plan can be a sync interval stale; the
+  sign-in bars stay up through the first sync (`AccountsViewModel.cs:140`, `:158`, `:213`); the last-used calendar is
+  saved before Google confirms the new event (`EventActions.cs:92-94`).
 
 ## 8. Contract changes
 
@@ -439,3 +460,10 @@ Dated changes to this contract and why.
   differently from Windows (Valencian Catalan, `ca-ES-valencia`) or with an alternate sort order (14, such as
   `es-ES_tradnl`), the Rust app reads the user's own regional settings, where .NET ignores them and uses the
   format's defaults.
+- 2026-12-11, decided by the project owner (C# bugs): the six app-service bugs listed in section 7 ("C# bugs in the
+  app services") are fixed in the Rust port, each with a test, and each is a decided difference from the C# app.
+- 2026-12-11, decided by the project owner (step 6's checks, changing the 2026-12-10 entry): test events for the
+  starting-now alert, Join from a reminder and reminders with the window closed may be a few minutes ahead on the day
+  of the check, in the owner's personal account only, without guests, and deleted right after each check. The
+  update applied after quitting is checked in step 7, with the Settings page's Quit; step 6 checks the other two
+  (restart to update, and an update at the next start).
