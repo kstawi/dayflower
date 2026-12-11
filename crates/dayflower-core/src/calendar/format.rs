@@ -17,7 +17,8 @@ impl DateNames {
     /// `DateOnly.ToString(pattern, culture)` writes it. Runs of `d`, `M` and `y` are .NET's day, month and year
     /// letters; every other character is copied as it is. That is all the app's own patterns hold: .NET's quotes,
     /// escapes and time letters aren't read, so a user's own pattern can't be passed here. An error where .NET throws:
-    /// a date outside the calendar, or a weekday outside the Japanese or Taiwan calendar's range.
+    /// a date outside the calendar, a Japanese year no era covers (its day and month are written), or a weekday
+    /// outside the Japanese or Taiwan calendar's range.
     pub(crate) fn format(&self, date: Date, pattern: &str) -> Result<String, DateOutsideCalendar> {
         let pattern: Vec<char> = pattern.chars().collect();
         let mut text = String::new();

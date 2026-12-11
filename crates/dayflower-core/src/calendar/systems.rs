@@ -76,7 +76,8 @@ impl CalendarSystem {
     /// Thai Buddhist from 1 January 1, Persian from 22 March 622, Umm al-Qura from 30 April 1900 to 16 November 2077,
     /// Japanese from 8 September 1868, Taiwan from 1 January 1912, Korean from 1 January 1, Hijri from 18 July 622
     /// (where an adjustment backwards gives year 0 on one of the first days and nothing on another, as .NET does) and
-    /// Hebrew from 1 January 1583 to 29 September 2239.
+    /// Hebrew from 1 January 1583 to 29 September 2239. A Japanese day no era covers is an error here, since it has no
+    /// year, though .NET writes its day and month (`month_and_day`).
     pub fn date(&self, date: Date) -> Result<CalendarDate, DateOutsideCalendar> {
         let outside = || DateOutsideCalendar {
             date,
