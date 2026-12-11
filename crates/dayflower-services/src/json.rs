@@ -89,8 +89,7 @@ pub(crate) fn moment(value: &ZonedDateTime) -> String {
 /// 2026-12-07, docs/RUST-PORT.md section 8). Kept in its own offset.
 ///
 /// A time without an offset, or a bare date, .NET reads on the PC's own clock; C# never writes one.
-// Refused here, so the file reads as broken: a hand edit only, which reads as the default (an accepted difference,
-// 2026-12-11).
+// Refused here, so the file reads as empty: "a time without its offset" (decided 2026-12-11, hand-edited files).
 pub(crate) fn parse_moment(text: &str) -> Option<ZonedDateTime> {
     let bytes = text.as_bytes();
     let digits = |from: usize, count: usize| -> Option<i32> {
@@ -176,8 +175,8 @@ pub(crate) fn int32(value: &Value) -> Result<i32, Unreadable> {
             if let Some(n) = n.as_i64() {
                 return i32::try_from(n).map_err(|_| Unreadable);
             }
-            // serde_json reads "-0" as a float; .NET reads it as 0. (shortcut: "-0.0" and "-0e0" read as 0 here too,
-            // where .NET refuses them; only a hand edit writes them.)
+            // serde_json reads "-0" as a float; .NET reads it as 0. "-0.0" and "-0e0" read as 0 here too, where .NET
+            // refuses them: a hand edit, accepted by the owner on 2026-12-11 (PORTING.md, "Hand-edited values").
             match n.as_f64() {
                 Some(f) if f == 0.0 && f.is_sign_negative() => Ok(0),
                 _ => Err(Unreadable),
@@ -214,8 +213,8 @@ pub(crate) fn read_file(path: &Path) -> io::Result<Option<String>> {
     }
 }
 
-// shortcut: UTF-32 files (which .NET also detects by their mark) read as UTF-8 here, so as broken JSON; nothing
-// writes them.
+// UTF-32 files (which .NET also detects by their mark) read as UTF-8 here, so as broken JSON: "another text encoding"
+// reads as empty (decided 2026-12-11, hand-edited files).
 fn decode(bytes: &[u8]) -> String {
     let utf16 = |little: bool| {
         let units = bytes[2..].as_chunks::<2>().0.iter().map(|&pair| {

@@ -249,9 +249,9 @@ fn theme(value: &Value) -> Result<Theme, Unreadable> {
 }
 
 /// The world clocks. C# keeps a `null` list, a `null` entry, and a `null` zone or label, none of which it writes (and
-/// fails later where they're used); any of them makes the whole list read as its default, empty: a value C# never
-/// writes, put in by hand, reads as the setting's default (an accepted difference, 2026-12-11). A value of the wrong
-/// kind still makes the file unreadable, as in C#.
+/// fails later where they're used); any of them makes the whole list read as empty: "a world-clock list in
+/// settings.json with a broken entry (an empty entry, zone or label) reads as an empty list" (decided 2026-12-11,
+/// hand-edited files). A value of the wrong kind still makes the file unreadable, as in C#.
 fn world_clocks(value: &Value) -> Result<Vec<WorldClockEntry>, Unreadable> {
     let entries = match value {
         Value::Null => return Ok(Vec::new()),

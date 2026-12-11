@@ -23,6 +23,11 @@ use crate::state::{InvitationState, ReminderState};
 /// 2026-12-11, accepted difference: a value C# never writes, put in by hand, reads as that setting's default.
 const HAND_EDIT: &str = "2026-12-11: a hand-edited value C# never writes reads as the default";
 
+/// 2026-12-11, decided by the project owner (hand-edited files): a world-clock list with a broken entry reads as an
+/// empty list; reminders.json or invitations.json holding values C# never writes reads as empty.
+const HAND_EDITED_FILES: &str =
+    "2026-12-11: a broken world-clock entry empties the list; a broken state file reads as empty";
+
 /// 2026-12-07: the Rust app's dates end where jiff's do, late on 30 December 9999.
 const LAST_DATE: &str = "2026-12-07: dates end at jiff's last moment, late on 30 December 9999";
 
@@ -35,15 +40,15 @@ const DECIDED: &[(&str, &str)] = &[
     ("read: theme 3", HAND_EDIT),
     ("read: theme 7", HAND_EDIT),
     ("read: theme -1", HAND_EDIT),
-    ("read: worldClocks null", HAND_EDIT),
-    ("read: worldClocks [null]", HAND_EDIT),
+    ("read: worldClocks null", HAND_EDITED_FILES),
+    ("read: worldClocks [null]", HAND_EDITED_FILES),
     (
         "read: worldClocks [{\"zoneId\": null, \"label\": null}]",
-        HAND_EDIT,
+        HAND_EDITED_FILES,
     ),
-    ("read: a null dictionary", HAND_EDIT),
-    ("read: a null set", HAND_EDIT),
-    ("read: a null entry", HAND_EDIT),
+    ("read: a null dictionary", HAND_EDITED_FILES),
+    ("read: a null set", HAND_EDITED_FILES),
+    ("read: a null entry", HAND_EDITED_FILES),
     (
         "write: moments with their own offsets and fractions",
         LAST_DATE,
@@ -105,7 +110,7 @@ fn settings(values: &Value) -> (AppSettings, Option<&'static str>) {
                 .collect()
         });
     let world_clocks = clocks.unwrap_or_else(|| {
-        decided = Some(HAND_EDIT);
+        decided = Some(HAND_EDITED_FILES);
         Vec::new()
     });
     let settings = AppSettings {
@@ -206,11 +211,11 @@ fn settings_json_is_written_and_read_as_csharp_does() {
     assert_eq!(count, 105);
 }
 
-/// The values of a moment dictionary as C# listed them: [key, moment with all seven digits of its ticks], sorted; a
-/// `null` dictionary as empty, as decided.
+/// The values of a moment dictionary as C# listed them: [key, moment with all seven digits of its ticks], sorted. A
+/// `null` dictionary, which C# never writes, marks the case decided: the whole file reads as empty.
 fn moments(values: &Value, decided: &mut Option<&'static str>) -> Vec<(String, String)> {
     let Some(pairs) = values.as_array() else {
-        *decided = Some(HAND_EDIT);
+        *decided = Some(HAND_EDITED_FILES);
         return Vec::new();
     };
     let mut result: Vec<(String, String)> = pairs
@@ -226,10 +231,11 @@ fn moments(values: &Value, decided: &mut Option<&'static str>) -> Vec<(String, S
     result
 }
 
-/// A set as C# listed it; a `null` set as empty and `null` entries left out, as decided.
+/// A set as C# listed it. A `null` set or entry, which C# never writes, marks the case decided: the whole file reads
+/// as empty.
 fn set(values: &Value, decided: &mut Option<&'static str>) -> Vec<String> {
     let Some(entries) = values.as_array() else {
-        *decided = Some(HAND_EDIT);
+        *decided = Some(HAND_EDITED_FILES);
         return Vec::new();
     };
     entries
@@ -237,11 +243,23 @@ fn set(values: &Value, decided: &mut Option<&'static str>) -> Vec<String> {
         .filter_map(|v| {
             let entry = v.as_str().map(str::to_owned);
             if entry.is_none() {
-                *decided = Some(HAND_EDIT);
+                *decided = Some(HAND_EDITED_FILES);
             }
             entry
         })
         .collect()
+}
+
+/// A decided state case: the file Rust reads as unreadable, so the state starts empty.
+fn read_as_empty(
+    read: Result<impl std::fmt::Debug, crate::json::Unreadable>,
+) -> Result<Option<&'static str>, String> {
+    match read {
+        Err(_) => Ok(Some(HAND_EDITED_FILES)),
+        Ok(state) => Err(format!(
+            "read {state:?}, where the file should read as unreadable, so empty"
+        )),
+    }
 }
 
 fn ticks_text(at: &ZonedDateTime) -> String {
@@ -271,6 +289,9 @@ fn reminders_case(case: &Value) -> Result<Option<&'static str>, String> {
     let mut decided = None;
     let shown = moments(&case["shown"], &mut decided);
     let snoozed = moments(&case["snoozed"], &mut decided);
+    if decided.is_some() {
+        return read_as_empty(ReminderState::from_json(case["text"].as_str().unwrap()));
+    }
     let state = match case["text"].as_str() {
         Some(text) => {
             let read = ReminderState::from_json(text);
@@ -319,6 +340,9 @@ fn invitations_case(case: &Value) -> Result<Option<&'static str>, String> {
         known: set(&case["known"], &mut decided),
         seeded: set(&case["seeded"], &mut decided),
     };
+    if decided.is_some() {
+        return read_as_empty(InvitationState::from_json(case["text"].as_str().unwrap()));
+    }
     let state = match case["text"].as_str() {
         Some(text) => {
             let read = InvitationState::from_json(text);

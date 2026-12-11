@@ -76,11 +76,11 @@ impl ReminderState {
     }
 }
 
-// C# keeps a `null` dictionary, which it never writes, and fails at the next check; it reads as empty here, as a
-// hand-edited setting reads as its default (accepted differences, 2026-12-11).
+// A `null` dictionary, which C# never writes (it keeps it and fails at the next check), makes the file unreadable, so
+// it reads as empty: "reminders.json or invitations.json holding values the C# app never writes ... reads as empty"
+// (decided 2026-12-11, hand-edited files).
 fn moments(value: &Value) -> Result<BTreeMap<String, ZonedDateTime>, Unreadable> {
     let entries: &Map<String, Value> = match value {
-        Value::Null => return Ok(BTreeMap::new()),
         Value::Object(entries) => entries,
         _ => return Err(Unreadable),
     };
@@ -145,22 +145,18 @@ impl InvitationState {
 }
 
 /// A `HashSet<string>` as .NET reads it: each entry once, in the order first met.
-// C# keeps a `null` set (and fails when it's used) and a `null` entry, neither of which it writes; here a `null` set
-// reads as empty and a `null` entry is left out, as a hand-edited setting reads as its default (accepted differences,
-// 2026-12-11).
+// A `null` set or entry, which C# never writes (it keeps them and fails when they're used), makes the file
+// unreadable, so it reads as empty (decided 2026-12-11, hand-edited files).
 fn set(value: &Value) -> Result<Vec<String>, Unreadable> {
-    let entries = match value {
-        Value::Null => return Ok(Vec::new()),
-        Value::Array(entries) => entries,
-        _ => return Err(Unreadable),
+    let Value::Array(entries) = value else {
+        return Err(Unreadable);
     };
     let mut seen = HashSet::new();
     let mut result = Vec::new();
     for entry in entries {
-        if let Some(text) = json::text(entry)?
-            && seen.insert(text.clone())
-        {
-            result.push(text);
+        let text = entry.as_str().ok_or(Unreadable)?;
+        if seen.insert(text) {
+            result.push(text.to_owned());
         }
     }
     Ok(result)
