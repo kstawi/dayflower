@@ -149,22 +149,24 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
             }
         }
         // Calendars of their own months: each month's first day, and the day before it as the last of the month
-        // before. The Hebrew table's first year starts before the range.
+        // before; in the Hebrew one, whose range is short, every day. The Hebrew table's first year starts before the
+        // range.
+        let every_day = calendar == CalendarSystem::Hebrew;
         let mut previous: Option<(i32, i8, i8)> = None;
         for (start, year, month, length) in months(case) {
             if start > max {
                 break;
             }
-            if start >= min {
-                check(
-                    &calendar,
-                    start,
-                    Some(CalendarDate {
+            for day_of_month in 1..=if every_day { length } else { 1 } {
+                let date = start + i64::from(day_of_month - 1).days();
+                if (min..=max).contains(&date) {
+                    let want = CalendarDate {
                         year,
                         month,
-                        day: 1,
-                    }),
-                );
+                        day: day_of_month,
+                    };
+                    check(&calendar, date, Some(want));
+                }
             }
             if let Some((year, month, length)) = previous
                 && start > min
@@ -198,6 +200,67 @@ fn every_recorded_year_starts_and_ends_as_in_dotnet() {
         differences.len(),
         differences[..differences.len().min(20)].join("\n")
     );
+}
+
+/// The era list may come in any order (.NET lists it newest first); with .NET's own list, used when ICU fails, Meiji
+/// starts on 1 January 1868 but the calendar still on 8 September; with none, nothing can be written.
+#[test]
+fn japanese_years_take_any_era_order_and_dotnets_own_list() {
+    let eras = [
+        "1868-09-08",
+        "1912-07-30",
+        "1926-12-25",
+        "1989-01-08",
+        "2019-05-01",
+    ]
+    .map(day);
+    let oldest_first = CalendarSystem::Japanese {
+        era_starts: eras.to_vec(),
+    };
+    let newest_first = CalendarSystem::Japanese {
+        era_starts: eras.iter().rev().copied().collect(),
+    };
+    for date in [
+        "1868-09-08",
+        "1912-07-29",
+        "1912-07-30",
+        "2019-04-30",
+        "2019-05-01",
+        "2026-11-06",
+        "9999-12-31",
+    ] {
+        assert!(oldest_first.date(day(date)).is_ok(), "{date}");
+        assert_eq!(
+            newest_first.date(day(date)),
+            oldest_first.date(day(date)),
+            "{date}"
+        );
+    }
+
+    let built_in = CalendarSystem::Japanese {
+        era_starts: [
+            "2019-05-01",
+            "1989-01-08",
+            "1926-12-25",
+            "1912-07-30",
+            "1868-01-01",
+        ]
+        .map(day)
+        .to_vec(),
+    };
+    let first = CalendarDate {
+        year: 1,
+        month: 9,
+        day: 8,
+    };
+    assert_eq!(built_in.date(day("1868-09-08")), Ok(first));
+    assert!(built_in.date(day("1868-09-07")).is_err());
+    assert_eq!(built_in.date(day("2026-11-06")).unwrap().year, 8);
+
+    let none = CalendarSystem::Japanese {
+        era_starts: Vec::new(),
+    };
+    assert!(none.date(day("2026-11-06")).is_err());
 }
 
 /// An adjustment of n days writes the date n days later without one, as the recorder checked on every day of .NET's

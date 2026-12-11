@@ -108,7 +108,7 @@ reads the names from `date-names.json`, so the two always agree.
 | `tests/corpus/html-decode.json` | `WebUtility.HtmlDecode` | 405 | `tests/corpus_html_decode.rs` | 405 / 0 |
 | `tests/corpus/periods.json` | `CalendarPeriod` | 84 | `tests/corpus_periods.rs` | 84 / 0 |
 | `tests/corpus/titles.json`, with the names in `date-names.json` (8 languages; 10 more entries for the calendars a user can pick: Japanese, Taiwan, Korean, Hijri with each adjustment, Hebrew in Hebrew and English) | `PeriodTitleFormatter` | 1,076: 180, then each kind of heading in the 10, each calendar's edges, Japanese era changes, Hebrew leap and common Adar months, a month in every Hebrew year .NET writes and every day of a month of 30 | `tests/corpus_titles.rs` | 1,076 / 0 |
-| `tests/corpus/calendars.json` | .NET's Thai Buddhist, Persian, Umm al-Qura, Japanese, Taiwan, Korean, Hijri and Hebrew calendars | 8 | `tests/corpus_calendars.rs` | 550,131 days / 0: every month start in each calendar's range, the day before it, every 1 January and 31 December and each Japanese era's first day and the day before, and the days just outside the range; Hijri adjustments 927,864 days / 0 (the recorder checked on every day that an adjustment moves dates by its days) |
+| `tests/corpus/calendars.json` | .NET's Thai Buddhist, Persian, Umm al-Qura, Japanese, Taiwan, Korean, Hijri and Hebrew calendars | 8 | `tests/corpus_calendars.rs` | 781,880 days / 0: every month start in each calendar's range, the day before it, every day of the Hebrew calendar's range, every 1 January and 31 December and each Japanese era's first day and the day before, and the days just outside the range; Hijri adjustments 927,864 days / 0 (the recorder checked on every day that an adjustment moves dates by its days) |
 | `tests/corpus/display-html.json` | `HtmlText.ToPlainText` | 96 | `tests/corpus_display_html.rs` | 96 / 0 |
 | `tests/corpus/display-lanes.json`, `display-time-grid.json`, `display-merge.json` | `LaneLayout`, `TimeGridLayout`, `DuplicateMerger` | 30, 42, 30 | `tests/corpus_display_layout.rs` | 30 / 0, 42 / 0, 30 / 0 |
 | `tests/corpus/display-spans.json` | `LocalSpan.Of` and both `Overlaps` | 42 | `tests/corpus_display_time.rs` | 42 / 0 |
@@ -370,16 +370,20 @@ Run on 2026-12-08, Windows x64:
 Step 6, run on 2026-12-11, Windows x64, for the calendars a user can pick and `TimeText`:
 
 - The golden tests report the counts in the table above: titles 1,076 / 0, descriptions 276 / 0, `TimeText`
-  1,045 / 0, calendar days 550,131 / 0 and Hijri adjustments 927,864 days / 0. The recorder itself checks what each
+  1,045 / 0, calendar days 781,880 / 0 and Hijri adjustments 927,864 days / 0. The recorder itself checks what each
   new table claims: Japanese years counted from the eras on every day, the Taiwan and Korean offsets on every
   1 January, every Hijri month's length and, on every day, the shift each adjustment makes, and every Hebrew year's
-  start and month count; and that the leap-year month names it reads from .NET are the ones .NET writes.
-- 17 deliberate breaks, each undone after, each caught: a Taiwan offset of 1910 and a Korean one of 2334; a Japanese
-  era taken as starting a day late; the Hijri adjustment's sign flipped and its year-0 failure removed; a Hebrew
-  postponement dropped and its leap rule changed (calendars); Hebrew 15 written as י"ה, abbreviated names in a Hebrew
-  leap year, Nisan not skipping Adar II in a common year, Japanese and Taiwan years padded to four digits (titles);
-  Hebrew days in digits (descriptions); genitive names never used, the 24-hour clock read from `h`, `long_date`
-  judging the year on the day itself, no weekday range check for Taiwan, and midnight as "0 AM" (`TimeText`).
+  start and month count and every Hebrew day; and that the leap-year month names it reads from .NET are the ones
+  .NET writes. A unit test checks the Japanese eras in .NET's order (newest first), .NET's own fallback list and none.
+- 23 deliberate breaks, each undone after, each caught: a Taiwan offset of 1910 and a Korean one of 2334; a Japanese
+  era taken as starting a day late, and taken from the list's order; the Hijri adjustment's sign flipped (titles and
+  calendars) and its year-0 failure removed; the Hijri leap rule changed; a Hebrew postponement dropped, its leap rule
+  changed, and the 15th of each month written as the 14th (calendars); Hebrew 15 written as י"ה, abbreviated names in
+  a Hebrew leap year, Nisan not skipping Adar II in a common year, Japanese and Taiwan years padded to four digits
+  (titles); Hebrew days in digits (descriptions); genitive names never used, the 24-hour clock read from `h`,
+  `long_date` judging the year on the day itself, no weekday range check for Taiwan, and midnight as "0 AM"
+  (`TimeText`); the genitive look-back ignoring the length of a run of `d`, and Hebrew 16 written as י"ו (the unit
+  tests in `calendar/format.rs`).
 
 Not run yet: the Linux job, which runs `cargo test -p dayflower-core` when this work reaches a pull request or the
 `rust-port` branch. Not checked: what Google Calendar does with a first occurrence its rule doesn't pick; the corpus

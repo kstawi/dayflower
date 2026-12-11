@@ -372,6 +372,21 @@ internal static partial class Corpus
                 }
 
                 rows.Add($"{Range(yearStart)} {string.Join(' ', lengths)}");
+
+                // And every day of the year in the range is the one the row gives.
+                var day = yearStart;
+                for (int month = 1; month <= lengths.Count; month++)
+                {
+                    for (int dayOfMonth = 1; dayOfMonth <= lengths[month - 1]; dayOfMonth++, day = day.AddDays(1))
+                    {
+                        if (day >= min && day <= max && (calendar.GetYear(day) != year || calendar.GetMonth(day) != month
+                            || calendar.GetDayOfMonth(day) != dayOfMonth))
+                        {
+                            throw new InvalidOperationException($"Hebrew date of {day:yyyy-MM-dd} isn't {year}-{month}-{dayOfMonth}.");
+                        }
+                    }
+                }
+
                 yearStart = yearStart.AddDays(lengths.Sum());
             }
 
