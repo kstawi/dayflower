@@ -82,14 +82,24 @@ impl WindowsPlatform {
         zone
     }
 
-    /// Windows' answer, or `None` when it fails, logged once until Windows answers again.
+    /// Windows' answer, each name cut at its first null so leftover characters after it don't count as a change, or
+    /// `None` when it fails, logged once until Windows answers again.
     fn answer(
         &self,
         info: io::Result<DYNAMIC_TIME_ZONE_INFORMATION>,
     ) -> Option<DYNAMIC_TIME_ZONE_INFORMATION> {
         match info {
-            Ok(info) => {
+            Ok(mut info) => {
                 self.failing.store(false, Ordering::Relaxed);
+                for name in [
+                    &mut info.StandardName[..],
+                    &mut info.DaylightName[..],
+                    &mut info.TimeZoneKeyName[..],
+                ] {
+                    if let Some(end) = name.iter().position(|&c| c == 0) {
+                        name[end..].fill(0);
+                    }
+                }
                 Some(info)
             }
             Err(error) => {
@@ -293,10 +303,20 @@ mod tests {
         fn exit(&self, _: &tracing::span::Id) {}
     }
 
-    /// A stand-in build that goes wrong only for a made-up answer without a key: the running PC's own answer has
-    /// one, so asking for its zone builds without trouble on any PC.
-    fn going_wrong_without_a_key(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> Built {
-        let problems = if info.TimeZoneKeyName[0] == 0 {
+    /// A made-up answer whose key name no Windows zone has.
+    fn made_up(key: &str) -> DYNAMIC_TIME_ZONE_INFORMATION {
+        // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a zone at UTC+0 without daylight saving.
+        let mut info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
+        for (to, from) in info.TimeZoneKeyName.iter_mut().zip(key.encode_utf16()) {
+            *to = from;
+        }
+        info
+    }
+
+    /// A stand-in build that goes wrong only for the made-up key name "made up": the running PC's own answer never
+    /// has it (with a key or without one), so asking for its zone builds without trouble on any PC.
+    fn going_wrong_when_made_up(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> Built {
+        let problems = if info.TimeZoneKeyName == made_up("made up").TimeZoneKeyName {
             vec!["made up".to_owned()]
         } else {
             vec![]
@@ -310,7 +330,7 @@ mod tests {
     #[test]
     fn logging_a_build_that_went_wrong_doesnt_wait_on_the_zone() {
         let platform = Arc::new(WindowsPlatform {
-            builder: going_wrong_without_a_key,
+            builder: going_wrong_when_made_up,
             ..WindowsPlatform::new()
         });
         let events = Arc::new(AtomicUsize::new(0));
@@ -318,8 +338,7 @@ mod tests {
         let (shared, counted) = (Arc::clone(&platform), Arc::clone(&events));
         std::thread::spawn(move || {
             tracing::subscriber::with_default(AsksForTheZone(Arc::clone(&shared), counted), || {
-                // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
-                let info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
+                let info = made_up("made up");
                 shared.zone_for(Ok(info));
                 // The log's question built the PC's own zone without trouble, so the sync's failure is logged again.
                 shared.rebuild(Ok(info));
@@ -338,21 +357,31 @@ mod tests {
     #[test]
     fn a_build_that_keeps_going_wrong_is_logged_once() {
         let platform = WindowsPlatform {
-            builder: going_wrong_without_a_key,
+            builder: going_wrong_when_made_up,
             ..WindowsPlatform::new()
         };
-        // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
-        let mut info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
         let events = Arc::new(AtomicUsize::new(0));
         tracing::subscriber::with_default(Count(Arc::clone(&events)), || {
-            platform.rebuild(Ok(info));
-            platform.rebuild(Ok(info));
+            platform.rebuild(Ok(made_up("made up")));
+            platform.rebuild(Ok(made_up("made up")));
             assert_eq!(events.load(Ordering::Relaxed), 1);
-            info.TimeZoneKeyName[0] = u16::from(b'X');
-            platform.rebuild(Ok(info));
-            info.TimeZoneKeyName[0] = 0;
-            platform.rebuild(Ok(info));
+            platform.rebuild(Ok(made_up("fine")));
+            platform.rebuild(Ok(made_up("made up")));
             assert_eq!(events.load(Ordering::Relaxed), 2);
         });
+    }
+
+    /// Characters Windows leaves after a name's closing null aren't a change of answer: the zone is kept.
+    #[test]
+    fn leftovers_after_a_names_null_dont_build_the_zone_again() {
+        let platform = WindowsPlatform::new();
+        let mut info = made_up("fine");
+        let first = platform.zone_for(Ok(info));
+        info.TimeZoneKeyName[10] = u16::from(b'x');
+        info.StandardName[31] = u16::from(b'y');
+        info.DaylightName[1] = u16::from(b'z');
+        assert!(Arc::ptr_eq(&first, &platform.zone_for(Ok(info))));
+        info.TimeZoneKeyName[3] = u16::from(b'x');
+        assert!(!Arc::ptr_eq(&first, &platform.zone_for(Ok(info))));
     }
 }

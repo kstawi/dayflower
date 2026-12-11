@@ -29,7 +29,7 @@ follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-
 
 ## Tests
 
-The C# app has no tests for these parts. The Rust tests (45) are unit tests that run on any Windows; none replays
+The C# app has no tests for these parts. The Rust tests (46) are unit tests that run on any Windows; none replays
 data recorded on one PC (those runs are under Verification):
 
 - `regional`: .NET's pattern letters and re-escaping; the time separator; 24-hour; the week start; the calendar
@@ -49,11 +49,11 @@ data recorded on one PC (those runs are under Verification):
   - the daylight-saving switch off with a key; a zone without a key, whose daylight saving holds whatever the switch,
     and whose unreadable rule falls back to its standard offset; `At` past jiff's last moment; .NET's last resort;
     too many offsets for TZif, and a bias no zone has; `iana_id` and `local_zone_id`.
-- `platform`, `network`, `file_log`: the zone kept, built again on a new answer and by a sync for the readers, a
-  failure of Windows' answer and a build that keeps going wrong each logged once, and a log that asks for the zone
-  while a build is logged; network state and its watch, a panic in its callback kept there; addresses as Windows reads
-  them (no browser is opened), and an error Windows has no text for; log levels, layout, a change of zone, a new day's
-  file and only forward, and Serilog's 7 kept.
+- `platform`, `network`, `file_log`: the zone kept (characters after a name's null don't count), built again on a
+  new answer and by a sync for the readers, a failure of Windows' answer and a build that keeps going wrong each
+  logged once, and a log that asks for the zone while a build is logged; network state and its watch, a panic in its
+  callback kept there; addresses as Windows reads them (no browser is opened), and an error Windows has no text for;
+  log levels, layout, a change of zone, a new day's file and only forward, and Serilog's 7 kept.
 
 Each test was seen failing on a deliberate break of the code it covers. What each part's correctness rests on:
 
@@ -69,8 +69,9 @@ Each test was seen failing on a deliberate break of the code it covers. What eac
   zones, 1601-2061), .NET's `At` on every real zone, and the sweeps of every culture and calendar against .NET.
 - **On reading only:** the Windows-built zone for a rule with an absolute date (a `SYSTEMTIME` year other than 0):
   the candidate moments' absolute branch and the footer's `J` form. No zone in Windows' data has one (0 of 894 rules,
-  each zone's own and its yearly ones, on the owner's PC), so the replay never reached them either. Windows' one-rule conversion applies such a date
-  only in its own year (ran), where .NET, and so the built zone's footer, read it in every year; see Follow-ups.
+  each zone's own and its yearly ones, on the owner's PC), so the replay never reached them either. Windows' one-rule
+  conversion applies such a date only in its own year (ran). The built zone reads it in every year, the explicit
+  years included, as .NET does (but without .NET's cut of a day past the month's end); see Follow-ups.
 
 Some tests read the running machine's Windows data, so a Windows with other data can fail them without a bug in the
 code: the golden file and neutral Arabic (ICU and NLS data), Japanese eras (ICU's era list), the Valencian and
@@ -90,8 +91,8 @@ alternate-sort rule (NLS), and the IANA names of two zones.
   - So a `ca-ES-valencia` display language with the same regional format takes the user's settings too. This is
     within the decision (confirmed 2026-12-11), and nothing visible changes today: the display language's settings
     reach only its calendar, and Windows offers Catalan only the Gregorian one (measured).
-  - `x-IV_mathan` is reached too, as an alternate sort that can only be named, not picked in Windows' settings: the
-    same decision covers it (docs/RUST-PORT.md, section 8, applied under it on 2026-12-11; the owner was told).
+  - `x-IV_mathan` is reached too, an alternate sort judged to be only nameable, not offered in Windows' settings
+    (not measured): the same decision covers it, confirmed by the owner (2026-12-11; docs/RUST-PORT.md, section 8).
   - Measured, the rule changes 38 values in 16 names (below).
 - **2026-12-07 (dates end where jiff's do):** `LocalZone::at` and `Platform::local_moment` give no moment for a
   clock time past late on 30 December 9999 UTC (`None`), where C# still has one.
@@ -135,7 +136,8 @@ alternate-sort rule (NLS), and the IANA names of two zones.
     dropped and the next one tries again); spans; .NET's `\d` taking other scripts' digits, and Serilog's failure on
     a file number past `int`'s range, in names neither app writes.
 - **An absolute date in a zone's own rule:** Windows' conversion applies it only in its own year, where .NET and
-  the built zone's footer apply it every year. No zone in Windows' data has one; make the build follow Windows if one
+  the built zone apply it every year, the explicit years included. That would be a gap against the decided rule (the
+  PC's own zone follows Windows' conversion). No zone in Windows' data has one; make the build follow Windows if one
   ever appears.
 - **Hand checks:** a user's own short date, short time, long time, AM/PM and calendar, in the user's own format and
   in a Valencian or alternate-sort one; Windows' daylight-saving switch; a change of the PC's zone while the app

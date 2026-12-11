@@ -588,7 +588,8 @@ fn posix(r: &Tzi) -> String {
         let date = if st.wYear == 0 {
             format!("M{}.{}.{}", st.wMonth, st.wDay, st.wDayOfWeek)
         } else {
-            // Jn counts 1..=365 and never 29 February: a fixed month and day in every year, as .NET reads it.
+            // Jn counts 1..=365 and never 29 February: a fixed month and day in every year, as .NET reads it, except
+            // that .NET cuts a day past the month's end to its last day, where Jn runs on into the next month.
             format!(
                 "J{}",
                 days_from_civil(2001, st.wMonth as u32, st.wDay as u32)
@@ -1450,8 +1451,9 @@ mod tests {
 
     /// .NET's reading of clock times in zones it made from made-up yearly rules in Windows' own form, recorded from C#
     /// (tests/corpus/zone-local-reading.json, by `CorpusZones.cs`): the offset of each clock time, whether it's skipped,
-    /// and `At`'s moment and offset. The rules are the Dynamic DST kinds the recorded Windows data has: whole years of
-    /// daylight saving, January rules that start or end a year, new base offsets between years, a southern rule.
+    /// and `At`'s moment and offset. The rules cover the Dynamic DST kinds the recorded Windows data has (whole years
+    /// of daylight saving, January rules that start or end a year, new base offsets between years, a southern rule) and
+    /// two it doesn't: negative daylight saving ending on a January rule, and fixed dates.
     #[test]
     fn clock_times_read_as_dotnet_reads_them() {
         let path = concat!(

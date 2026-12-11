@@ -1626,9 +1626,11 @@ mod tests {
             let dates = culture_dates_in(culture, None, set_by_hand.then_some(id)).unwrap();
             assert_eq!(dates.calendar, id, "{key}");
             let names = date_names(&dates).unwrap();
-            // The recorder set the Hijri adjustment by hand; the names don't depend on it.
+            // The recorder set the Hijri adjustment by hand, and the eras of a variant in brackets ("(Reiwa only)"); the
+            // names don't depend on either. Windows' eras are compared for the plain Japanese calendar.
             if let (CalendarSystem::Japanese { era_starts }, Some(recorded)) =
                 (&names.calendar, case.get("era_starts"))
+                && !key.contains('(')
             {
                 let mut era_starts: Vec<String> =
                     era_starts.iter().map(ToString::to_string).collect();

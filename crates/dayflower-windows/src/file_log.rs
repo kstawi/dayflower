@@ -279,7 +279,8 @@ mod tests {
             west.store(true, std::sync::atomic::Ordering::Relaxed);
             tracing::info!("after");
         });
-        // Each line, whichever day's file it went into: the two zones' dates differ for part of every day.
+        // Each line by its message, whichever file it's in: the log only rolls forward, so today both go into the
+        // first line's file, but the check doesn't rest on that.
         let text: String = folder
             .files()
             .iter()
