@@ -358,8 +358,7 @@ fn registry_text(key: &str, value: &str) -> Option<String> {
     if kind != REG_EXPAND_SZ {
         return Some(String::from_utf16_lossy(&buffer));
     }
-    let end = buffer.iter().position(|&c| c == 0).unwrap_or(buffer.len());
-    buffer.truncate(end);
+    // Windows reads the text up to its first null, as it reads .NET's string.
     buffer.push(0);
     // SAFETY: `buffer` is null-terminated; the first call asks for the length, the second gets a buffer of it.
     unsafe {
@@ -1503,7 +1502,8 @@ mod tests {
         }
     }
 
-    /// The registry reading on a made-up key of this test's own, removed afterwards.
+    /// The registry reading on a made-up key of this test's own, removed afterwards. What .NET's `GetValue` gives for
+    /// the same values was measured: text kept whole, an expandable one cut at its first null, then expanded.
     #[test]
     fn registry_text_reads_text_values_only() {
         use windows::Win32::System::Registry::{
@@ -1538,12 +1538,20 @@ mod tests {
             &text("AddHijriDate%SystemRoot%%DAYFLOWER_UNSET_VARIABLE%"),
         );
         set("number", REG_DWORD.0, &1u32.to_le_bytes());
+        set("plain null", REG_SZ.0, &text("AddHijriDate+1\0junk"));
+        set(
+            "expanded null",
+            REG_EXPAND_SZ.0,
+            &text("AddHijriDate+1\0%SystemRoot%"),
+        );
         let read = |name| registry_text(&key, name);
         let results = (
             read("plain"),
             read("expanded"),
             read("number"),
             read("missing"),
+            read("plain null"),
+            read("expanded null"),
         );
         // SAFETY: the key name is null-terminated; it is this test's own.
         let deleted = unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, PCWSTR(wide(&key).as_ptr())) };
@@ -1559,6 +1567,8 @@ mod tests {
         );
         assert_eq!(results.2, None);
         assert_eq!(results.3, None);
+        assert_eq!(results.4.as_deref(), Some("AddHijriDate+1\0junk"));
+        assert_eq!(results.5.as_deref(), Some("AddHijriDate+1"));
         assert_eq!(registry_text(&key, "plain"), None);
     }
 

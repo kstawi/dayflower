@@ -1227,33 +1227,29 @@ mod tests {
         assert_eq!(zone_from(&named).unwrap().id, "Test");
     }
 
-    /// .NET's fallback when the key gives no zone: the answer's own rule, named by its standard name.
+    /// .NET's fallback when the key gives no zone: the answer's own rule, named by its standard name. The machine's
+    /// answer is given a rule and a name its key doesn't have, so the key can't stand in.
     #[test]
     fn the_answers_own_rule_leaves_the_key_out() {
-        let info = current().unwrap();
+        let mut info = current().unwrap();
+        info.Bias += 180;
+        info.DynamicDaylightTimeDisabled = false;
+        let name: Vec<u16> = "Made Up Time".encode_utf16().collect();
+        info.StandardName = [0; 32];
+        info.StandardName[..name.len()].copy_from_slice(&name);
         let zone = zone_from_answer(&info).unwrap();
-        let standard = utf16_until_null(&info.StandardName);
-        assert_eq!(
-            zone.id,
-            if standard.is_empty() {
-                "Local".to_owned()
-            } else {
-                standard
-            }
-        );
-        if !info.DynamicDaylightTimeDisabled {
-            for s in [
-                "2027-01-15T12:00:00Z",
-                "2027-07-01T12:00:00Z",
-                "1990-07-01T00:00:00Z",
-            ] {
-                let t = ts(s).as_second();
-                assert_eq!(
-                    off(&zone.tz, s),
-                    static_offset(&tzi_struct(&Tzi::from(&info)), t).unwrap(),
-                    "{s}"
-                );
-            }
+        assert_eq!(zone.id, "Made Up Time");
+        for s in [
+            "2027-01-15T12:00:00Z",
+            "2027-07-01T12:00:00Z",
+            "1990-07-01T00:00:00Z",
+        ] {
+            let t = ts(s).as_second();
+            assert_eq!(
+                off(&zone.tz, s),
+                static_offset(&tzi_struct(&Tzi::from(&info)), t).unwrap(),
+                "{s}"
+            );
         }
     }
 
