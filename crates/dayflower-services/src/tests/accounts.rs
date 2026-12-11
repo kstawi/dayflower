@@ -293,12 +293,13 @@ fn a_sign_in_that_doesnt_finish_says_why() {
     );
 }
 
-/// Runs `add_account` on its own thread; how long it took, or a failure if it takes over `limit`.
+/// Runs `add_account` on its own thread and `while_running` beside it; how long the sign-in took to end after that,
+/// or a failure if it takes over `limit`.
 fn add_account_within(p: &Pane, limit: Duration, while_running: impl FnOnce()) -> Duration {
     let accounts = p.accounts.clone();
-    let started = Instant::now();
     let adding = std::thread::spawn(move || accounts.add_account());
     while_running();
+    let started = Instant::now();
     while !adding.is_finished() {
         assert!(started.elapsed() < limit, "the sign-in didn't stop");
         std::thread::sleep(Duration::from_millis(5));
@@ -315,7 +316,7 @@ fn a_sign_in_waiting_in_the_browser_can_be_cancelled_and_gives_up_by_itself() {
         eventually(|| p.sign_ins() == 1);
         p.accounts.cancel_sign_in();
     });
-    // Cancelled, well before the time limit (five minutes; two seconds under test).
+    // Ended soon after Cancel, well before the time limit (five minutes; two seconds under test).
     assert!(took < Duration::from_secs(1), "{took:?}");
     assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
 
