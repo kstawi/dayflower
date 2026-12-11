@@ -1,0 +1,14 @@
+# The app's background work without Windows: settings and saved state, reminders, invitations, when sync runs,
+# saving edits and loading a view's events (src/Dayflower.App/Services and src/Dayflower.App/Calendar in the C#
+# app). Windows reaches it through the traits in `platform`, so it builds and is tested on any system.
+[package]
+name = "dayflower-services"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+jiff = { version = "1.1", default-features = false, features = ["std", "tzdb-bundle-always"] }

@@ -1014,6 +1014,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "dayflower-services"
+version = "0.7.0"
+dependencies = [
+ "jiff",
+]
+
+[[package]]
 name = "dayflower-storage"
 version = "0.7.0"
 dependencies = [
@@ -1023,6 +1030,10 @@ dependencies = [
  "serde_json",
  "windows",
 ]
+
+[[package]]
+name = "dayflower-windows"
+version = "0.7.0"
 
 [[package]]
 name = "derive_more"

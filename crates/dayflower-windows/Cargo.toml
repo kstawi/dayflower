@@ -1,0 +1,11 @@
+# The Windows pieces of the app, in one place (docs/RUST-PORT.md, section 1): one running copy, notifications with
+# buttons, starting with Windows, the installer's steps and updates, the taskbar identity, the PC's time zone with
+# Windows' rules, and the display language's date names and regional formats. Elsewhere it builds to nothing.
+[package]
+name = "dayflower-windows"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true

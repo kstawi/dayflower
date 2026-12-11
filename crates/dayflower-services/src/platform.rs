@@ -1,0 +1,80 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+//! What the services need from the system they run on. The app passes Windows' versions (`dayflower-windows`);
+//! tests pass stand-ins.
+
+use jiff::Timestamp;
+use jiff::tz::TimeZone;
+
+/// The clock, the PC's own time zone, the network and the browser.
+pub trait Platform: Send + Sync {
+    /// The current moment.
+    fn now(&self) -> Timestamp;
+
+    /// The PC's own time zone, with Windows' rules (decided 2026-12-10 and 2026-12-11). Asked again whenever it's
+    /// needed, so a change of zone is picked up.
+    fn local_zone(&self) -> TimeZone;
+
+    /// Whether the PC has a network connection, as Windows' `NetworkInformation` says.
+    fn is_online(&self) -> bool;
+
+    /// Opens a web address in the user's browser.
+    ///
+    /// # Errors
+    ///
+    /// Windows' reason, when the browser couldn't be opened.
+    fn open_in_browser(&self, url: &str) -> Result<(), String>;
+}
+
+/// Shows notifications: `ShowReminder`, `ShowInvitation` and `ShowNotice` of the C# `NotificationService`.
+pub trait Notifier: Send + Sync {
+    /// # Errors
+    ///
+    /// Why it wasn't shown, so the reminder can be tried again (a C# bug fixed by decision, 2026-12-11).
+    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), String>;
+
+    /// # Errors
+    ///
+    /// Why it wasn't shown.
+    fn show_invitation(&self, toast: &InvitationToast) -> Result<(), String>;
+
+    /// A plain notice, such as "Dayflower is still running".
+    ///
+    /// # Errors
+    ///
+    /// Why it wasn't shown.
+    fn show_notice(&self, title: &str, text: &str) -> Result<(), String>;
+}
+
+/// A reminder, as the C# `ReminderToast` record holds it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReminderToast {
+    pub id: String,
+    pub title: String,
+    pub when: String,
+    pub detail: Option<String>,
+    pub join_label: Option<String>,
+    pub keep_on_screen: bool,
+    pub offer_snooze: bool,
+}
+
+/// A new invitation, as the C# `InvitationToast` record holds it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InvitationToast {
+    pub key: String,
+    pub title: String,
+    pub when: String,
+    pub from: Option<String>,
+}
+
+/// What the user did with a notification, as the C# `NotificationAction` record holds it: `action` is `open`,
+/// `join`, `snooze`, `dismiss`, `invite` or `rsvp`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NotificationAction {
+    pub action: String,
+    pub id: Option<String>,
+    pub snooze_choice: Option<String>,
+    pub response: Option<String>,
+}
