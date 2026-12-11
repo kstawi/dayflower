@@ -1,0 +1,137 @@
+// Dayflower - https://github.com/kstawi/dayflower
+// Copyright (C) 2026 kstawi
+// Licensed under the GNU General Public License v3.0; see the LICENSE file.
+
+//! What the services need from Windows (`dayflower_services::platform::Platform`).
+
+use std::io;
+use std::sync::{Arc, Mutex};
+
+use dayflower_services::platform::Platform;
+use jiff::tz::TimeZone;
+use jiff::{Timestamp, ZonedDateTime};
+use windows::Win32::System::Time::DYNAMIC_TIME_ZONE_INFORMATION;
+
+use crate::{network, zone};
+
+/// Windows' clock, time zone, network and browser, for the services.
+///
+/// The PC's zone is built once and kept while Windows gives the same answer for it: each call asks Windows again
+/// (`GetDynamicTimeZoneInformation`, cheap) and builds the zone anew when the answer changed, so a change of zone or
+/// of the daylight-saving switch shows at once. The C# app drops .NET's zone at every sync instead.
+#[derive(Default)]
+pub struct WindowsPlatform {
+    zone: Mutex<Option<(DYNAMIC_TIME_ZONE_INFORMATION, Arc<zone::LocalZone>)>>,
+}
+
+impl WindowsPlatform {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    fn zone(&self) -> Arc<zone::LocalZone> {
+        self.zone_for(zone::current())
+    }
+
+    /// The zone for Windows' answer, built only when the answer differs from the last one. When Windows can't say
+    /// or its data can't be read, .NET's last resort, logged.
+    fn zone_for(&self, info: io::Result<DYNAMIC_TIME_ZONE_INFORMATION>) -> Arc<zone::LocalZone> {
+        let info = match info {
+            Ok(info) => info,
+            Err(error) => {
+                tracing::error!(%error, "Windows didn't say the PC's time zone");
+                return Arc::new(zone::LocalZone::unknown());
+            }
+        };
+        // A poisoned lock only means a build panicked; the cached value is still whole.
+        let mut cache = self
+            .zone
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some((cached, zone)) = cache.as_ref()
+            && *cached == info
+        {
+            return Arc::clone(zone);
+        }
+        let zone = Arc::new(zone::zone_from(&info).unwrap_or_else(|error| {
+            tracing::error!(%error, "The PC's time zone couldn't be read from Windows");
+            zone::LocalZone::unknown()
+        }));
+        *cache = Some((info, Arc::clone(&zone)));
+        zone
+    }
+}
+
+impl Platform for WindowsPlatform {
+    fn now(&self) -> Timestamp {
+        Timestamp::now()
+    }
+
+    fn local_zone(&self) -> TimeZone {
+        self.zone().tz.clone()
+    }
+
+    fn local_zone_id(&self) -> String {
+        zone::local_zone_id(&self.zone().id)
+    }
+
+    /// # Panics
+    ///
+    /// Past jiff's last moment (late on 30 December 9999 UTC), where C# still gives one.
+    fn local_moment(&self, clock: jiff::civil::DateTime) -> ZonedDateTime {
+        self.zone()
+            .at(clock)
+            .unwrap_or_else(|| panic!("{clock} is past the last moment the app can hold"))
+    }
+
+    fn is_online(&self) -> bool {
+        network::is_online()
+    }
+
+    fn open_in_browser(&self, url: &str) -> Result<(), String> {
+        network::open_in_browser(url)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_pcs_zone_is_windows_own_and_kept_while_windows_says_the_same() {
+        let platform = WindowsPlatform::new();
+        let now = platform.now();
+        assert!((Timestamp::now().as_second() - now.as_second()).abs() < 5);
+        let windows = zone::local_zone().unwrap();
+        assert_eq!(
+            platform.local_zone().to_offset(now),
+            windows.tz.to_offset(now)
+        );
+        assert_eq!(platform.local_zone_id(), zone::local_zone_id(&windows.id));
+        let clock = jiff::civil::date(2026, 7, 1).at(12, 0, 0, 0);
+        assert_eq!(platform.local_moment(clock), windows.at(clock).unwrap());
+        // Asked again with the same answer, the zone isn't built again.
+        assert!(Arc::ptr_eq(&platform.zone(), &platform.zone()));
+    }
+
+    #[test]
+    fn a_new_answer_builds_the_zone_again_and_a_failure_is_dotnets_last_resort() {
+        let platform = WindowsPlatform::new();
+        // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
+        let mut info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
+        let first = platform.zone_for(Ok(info));
+        assert!(Arc::ptr_eq(&first, &platform.zone_for(Ok(info))));
+        info.Bias = -120;
+        let second = platform.zone_for(Ok(info));
+        assert!(!Arc::ptr_eq(&first, &second));
+        let summer = "2026-07-01T00:00:00Z".parse::<Timestamp>().unwrap();
+        assert_eq!(second.tz.to_offset(summer).seconds(), 7200);
+        let failed = platform.zone_for(Err(io::Error::other("made up")));
+        assert_eq!(
+            (failed.id.as_str(), failed.tz.to_offset(summer).seconds()),
+            ("Local", 0)
+        );
+        // The cache still holds the last zone Windows gave.
+        assert!(Arc::ptr_eq(&second, &platform.zone_for(Ok(info))));
+    }
+}

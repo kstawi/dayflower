@@ -1036,6 +1036,7 @@ name = "dayflower-windows"
 version = "0.7.0"
 dependencies = [
  "dayflower-core",
+ "dayflower-services",
  "jiff",
  "serde_json",
  "tracing",

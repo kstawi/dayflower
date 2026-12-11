@@ -12,6 +12,8 @@ pub mod file_log;
 #[cfg(windows)]
 pub mod network;
 #[cfg(windows)]
+pub mod platform;
+#[cfg(windows)]
 pub mod regional;
 #[cfg(windows)]
 pub mod zone;
