@@ -6,3 +6,6 @@
 //! the services and give the app the rest: one running copy, notifications and their clicks, starting with Windows,
 //! the installer's steps and updates, the taskbar identity, the PC's time zone with Windows' rules, and the date
 //! names and regional formats. On other systems the crate is empty.
+
+#[cfg(windows)]
+pub mod regional;
