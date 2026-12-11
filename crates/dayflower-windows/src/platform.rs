@@ -22,11 +22,28 @@ use crate::{network, zone};
 /// of the daylight-saving switch shows at once. Each sync also builds it again ([`Platform::forget_zone`]), as the C#
 /// app drops .NET's zone at every sync, so an update of Windows' time-zone data is read then; that build runs on the
 /// sync's thread, not on whichever thread asks next.
-#[derive(Default)]
 pub struct WindowsPlatform {
     zone: Mutex<Option<(DYNAMIC_TIME_ZONE_INFORMATION, Arc<zone::LocalZone>)>>,
     /// Whether Windows' last answer was a failure, so it's logged once, not on every call.
     failing: AtomicBool,
+    /// Whether the last build went wrong, so a failure that lasts is logged once, not at every sync.
+    build_failing: AtomicBool,
+    builder: fn(&DYNAMIC_TIME_ZONE_INFORMATION) -> Built,
+}
+
+/// What a build gave: the zone, and what went wrong on the way. It's logged once the cache is unlocked: the log asks
+/// this platform for the zone, so logging under the lock would wait on itself.
+type Built = (zone::LocalZone, Vec<String>);
+
+impl Default for WindowsPlatform {
+    fn default() -> Self {
+        Self {
+            zone: Mutex::default(),
+            failing: AtomicBool::default(),
+            build_failing: AtomicBool::default(),
+            builder: build,
+        }
+    }
 }
 
 impl WindowsPlatform {
@@ -57,8 +74,11 @@ impl WindowsPlatform {
         {
             return Arc::clone(zone);
         }
-        let zone = Arc::new(build(&info));
+        let (zone, problems) = (self.builder)(&info);
+        let zone = Arc::new(zone);
         *cache = Some((info, Arc::clone(&zone)));
+        drop(cache);
+        self.report(&problems);
         zone
     }
 
@@ -88,22 +108,41 @@ impl WindowsPlatform {
             return;
         };
         // Built before the lock is taken, so a reader meanwhile gets the old zone without waiting.
-        let zone = Arc::new(build(&info));
-        *self.cache() = Some((info, zone));
+        let (zone, problems) = (self.builder)(&info);
+        *self.cache() = Some((info, Arc::new(zone)));
+        self.report(&problems);
+    }
+
+    /// Logs what went wrong in a build, once while builds keep going wrong.
+    fn report(&self, problems: &[String]) {
+        if problems.is_empty() {
+            self.build_failing.store(false, Ordering::Relaxed);
+        } else if !self.build_failing.swap(true, Ordering::Relaxed) {
+            for problem in problems {
+                tracing::error!("{problem}");
+            }
+        }
     }
 }
 
 /// As .NET's GetLocalTimeZone: the key's zone, else the rule in Windows' answer, else its last resort.
-fn build(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> zone::LocalZone {
-    zone::zone_from(info)
-        .or_else(|error| {
-            tracing::error!(%error, "The PC's time zone couldn't be read from Windows' data for it");
-            zone::zone_from_answer(info)
-        })
-        .unwrap_or_else(|error| {
-            tracing::error!(%error, "The PC's time zone couldn't be read from Windows' answer either");
-            zone::LocalZone::unknown()
-        })
+fn build(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> Built {
+    let mut problems = Vec::new();
+    let zone = match zone::zone_from(info) {
+        Ok(zone) => zone,
+        Err(error) => {
+            problems.push(format!(
+                "The PC's time zone couldn't be read from Windows' data for it: {error}"
+            ));
+            zone::zone_from_answer(info).unwrap_or_else(|error| {
+                problems.push(format!(
+                    "The PC's time zone couldn't be read from Windows' answer either: {error}"
+                ));
+                zone::LocalZone::unknown()
+            })
+        }
+    };
+    (zone, problems)
 }
 
 impl Platform for WindowsPlatform {
@@ -232,5 +271,81 @@ mod tests {
         let built = Arc::clone(&platform.cache().as_ref().unwrap().1);
         assert!(Arc::ptr_eq(&built, &platform.zone_for(Ok(info))));
         assert_eq!(built.tz.to_offset(Timestamp::UNIX_EPOCH).seconds(), 3600);
+    }
+
+    /// A log that asks the platform for the zone, as the file log does.
+    struct AsksForTheZone(Arc<WindowsPlatform>);
+
+    impl tracing::Subscriber for AsksForTheZone {
+        fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
+            true
+        }
+        fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id {
+            tracing::span::Id::from_u64(1)
+        }
+        fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
+        fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
+        fn event(&self, _: &tracing::Event<'_>) {
+            let _ = self.0.local_zone();
+        }
+        fn enter(&self, _: &tracing::span::Id) {}
+        fn exit(&self, _: &tracing::span::Id) {}
+    }
+
+    fn going_wrong_without_bias(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> Built {
+        let problems = if info.Bias == 0 {
+            vec!["made up".to_owned()]
+        } else {
+            vec![]
+        };
+        (zone::LocalZone::unknown(), problems)
+    }
+
+    /// A build that goes wrong is logged after the cache is free, so a log that asks for the zone doesn't wait on
+    /// itself. On a thread of its own, so a regression fails here instead of hanging.
+    #[test]
+    fn logging_a_build_that_went_wrong_doesnt_wait_on_the_zone() {
+        let platform = Arc::new(WindowsPlatform {
+            builder: going_wrong_without_bias,
+            ..WindowsPlatform::new()
+        });
+        let (done, finished) = std::sync::mpsc::channel();
+        let shared = Arc::clone(&platform);
+        std::thread::spawn(move || {
+            tracing::subscriber::with_default(AsksForTheZone(Arc::clone(&shared)), || {
+                // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
+                let info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
+                shared.zone_for(Ok(info));
+                shared.rebuild(Ok(info));
+            });
+            let _ = done.send(());
+        });
+        assert!(
+            finished
+                .recv_timeout(std::time::Duration::from_secs(10))
+                .is_ok(),
+            "the log waited on the zone"
+        );
+    }
+
+    #[test]
+    fn a_build_that_keeps_going_wrong_is_logged_once() {
+        let platform = WindowsPlatform {
+            builder: going_wrong_without_bias,
+            ..WindowsPlatform::new()
+        };
+        // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
+        let mut info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
+        let events = Arc::new(AtomicUsize::new(0));
+        tracing::subscriber::with_default(Count(Arc::clone(&events)), || {
+            platform.rebuild(Ok(info));
+            platform.rebuild(Ok(info));
+            assert_eq!(events.load(Ordering::Relaxed), 1);
+            info.Bias = -60;
+            platform.rebuild(Ok(info));
+            info.Bias = 0;
+            platform.rebuild(Ok(info));
+            assert_eq!(events.load(Ordering::Relaxed), 2);
+        });
     }
 }
