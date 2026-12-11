@@ -11,7 +11,7 @@ use std::fmt::{self, Write as _};
 use std::fs::{self, File, OpenOptions};
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
@@ -23,25 +23,29 @@ use tracing::{Event, Level, Metadata, Subscriber};
 /// Serilog's `retainedFileCountLimit`: today's file and the 6 newest before it.
 const KEPT: usize = 7;
 
-/// Sends the app's log events to `logs` from now on, with times in `zone`, read once as .NET reads the PC's zone
-/// once (the offset is written on each line, so a later zone change leaves no time ambiguous).
+/// The PC's zone as it is now (the app passes its `Platform`'s `local_zone`).
+pub type Zone = Arc<dyn Fn() -> TimeZone + Send + Sync>;
+
+/// Sends the app's log events to `logs` from now on, with each line's time, and the day's file, in the zone `zone`
+/// gives at that line. So they follow a change of the PC's zone, as the C# app's do: Serilog takes `DateTime.Now`,
+/// which follows .NET's zone once a sync has dropped it.
 ///
 /// # Errors
 ///
 /// When the app's events already go somewhere.
-pub fn start(logs: &Path, zone: TimeZone) -> Result<(), String> {
+pub fn start(logs: &Path, zone: Zone) -> Result<(), String> {
     tracing::subscriber::set_global_default(FileLog::new(logs, zone)).map_err(|e| e.to_string())
 }
 
 struct FileLog {
     folder: PathBuf,
-    zone: TimeZone,
+    zone: Zone,
     /// The open file and the day it's for.
     file: Mutex<Option<(Date, File)>>,
 }
 
 impl FileLog {
-    fn new(folder: &Path, zone: TimeZone) -> Self {
+    fn new(folder: &Path, zone: Zone) -> Self {
         Self {
             folder: folder.to_owned(),
             zone,
@@ -57,8 +61,8 @@ impl FileLog {
         };
         let today = now.date();
         if current.as_ref().is_none_or(|(day, _)| *day != today) {
-            // shortcut: Serilog tries `_001`, `_002` and so on when another process holds the day's file; here the
-            // lines are dropped until the next day. Only one copy of the app runs at a time.
+            // shortcut: Serilog tries `_001`, `_002` and so on when another process holds the day's file; here a line
+            // that can't open it is dropped, and the next line tries again. Only one copy of the app runs at a time.
             *current = self.open(today).map(|file| (today, file));
         }
         if let Some((_, file)) = current.as_mut() {
@@ -78,38 +82,44 @@ impl FileLog {
         Some(file)
     }
 
-    /// Serilog's retention, run when a file is opened: the newest 6 logs of the series stay besides `current`, newest
-    /// by the date and number in the name. The C# app's logs are the same series, so they count too.
+    /// Serilog's retention (RollingFileSink.ApplyRetentionPolicy), run when a file is opened: besides `current`, the
+    /// newest 6 logs of the series stay, newest by the date and then the number in the name; a date that isn't one
+    /// counts as the oldest. The C# app's logs are the same series, so they count too.
     fn remove_old(&self, current: &str) {
         let Ok(entries) = fs::read_dir(&self.folder) else {
             return;
         };
-        let mut logs: Vec<String> = entries
+        let mut logs: Vec<(Option<Date>, Option<u64>, String)> = entries
             .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
-            .filter(|name| name != current && is_log(name))
+            .filter(|name| name != current)
+            .filter_map(|name| series(&name).map(|(date, number)| (date, number, name)))
             .collect();
-        // "dayflower-20261211.log" sorts before "dayflower-20261211_001.log", as Serilog orders them.
-        logs.sort_unstable_by(|a, b| b.cmp(a));
-        for old in logs.iter().skip(KEPT - 1) {
+        // Newest first; on a tie, in the folder's order (Serilog's sort keeps it).
+        logs.sort_by(|a, b| (b.0, b.1).cmp(&(a.0, a.1)).then_with(|| a.2.cmp(&b.2)));
+        for (_, _, old) in logs.iter().skip(KEPT - 1) {
             let _ = fs::remove_file(self.folder.join(old));
         }
     }
 }
 
-/// A name of the series: `dayflower-` and a date as `yyyyMMdd`, then `_` and a number when Serilog added one.
-fn is_log(name: &str) -> bool {
-    let Some(rest) = name
-        .strip_prefix("dayflower-")
-        .and_then(|n| n.strip_suffix(".log"))
-    else {
-        return false;
+/// A name of the series, as Serilog's `PathRoller` matches it (`^dayflower-(\d{8})(_[0-9]{3,})?\.log$`, letter case
+/// as written): the day, when its 8 digits are a date, and the number after `_`, when there is one.
+fn series(name: &str) -> Option<(Option<Date>, Option<u64>)> {
+    let rest = name.strip_prefix("dayflower-")?.strip_suffix(".log")?;
+    // shortcut: .NET's `\d` also takes other scripts' digits, whose dates never parse; nothing writes such names.
+    let (day, number) = (rest.get(..8)?, rest.get(8..)?);
+    if !day.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let number = match number.strip_prefix('_') {
+        None if number.is_empty() => None,
+        Some(digits) if digits.len() >= 3 && digits.bytes().all(|b| b.is_ascii_digit()) => {
+            // shortcut: Serilog's int.Parse throws past int's range; such a number counts as the largest here.
+            Some(digits.parse().unwrap_or(u64::MAX))
+        }
+        _ => return None,
     };
-    let (date, number) = rest.split_once('_').unwrap_or((rest, "1"));
-    date.len() == 8
-        && date.bytes().all(|b| b.is_ascii_digit())
-        && Date::strptime("%Y%m%d", date).is_ok()
-        && !number.is_empty()
-        && number.bytes().all(|b| b.is_ascii_digit())
+    Some((Date::strptime("%Y%m%d", day).ok(), number))
 }
 
 /// Serilog's `{Level:u3}`.
@@ -169,7 +179,7 @@ impl Subscriber for FileLog {
     fn record_follows_from(&self, _: &Id, _: &Id) {}
 
     fn event(&self, event: &Event<'_>) {
-        let now = Timestamp::now().to_zoned_datetime(self.zone.clone());
+        let now = Timestamp::now().to_zoned_datetime((self.zone)());
         self.write(&now, &line(&now, event));
     }
 
@@ -212,7 +222,7 @@ mod tests {
     #[test]
     fn information_and_worse_are_written_with_level_source_and_fields() {
         let folder = Folder::new("lines");
-        let zone = TimeZone::fixed(jiff::tz::offset(2));
+        let zone: Zone = Arc::new(|| TimeZone::fixed(jiff::tz::offset(2)));
         tracing::subscriber::with_default(FileLog::new(&folder.0, zone), || {
             tracing::trace!("not written");
             tracing::debug!(count = 1, "not written");
@@ -222,7 +232,10 @@ mod tests {
         });
         let files = folder.files();
         assert_eq!(files.len(), 1, "{files:?}");
-        assert!(is_log(&files[0]), "{files:?}");
+        assert!(
+            series(&files[0]).is_some_and(|(day, _)| day.is_some()),
+            "{files:?}"
+        );
         let text = fs::read_to_string(folder.0.join(&files[0])).unwrap();
         let lines: Vec<&str> = text.split_terminator("\r\n").collect();
         assert_eq!(lines.len(), 3, "{text}");
@@ -246,11 +259,40 @@ mod tests {
         assert_eq!(time.len(), 23, "{time}");
     }
 
+    /// Each line takes the zone as it is then, so a change of the PC's zone shows from the next line.
+    #[test]
+    fn lines_follow_a_change_of_zone() {
+        let folder = Folder::new("zone");
+        let west = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let west_now = Arc::clone(&west);
+        let zone: Zone = Arc::new(move || {
+            let hours = if west_now.load(std::sync::atomic::Ordering::Relaxed) {
+                -5
+            } else {
+                2
+            };
+            TimeZone::fixed(jiff::tz::offset(hours))
+        });
+        tracing::subscriber::with_default(FileLog::new(&folder.0, zone), || {
+            tracing::info!("before");
+            west.store(true, std::sync::atomic::Ordering::Relaxed);
+            tracing::info!("after");
+        });
+        let text: String = folder
+            .files()
+            .iter()
+            .map(|f| fs::read_to_string(folder.0.join(f)).unwrap())
+            .collect();
+        let offsets: Vec<&str> = text.lines().map(|l| &l[24..30]).collect();
+        assert_eq!(offsets, ["+02:00", "-05:00"], "{text}");
+    }
+
     #[test]
     fn a_new_day_gets_its_own_file_and_the_newest_seven_stay() {
         let folder = Folder::new("days");
         fs::create_dir_all(&folder.0).unwrap();
-        // Older logs, the C# app's among them, and files that aren't part of the series.
+        // Older logs, the C# app's among them, and a day that isn't a date, which Serilog counts as the oldest log;
+        // then names outside the series: a number of fewer than 3 digits, and others.
         for name in [
             "dayflower-20261201.log",
             "dayflower-20261202.log",
@@ -261,12 +303,13 @@ mod tests {
             "dayflower-20261206.log",
             "dayflower-20261207.log",
             "dayflower-20261299.log",
+            "dayflower-20261201_1.log",
             "dayflower-notes.log",
             "other.log",
         ] {
             fs::write(folder.0.join(name), "old\r\n").unwrap();
         }
-        let log = FileLog::new(&folder.0, TimeZone::UTC);
+        let log = FileLog::new(&folder.0, Arc::new(|| TimeZone::UTC));
         let at = |s: &str| {
             s.parse::<Timestamp>()
                 .unwrap()
@@ -278,6 +321,7 @@ mod tests {
         assert_eq!(
             folder.files(),
             [
+                "dayflower-20261201_1.log",
                 "dayflower-20261203_001.log",
                 "dayflower-20261204.log",
                 "dayflower-20261205.log",
@@ -285,7 +329,6 @@ mod tests {
                 "dayflower-20261207.log",
                 "dayflower-20261210.log",
                 "dayflower-20261211.log",
-                "dayflower-20261299.log",
                 "dayflower-notes.log",
                 "other.log",
             ]
