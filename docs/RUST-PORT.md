@@ -460,6 +460,8 @@ Dated changes to this contract and why.
   differently from Windows (Valencian Catalan, `ca-ES-valencia`) or with an alternate sort order (14, such as
   `es-ES_tradnl`), the Rust app reads the user's own regional settings, where .NET ignores them and uses the
   format's defaults.
+  The same rule also reaches `x-IV_mathan`, an alternate sort of the invariant format that can only be named, not
+  picked in Windows' settings (applied under this decision on 2026-12-11; the owner was told).
 - 2026-12-11, decided by the project owner (C# bugs): the six app-service bugs listed in section 7 ("C# bugs in the
   app services") are fixed in the Rust port, each with a test, and each is a decided difference from the C# app.
 - 2026-12-11, decided by the project owner (how fix 2 behaves): the reminders are planned four weeks and a day
