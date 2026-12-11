@@ -17,7 +17,7 @@ use dayflower_core::sync::{AccountSyncResult, SyncError, SyncOutcome, SyncReport
 
 use super::common::*;
 use crate::accounts::{Accounts, Message, Severity};
-use crate::sync::{SyncCoordinator, SyncListener, SyncResult};
+use crate::sync::{SyncCoordinator, SyncFailure, SyncListener, SyncResult};
 
 struct Pane {
     world: World,
@@ -312,17 +312,20 @@ fn a_sign_in_waiting_in_the_browser_can_be_cancelled_and_gives_up_by_itself() {
     let p = pane();
     let (_release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
-    let took = add_account_within(&p, Duration::from_secs(5), || {
+    let took = add_account_within(&p, Duration::from_secs(30), || {
         eventually(|| p.sign_ins() == 1);
         p.accounts.cancel_sign_in();
     });
-    // Ended soon after Cancel, well before the time limit (five minutes; two seconds under test).
-    assert!(took < Duration::from_secs(1), "{took:?}");
+    // Ended soon after Cancel, long before the time limit (five minutes).
+    assert!(took < Duration::from_secs(10), "{took:?}");
     assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
 
+    // Given up after the limit, shortened here to two seconds.
+    p.accounts
+        .set_limits(Duration::from_secs(2), Duration::from_secs(2));
     let (_release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
-    let took = add_account_within(&p, Duration::from_secs(10), || {});
+    let took = add_account_within(&p, Duration::from_secs(30), || {});
     assert!(took >= Duration::from_secs(2), "{took:?}");
     assert_eq!(p.message().unwrap().title, "Sign-in cancelled");
 }
@@ -359,7 +362,9 @@ fn removing_an_account_asks_then_revokes_and_forgets_it_whatever_the_provider_sa
     p.dialogs.confirm.lock().unwrap().extend([false, true]);
     p.accounts.remove(ME);
     assert_eq!(p.world.store.accounts().unwrap().len(), 1);
-    // The revoke is held past its time (ten seconds; shortened under test): the account goes anyway.
+    // The revoke is held past its time (ten seconds; shortened here to two): the account goes anyway.
+    p.accounts
+        .set_limits(Duration::from_secs(2), Duration::from_secs(2));
     let (_release, hold) = mpsc::channel::<()>();
     *p.world.provider.hold.lock().unwrap() = Some(hold);
     p.accounts.remove(ME);
@@ -425,9 +430,14 @@ fn the_status_line_says_how_the_sync_went() {
     );
     // Fixed by decision (docs/RUST-PORT.md, section 7, bug 4), worded as decided on 2026-12-11.
     assert_eq!(
-        status(Err(SyncError::Store(StoreError {
+        status(Err(SyncFailure::Engine(SyncError::Store(StoreError {
             message: "disk I/O error".to_owned()
-        }))),
+        })))),
+        "Couldn't sync at 09:00. See the log."
+    );
+    // A pass that panicked reads the same (review 1, finding 1).
+    assert_eq!(
+        status(Err(SyncFailure::Panicked("boom".to_owned()))),
         "Couldn't sync at 09:00. See the log."
     );
 }

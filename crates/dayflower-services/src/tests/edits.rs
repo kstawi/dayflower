@@ -422,3 +422,15 @@ fn free_busy_is_none_when_it_cant_be_found_out() {
     assert!(e.edits.free_busy(ME, &emails, from, to, &none).is_none());
     assert_eq!(e.world.provider.calls().len(), calls);
 }
+
+/// An account with no saved sign-in (EventEditService.cs:186-187): "Sign in again", and nothing reaches the provider.
+#[test]
+fn an_account_with_no_saved_sign_in_is_asked_to_sign_in_again() {
+    let e = edits();
+    let failed = e
+        .edits
+        .create("google:9", "primary", &summary("New"), false)
+        .unwrap_err();
+    assert_eq!(failed.title, "Sign in again");
+    assert!(e.world.provider.calls().is_empty());
+}

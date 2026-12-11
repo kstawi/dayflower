@@ -166,12 +166,9 @@ impl InvitationWatcher {
         let Some(key) = key.and_then(event_key) else {
             return;
         };
-        let Some(e) = self.load_event(&key) else {
+        let Ok(Some(e)) = self.load_event(&key) else {
             // Also for an invitation that can't be read (decided 2026-12-11).
-            self.notice(
-                "Invitation not found",
-                "It may have been cancelled or moved. Open Dayflower to see your calendar.",
-            );
+            self.not_found();
             return;
         };
 
@@ -206,12 +203,22 @@ impl InvitationWatcher {
     /// can't be found.
     // An invitation that can't be read opens the window without moving to a day (decided 2026-12-11).
     pub fn find_day(&self, key: Option<&str>) -> Option<Date> {
-        let e = self.load_event(&key.and_then(event_key)?)?;
+        // One that isn't there opens the window quietly, as in C#; one that can't be read says so (decided
+        // 2026-12-11: "an invitation whose event can't be read shows the existing "Invitation not found" notice and
+        // opens the window without moving to a day").
+        let e = match self.load_event(&key.and_then(event_key)?) {
+            Ok(e) => e?,
+            Err(Unreadable) => {
+                self.not_found();
+                return None;
+            }
+        };
         let now = crate::now(&*self.services.platform);
         let start = match self.first_ahead(&e, &now) {
             Ok(first) => first.map_or(e.start, |(start, _)| start),
             Err(error) => {
                 warn!(%error, "Couldn't read the invitation's repeat rule");
+                self.not_found();
                 return None;
             }
         };
@@ -272,24 +279,34 @@ impl InvitationWatcher {
         })
     }
 
-    /// One cached event, or `None` when it isn't there, its provider isn't known, or it can't be read (where C# throws:
-    /// fixed by decision).
-    fn load_event(&self, key: &EventKey) -> Option<CalendarEvent> {
+    /// One cached event; `None` when it isn't there or its provider isn't known; [`Unreadable`] when the cache or the
+    /// event can't be read (where C# throws: fixed by decision).
+    fn load_event(&self, key: &EventKey) -> Result<Option<CalendarEvent>, Unreadable> {
         let stored = match self.services.store.event(key) {
-            Ok(stored) => stored?,
+            Ok(Some(stored)) => stored,
+            Ok(None) => return Ok(None),
             Err(error) => {
                 warn!(%error, "Couldn't read the invitation from the cache");
-                return None;
+                return Err(Unreadable);
             }
         };
-        let provider = self.services.provider(&stored.provider_id)?;
+        let Some(provider) = self.services.provider(&stored.provider_id) else {
+            return Ok(None);
+        };
         match provider.parse_event(&key.account_id, &key.calendar_id, &stored.payload) {
-            Ok(event) => Some(event),
+            Ok(event) => Ok(Some(event)),
             Err(error) => {
                 warn!(event = %key.event_id, %error, "The invitation can't be read");
-                None
+                Err(Unreadable)
             }
         }
+    }
+
+    fn not_found(&self) {
+        self.notice(
+            "Invitation not found",
+            "It may have been cancelled or moved. Open Dayflower to see your calendar.",
+        );
     }
 
     /// "Friday, 13 November · 10:00 – 11:00", with " (repeats)" for a series at its next occurrence.
@@ -344,6 +361,9 @@ impl InvitationWatcher {
         }
     }
 }
+
+/// The cache or a cached invitation that can't be read, where C# throws.
+struct Unreadable;
 
 /// "account|calendar|id" split as C#'s `Split('|', 3)` with exactly three parts.
 fn event_key(key: &str) -> Option<EventKey> {

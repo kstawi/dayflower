@@ -14,7 +14,7 @@ use dayflower_core::sync::{SyncError, SyncReport};
 use jiff::SignedDuration;
 
 use super::common::{TestPlatform, lock};
-use crate::sync::{SyncCoordinator, SyncListener, SyncResult};
+use crate::sync::{PassResult, SyncCoordinator, SyncFailure, SyncListener, SyncResult};
 
 struct Recorder(Arc<Mutex<Vec<String>>>);
 
@@ -34,7 +34,7 @@ impl SyncListener for Recorder {
 /// A coordinator whose passes each wait for the result the test sends.
 struct Harness {
     sync: SyncCoordinator,
-    results: Sender<SyncResult>,
+    results: Sender<PassResult>,
     events: Arc<Mutex<Vec<String>>>,
     passes: Arc<AtomicUsize>,
     platform: Arc<TestPlatform>,
@@ -42,7 +42,7 @@ struct Harness {
 
 impl Harness {
     fn new() -> Self {
-        let (results, next) = mpsc::channel::<SyncResult>();
+        let (results, next) = mpsc::channel::<PassResult>();
         let passes = Arc::new(AtomicUsize::new(0));
         let counted = passes.clone();
         let events = Arc::new(Mutex::new(Vec::new()));
@@ -86,9 +86,9 @@ impl Harness {
         lock(&self.events).clone()
     }
 
-    /// Waits until `count` events were reported.
+    /// Waits up to ten seconds until `count` events were reported.
     fn until_events(&self, count: usize) {
-        for _ in 0..1000 {
+        for _ in 0..5000 {
             if lock(&self.events).len() >= count {
                 return;
             }
@@ -146,7 +146,7 @@ fn window_activation_syncs_only_30_seconds_after_the_last_finished() {
     h.platform.advance(SignedDuration::from_secs(30));
     h.sync.on_window_activated();
     // A pass would start on its own thread; give it the time to.
-    std::thread::sleep(Duration::from_millis(100));
+    std::thread::sleep(Duration::from_millis(200));
     assert_eq!(h.passes(), 1);
     h.platform.advance(SignedDuration::from_millis(1));
     h.sync.on_window_activated();
@@ -183,10 +183,13 @@ fn a_failed_pass_is_reported() {
     wait.wait();
     assert_eq!(h.events(), ["started", "failed: disk I/O error"]);
 
-    // A failed pass isn't "finished" for window activation, as in C#.
+    // A failed pass isn't "finished" for window activation, as in C#: no pass starts (given the time a pass would
+    // take to start on its thread, as in the other activation test).
     h.platform.advance(SignedDuration::from_mins(5));
     h.sync.on_window_activated();
+    std::thread::sleep(Duration::from_millis(200));
     assert_eq!(h.passes(), 1);
+    assert_eq!(h.events(), ["started", "failed: disk I/O error"]);
 }
 
 #[test]
@@ -198,4 +201,75 @@ fn quitting_stops_the_sync_without_reporting_it() {
     wait.wait();
     assert_eq!(h.passes(), 1);
     assert_eq!(h.events(), ["started"]);
+}
+
+/// Records what it's told, and panics the first time a pass ends.
+struct Panicky(Arc<Mutex<Vec<String>>>);
+
+impl SyncListener for Panicky {
+    fn started(&self) {}
+
+    fn completed(&self, result: &SyncResult) {
+        let mut seen = lock(&self.0);
+        seen.push(match result {
+            Ok(_) => "completed".to_owned(),
+            Err(e) => format!("failed: {e}"),
+        });
+        if seen.len() == 1 {
+            drop(seen);
+            panic!("the app's handler failed");
+        }
+    }
+}
+
+/// Whether `wait` returned within ten seconds.
+fn returns(wait: crate::sync::SyncWait) -> bool {
+    let (done, waited) = mpsc::channel();
+    std::thread::spawn(move || {
+        wait.wait();
+        let _ = done.send(());
+    });
+    waited.recv_timeout(Duration::from_secs(10)).is_ok()
+}
+
+/// Review 1, finding 1: a panic in the app's handler mustn't stop syncing for good (C# resets its flag in `finally`
+/// and logs what a handler throws).
+#[test]
+fn a_listener_that_panics_doesnt_stop_syncing() {
+    let platform = TestPlatform::new("Europe/Warsaw", "2026-11-06T09:00:00+01:00");
+    let seen = Arc::new(Mutex::new(Vec::new()));
+    let passes = Arc::new(AtomicUsize::new(0));
+    let counted = passes.clone();
+    let sync = SyncCoordinator::new(
+        Box::new(move |_| {
+            counted.fetch_add(1, Ordering::SeqCst);
+            Ok(SyncReport {
+                accounts: Vec::new(),
+            })
+        }),
+        platform,
+        Panicky(seen.clone()),
+    );
+    assert!(returns(sync.sync_now()), "the wait never returned");
+    assert!(returns(sync.sync_now()), "a later request didn't run");
+    assert_eq!(passes.load(Ordering::SeqCst), 2);
+    assert_eq!(*lock(&seen), ["completed", "completed"]);
+}
+
+/// Review 1, finding 1: a pass that panics is reported as a failed pass, so the status leaves "Syncing…".
+#[test]
+fn a_pass_that_panics_is_reported_as_failed() {
+    let platform = TestPlatform::new("Europe/Warsaw", "2026-11-06T09:00:00+01:00");
+    let seen = Arc::new(Mutex::new(Vec::new()));
+    let sync = SyncCoordinator::new(
+        Box::new(|_| panic!("boom")),
+        platform,
+        Recorder(seen.clone()),
+    );
+    assert!(returns(sync.sync_now()));
+    assert_eq!(*lock(&seen), ["started", "failed: The sync panicked: boom"]);
+    assert_eq!(
+        SyncFailure::Panicked("boom".to_owned()).to_string(),
+        "The sync panicked: boom"
+    );
 }

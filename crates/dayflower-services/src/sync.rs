@@ -7,6 +7,8 @@
 //! that arrive meanwhile are folded into one more pass. Ported from `SyncCoordinator.cs`; the app's own timer and
 //! Windows' network events call in here.
 
+use std::any::Any;
+use std::fmt;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
@@ -18,14 +20,39 @@ use tracing::error;
 
 use crate::platform::Platform;
 
-/// What one sync pass gives: the engine's report, or why it stopped.
-pub type SyncResult = Result<SyncReport, SyncError>;
+/// What one sync pass gives, as the engine's `sync_all` does: its report, or why it stopped.
+pub type PassResult = Result<SyncReport, SyncError>;
 
 /// One sync pass, such as `SyncEngine::sync_all`: it stops early once the token is cancelled.
-pub type SyncPass = Box<dyn FnMut(&CancellationToken) -> SyncResult + Send>;
+pub type SyncPass = Box<dyn FnMut(&CancellationToken) -> PassResult + Send>;
+
+/// How a pass ended, as the listener hears it.
+pub type SyncResult = Result<SyncReport, SyncFailure>;
+
+/// Why a pass failed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SyncFailure {
+    /// The engine stopped, where C# throws.
+    Engine(SyncError),
+    /// The pass panicked (a bug), with its message: reported like a failure, so the status line doesn't stay on
+    /// "Syncing…" (C# logs whatever a pass throws).
+    Panicked(String),
+}
+
+impl fmt::Display for SyncFailure {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Engine(e) => e.fmt(f),
+            Self::Panicked(message) => write!(f, "The sync panicked: {message}"),
+        }
+    }
+}
+
+impl std::error::Error for SyncFailure {}
 
 /// Told when a sync starts and when each pass ends, on the sync's own thread (C#'s `Started` and `Completed`, which
-/// it raised on the window's thread).
+/// it raised on the window's thread). A panic in either is logged and the sync goes on, as C# logs an exception in
+/// a handler.
 pub trait SyncListener: Send + Sync {
     fn started(&self);
 
@@ -166,7 +193,13 @@ impl SyncCoordinator {
 }
 
 fn run_syncs(inner: &Inner) {
-    inner.listener.started();
+    // Ends the run however the thread leaves, a panic included, so a later request syncs and waits return (C#
+    // resets its flag in `finally`).
+    let mut run = EndOfRun {
+        inner,
+        ended: false,
+    };
+    tell(|| inner.listener.started());
     loop {
         // As C#'s TimeZoneInfo.ClearCachedData: Windows' zone data is read again. A change of the PC's zone itself
         // shows at once, as `local_zone` is asked each time, where C# waits for this (an accepted difference,
@@ -176,28 +209,65 @@ fn run_syncs(inner: &Inner) {
             let mut pass = inner.pass.lock().unwrap_or_else(PoisonError::into_inner);
             catch_unwind(AssertUnwindSafe(|| pass(&inner.shutdown)))
         };
-        match result {
-            Ok(Err(SyncError::Cancelled)) if inner.shutdown.is_cancelled() => {}
-            Ok(result) => {
-                match &result {
-                    Ok(_) => inner.state().last_completed = Some(inner.platform.now()),
-                    Err(e) => error!(error = %e, "Sync run failed"),
-                }
-                inner.listener.completed(&result);
+        let result = match result {
+            Ok(Err(SyncError::Cancelled)) if inner.shutdown.is_cancelled() => None,
+            Ok(Ok(report)) => {
+                inner.state().last_completed = Some(inner.platform.now());
+                Some(Ok(report))
             }
-            // A bug in the pass: logged, as C# logs whatever a pass throws, and the run ends normally.
-            Err(_) => error!("Sync run failed: the pass panicked"),
+            Ok(Err(e)) => Some(Err(SyncFailure::Engine(e))),
+            Err(panic) => Some(Err(SyncFailure::Panicked(message(panic.as_ref())))),
+        };
+        if let Some(result) = result {
+            if let Err(e) = &result {
+                error!(error = %e, "Sync run failed");
+            }
+            tell(|| inner.listener.completed(&result));
         }
 
         // A request since this pass started asks for one more. C# clears the flag as a pass starts, before
         // anything can ask again; here it's cleared where it's read, which is the same.
         let mut state = inner.state();
         if !state.pending || inner.shutdown.is_cancelled() {
-            state.syncing = false;
-            state.runs_ended += 1;
-            inner.finished.notify_all();
+            end_run(inner, &mut state);
+            run.ended = true;
             return;
         }
         state.pending = false;
+    }
+}
+
+/// Calls the listener; a panic in it is logged and the sync goes on.
+fn tell(call: impl FnOnce()) {
+    if let Err(panic) = catch_unwind(AssertUnwindSafe(call)) {
+        error!(panic = message(panic.as_ref()), "A sync listener panicked");
+    }
+}
+
+fn message(panic: &(dyn Any + Send)) -> String {
+    panic
+        .downcast_ref::<&str>()
+        .map(|s| (*s).to_owned())
+        .or_else(|| panic.downcast_ref::<String>().cloned())
+        .unwrap_or_default()
+}
+
+fn end_run(inner: &Inner, state: &mut State) {
+    state.syncing = false;
+    state.runs_ended += 1;
+    inner.finished.notify_all();
+}
+
+/// Ends a run left by a panic; a run that ends normally does so under the lock where it decides to stop.
+struct EndOfRun<'a> {
+    inner: &'a Inner,
+    ended: bool,
+}
+
+impl Drop for EndOfRun<'_> {
+    fn drop(&mut self) {
+        if !self.ended {
+            end_run(self.inner, &mut self.inner.state());
+        }
     }
 }

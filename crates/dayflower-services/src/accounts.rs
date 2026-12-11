@@ -25,16 +25,10 @@ use crate::{AppServices, Culture, Rgb, parse_color};
 const GOOGLE: &str = "google";
 
 /// A sign-in in the browser is given up after this long.
-#[cfg(not(test))]
 const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(5 * 60);
-#[cfg(test)]
-const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// Removing an account waits this long for the provider to withdraw Dayflower's access, then goes on.
-#[cfg(not(test))]
 const REVOKE_TIMEOUT: Duration = Duration::from_secs(10);
-#[cfg(test)]
-const REVOKE_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// How a message reads: good news and information hide on their own, warnings and errors stay.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -121,6 +115,8 @@ pub struct Accounts {
     on_changed: Box<dyn Fn() + Send + Sync>,
     on_calendars_changed: Box<dyn Fn() + Send + Sync>,
     state: Mutex<State>,
+    /// The sign-in and revoke limits; tests shorten them.
+    limits: Mutex<(Duration, Duration)>,
 }
 
 impl Accounts {
@@ -142,7 +138,18 @@ impl Accounts {
             on_changed: Box::new(on_changed),
             on_calendars_changed: Box::new(on_calendars_changed),
             state: Mutex::new(State::default()),
+            limits: Mutex::new((SIGN_IN_TIMEOUT, REVOKE_TIMEOUT)),
         }
+    }
+
+    /// Shortens the sign-in and revoke limits, for tests of what happens when they run out.
+    #[cfg(test)]
+    pub(crate) fn set_limits(&self, sign_in: Duration, revoke: Duration) {
+        *self.limits.lock().unwrap_or_else(PoisonError::into_inner) = (sign_in, revoke);
+    }
+
+    fn limits(&self) -> (Duration, Duration) {
+        *self.limits.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
     /// What the side pane shows now.
@@ -304,7 +311,7 @@ impl Accounts {
         login_hint: Option<&str>,
         token: &CancellationToken,
     ) -> Result<(), ProviderError> {
-        let account = with_timeout(SIGN_IN_TIMEOUT, Some(token), {
+        let account = with_timeout(self.limits().0, Some(token), {
             let provider = provider.clone();
             let hint = login_hint.map(str::to_owned);
             let token = token.clone();
@@ -420,7 +427,7 @@ impl Accounts {
         // out (decided 2026-12-08); C# dropped it at once.
         let cancel = CancellationToken::new();
         let stop = cancel.clone();
-        with_timeout(REVOKE_TIMEOUT, Some(&stop), move || {
+        with_timeout(self.limits().1, Some(&stop), move || {
             provider.connect(&account_id, &secret).revoke(&cancel)
         })
         .ok_or("Timed out.")?

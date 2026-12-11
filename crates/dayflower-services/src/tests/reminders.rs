@@ -10,6 +10,7 @@ use std::sync::atomic::Ordering;
 use std::sync::mpsc;
 
 use dayflower_core::model::AttendeeResponse;
+use dayflower_core::storage::CalendarStore;
 use jiff::SignedDuration;
 
 use super::common::*;
@@ -211,9 +212,8 @@ fn a_snooze_shows_the_reminder_again_unless_the_event_ended() {
 
     snooze(&r, &id, Some("1"));
     assert!(
-        r.file().contains(r#""Snoozed":{"0"#)
-            || r.file()
-                .contains(&format!(r#""{id}":"2026-11-06T09:51:00.5+01:00""#))
+        r.file()
+            .contains(&format!(r#""{id}":"2026-11-06T09:51:00.5+01:00""#))
     );
     assert!(r.at("2026-11-06T09:51:00+01:00").is_empty());
     assert_eq!(
@@ -311,44 +311,123 @@ fn a_reminder_that_fired_days_ago_shows_once() {
     assert!(r.file().contains("@10"));
 }
 
+/// A shown reminder is forgotten only once no plan can reach it: it fired before yesterday's start less four weeks
+/// (Google's longest reminder) and isn't planned now. Here yesterday starts at 2026-11-04T23:00Z, so the reach is
+/// 2026-10-07T23:00Z.
 #[test]
-fn shown_reminders_no_longer_planned_are_forgotten_after_three_days() {
+fn shown_reminders_are_forgotten_once_no_plan_can_reach_them() {
     let world = World::new("2026-11-06T09:00:00+01:00");
     world.account(ME, "me@example.com");
     world.calendar(ME, "primary", true);
     std::fs::write(
         world.folder.join("reminders.json"),
-        r#"{"Shown":{"gone@10":"2026-11-03T09:00:00+01:00","recent@10":"2026-11-03T09:00:01+01:00"},"Snoozed":{}}"#,
+        r#"{"Shown":{"gone@10":"2026-10-08T00:59:59+02:00","edge@10":"2026-10-08T01:00:00+02:00","recent@10":"2026-11-02T08:50:00+01:00"},"Snoozed":{}}"#,
     )
     .unwrap();
     let r = Reminders::with(world);
     r.world.event(&standup());
     r.scheduler.start();
     r.at("2026-11-06T09:50:00+01:00");
-    // "gone" fired 3 days and 50 minutes ago at the save; "recent" a second later, still over three days.
-    assert!(!r.file().contains("gone") && !r.file().contains("recent"));
+    let file = r.file();
+    assert!(!file.contains("gone"), "{file}");
+    assert!(
+        file.contains("edge@10") && file.contains("recent@10"),
+        "{file}"
+    );
+}
 
-    std::fs::write(
-        r.world.folder.join("reminders.json"),
-        // Exactly three days before the save below: kept, as C# drops only what's older.
-        r#"{"Shown":{"kept@10":"2026-11-03T10:50:00+01:00"},"Snoozed":{}}"#,
-    )
-    .unwrap();
-    let mut r = r;
-    r.restart();
+/// Review 1, finding 3: a reminder that fired days ago isn't forgotten while its calendar is hidden, so showing the
+/// calendar again doesn't show it again.
+#[test]
+fn a_reminder_isnt_shown_again_after_its_calendar_is_hidden_and_shown() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.calendar(ME, "other", false);
     r.world.event(&reminding(
         timed(
             ME,
             "primary",
-            "f",
-            "2026-11-06T11:00:00+01:00",
-            "2026-11-06T12:00:00+01:00",
+            "long",
+            "2026-11-02T09:00:00+01:00",
+            "2026-11-08T09:00:00+01:00",
         ),
         &[10],
     ));
+    r.world.event(&reminding(
+        timed(
+            ME,
+            "other",
+            "o",
+            "2026-11-06T10:00:00+01:00",
+            "2026-11-06T11:00:00+01:00",
+        ),
+        &[10],
+    ));
+    r.scheduler.start();
+    r.world
+        .store
+        .set_calendar_visible(ME, "primary", false)
+        .unwrap();
     r.scheduler.replan();
-    r.at("2026-11-06T10:50:00+01:00");
-    assert!(r.file().contains("kept@10"));
+    // Another reminder saves the state while the long event isn't planned.
+    assert_eq!(r.at("2026-11-06T09:50:00+01:00").len(), 1);
+    r.world
+        .store
+        .set_calendar_visible(ME, "primary", true)
+        .unwrap();
+    r.scheduler.replan();
+    assert!(r.at("2026-11-06T09:50:10+01:00").is_empty());
+    let long: Vec<String> = r
+        .notifier
+        .reminders
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|t| t.when.clone())
+        .filter(|w| w.starts_with("LongDate(2026-11-02)"))
+        .collect();
+    assert_eq!(long.len(), 1);
+}
+
+/// An event under way for longer than the plan reaches back stays planned, so its reminder, fired before the reach,
+/// isn't forgotten and shown again every ten seconds (bug 1 for long events).
+#[test]
+fn a_reminder_of_an_event_running_for_months_shows_once() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&reminding(
+        timed(
+            ME,
+            "primary",
+            "months",
+            "2026-09-01T09:00:00+02:00",
+            "2026-12-01T09:00:00+01:00",
+        ),
+        &[10],
+    ));
+    r.scheduler.start();
+    assert_eq!(r.notifier.reminders.lock().unwrap().len(), 1);
+    r.world.platform.advance(SignedDuration::from_secs(10));
+    assert!(r.check().is_empty());
+    assert!(r.file().contains("@10"));
+}
+
+/// Review 1, finding 4: a four-week reminder (Google's longest) fires on time even where the spring clock change makes
+/// its day 29 days before the event's. The event at 00:30 on 26 April is due at 23:30 on 28 March.
+#[test]
+fn a_four_week_reminder_fires_on_time_across_the_spring_change() {
+    let r = Reminders::new("2026-03-28T23:00:00+01:00");
+    r.world.event(&reminding(
+        timed(
+            ME,
+            "primary",
+            "far",
+            "2026-04-26T00:30:00+02:00",
+            "2026-04-26T01:30:00+02:00",
+        ),
+        &[40_320],
+    ));
+    r.scheduler.start();
+    assert!(r.check().is_empty());
+    assert_eq!(r.at("2026-03-28T23:31:00+01:00").len(), 1);
 }
 
 /// Fixed by decision (docs/RUST-PORT.md, section 7, bug 2): C# planned only to three days ahead, so a reminder set
@@ -525,4 +604,22 @@ fn minutes_are_counted_on_the_pcs_clock_across_a_clock_change() {
         whens(&r.at("2026-10-25T02:50:00+02:00")),
         ["Started 20 minutes ago · TimeRange(2026-10-25T02:30:00|2026-10-25T03:00:00)"]
     );
+}
+
+/// Review 1, finding 1: a replan that panics is logged, as C# logs what a replan throws, and the next replan runs
+/// (C# lets go of its flag in `finally`).
+#[test]
+fn a_replan_that_panics_doesnt_stop_later_ones() {
+    let r = Reminders::new("2026-11-06T09:00:00+01:00");
+    r.world.event(&standup());
+    r.world.provider.parse_panics.store(true, Ordering::Relaxed);
+    r.scheduler.replan();
+    let id = id_of("google:1|primary|e|2026-11-06T09:00:00Z");
+    assert!(r.scheduler.find(Some(&id)).is_none());
+    r.world
+        .provider
+        .parse_panics
+        .store(false, Ordering::Relaxed);
+    r.scheduler.replan();
+    assert!(r.scheduler.find(Some(&id)).is_some());
 }

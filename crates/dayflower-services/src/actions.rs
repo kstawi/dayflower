@@ -6,8 +6,7 @@
 //! guests, a confirmation), the editor, the change itself, and telling the user if it didn't work. Ported from
 //! `EventActions.cs`; the window shows the questions and the editor through [`Dialogs`].
 
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, PoisonError};
 
 use dayflower_core::display::cities::invariant_order;
 use dayflower_core::editing::{EditScope, EventEdit, Rsvp};
@@ -118,12 +117,14 @@ pub struct EventActions {
     settings: Arc<Settings>,
     dialogs: Arc<dyn Dialogs>,
     on_working: Box<dyn Fn(bool) + Send + Sync>,
-    working: AtomicUsize,
+    /// Changes going to the provider. Its lock is held while `on_working` is told, so the bar can't go out while
+    /// another change starts.
+    working: Mutex<usize>,
 }
 
 impl EventActions {
     /// `on_working` is told when a change starts going to the provider and when the last one finishes (C#'s
-    /// `WorkingChanged`, the saving bar).
+    /// `WorkingChanged`, the saving bar). It's called under a lock, so it must not call back into these actions.
     pub fn new(
         services: Arc<AppServices>,
         edits: Arc<EventEditService>,
@@ -137,7 +138,7 @@ impl EventActions {
             settings,
             dialogs,
             on_working: Box::new(on_working),
-            working: AtomicUsize::new(0),
+            working: Mutex::new(0),
         }
     }
 
@@ -366,7 +367,7 @@ impl EventActions {
                     &format!(
                         "“{}” will be deleted from {}.",
                         item.title(),
-                        item.copies[0].calendar_name
+                        item.copies()[0].calendar_name
                     ),
                     "Delete",
                 )
@@ -467,17 +468,29 @@ impl EventActions {
 
     /// Runs a change, with the saving bar up meanwhile; shows the error if it fails.
     fn run(&self, change: impl FnOnce() -> Result<(), EditFailed>) -> bool {
-        if self.working.fetch_add(1, Ordering::AcqRel) == 0 {
-            (self.on_working)(true);
-        }
+        self.working(true);
         let result = change();
         if let Err(failed) = &result {
             self.dialogs.show_error(&failed.title, &failed.message);
         }
-        if self.working.fetch_sub(1, Ordering::AcqRel) == 1 {
-            (self.on_working)(false);
-        }
+        self.working(false);
         result.is_ok()
+    }
+
+    /// Counts a change starting or ending, telling `on_working` when the first starts and the last ends.
+    fn working(&self, starting: bool) {
+        let mut working = self.working.lock().unwrap_or_else(PoisonError::into_inner);
+        if starting {
+            *working += 1;
+            if *working == 1 {
+                (self.on_working)(true);
+            }
+        } else {
+            *working -= 1;
+            if *working == 0 {
+                (self.on_working)(false);
+            }
+        }
     }
 
     fn ensure_online(&self) -> bool {

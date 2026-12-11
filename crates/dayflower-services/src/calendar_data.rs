@@ -78,8 +78,8 @@ pub struct ItemCopy {
 /// `CalendarItem`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CalendarItem {
-    /// Every copy, the one the details come from first. Never empty.
-    pub copies: Vec<ItemCopy>,
+    /// Every copy, the one the details come from first. Never empty, so only the services make items.
+    copies: Vec<ItemCopy>,
     pub span: LocalSpan,
     /// The first copy's colour.
     pub color: Rgb,
@@ -88,6 +88,11 @@ pub struct CalendarItem {
 }
 
 impl CalendarItem {
+    /// Every copy, the one the details come from first.
+    pub fn copies(&self) -> &[ItemCopy] {
+        &self.copies
+    }
+
     /// The event the details come from.
     pub fn event(&self) -> &CalendarEvent {
         &self.copies[0].occurrence.event

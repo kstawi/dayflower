@@ -39,7 +39,17 @@ pub fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 
 /// "2026-11-06T09:00:00+01:00" as a moment in that fixed offset.
 pub fn at(iso: &str) -> ZonedDateTime {
-    crate::json::parse_moment(iso).unwrap_or_else(|| panic!("{iso:?} is a moment"))
+    moment(iso).unwrap_or_else(|| panic!("{iso:?} is a moment"))
+}
+
+/// A moment with its offset, read by jiff's own parser so test inputs don't depend on the code under test; `None`
+/// past jiff's last moment.
+pub fn moment(iso: &str) -> Option<ZonedDateTime> {
+    let pieces = jiff::fmt::temporal::Pieces::parse(iso).ok()?;
+    let offset = pieces.to_numeric_offset()?;
+    let clock = pieces.date().to_datetime(pieces.time()?);
+    let at = offset.to_timestamp(clock).ok()?;
+    Some(at.to_zoned_datetime(TimeZone::fixed(offset)))
 }
 
 /// "2026-11-06T09:00" as a clock time.
@@ -231,6 +241,8 @@ pub struct TestProvider {
     pub hold: Mutex<Option<std::sync::mpsc::Receiver<()>>>,
     /// The next parse says it started, then waits until the test lets go.
     pub parse_gate: Mutex<Option<(std::sync::mpsc::Sender<()>, std::sync::mpsc::Receiver<()>)>>,
+    /// Parsing panics while this is set (a bug in the provider).
+    pub parse_panics: AtomicBool,
 }
 
 impl TestProvider {
@@ -243,6 +255,7 @@ impl TestProvider {
             sign_ins: Mutex::new(VecDeque::new()),
             hold: Mutex::new(None),
             parse_gate: Mutex::new(None),
+            parse_panics: AtomicBool::new(false),
         })
     }
 
@@ -319,6 +332,13 @@ impl CalendarProvider for SharedProvider {
         _calendar_id: &str,
         payload: &str,
     ) -> Result<CalendarEvent, ProviderError> {
+        assert!(
+            !self
+                .0
+                .parse_panics
+                .load(std::sync::atomic::Ordering::Relaxed),
+            "the provider failed to parse"
+        );
         let gate = lock(&self.0.parse_gate).take();
         if let Some((started, release)) = gate {
             let _ = started.send(());
@@ -772,9 +792,9 @@ pub fn quick_sync(
     (Arc::new(sync), passes)
 }
 
-/// Waits up to two seconds for `done`.
+/// Waits up to ten seconds for `done`; a slow runner only costs the time it needs.
 pub fn eventually(done: impl Fn() -> bool) {
-    for _ in 0..1000 {
+    for _ in 0..5000 {
         if done() {
             return;
         }

@@ -14,7 +14,7 @@ use dayflower_core::display::LocalSpan;
 use jiff::ZonedDateTime;
 use serde_json::Value;
 
-use super::common::{TestCulture, TestPlatform, clock};
+use super::common::{TestCulture, TestPlatform, clock, moment};
 use crate::json;
 use crate::reminders::{id_of, snooze_until, when};
 use crate::settings::{AppSettings, Theme, WorldClockEntry};
@@ -315,19 +315,7 @@ fn reminders_case(case: &Value) -> Result<Option<&'static str>, String> {
             }
             read.unwrap_or_default()
         }
-        None => {
-            // A write case: the state from the values listed.
-            let state_of = |pairs: &[(String, String)]| -> Option<BTreeMap<String, ZonedDateTime>> {
-                pairs
-                    .iter()
-                    .map(|(k, at)| Some((k.clone(), json::parse_moment(at)?)))
-                    .collect()
-            };
-            match (state_of(&shown), state_of(&snoozed)) {
-                (Some(shown), Some(snoozed)) => ReminderState { shown, snoozed },
-                _ => return Ok(Some(LAST_DATE)),
-            }
-        }
+        None => return written(case, &shown, &snoozed),
     };
     let listed = |values: &BTreeMap<String, ZonedDateTime>| {
         values
@@ -342,6 +330,46 @@ fn reminders_case(case: &Value) -> Result<Option<&'static str>, String> {
         same_file(&state.to_json(), case["saved"].as_str().unwrap())?;
     }
     Ok(decided)
+}
+
+/// A write case: the state from the values listed, written and compared with C#'s file. An entry past jiff's last
+/// moment can't be held (decided 2026-12-07): it's left out of both sides, and the rest is still compared.
+fn written(
+    case: &Value,
+    shown: &[(String, String)],
+    snoozed: &[(String, String)],
+) -> Result<Option<&'static str>, String> {
+    let mut past = Vec::new();
+    let mut state_of = |pairs: &[(String, String)]| -> BTreeMap<String, ZonedDateTime> {
+        pairs
+            .iter()
+            .filter_map(|(key, at)| match moment(at) {
+                Some(at) => Some((key.clone(), at)),
+                None => {
+                    past.push(key.clone());
+                    None
+                }
+            })
+            .collect()
+    };
+    let state = ReminderState {
+        shown: state_of(shown),
+        snoozed: state_of(snoozed),
+    };
+    let mut expected: Value = serde_json::from_str(case["saved"].as_str().unwrap()).unwrap();
+    for map in expected.as_object_mut().unwrap().values_mut() {
+        let map = map.as_object_mut().unwrap();
+        for key in &past {
+            map.remove(key);
+        }
+    }
+    let written = state.to_json();
+    if past.is_empty() {
+        same_file(&written, case["saved"].as_str().unwrap())?;
+    } else if serde_json::from_str::<Value>(&written).unwrap() != expected {
+        return Err(format!("wrote {written:?}"));
+    }
+    Ok((!past.is_empty()).then_some(LAST_DATE))
 }
 
 fn invitations_case(case: &Value) -> Result<Option<&'static str>, String> {

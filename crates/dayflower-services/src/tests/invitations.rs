@@ -197,8 +197,6 @@ fn hiding_the_main_calendar_and_showing_it_again_announces_only_what_arrived_mea
         "2026-11-09T11:00:00+01:00",
     );
     w.watcher.check();
-    let mut primary = w.world.store.calendars(Some(ME)).unwrap().remove(0);
-    primary.is_visible = false;
     w.world
         .store
         .set_calendar_visible(ME, "primary", false)
@@ -310,8 +308,17 @@ fn an_invitation_that_cant_be_read_is_not_found() {
         .insert(format!("{ME}|primary|bad"), Err("broken".to_owned()));
     w.watcher
         .respond(Some("google:1|primary|bad"), Some("accepted"));
+    assert_eq!(w.notices().len(), 1);
     assert_eq!(w.notices()[0].0, "Invitation not found");
+
+    // Opening it says so too, and gives no day (review 1, finding 10).
     assert_eq!(w.watcher.find_day(Some("google:1|primary|bad")), None);
+    assert_eq!(w.notices().len(), 2);
+    assert_eq!(w.notices()[1].0, "Invitation not found");
+
+    // One that isn't there opens the window quietly, as in C#.
+    assert_eq!(w.watcher.find_day(Some("google:1|primary|gone")), None);
+    assert_eq!(w.notices().len(), 2);
 }
 
 #[test]

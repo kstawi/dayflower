@@ -59,7 +59,11 @@ impl Actions {
             .load(day("2026-11-01"), day("2026-12-01"))
             .unwrap()
             .into_iter()
-            .find(|i| i.copies.iter().any(|c| c.occurrence.event.key == event.key))
+            .find(|i| {
+                i.copies()
+                    .iter()
+                    .any(|c| c.occurrence.event.key == event.key)
+            })
             .unwrap()
     }
 
@@ -581,4 +585,86 @@ fn a_drag_past_the_last_date_there_is_snaps_back() {
             .move_event(&item, clock("9999-12-31T10:00"), clock("9999-12-31T11:00"))
     );
     assert!(a.sent().is_empty());
+}
+
+/// Review 1, finding 9: the saving bar can't go out while another change is still being saved. The callback for the
+/// bar going out is slowed down, and a second change starts while it runs.
+#[test]
+fn the_saving_bar_stays_while_a_change_starts_as_another_ends() {
+    let a = actions();
+    let item = a.item(&mine());
+    let calls = Arc::new(Mutex::new(Vec::new()));
+    let (ending, ended) = std::sync::mpsc::channel::<()>();
+    let ending = Mutex::new(Some(ending));
+    let seen = calls.clone();
+    let (sync, _) = quick_sync(a.world.platform.clone());
+    let edits = Arc::new(EventEditService::new(a.world.services.clone(), sync, || {}));
+    let actions = Arc::new(EventActions::new(
+        a.world.services.clone(),
+        edits,
+        a.settings.clone(),
+        a.dialogs.clone(),
+        move |on| {
+            if !on {
+                if let Some(ending) = ending.lock().unwrap().take() {
+                    let _ = ending.send(());
+                }
+                std::thread::sleep(std::time::Duration::from_millis(300));
+            }
+            seen.lock().unwrap().push(on);
+        },
+    ));
+    let first = {
+        let (actions, item) = (actions.clone(), item.clone());
+        std::thread::spawn(move || {
+            actions.move_event(&item, clock("2026-11-06T12:00"), clock("2026-11-06T13:00"))
+        })
+    };
+    ended.recv().unwrap();
+    assert!(actions.move_event(&item, clock("2026-11-06T14:00"), clock("2026-11-06T15:00")));
+    assert!(first.join().unwrap());
+    assert_eq!(*calls.lock().unwrap(), [true, false, true, false]);
+}
+
+/// Editing an event whose calendar isn't among the signed-in accounts' (EventActions.cs:105-109) does nothing.
+#[test]
+fn editing_where_the_calendar_isnt_found_does_nothing() {
+    let a = actions();
+    let item = a.item(&mine());
+    a.world
+        .store
+        .set_account_state(ME, dayflower_core::model::AccountState::NeedsSignIn)
+        .unwrap();
+    a.actions.edit(&item).unwrap();
+    assert!(a.dialogs.editors.lock().unwrap().is_empty());
+    assert!(a.sent().is_empty());
+}
+
+/// A changed occurrence whose series can't be read (EventActions.cs:330-342): logged, and the editor opens without the
+/// series' rule.
+#[test]
+fn a_series_that_cant_be_read_leaves_the_editor_without_its_rule() {
+    let a = actions();
+    let series = repeating(mine());
+    a.world.event(&series);
+    a.world
+        .provider
+        .events
+        .lock()
+        .unwrap()
+        .insert(format!("{ME}|primary|e"), Err("broken".to_owned()));
+    let mut changed = timed(
+        ME,
+        "primary",
+        "e_1",
+        "2026-11-07T12:00:00+01:00",
+        "2026-11-07T13:00:00+01:00",
+    );
+    changed.recurring_event_id = Some("e".to_owned());
+    changed.original_start = Some(series.start.clone());
+    let item = a.item(&changed);
+    a.actions.edit(&item).unwrap();
+    let setup = a.dialogs.editors.lock().unwrap()[0].clone();
+    assert_eq!(setup.series_recurrence, None);
+    assert_eq!(setup.existing.unwrap().event, changed);
 }

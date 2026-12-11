@@ -98,9 +98,9 @@ fn a_view_shows_visible_calendars_merged_with_declined_ones_on_request() {
     let items = data.load(day("2026-11-06"), day("2026-11-07")).unwrap();
     assert_eq!(titles(&items), ["Event m1"]);
     let meeting = &items[0];
-    assert_eq!(meeting.copies.len(), 2);
+    assert_eq!(meeting.copies().len(), 2);
     assert_eq!(meeting.accounts(), ["me@example.com", "work@example.com"]);
-    assert_eq!(meeting.copies[1].calendar_name, "Me");
+    assert_eq!(meeting.copies()[1].calendar_name, "Me");
     assert_eq!(meeting.span.start, clock("2026-11-06T10:00"));
 
     show_declined.store(true, Ordering::Relaxed);

@@ -44,6 +44,9 @@ pub trait Platform: Send + Sync {
 }
 
 /// Shows notifications: `ShowReminder`, `ShowInvitation` and `ShowNotice` of the C# `NotificationService`.
+///
+/// Called on a background thread, with none of the reminder scheduler's locks held. It must not wait on the window's
+/// thread or call back into the services while it shows one.
 pub trait Notifier: Send + Sync {
     /// # Errors
     ///

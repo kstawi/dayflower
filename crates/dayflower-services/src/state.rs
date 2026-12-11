@@ -69,11 +69,6 @@ impl ReminderState {
     pub fn load(folder: &Path) -> Self {
         load(folder, REMINDERS_FILE, Self::from_json)
     }
-
-    /// Writes the file. As in C#, a failure isn't fatal: at worst a reminder is repeated after a restart.
-    pub fn save(&self, folder: &Path) {
-        save(folder, REMINDERS_FILE, &self.to_json());
-    }
 }
 
 // A `null` dictionary, which C# never writes (it keeps it and fails at the next check), makes the file unreadable, so
@@ -179,9 +174,65 @@ fn load<T: Default>(folder: &Path, name: &str, read: fn(&str) -> Result<T, Unrea
 
 // C# catches only IOException here, and another error (no permission, say) ends the app; logged instead (an
 // accepted difference, 2026-12-11).
-fn save(folder: &Path, name: &str, text: &str) {
+pub(crate) fn save(folder: &Path, name: &str, text: &str) {
     let path = folder.join(name);
     if let Err(error) = std::fs::write(&path, text) {
         warn!(path = %path.display(), %error, "Couldn't save the state");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn folder_with(name: &str, bytes: &[u8]) -> std::path::PathBuf {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
+        let folder = std::env::temp_dir().join(format!(
+            "dayflower-services-state-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join(name), bytes).unwrap();
+        folder
+    }
+
+    /// Decided 2026-12-11 (hand-edited files): "a time without its offset" makes reminders.json read as empty; .NET
+    /// reads it on the PC's clock.
+    #[test]
+    fn a_time_without_its_offset_reads_as_empty() {
+        let text = r#"{"Shown":{"a@10":"2026-11-06T08:50:00+01:00","b@10":"2026-11-06T08:50:00"},"Snoozed":{}}"#;
+        let folder = folder_with(REMINDERS_FILE, text.as_bytes());
+        assert_eq!(ReminderState::load(&folder), ReminderState::default());
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    /// Decided 2026-12-11 (hand-edited files): "another text encoding" makes the file read as empty; .NET reads
+    /// UTF-32 by its mark.
+    #[test]
+    fn a_utf32_state_file_reads_as_empty() {
+        for little in [true, false] {
+            let mut bytes: Vec<u8> = if little {
+                vec![0xFF, 0xFE, 0, 0]
+            } else {
+                vec![0, 0, 0xFE, 0xFF]
+            };
+            for c in r#"{"Known":["a"],"Seeded":["google:1"]}"#.chars() {
+                let unit = u32::from(c);
+                bytes.extend(if little {
+                    unit.to_le_bytes()
+                } else {
+                    unit.to_be_bytes()
+                });
+            }
+            let folder = folder_with(INVITATIONS_FILE, &bytes);
+            assert_eq!(
+                InvitationState::load(&folder),
+                InvitationState::default(),
+                "little-endian: {little}"
+            );
+            std::fs::remove_dir_all(&folder).unwrap();
+        }
     }
 }

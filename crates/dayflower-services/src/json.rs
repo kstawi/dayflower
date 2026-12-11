@@ -213,7 +213,8 @@ pub(crate) fn read_file(path: &Path) -> io::Result<Option<String>> {
     }
 }
 
-// UTF-32 files (which .NET also detects by their mark) read as UTF-8 here, so as broken JSON: a state file in "another
+// UTF-32, which .NET also detects by its mark, isn't decoded: a little-endian file starts as UTF-16's mark and reads
+// as UTF-16 with NULs between the letters, a big-endian one as UTF-8; either way broken JSON. A state file in "another
 // text encoding" reads as empty, and "a settings.json in a text encoding the C# app never writes (UTF-32) reads as all
 // the defaults" (decided 2026-12-11, hand-edited files).
 fn decode(bytes: &[u8]) -> String {

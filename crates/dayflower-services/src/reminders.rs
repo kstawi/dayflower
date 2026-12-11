@@ -8,37 +8,43 @@
 //! from `ReminderScheduler.cs`; the app's own ten-second timer calls [`ReminderScheduler::check_due`].
 //!
 //! Three C# bugs are fixed by decision (docs/RUST-PORT.md, section 7, "C# bugs in the app services", 2026-12-11):
-//! a reminder fired over three days ago stays remembered while it's still planned, where C# forgot it and showed it
-//! every ten seconds; the plan reaches four weeks and a day ahead, where C#'s three days made a reminder set earlier
-//! than that fire two days before its event; and a reminder is remembered only once its notification was shown, so
-//! one that failed is tried again at the next check.
+//! a shown reminder is remembered until the plan can no longer reach it, where C# forgot it after three days and
+//! showed it every ten seconds; the plan reaches 30 days ahead, so every reminder up to Google's four weeks before its
+//! event is planned on the day it fires, where C#'s three days made one set earlier fire two days before its event;
+//! and a reminder is remembered only once its notification was shown, so one that failed is tried again at the next
+//! check.
+//!
+//! No lock of the scheduler's is held while the notifier shows a notification or the file is written: what's due is
+//! worked out under the locks, shown after letting go, and what was shown remembered under them again.
 
 use std::collections::{HashMap, HashSet};
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use dayflower_core::display::LocalSpan;
 use dayflower_core::model::Reminder;
 use dayflower_core::reminders::reminder_planner::{self, PlannedReminder, ReminderKind};
 use jiff::civil::DateTime;
-use jiff::{SignedDuration, ToSpan, ZonedDateTime};
+use jiff::{SignedDuration, Timestamp, ToSpan, ZonedDateTime};
 use sha2::{Digest, Sha256};
 use tracing::{error, info, warn};
 
 use crate::calendar_data::{CalendarData, CalendarItem, DataError};
 use crate::platform::{NotificationAction, Notifier, NotifyError, Platform, ReminderToast};
 use crate::settings::Settings;
-use crate::state::ReminderState;
+use crate::state::{self, ReminderState};
 use crate::{AppServices, Culture};
 
-/// Shown reminders are forgotten this long after they fired, unless still planned.
-const KEEP_FOR: SignedDuration = SignedDuration::from_hours(72);
+/// Google's longest pop-up reminder: 40,320 minutes (four weeks) before an event (its API reference; the C# editor's
+/// limit too, `EventEditor.cs:1288`).
+const LONGEST_REMINDER: SignedDuration = SignedDuration::from_mins(40_320);
 
-/// Days planned after today: Google takes pop-up reminders up to 40,320 minutes (four weeks) before an event, so
-/// every event starting before this many days ahead is planned on the day its earliest reminder can fire. C# planned
-/// three (fixed by decision, 2026-12-11).
-const DAYS_AHEAD: i64 = 29;
+/// Days planned after today (the plan runs from yesterday up to, not including, today plus this many): an event 29
+/// days ahead is planned on the day its four-week reminder fires, even where a spring clock change makes that the day
+/// 29 days before. C# planned three (fixed by decision, 2026-12-11).
+const DAYS_AHEAD: i64 = 30;
 
 /// What one replan found: the reminders by the time they fire, and the items behind them by notification ID.
 #[derive(Default)]
@@ -60,6 +66,25 @@ pub struct ReminderScheduler {
     replanning: AtomicBool,
     /// Occurrences whose notification failed, so the failure is logged once, not every ten seconds.
     failing: Mutex<HashSet<String>>,
+    /// Saves are numbered under the state lock and written after it's released; `written` is the last one written,
+    /// so an older save never overwrites a newer one.
+    saves: AtomicU64,
+    written: Mutex<u64>,
+}
+
+/// A notification to show, worked out under the locks.
+struct Due {
+    id: String,
+    toast: ReminderToast,
+    /// For a due reminder, the reminders of its occurrence to remember as shown, with when they fired; `None` for a
+    /// snooze that ran out.
+    shown: Option<Vec<(String, ZonedDateTime)>>,
+}
+
+/// The state's text to write, numbered in the order the state changed.
+struct Save {
+    number: u64,
+    text: String,
 }
 
 impl ReminderScheduler {
@@ -82,6 +107,8 @@ impl ReminderScheduler {
             plan: Mutex::new(Plan::default()),
             replanning: AtomicBool::new(false),
             failing: Mutex::new(HashSet::new()),
+            saves: AtomicU64::new(0),
+            written: Mutex::new(0),
         }
     }
 
@@ -97,8 +124,15 @@ impl ReminderScheduler {
         if self.replanning.swap(true, Ordering::AcqRel) {
             return;
         }
-        // The plan is stored before the next replan may start, as C# stores it inside its try and lets go after.
-        match self.plan_now() {
+        // Lets go however this ends, a panic included, as C# does in `finally`; the plan is stored before that, as
+        // C# stores it inside its try.
+        let _release = Release(&self.replanning);
+        let planned = catch_unwind(AssertUnwindSafe(|| self.plan_now())).unwrap_or_else(|_| {
+            Err(DataError::OutOfRange(
+                "planning panicked (a bug)".to_owned(),
+            ))
+        });
+        match planned {
             Ok(plan) => {
                 let now = self.services.platform.now();
                 let next = plan.reminders.iter().find(|r| r.fire_at.timestamp() > now);
@@ -111,7 +145,6 @@ impl ReminderScheduler {
             }
             Err(error) => error!(%error, "Planning reminders failed"),
         }
-        self.replanning.store(false, Ordering::Release);
     }
 
     fn plan_now(&self) -> Result<Plan, DataError> {
@@ -186,10 +219,13 @@ impl ReminderScheduler {
                     error!(id, "The snooze time is past the last date there is");
                     return;
                 };
-                let plan = self.plan.lock().unwrap_or_else(PoisonError::into_inner);
-                let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
-                state.snoozed.insert(id.to_owned(), until.clone());
-                self.save(&mut state, &plan);
+                let save = {
+                    let plan = self.plan.lock().unwrap_or_else(PoisonError::into_inner);
+                    let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
+                    state.snoozed.insert(id.to_owned(), until.clone());
+                    self.save(&mut state, &plan)
+                };
+                self.write(save);
                 info!(id, until = %until, "Snoozed");
             }
             _ => {}
@@ -208,60 +244,102 @@ impl ReminderScheduler {
         let platform = &*self.services.platform;
         let now = platform.now();
         let clock = crate::clock(platform);
-        let plan = self.plan.lock().unwrap_or_else(PoisonError::into_inner);
-        let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
-        let mut changed = false;
-        let mut shown_now = HashSet::new();
 
-        let shown: HashSet<String> = state.shown.keys().cloned().collect();
-        for reminder in reminder_planner::due(&plan.reminders, &shown, now) {
-            let id = id_of(&reminder.occurrence_key);
-            if let Some(item) = plan.items.get(&id) {
-                let starting_now = reminder.kind == ReminderKind::StartingNow;
-                if !self.show(&id, item, starting_now, clock) {
-                    // Not shown yet: nothing is remembered, so the next check tries again (fixed by decision).
+        // What's due, under the locks.
+        let (due, mut changed) = {
+            let plan = self.plan.lock().unwrap_or_else(PoisonError::into_inner);
+            let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
+            let mut changed = false;
+            let mut due = Vec::new();
+            let shown: HashSet<String> = state.shown.keys().cloned().collect();
+            for reminder in reminder_planner::due(&plan.reminders, &shown, now) {
+                let id = id_of(&reminder.occurrence_key);
+                // Everything due for this occurrence counts as shown; only the latest becomes a notification.
+                let all: Vec<(String, ZonedDateTime)> = plan
+                    .reminders
+                    .iter()
+                    .filter(|r| {
+                        r.occurrence_key == reminder.occurrence_key && r.fire_at.timestamp() <= now
+                    })
+                    .map(|r| (r.key.clone(), r.fire_at.clone()))
+                    .collect();
+                if let Some(item) = plan.items.get(&id) {
+                    let starting_now = reminder.kind == ReminderKind::StartingNow;
+                    due.push(Due {
+                        toast: self.toast(&id, item, starting_now, clock),
+                        id,
+                        shown: Some(all),
+                    });
+                } else {
+                    state.shown.extend(all);
+                    state.snoozed.remove(&id);
+                    changed = true;
+                }
+            }
+
+            let ended: Vec<String> = state
+                .snoozed
+                .iter()
+                .filter(|(_, until)| until.timestamp() <= now)
+                .map(|(id, _)| id.clone())
+                .collect();
+            for id in ended {
+                if due.iter().any(|d| d.id == id) {
+                    // The new reminder replaces it once it's shown.
                     continue;
                 }
-                shown_now.insert(id.clone());
+                match plan.items.get(&id).filter(|i| i.span.end > clock) {
+                    Some(item) => due.push(Due {
+                        toast: self.toast(&id, item, false, clock),
+                        id,
+                        shown: None,
+                    }),
+                    None => {
+                        state.snoozed.remove(&id);
+                        changed = true;
+                    }
+                }
             }
+            (due, changed)
+        };
 
-            // Everything due for this occurrence counts as shown; only the latest became a notification.
-            for r in plan.reminders.iter().filter(|r| {
-                r.occurrence_key == reminder.occurrence_key && r.fire_at.timestamp() <= now
-            }) {
-                state.shown.insert(r.key.clone(), r.fire_at.clone());
-            }
-            // A new reminder replaces a snoozed one for the same event.
-            state.snoozed.remove(&id);
-            changed = true;
-        }
-
-        let ended: Vec<String> = state
-            .snoozed
-            .iter()
-            .filter(|(_, until)| until.timestamp() <= now)
-            .map(|(id, _)| id.clone())
+        // Shown with no lock held.
+        let done: Vec<(Due, bool)> = due
+            .into_iter()
+            .map(|d| {
+                let shown = self.show(&d.id, &d.toast);
+                (d, shown)
+            })
             .collect();
-        for id in ended {
-            if !shown_now.contains(&id)
-                && let Some(item) = plan.items.get(&id).filter(|i| i.span.end > clock)
-                && !self.show(&id, item, false, clock)
-            {
-                // Kept, so it's tried again: a reminder that wasn't shown is tried again (decided 2026-12-11).
-                continue;
-            }
-            state.snoozed.remove(&id);
-            changed = true;
-        }
 
-        if changed {
-            self.save(&mut state, &plan);
+        // Remembered under the locks again. One not shown leaves everything as it was, so the next check tries
+        // again (fixed by decision, 2026-12-11).
+        let save = {
+            let plan = self.plan.lock().unwrap_or_else(PoisonError::into_inner);
+            let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
+            for (d, _) in done.into_iter().filter(|(_, shown)| *shown) {
+                if let Some(all) = d.shown {
+                    state.shown.extend(all);
+                }
+                // A new reminder replaces a snoozed one for the same event.
+                state.snoozed.remove(&d.id);
+                changed = true;
+            }
+            changed.then(|| self.save(&mut state, &plan))
+        };
+        if let Some(save) = save {
+            self.write(save);
         }
     }
 
-    /// Shows a reminder's notification; whether it's done with: shown, or never going to show as it is (dropped, as C#
-    /// drops any that fails). One that may show later isn't, so it's tried again at the next check.
-    fn show(&self, id: &str, item: &CalendarItem, starting_now: bool, clock: DateTime) -> bool {
+    /// The notification of a reminder.
+    fn toast(
+        &self,
+        id: &str,
+        item: &CalendarItem,
+        starting_now: bool,
+        clock: DateTime,
+    ) -> ReminderToast {
         let location = item.event().location.as_deref().filter(|l| {
             !l.trim().is_empty()
                 && !l
@@ -269,7 +347,7 @@ impl ReminderScheduler {
                     .get(..4)
                     .is_some_and(|start| start.eq_ignore_ascii_case(b"http"))
         });
-        let toast = ReminderToast {
+        ReminderToast {
             id: id.to_owned(),
             title: item.title(),
             when: when(&item.span, starting_now, clock, &*self.culture),
@@ -281,9 +359,15 @@ impl ReminderScheduler {
             offer_snooze: clock
                 .checked_add(SignedDuration::from_mins(1))
                 .is_ok_and(|later| item.span.end > later),
-        };
+        }
+    }
+
+    /// Shows a reminder's notification; whether it's done with: shown, or never going to show as it is (dropped, as C#
+    /// drops any that fails). One that may show later isn't, so it's tried again at the next check.
+    fn show(&self, id: &str, toast: &ReminderToast) -> bool {
+        let result = self.notifier.show_reminder(toast);
         let mut failing = self.failing.lock().unwrap_or_else(PoisonError::into_inner);
-        match self.notifier.show_reminder(&toast) {
+        match result {
             Ok(()) => {
                 failing.remove(id);
                 true
@@ -302,16 +386,45 @@ impl ReminderScheduler {
         }
     }
 
-    /// Saves the state, first forgetting shown reminders that fired more than three days ago, except those still
-    /// planned: C# forgot those too, and showed them again every ten seconds until their event ended (fixed by
-    /// decision, 2026-12-11).
-    fn save(&self, state: &mut ReminderState, plan: &Plan) {
-        let cutoff = self.services.platform.now() - KEEP_FOR;
+    /// The state to write, numbered, after forgetting shown reminders that fired before the plan's earliest reach
+    /// (yesterday's start less Google's longest reminder) and aren't planned now. C# forgot them after three days, and
+    /// one still due came back every ten seconds until its event ended (fixed by decision, 2026-12-11); one forgotten
+    /// here can't come back, as no plan reaches it again, unless its event is still under way, which keeps it planned.
+    fn save(&self, state: &mut ReminderState, plan: &Plan) -> Save {
+        let platform = &*self.services.platform;
+        let yesterday = crate::clock(platform).date().yesterday();
+        let reach = yesterday.map_or(Timestamp::MIN, |day| {
+            crate::day_start(platform, day)
+                .checked_sub(LONGEST_REMINDER)
+                .unwrap_or(Timestamp::MIN)
+        });
         let planned: HashSet<&str> = plan.reminders.iter().map(|r| r.key.as_str()).collect();
         state
             .shown
-            .retain(|key, at| at.timestamp() >= cutoff || planned.contains(key.as_str()));
-        state.save(&self.folder);
+            .retain(|key, at| at.timestamp() >= reach || planned.contains(key.as_str()));
+        Save {
+            number: self.saves.fetch_add(1, Ordering::AcqRel) + 1,
+            text: state.to_json(),
+        }
+    }
+
+    /// Writes a save unless a newer one was written already. As in C#, a failure isn't fatal: at worst a reminder is
+    /// repeated after a restart.
+    fn write(&self, save: Save) {
+        let mut written = self.written.lock().unwrap_or_else(PoisonError::into_inner);
+        if save.number > *written {
+            state::save(&self.folder, state::REMINDERS_FILE, &save.text);
+            *written = save.number;
+        }
+    }
+}
+
+/// Lets a flag go when dropped, a panic included.
+struct Release<'a>(&'a AtomicBool);
+
+impl Drop for Release<'_> {
+    fn drop(&mut self) {
+        self.0.store(false, Ordering::Release);
     }
 }
 
