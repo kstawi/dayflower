@@ -273,8 +273,8 @@ mod tests {
         assert_eq!(built.tz.to_offset(Timestamp::UNIX_EPOCH).seconds(), 3600);
     }
 
-    /// A log that asks the platform for the zone, as the file log does.
-    struct AsksForTheZone(Arc<WindowsPlatform>);
+    /// A log that asks the platform for the zone, as the file log does, and counts its events.
+    struct AsksForTheZone(Arc<WindowsPlatform>, Arc<AtomicUsize>);
 
     impl tracing::Subscriber for AsksForTheZone {
         fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
@@ -286,14 +286,17 @@ mod tests {
         fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
         fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
         fn event(&self, _: &tracing::Event<'_>) {
+            self.1.fetch_add(1, Ordering::Relaxed);
             let _ = self.0.local_zone();
         }
         fn enter(&self, _: &tracing::span::Id) {}
         fn exit(&self, _: &tracing::span::Id) {}
     }
 
-    fn going_wrong_without_bias(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> Built {
-        let problems = if info.Bias == 0 {
+    /// A stand-in build that goes wrong only for a made-up answer without a key: the running PC's own answer has
+    /// one, so asking for its zone builds without trouble on any PC.
+    fn going_wrong_without_a_key(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> Built {
+        let problems = if info.TimeZoneKeyName[0] == 0 {
             vec!["made up".to_owned()]
         } else {
             vec![]
@@ -302,20 +305,23 @@ mod tests {
     }
 
     /// A build that goes wrong is logged after the cache is free, so a log that asks for the zone doesn't wait on
-    /// itself. On a thread of its own, so a regression fails here instead of hanging.
+    /// itself, both when a reader builds and when a sync does. On a thread of its own, so a regression fails here
+    /// instead of hanging.
     #[test]
     fn logging_a_build_that_went_wrong_doesnt_wait_on_the_zone() {
         let platform = Arc::new(WindowsPlatform {
-            builder: going_wrong_without_bias,
+            builder: going_wrong_without_a_key,
             ..WindowsPlatform::new()
         });
+        let events = Arc::new(AtomicUsize::new(0));
         let (done, finished) = std::sync::mpsc::channel();
-        let shared = Arc::clone(&platform);
+        let (shared, counted) = (Arc::clone(&platform), Arc::clone(&events));
         std::thread::spawn(move || {
-            tracing::subscriber::with_default(AsksForTheZone(Arc::clone(&shared)), || {
+            tracing::subscriber::with_default(AsksForTheZone(Arc::clone(&shared), counted), || {
                 // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
                 let info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
                 shared.zone_for(Ok(info));
+                // The log's question built the PC's own zone without trouble, so the sync's failure is logged again.
                 shared.rebuild(Ok(info));
             });
             let _ = done.send(());
@@ -326,12 +332,13 @@ mod tests {
                 .is_ok(),
             "the log waited on the zone"
         );
+        assert_eq!(events.load(Ordering::Relaxed), 2, "both builds were logged");
     }
 
     #[test]
     fn a_build_that_keeps_going_wrong_is_logged_once() {
         let platform = WindowsPlatform {
-            builder: going_wrong_without_bias,
+            builder: going_wrong_without_a_key,
             ..WindowsPlatform::new()
         };
         // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
@@ -341,9 +348,9 @@ mod tests {
             platform.rebuild(Ok(info));
             platform.rebuild(Ok(info));
             assert_eq!(events.load(Ordering::Relaxed), 1);
-            info.Bias = -60;
+            info.TimeZoneKeyName[0] = u16::from(b'X');
             platform.rebuild(Ok(info));
-            info.Bias = 0;
+            info.TimeZoneKeyName[0] = 0;
             platform.rebuild(Ok(info));
             assert_eq!(events.load(Ordering::Relaxed), 2);
         });
