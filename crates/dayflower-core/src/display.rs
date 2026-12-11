@@ -3,7 +3,8 @@
 // Licensed under the GNU General Public License v3.0; see the LICENSE file.
 
 //! Laying events out on screen: local days and spans, lanes, the time grid, merged duplicates, HTML text and the
-//! world clock. Ported from `Dayflower.Core.Display`; each C# static class is a module of the same name.
+//! world clock. Ported from `Dayflower.Core.Display`; each C# static class is a module of the same name. Also the
+//! times and dates the views write (`time_text`), ported from the app's `Views/TimeText`.
 
 pub mod cities;
 pub mod duplicate_merger;
@@ -12,6 +13,7 @@ pub mod lane_layout;
 pub mod local_days;
 mod local_span;
 pub mod time_grid_layout;
+pub mod time_text;
 pub mod world_clock;
 
 pub use local_span::{DayOutOfRange, LocalSpan};

@@ -13,7 +13,7 @@ use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::tz::{AmbiguousOffset, Offset, TimeZone};
 
 use super::{duration, find_zone, is_rule, local, shift_within_dotnet};
-use crate::calendar::{CalendarDate, DateNames, DateOutsideCalendar};
+use crate::calendar::{DateNames, DateOutsideCalendar};
 use crate::model::EventTime;
 use crate::text::to_upper_invariant;
 
@@ -332,9 +332,7 @@ impl RecurrenceRule {
                 None => write!(text, " on day {}", start_date.day()).unwrap(),
             },
             RepeatFrequency::Yearly => {
-                let date = names.calendar.date(start_date)?;
-                let month = &names.month_genitive_names[month_index(date)];
-                write!(text, " on {} {month}", date.day).unwrap();
+                write!(text, " on {}", names.format(start_date, "d MMMM")?).unwrap();
             }
             RepeatFrequency::Daily => {}
         }
@@ -343,13 +341,13 @@ impl RecurrenceRule {
             (Some(1), _) => text.push_str(", once"),
             (Some(count), _) => write!(text, ", {count} times").unwrap(),
             (None, Some(until)) => {
-                let date = names.calendar.date(until)?;
-                let month = &names.abbreviated_month_genitive_names[month_index(date)];
-                write!(text, ", until {} {month}", date.day).unwrap();
                 // Whether the year shows is judged on the Gregorian years, as C# does.
-                if until.year() != start_date.year() {
-                    write!(text, " {:04}", date.year).unwrap();
-                }
+                let pattern = if until.year() == start_date.year() {
+                    "d MMM"
+                } else {
+                    "d MMM yyyy"
+                };
+                write!(text, ", until {}", names.format(until, pattern)?).unwrap();
             }
             (None, None) => {}
         }
@@ -398,10 +396,6 @@ fn week_of_month(by_day: &str, start_day: Weekday) -> Option<WeekOfMonth> {
         return None;
     }
     WeekOfMonth::from_number(parse_int(number)?)
-}
-
-fn month_index(date: CalendarDate) -> usize {
-    usize::from(date.month.unsigned_abs()) - 1
 }
 
 /// A number of 1 or more.

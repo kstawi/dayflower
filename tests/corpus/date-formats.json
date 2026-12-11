@@ -1,0 +1,7024 @@
+{
+  "cases": [
+    {
+      "names": "en-US",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 26"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 27"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 26"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd MM yy",
+      "day": "0001-01-01",
+      "text": "01 01 01"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 99"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 26 2026 02026"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 27 2027 02027"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 26 2026 02026"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0001-01-01",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 99 9999 09999"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.2026"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.2027"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.2026"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM.yyyy",
+      "day": "0001-01-01",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.9999"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM",
+      "day": "0001-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M",
+      "day": "0001-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "en-US",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "November 6"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "January 1"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "May 5"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMMM d",
+      "day": "0001-01-01",
+      "text": "January 1"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "December 31"
+    },
+    {
+      "names": "en-US",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "2026 November 6"
+    },
+    {
+      "names": "en-US",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "2027 January 1"
+    },
+    {
+      "names": "en-US",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "2026 May 5"
+    },
+    {
+      "names": "en-US",
+      "pattern": "yyyy MMMM d",
+      "day": "0001-01-01",
+      "text": "0001 January 1"
+    },
+    {
+      "names": "en-US",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9999 December 31"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "Friday 6 November"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "Friday 1 January"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "Tuesday 5 May"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dddd d MMMM",
+      "day": "0001-01-01",
+      "text": "Monday 1 January"
+    },
+    {
+      "names": "en-US",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "Friday 31 December"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "Nov 06, 26"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "Jan 01, 27"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "May 05, 26"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMM dd, yy",
+      "day": "0001-01-01",
+      "text": "Jan 01, 01"
+    },
+    {
+      "names": "en-US",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "Dec 31, 99"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 26"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 27"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 26"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd MM yy",
+      "day": "0001-01-01",
+      "text": "01 01 01"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 99"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 26 2026 02026"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 27 2027 02027"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 26 2026 02026"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0001-01-01",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 99 9999 09999"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.2026"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.2027"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.2026"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM.yyyy",
+      "day": "0001-01-01",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.9999"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM",
+      "day": "0001-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M",
+      "day": "0001-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "November 6"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "Januar 1"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "Mai 5"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMMM d",
+      "day": "0001-01-01",
+      "text": "Januar 1"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "Dezember 31"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "2026 November 6"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "2027 Januar 1"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "2026 Mai 5"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "yyyy MMMM d",
+      "day": "0001-01-01",
+      "text": "0001 Januar 1"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9999 Dezember 31"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "Freitag 6 November"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "Freitag 1 Januar"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "Dienstag 5 Mai"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dddd d MMMM",
+      "day": "0001-01-01",
+      "text": "Montag 1 Januar"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "Freitag 31 Dezember"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "Nov. 06, 26"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "Jan. 01, 27"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "Mai 05, 26"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMM dd, yy",
+      "day": "0001-01-01",
+      "text": "Jan. 01, 01"
+    },
+    {
+      "names": "de-DE",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "Dez. 31, 99"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 26"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 27"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 26"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd MM yy",
+      "day": "0001-01-01",
+      "text": "01 01 01"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 99"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 26 2026 02026"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 27 2027 02027"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 26 2026 02026"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0001-01-01",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 99 9999 09999"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.2026"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.2027"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.2026"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM.yyyy",
+      "day": "0001-01-01",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.9999"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM",
+      "day": "0001-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M",
+      "day": "0001-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "ноября 6"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "января 1"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "мая 5"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMMM d",
+      "day": "0001-01-01",
+      "text": "января 1"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "декабря 31"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "2026 ноября 6"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "2027 января 1"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "2026 мая 5"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "yyyy MMMM d",
+      "day": "0001-01-01",
+      "text": "0001 января 1"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9999 декабря 31"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "пятница 6 ноября"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "пятница 1 января"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "вторник 5 мая"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dddd d MMMM",
+      "day": "0001-01-01",
+      "text": "понедельник 1 января"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "пятница 31 декабря"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "нояб. 06, 26"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "янв. 01, 27"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "мая 05, 26"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMM dd, yy",
+      "day": "0001-01-01",
+      "text": "янв. 01, 01"
+    },
+    {
+      "names": "ru-RU",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "дек. 31, 99"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 26"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 27"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 26"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd MM yy",
+      "day": "0001-01-01",
+      "text": "01 01 01"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 99"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 26 2026 02026"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 27 2027 02027"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 26 2026 02026"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0001-01-01",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 99 9999 09999"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.2026"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.2027"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.2026"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM.yyyy",
+      "day": "0001-01-01",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.9999"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM",
+      "day": "0001-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M",
+      "day": "0001-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "11月 6"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "5月 5"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMMM d",
+      "day": "0001-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "12月 31"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "2026 11月 6"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "2027 1月 1"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "2026 5月 5"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "yyyy MMMM d",
+      "day": "0001-01-01",
+      "text": "0001 1月 1"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9999 12月 31"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "金曜日 6 11月"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "金曜日 1 1月"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "火曜日 5 5月"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dddd d MMMM",
+      "day": "0001-01-01",
+      "text": "月曜日 1 1月"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "金曜日 31 12月"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "11月 06, 26"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "1月 01, 27"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "5月 05, 26"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMM dd, yy",
+      "day": "0001-01-01",
+      "text": "1月 01, 01"
+    },
+    {
+      "names": "ja-JP",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "12月 31, 99"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 69"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 70"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 69"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd MM yy",
+      "day": "0001-01-01",
+      "text": "01 01 44"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 42"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 69 2569 02569"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 70 2570 02570"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 69 2569 02569"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0001-01-01",
+      "text": "1 1 44 544 00544"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 42 10542 10542"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.2569"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.2570"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.2569"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM.yyyy",
+      "day": "0001-01-01",
+      "text": "01.01.0544"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.10542"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM",
+      "day": "0001-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M",
+      "day": "0001-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "พฤศจิกายน 6"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "มกราคม 1"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "พฤษภาคม 5"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMMM d",
+      "day": "0001-01-01",
+      "text": "มกราคม 1"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "ธันวาคม 31"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "2569 พฤศจิกายน 6"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "2570 มกราคม 1"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "2569 พฤษภาคม 5"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "yyyy MMMM d",
+      "day": "0001-01-01",
+      "text": "0544 มกราคม 1"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "10542 ธันวาคม 31"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "วันศุกร์ 6 พฤศจิกายน"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "วันศุกร์ 1 มกราคม"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "วันอังคาร 5 พฤษภาคม"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dddd d MMMM",
+      "day": "0001-01-01",
+      "text": "วันจันทร์ 1 มกราคม"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "วันศุกร์ 31 ธันวาคม"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "พ.ย. 06, 69"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "ม.ค. 01, 70"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "พ.ค. 05, 69"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMM dd, yy",
+      "day": "0001-01-01",
+      "text": "ม.ค. 01, 44"
+    },
+    {
+      "names": "th-TH",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "ธ.ค. 31, 42"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "26 05 48"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "23 07 48"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "18 11 47"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd MM yy",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd MM yy",
+      "day": "1900-04-30",
+      "text": "01 01 18"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd MM yy",
+      "day": "2077-11-16",
+      "text": "30 12 00"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd MM yy",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "26 5 48 1448 01448"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "23 7 48 1448 01448"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "18 11 47 1447 01447"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1900-04-30",
+      "text": "1 1 18 1318 01318"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2077-11-16",
+      "text": "30 12 0 1500 01500"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "26.05.1448"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "23.07.1448"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "18.11.1447"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM.yyyy",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM.yyyy",
+      "day": "1900-04-30",
+      "text": "01.01.1318"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM.yyyy",
+      "day": "2077-11-16",
+      "text": "30.12.1500"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM.yyyy",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "26.05"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "23.07"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "18.11"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM",
+      "day": "1900-04-30",
+      "text": "01.01"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM",
+      "day": "2077-11-16",
+      "text": "30.12"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dd.MM",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "26 5"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "23 7"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "18 11"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M",
+      "day": "1900-04-30",
+      "text": "1 1"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M",
+      "day": "2077-11-16",
+      "text": "30 12"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "d M",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 26"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "رجب 23"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 18"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMMM d",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMMM d",
+      "day": "1900-04-30",
+      "text": "محرم 1"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMMM d",
+      "day": "2077-11-16",
+      "text": "ذو الحجة 30"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMMM d",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "1448 جمادى الأولى 26"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "1448 رجب 23"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "1447 ذو القعدة 18"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "yyyy MMMM d",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "yyyy MMMM d",
+      "day": "1900-04-30",
+      "text": "1318 محرم 1"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "yyyy MMMM d",
+      "day": "2077-11-16",
+      "text": "1500 ذو الحجة 30"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "yyyy MMMM d",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "الجمعة 26 جمادى الأولى"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "الجمعة 23 رجب"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "الثلاثاء 18 ذو القعدة"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dddd d MMMM",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dddd d MMMM",
+      "day": "1900-04-30",
+      "text": "الاثنين 1 محرم"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dddd d MMMM",
+      "day": "2077-11-16",
+      "text": "الثلاثاء 30 ذو الحجة"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "dddd d MMMM",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 26, 48"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "رجب 23, 48"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 18, 47"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMM dd, yy",
+      "day": "1900-04-29",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMM dd, yy",
+      "day": "1900-04-30",
+      "text": "محرم 01, 18"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMM dd, yy",
+      "day": "2077-11-16",
+      "text": "ذو الحجة 30, 00"
+    },
+    {
+      "names": "ar-SA",
+      "pattern": "MMM dd, yy",
+      "day": "2077-11-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "15 08 05"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "11 10 05"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "15 02 05"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd MM yy",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd MM yy",
+      "day": "0622-03-22",
+      "text": "01 01 01"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "13 10 78"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "15 8 5 1405 01405"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "11 10 5 1405 01405"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "15 2 5 1405 01405"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-03-22",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "13 10 78 9378 09378"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "15.08.1405"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "11.10.1405"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "15.02.1405"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-03-22",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "13.10.9378"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "15.08"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "11.10"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "15.02"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM",
+      "day": "0622-03-22",
+      "text": "01.01"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "13.10"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "15 8"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "11 10"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "15 2"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M",
+      "day": "0622-03-22",
+      "text": "1 1"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "13 10"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "آبان 15"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "دی 11"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "اردیبهشت 15"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMMM d",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMMM d",
+      "day": "0622-03-22",
+      "text": "فروردین 1"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "دی 13"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "1405 آبان 15"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "1405 دی 11"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "1405 اردیبهشت 15"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-03-22",
+      "text": "0001 فروردین 1"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9378 دی 13"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "جمعه 15 آبان"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "جمعه 11 دی"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "سه‌شنبه 15 اردیبهشت"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dddd d MMMM",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dddd d MMMM",
+      "day": "0622-03-22",
+      "text": "جمعه 1 فروردین"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "جمعه 13 دی"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "آبان 15, 05"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "دی 11, 05"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "اردیبهشت 15, 05"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMM dd, yy",
+      "day": "0622-03-21",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMM dd, yy",
+      "day": "0622-03-22",
+      "text": "فروردین 01, 01"
+    },
+    {
+      "names": "fa-IR",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "دی 13, 78"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "1868-09-08",
+      "text": "08 09 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "2018-01-01",
+      "text": "01 01 30"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "2019-04-30",
+      "text": "30 04 31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "2019-05-01",
+      "text": "01 05 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 7981"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 8 08 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 9 09 09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 8 08 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1868-09-08",
+      "text": "8 9 1 01 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2018-01-01",
+      "text": "1 1 30 30 30"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2019-04-30",
+      "text": "30 4 31 31 31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2019-05-01",
+      "text": "1 5 1 01 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 7981 7981 7981"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1868-09-08",
+      "text": "08.09.01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2018-01-01",
+      "text": "01.01.30"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2019-04-30",
+      "text": "30.04.31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2019-05-01",
+      "text": "01.05.01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.7981"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "1868-09-08",
+      "text": "08.09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "2018-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "2019-04-30",
+      "text": "30.04"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "2019-05-01",
+      "text": "01.05"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "1868-09-08",
+      "text": "8 9"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "2018-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "2019-04-30",
+      "text": "30 4"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "2019-05-01",
+      "text": "1 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "11月 6"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "5月 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "1868-09-08",
+      "text": "9月 8"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "2018-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "2019-04-30",
+      "text": "4月 30"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "2019-05-01",
+      "text": "5月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "12月 31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "08 11月 6"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "09 1月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "08 5月 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1868-09-08",
+      "text": "01 9月 8"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2018-01-01",
+      "text": "30 1月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2019-04-30",
+      "text": "31 4月 30"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2019-05-01",
+      "text": "01 5月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "7981 12月 31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "金曜日 6 11月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "金曜日 1 1月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "火曜日 5 5月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1868-09-08",
+      "text": "火曜日 8 9月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2018-01-01",
+      "text": "月曜日 1 1月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2019-04-30",
+      "text": "火曜日 30 4月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2019-05-01",
+      "text": "水曜日 1 5月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "金曜日 31 12月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "11月 06, 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "1月 01, 09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "5月 05, 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1868-09-08",
+      "text": "9月 08, 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2018-01-01",
+      "text": "1月 01, 30"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2019-04-30",
+      "text": "4月 30, 31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2019-05-01",
+      "text": "5月 01, 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "12月 31, 7981"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 116"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd MM yy",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd MM yy",
+      "day": "1912-01-01",
+      "text": "01 01 01"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd MM yy",
+      "day": "1920-06-01",
+      "text": "01 06 09"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 8088"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 115 115 115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 116 116 116"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 115 115 115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1912-01-01",
+      "text": "1 1 1 01 01"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1920-06-01",
+      "text": "1 6 9 09 09"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 8088 8088 8088"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.116"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1912-01-01",
+      "text": "01.01.01"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1920-06-01",
+      "text": "01.06.09"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.8088"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM",
+      "day": "1912-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM",
+      "day": "1920-06-01",
+      "text": "01.06"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M",
+      "day": "1912-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M",
+      "day": "1920-06-01",
+      "text": "1 6"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "11月 6"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "5月 5"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMMM d",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMMM d",
+      "day": "1912-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMMM d",
+      "day": "1920-06-01",
+      "text": "6月 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "12月 31"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "115 11月 6"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "116 1月 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "115 5月 5"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1912-01-01",
+      "text": "01 1月 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1920-06-01",
+      "text": "09 6月 1"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "8088 12月 31"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "星期五 6 11月"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "星期五 1 1月"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "星期二 5 5月"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1912-01-01",
+      "text": "星期一 1 1月"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1920-06-01",
+      "text": "星期二 1 6月"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "星期五 31 12月"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "11月 06, 115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "1月 01, 116"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "5月 05, 115"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1911-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1912-01-01",
+      "text": "1月 01, 01"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1920-06-01",
+      "text": "6月 01, 09"
+    },
+    {
+      "names": "zh-TW/TaiwanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "12月 31, 8088"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 59"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 60"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 59"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd MM yy",
+      "day": "0001-01-01",
+      "text": "01 01 34"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 32"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 59 4359 04359"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 60 4360 04360"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 59 4359 04359"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0001-01-01",
+      "text": "1 1 34 2334 02334"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 32 12332 12332"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.4359"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.4360"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.4359"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "0001-01-01",
+      "text": "01.01.2334"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.12332"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM",
+      "day": "0001-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M",
+      "day": "0001-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "11월 6"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "1월 1"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "5월 5"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMMM d",
+      "day": "0001-01-01",
+      "text": "1월 1"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "12월 31"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "4359 11월 6"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "4360 1월 1"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "4359 5월 5"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "0001-01-01",
+      "text": "2334 1월 1"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "12332 12월 31"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "금요일 6 11월"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "금요일 1 1월"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "화요일 5 5월"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "0001-01-01",
+      "text": "월요일 1 1월"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "금요일 31 12월"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "11월 06, 59"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "1월 01, 60"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "5월 05, 59"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "0001-01-01",
+      "text": "1월 01, 34"
+    },
+    {
+      "names": "ko-KR/KoreanCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "12월 31, 32"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "24 05 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "21 07 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "17 11 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-18",
+      "text": "28 12 00"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-20",
+      "text": "01 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "01 04 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "24 5 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "21 7 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "17 11 47 1447 01447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-18",
+      "text": "28 12 0 000 00000"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-20",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "1 4 66 9666 09666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "24.05.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "21.07.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "17.11.1447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-18",
+      "text": "28.12.0000"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-20",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "01.04.9666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "24.05"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "21.07"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "17.11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "0622-07-18",
+      "text": "28.12"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "0622-07-20",
+      "text": "01.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "01.04"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "24 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "21 7"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "17 11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "0622-07-18",
+      "text": "28 12"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "0622-07-20",
+      "text": "1 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "1 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 24"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "رجب 21"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 17"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "0622-07-18",
+      "text": "ذو الحجة 28"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "0622-07-20",
+      "text": "محرم 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "1448 جمادى الأولى 24"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "1448 رجب 21"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "1447 ذو القعدة 17"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-18",
+      "text": "0000 ذو الحجة 28"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-20",
+      "text": "0001 محرم 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9666 ربيع الآخر 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "الجمعة 24 جمادى الأولى"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "الجمعة 21 رجب"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "الثلاثاء 17 ذو القعدة"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-18",
+      "text": "الخميس 28 ذو الحجة"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-20",
+      "text": "السبت 1 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "الجمعة 1 ربيع الآخر"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 24, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "رجب 21, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 17, 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-18",
+      "text": "ذو الحجة 28, 00"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-19",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-20",
+      "text": "محرم 01, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-2",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 01, 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "25 05 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "22 07 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "18 11 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-19",
+      "text": "01 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-20",
+      "text": "02 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "02 04 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "25 5 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "22 7 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "18 11 47 1447 01447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-19",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-20",
+      "text": "2 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "2 4 66 9666 09666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "25.05.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "22.07.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "18.11.1447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-19",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-20",
+      "text": "02.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "02.04.9666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "25.05"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "22.07"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "18.11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "0622-07-19",
+      "text": "01.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "0622-07-20",
+      "text": "02.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "02.04"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "25 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "22 7"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "18 11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "0622-07-19",
+      "text": "1 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "0622-07-20",
+      "text": "2 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "2 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 25"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "رجب 22"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 18"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "0622-07-19",
+      "text": "محرم 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "0622-07-20",
+      "text": "محرم 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "1448 جمادى الأولى 25"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "1448 رجب 22"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "1447 ذو القعدة 18"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-19",
+      "text": "0001 محرم 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-20",
+      "text": "0001 محرم 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9666 ربيع الآخر 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "الجمعة 25 جمادى الأولى"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "الجمعة 22 رجب"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "الثلاثاء 18 ذو القعدة"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-19",
+      "text": "الجمعة 1 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-20",
+      "text": "السبت 2 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "الجمعة 2 ربيع الآخر"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 25, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "رجب 22, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 18, 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-18",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-19",
+      "text": "محرم 01, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-20",
+      "text": "محرم 02, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar-1",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 02, 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "26 05 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "23 07 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "19 11 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "0622-07-18",
+      "text": "01 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "0622-07-19",
+      "text": "02 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "0622-07-20",
+      "text": "03 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "03 04 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "26 5 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "23 7 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "19 11 47 1447 01447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-18",
+      "text": "1 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-19",
+      "text": "2 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-20",
+      "text": "3 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "3 4 66 9666 09666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "26.05.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "23.07.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "19.11.1447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-18",
+      "text": "01.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-19",
+      "text": "02.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-20",
+      "text": "03.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "03.04.9666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "26.05"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "23.07"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "19.11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "0622-07-18",
+      "text": "01.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "0622-07-19",
+      "text": "02.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "0622-07-20",
+      "text": "03.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "03.04"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "26 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "23 7"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "19 11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "0622-07-18",
+      "text": "1 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "0622-07-19",
+      "text": "2 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "0622-07-20",
+      "text": "3 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "3 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 26"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "رجب 23"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 19"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "0622-07-18",
+      "text": "محرم 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "0622-07-19",
+      "text": "محرم 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "0622-07-20",
+      "text": "محرم 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "1448 جمادى الأولى 26"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "1448 رجب 23"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "1447 ذو القعدة 19"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-18",
+      "text": "0001 محرم 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-19",
+      "text": "0001 محرم 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-20",
+      "text": "0001 محرم 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9666 ربيع الآخر 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "الجمعة 26 جمادى الأولى"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "الجمعة 23 رجب"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "الثلاثاء 19 ذو القعدة"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-18",
+      "text": "الخميس 1 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-19",
+      "text": "الجمعة 2 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-20",
+      "text": "السبت 3 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "الجمعة 3 ربيع الآخر"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 26, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "رجب 23, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 19, 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-18",
+      "text": "محرم 01, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-19",
+      "text": "محرم 02, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-20",
+      "text": "محرم 03, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+0",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 03, 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "27 05 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "24 07 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "20 11 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-18",
+      "text": "02 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-19",
+      "text": "03 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "0622-07-20",
+      "text": "04 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "04 04 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "27 5 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "24 7 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "20 11 47 1447 01447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-18",
+      "text": "2 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-19",
+      "text": "3 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-20",
+      "text": "4 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "4 4 66 9666 09666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "27.05.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "24.07.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "20.11.1447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-18",
+      "text": "02.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-19",
+      "text": "03.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-20",
+      "text": "04.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "04.04.9666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "27.05"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "24.07"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "20.11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "0622-07-18",
+      "text": "02.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "0622-07-19",
+      "text": "03.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "0622-07-20",
+      "text": "04.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "04.04"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "27 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "24 7"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "20 11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "0622-07-18",
+      "text": "2 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "0622-07-19",
+      "text": "3 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "0622-07-20",
+      "text": "4 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "4 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 27"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "رجب 24"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 20"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "0622-07-18",
+      "text": "محرم 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "0622-07-19",
+      "text": "محرم 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "0622-07-20",
+      "text": "محرم 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "1448 جمادى الأولى 27"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "1448 رجب 24"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "1447 ذو القعدة 20"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-18",
+      "text": "0001 محرم 2"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-19",
+      "text": "0001 محرم 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-20",
+      "text": "0001 محرم 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9666 ربيع الآخر 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "الجمعة 27 جمادى الأولى"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "الجمعة 24 رجب"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "الثلاثاء 20 ذو القعدة"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-18",
+      "text": "الخميس 2 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-19",
+      "text": "الجمعة 3 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-20",
+      "text": "السبت 4 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "الجمعة 4 ربيع الآخر"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 27, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "رجب 24, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 20, 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-18",
+      "text": "محرم 02, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-19",
+      "text": "محرم 03, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-20",
+      "text": "محرم 04, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+1",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 04, 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "28 05 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "25 07 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "21 11 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-18",
+      "text": "03 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-19",
+      "text": "04 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "0622-07-20",
+      "text": "05 01 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "05 04 66"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "28 5 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "25 7 48 1448 01448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "21 11 47 1447 01447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-18",
+      "text": "3 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-19",
+      "text": "4 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "0622-07-20",
+      "text": "5 1 1 001 00001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "5 4 66 9666 09666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "28.05.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "25.07.1448"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "21.11.1447"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-18",
+      "text": "03.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-19",
+      "text": "04.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "0622-07-20",
+      "text": "05.01.0001"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "05.04.9666"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "28.05"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "25.07"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "21.11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "0622-07-18",
+      "text": "03.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "0622-07-19",
+      "text": "04.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "0622-07-20",
+      "text": "05.01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "05.04"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "28 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "25 7"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "21 11"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "0622-07-18",
+      "text": "3 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "0622-07-19",
+      "text": "4 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "0622-07-20",
+      "text": "5 1"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "5 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 28"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "رجب 25"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 21"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "0622-07-18",
+      "text": "محرم 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "0622-07-19",
+      "text": "محرم 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "0622-07-20",
+      "text": "محرم 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "1448 جمادى الأولى 28"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "1448 رجب 25"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "1447 ذو القعدة 21"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-18",
+      "text": "0001 محرم 3"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-19",
+      "text": "0001 محرم 4"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "0622-07-20",
+      "text": "0001 محرم 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "9666 ربيع الآخر 5"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "الجمعة 28 جمادى الأولى"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "الجمعة 25 رجب"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "الثلاثاء 21 ذو القعدة"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-18",
+      "text": "الخميس 3 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-19",
+      "text": "الجمعة 4 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "0622-07-20",
+      "text": "السبت 5 محرم"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "الجمعة 5 ربيع الآخر"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "جمادى الأولى 28, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "رجب 25, 48"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "ذو القعدة 21, 47"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-17",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-18",
+      "text": "محرم 03, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-19",
+      "text": "محرم 04, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "0622-07-20",
+      "text": "محرم 05, 01"
+    },
+    {
+      "names": "ar-SA/HijriCalendar+2",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "ربيع الآخر 05, 66"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "כ\"ו ב' תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "כ\"ב ד' תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "י\"ח ח' תשפ\"ו"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "1583-01-01",
+      "text": "ז' ד' שמ\"ג"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2239-09-29",
+      "text": "כ\"ט י\"ג תתקצ\"ט"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2024-02-20",
+      "text": "י\"א ו' תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2024-03-20",
+      "text": "י' ז' תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2025-03-20",
+      "text": "כ' ו' תשפ\"ה"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-09-12",
+      "text": "א' א' תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "כ\"ו ב' תשפ\"ז תשפ\"ז תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "כ\"ב ד' תשפ\"ז תשפ\"ז תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "י\"ח ח' תשפ\"ו תשפ\"ו תשפ\"ו"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1583-01-01",
+      "text": "ז' ד' שמ\"ג שמ\"ג שמ\"ג"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2239-09-29",
+      "text": "כ\"ט י\"ג תתקצ\"ט תתקצ\"ט תתקצ\"ט"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2024-02-20",
+      "text": "י\"א ו' תשפ\"ד תשפ\"ד תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2024-03-20",
+      "text": "י' ז' תשפ\"ד תשפ\"ד תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2025-03-20",
+      "text": "כ' ו' תשפ\"ה תשפ\"ה תשפ\"ה"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-09-12",
+      "text": "א' א' תשפ\"ז תשפ\"ז תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "כ\"ו.ב'.תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "כ\"ב.ד'.תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "י\"ח.ח'.תשפ\"ו"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1583-01-01",
+      "text": "ז'.ד'.שמ\"ג"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2239-09-29",
+      "text": "כ\"ט.י\"ג.תתקצ\"ט"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2024-02-20",
+      "text": "י\"א.ו'.תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2024-03-20",
+      "text": "י'.ז'.תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2025-03-20",
+      "text": "כ'.ו'.תשפ\"ה"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-09-12",
+      "text": "א'.א'.תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "כ\"ו.ב'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "כ\"ב.ד'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "י\"ח.ח'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "1583-01-01",
+      "text": "ז'.ד'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2239-09-29",
+      "text": "כ\"ט.י\"ג"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2024-02-20",
+      "text": "י\"א.ו'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2024-03-20",
+      "text": "י'.ז'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2025-03-20",
+      "text": "כ'.ו'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-09-12",
+      "text": "א'.א'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "כ\"ו ב'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "כ\"ב ד'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "י\"ח ח'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "1583-01-01",
+      "text": "ז' ד'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2239-09-29",
+      "text": "כ\"ט י\"ג"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2024-02-20",
+      "text": "י\"א ו'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2024-03-20",
+      "text": "י' ז'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2025-03-20",
+      "text": "כ' ו'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2026-09-12",
+      "text": "א' א'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "חשוון כ\"ו"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "טבת כ\"ב"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "אייר י\"ח"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "1583-01-01",
+      "text": "טבת ז'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2239-09-29",
+      "text": "אלול כ\"ט"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2024-02-20",
+      "text": "אדר א׳ י\"א"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2024-03-20",
+      "text": "אדר ב׳ י'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2025-03-20",
+      "text": "אדר כ'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-09-12",
+      "text": "תשרי א'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "תשפ\"ז חשוון כ\"ו"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "תשפ\"ז טבת כ\"ב"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "תשפ\"ו אייר י\"ח"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1583-01-01",
+      "text": "שמ\"ג טבת ז'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2239-09-29",
+      "text": "תתקצ\"ט אלול כ\"ט"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2024-02-20",
+      "text": "תשפ\"ד אדר א׳ י\"א"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2024-03-20",
+      "text": "תשפ\"ד אדר ב׳ י'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2025-03-20",
+      "text": "תשפ\"ה אדר כ'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-09-12",
+      "text": "תשפ\"ז תשרי א'"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "יום שישי כ\"ו חשוון"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "יום שישי כ\"ב טבת"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "יום שלישי י\"ח אייר"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1583-01-01",
+      "text": "יום שבת ז' טבת"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2239-09-29",
+      "text": "יום ראשון כ\"ט אלול"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2024-02-20",
+      "text": "יום שלישי י\"א אדר א׳"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2024-03-20",
+      "text": "יום רביעי י' אדר ב׳"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2025-03-20",
+      "text": "יום חמישי כ' אדר"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-09-12",
+      "text": "יום שבת א' תשרי"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "חשוון כ\"ו, תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "טבת כ\"ב, תשפ\"ז"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "אייר י\"ח, תשפ\"ו"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1583-01-01",
+      "text": "טבת ז', שמ\"ג"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2239-09-29",
+      "text": "אלול כ\"ט, תתקצ\"ט"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2024-02-20",
+      "text": "אדר א׳ י\"א, תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2024-03-20",
+      "text": "אדר ב׳ י', תשפ\"ד"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2025-03-20",
+      "text": "אדר א׳ כ', תשפ\"ה"
+    },
+    {
+      "names": "he-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-09-12",
+      "text": "תשרי א', תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "כ\"ו ב' תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "כ\"ב ד' תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "י\"ח ח' תשפ\"ו"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "1583-01-01",
+      "text": "ז' ד' שמ\"ג"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2239-09-29",
+      "text": "כ\"ט י\"ג תתקצ\"ט"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2024-02-20",
+      "text": "י\"א ו' תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2024-03-20",
+      "text": "י' ז' תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2025-03-20",
+      "text": "כ' ו' תשפ\"ה"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd MM yy",
+      "day": "2026-09-12",
+      "text": "א' א' תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "כ\"ו ב' תשפ\"ז תשפ\"ז תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "כ\"ב ד' תשפ\"ז תשפ\"ז תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "י\"ח ח' תשפ\"ו תשפ\"ו תשפ\"ו"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1583-01-01",
+      "text": "ז' ד' שמ\"ג שמ\"ג שמ\"ג"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2239-09-29",
+      "text": "כ\"ט י\"ג תתקצ\"ט תתקצ\"ט תתקצ\"ט"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2024-02-20",
+      "text": "י\"א ו' תשפ\"ד תשפ\"ד תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2024-03-20",
+      "text": "י' ז' תשפ\"ד תשפ\"ד תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2025-03-20",
+      "text": "כ' ו' תשפ\"ה תשפ\"ה תשפ\"ה"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-09-12",
+      "text": "א' א' תשפ\"ז תשפ\"ז תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "כ\"ו.ב'.תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "כ\"ב.ד'.תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "י\"ח.ח'.תשפ\"ו"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "1583-01-01",
+      "text": "ז'.ד'.שמ\"ג"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2239-09-29",
+      "text": "כ\"ט.י\"ג.תתקצ\"ט"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2024-02-20",
+      "text": "י\"א.ו'.תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2024-03-20",
+      "text": "י'.ז'.תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2025-03-20",
+      "text": "כ'.ו'.תשפ\"ה"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-09-12",
+      "text": "א'.א'.תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "כ\"ו.ב'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "כ\"ב.ד'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "י\"ח.ח'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "1583-01-01",
+      "text": "ז'.ד'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2239-09-29",
+      "text": "כ\"ט.י\"ג"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2024-02-20",
+      "text": "י\"א.ו'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2024-03-20",
+      "text": "י'.ז'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2025-03-20",
+      "text": "כ'.ו'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dd.MM",
+      "day": "2026-09-12",
+      "text": "א'.א'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "כ\"ו ב'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "כ\"ב ד'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "י\"ח ח'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "1583-01-01",
+      "text": "ז' ד'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2239-09-29",
+      "text": "כ\"ט י\"ג"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2024-02-20",
+      "text": "י\"א ו'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2024-03-20",
+      "text": "י' ז'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2025-03-20",
+      "text": "כ' ו'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "d M",
+      "day": "2026-09-12",
+      "text": "א' א'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "Heshvan כ\"ו"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "Tevet כ\"ב"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "Iyar י\"ח"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "1583-01-01",
+      "text": "Tevet ז'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2239-09-29",
+      "text": "Elul כ\"ט"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2024-02-20",
+      "text": "Adar I י\"א"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2024-03-20",
+      "text": "Adar II י'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2025-03-20",
+      "text": "Adar כ'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMMM d",
+      "day": "2026-09-12",
+      "text": "Tishri א'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "תשפ\"ז Heshvan כ\"ו"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "תשפ\"ז Tevet כ\"ב"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "תשפ\"ו Iyar י\"ח"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "1583-01-01",
+      "text": "שמ\"ג Tevet ז'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2239-09-29",
+      "text": "תתקצ\"ט Elul כ\"ט"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2024-02-20",
+      "text": "תשפ\"ד Adar I י\"א"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2024-03-20",
+      "text": "תשפ\"ד Adar II י'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2025-03-20",
+      "text": "תשפ\"ה Adar כ'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-09-12",
+      "text": "תשפ\"ז Tishri א'"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "Friday כ\"ו Heshvan"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "Friday כ\"ב Tevet"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "Tuesday י\"ח Iyar"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "1583-01-01",
+      "text": "Saturday ז' Tevet"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2239-09-29",
+      "text": "Sunday כ\"ט Elul"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2024-02-20",
+      "text": "Tuesday י\"א Adar I"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2024-03-20",
+      "text": "Wednesday י' Adar II"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2025-03-20",
+      "text": "Thursday כ' Adar"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "dddd d MMMM",
+      "day": "2026-09-12",
+      "text": "Saturday א' Tishri"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "Heshvan כ\"ו, תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "Tevet כ\"ב, תשפ\"ז"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "Iyar י\"ח, תשפ\"ו"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1582-12-31",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "1583-01-01",
+      "text": "Tevet ז', שמ\"ג"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2239-09-29",
+      "text": "Elul כ\"ט, תתקצ\"ט"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2239-09-30",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2024-02-20",
+      "text": "Adar I י\"א, תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2024-03-20",
+      "text": "Adar II י', תשפ\"ד"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2025-03-20",
+      "text": "Adar I כ', תשפ\"ה"
+    },
+    {
+      "names": "en-IL/HebrewCalendar",
+      "pattern": "MMM dd, yy",
+      "day": "2026-09-12",
+      "text": "Tishri א', תשפ\"ז"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "2026-11-06",
+      "text": "06 11 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "2027-01-01",
+      "text": "01 01 09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "2026-05-05",
+      "text": "05 05 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "1868-09-08",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "2018-01-01",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "2019-04-30",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "2019-05-01",
+      "text": "01 05 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd MM yy",
+      "day": "9999-12-31",
+      "text": "31 12 7981"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-11-06",
+      "text": "6 11 8 08 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2027-01-01",
+      "text": "1 1 9 09 09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2026-05-05",
+      "text": "5 5 8 08 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "1868-09-08",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2018-01-01",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2019-04-30",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "2019-05-01",
+      "text": "1 5 1 01 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M y yyy yyyyy",
+      "day": "9999-12-31",
+      "text": "31 12 7981 7981 7981"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-11-06",
+      "text": "06.11.08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "2027-01-01",
+      "text": "01.01.09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "2026-05-05",
+      "text": "05.05.08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "1868-09-08",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "2018-01-01",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "2019-04-30",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "2019-05-01",
+      "text": "01.05.01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM.yyyy",
+      "day": "9999-12-31",
+      "text": "31.12.7981"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "2026-11-06",
+      "text": "06.11"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "2027-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "2026-05-05",
+      "text": "05.05"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "1868-09-08",
+      "text": "08.09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "2018-01-01",
+      "text": "01.01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "2019-04-30",
+      "text": "30.04"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "2019-05-01",
+      "text": "01.05"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dd.MM",
+      "day": "9999-12-31",
+      "text": "31.12"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "2026-11-06",
+      "text": "6 11"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "2027-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "2026-05-05",
+      "text": "5 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "1868-09-08",
+      "text": "8 9"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "2018-01-01",
+      "text": "1 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "2019-04-30",
+      "text": "30 4"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "2019-05-01",
+      "text": "1 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "d M",
+      "day": "9999-12-31",
+      "text": "31 12"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "2026-11-06",
+      "text": "11月 6"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "2027-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "2026-05-05",
+      "text": "5月 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "1868-09-08",
+      "text": "9月 8"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "2018-01-01",
+      "text": "1月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "2019-04-30",
+      "text": "4月 30"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "2019-05-01",
+      "text": "5月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMMM d",
+      "day": "9999-12-31",
+      "text": "12月 31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-11-06",
+      "text": "08 11月 6"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "2027-01-01",
+      "text": "09 1月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "2026-05-05",
+      "text": "08 5月 5"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "1868-09-08",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "2018-01-01",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "2019-04-30",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "2019-05-01",
+      "text": "01 5月 1"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "yyyy MMMM d",
+      "day": "9999-12-31",
+      "text": "7981 12月 31"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "2026-11-06",
+      "text": "金曜日 6 11月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "2027-01-01",
+      "text": "金曜日 1 1月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "2026-05-05",
+      "text": "火曜日 5 5月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "1868-09-08",
+      "text": "火曜日 8 9月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "2018-01-01",
+      "text": "月曜日 1 1月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "2019-04-30",
+      "text": "火曜日 30 4月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "2019-05-01",
+      "text": "水曜日 1 5月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "dddd d MMMM",
+      "day": "9999-12-31",
+      "text": "金曜日 31 12月"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "2026-11-06",
+      "text": "11月 06, 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "2027-01-01",
+      "text": "1月 01, 09"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "2026-05-05",
+      "text": "5月 05, 08"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "1868-09-07",
+      "error": "ArgumentOutOfRangeException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "1868-09-08",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "2018-01-01",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "2019-04-30",
+      "error": "ArgumentException"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "2019-05-01",
+      "text": "5月 01, 01"
+    },
+    {
+      "names": "ja-JP/JapaneseCalendar(Reiwa only)",
+      "pattern": "MMM dd, yy",
+      "day": "9999-12-31",
+      "text": "12月 31, 7981"
+    }
+  ]
+}
