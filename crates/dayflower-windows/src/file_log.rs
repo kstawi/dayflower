@@ -26,9 +26,9 @@ const KEPT: usize = 7;
 /// The PC's zone as it is now (the app passes its `Platform`'s `local_zone`).
 pub type Zone = Arc<dyn Fn() -> TimeZone + Send + Sync>;
 
-/// Sends the app's log events to `logs` from now on, with each line's time, and the day's file, in the zone `zone`
-/// gives at that line. So they follow a change of the PC's zone, as the C# app's do: Serilog takes `DateTime.Now`,
-/// which follows .NET's zone once a sync has dropped it.
+/// Sends the app's log events to `logs` from now on, with each line's time in the zone `zone` gives at that line, and a
+/// new day's file when that time reaches a later day. So they follow a change of the PC's zone, as the C# app's do:
+/// Serilog takes `DateTime.Now`, which follows .NET's zone once a sync has dropped it, and only rolls forward.
 ///
 /// # Errors
 ///

@@ -39,6 +39,8 @@ internal static partial class Corpus
         static int[] Floating(
             int month, int dayOfWeek, int week, int hour, int minute = 0, int second = 0, int ms = 0) =>
             [0, month, dayOfWeek, week, hour, minute, second, ms];
+        // A year other than 0 makes an absolute date, which .NET reads as that day in every year.
+        static int[] Fixed(int month, int day, int hour) => [2001, month, 0, day, hour, 0, 0, 0];
         int[] none = [0, 0, 0, 0, 0, 0, 0, 0];
         WindowsRule Rule(int bias, int daylightBias, int[] standardDate, int[] daylightDate) =>
             new(bias, 0, daylightBias, standardDate, daylightDate);
@@ -96,6 +98,9 @@ internal static partial class Corpus
                     NoDst(180),
                 ],
                 2016, 2020),
+            Case(
+                "fixed dates on the 30th of February and the 31st of April, cut to the month's end (a leap year too)",
+                Rule(-60, -60, Fixed(4, 31, 3), Fixed(2, 30, 2)), 0, [], 2023, 2025),
             Case(
                 "a year whose start equals its end has no rule, and loses its bias",
                 cet, 2009, [cet, startEqualsEnd, cet], 2009, 2011),

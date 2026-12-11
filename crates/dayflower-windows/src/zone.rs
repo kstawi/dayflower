@@ -260,7 +260,7 @@ fn windows_offset(info: &DYNAMIC_TIME_ZONE_INFORMATION, t: i64) -> io::Result<i3
     // SAFETY: valid pointers to initialized structures and a writable SYSTEMTIME.
     unsafe { SystemTimeToTzSpecificLocalTimeEx(Some(info), &to_systemtime(t), &mut local) }
         .map_err(io::Error::other)?;
-    Ok((from_systemtime(&local) - t) as i32)
+    i32::try_from(from_systemtime(&local) - t).map_err(io::Error::other)
 }
 
 /// Windows' conversion with one rule given in full (the zone's own fields), as for a zone without a key.
@@ -269,7 +269,7 @@ fn static_offset(tzi: &TIME_ZONE_INFORMATION, t: i64) -> io::Result<i32> {
     // SAFETY: valid pointers to initialized structures and a writable SYSTEMTIME.
     unsafe { SystemTimeToTzSpecificLocalTime(Some(tzi), &to_systemtime(t), &mut local) }
         .map_err(io::Error::other)?;
-    Ok((from_systemtime(&local) - t) as i32)
+    i32::try_from(from_systemtime(&local) - t).map_err(io::Error::other)
 }
 
 fn tzi_struct(t: &Tzi) -> TIME_ZONE_INFORMATION {
