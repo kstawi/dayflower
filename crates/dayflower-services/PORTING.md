@@ -79,15 +79,20 @@ C# bugs fixed in Rust by decision (section 7, "C# bugs in the app services"; sec
 app-service bugs listed in section 7 ... are fixed in the Rust port, each with a test, and each is a decided
 difference from the C# app"). Each test fails on the C# behaviour:
 
-1. A shown reminder is forgotten only once no plan can reach it: it fired before yesterday's start less four weeks
-   (Google's longest reminder) and isn't planned now. C# forgot it after three days, at the save that remembered it,
-   and showed it every ten seconds until the event ended (`a_reminder_that_fired_days_ago_shows_once`). Kept while
-   its calendar is hidden, so showing it again doesn't repeat it (review 1, finding 3:
-   `a_reminder_isnt_shown_again_after_its_calendar_is_hidden_and_shown`); kept while planned, so an event under way
-   for months doesn't repeat its reminder either (`a_reminder_of_an_event_running_for_months_shows_once`); forgotten
-   past the reach (`shown_reminders_are_forgotten_once_no_plan_can_reach_them`). One case still repeats once: an
-   event under way for longer than the reach, whose calendar is hidden across a save, shows its reminder again when
-   the calendar is shown.
+1. A shown reminder is forgotten only when both of these hold (chosen with the coordinator on 2026-12-11, review 1,
+   finding 3):
+   - it fired before the plan's earliest reach, yesterday's start less four weeks (Google's longest reminder). Until
+     then it's kept even while its event isn't planned, so hiding and showing its calendar doesn't repeat it
+     (`a_reminder_isnt_shown_again_after_its_calendar_is_hidden_and_shown`);
+   - and it isn't planned now. An event under way for longer than the reach stays planned, and so remembered, while
+     its reminder is still due; the time rule alone would forget it at the next save and show it every ten seconds
+     again (`a_reminder_of_an_event_running_for_months_shows_once`).
+
+   C# forgot a shown reminder after three days, at the very save that remembered it, and showed it every ten seconds
+   until the event ended (`a_reminder_that_fired_days_ago_shows_once`; forgetting past the reach:
+   `shown_reminders_are_forgotten_once_no_plan_can_reach_them`). One case still repeats, once: an event under way for
+   longer than four weeks whose calendar is hidden while the state is saved shows its reminder again when the calendar
+   is shown.
 2. Decided 2026-12-11 (how fix 2 behaves): "the reminders are planned four weeks and a day ahead, Google's longest
    reminder, so each fires at its own time; the first start after the update, or after the PC was off for days, shows
    once each reminder of the next four weeks that came due meanwhile, as the C# app already does for those it

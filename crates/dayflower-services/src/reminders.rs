@@ -391,8 +391,10 @@ impl ReminderScheduler {
 
     /// The state to write, numbered, after forgetting shown reminders that fired before the plan's earliest reach
     /// (yesterday's start less Google's longest reminder) and aren't planned now. C# forgot them after three days, and
-    /// one still due came back every ten seconds until its event ended (fixed by decision, 2026-12-11); one forgotten
-    /// here can't come back, as no plan reaches it again, unless its event is still under way, which keeps it planned.
+    /// one still due came back every ten seconds until its event ended (fixed by decision, 2026-12-11). Both conditions
+    /// are needed: the reach keeps one whose event is briefly unplanned (its calendar hidden), the plan keeps one whose
+    /// event has been under way for longer than the reach. Left: such a long event whose calendar is hidden while the
+    /// state is saved shows its reminder once more when it's shown again (PORTING.md, fix 1).
     fn save(&self, state: &mut ReminderState, plan: &Plan) -> Save {
         let platform = &*self.services.platform;
         let yesterday = crate::clock(platform).date().yesterday();
