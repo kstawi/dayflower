@@ -169,7 +169,7 @@ fn build(info: &DYNAMIC_TIME_ZONE_INFORMATION, use_key: bool) -> io::Result<Loca
     if info.DynamicDaylightTimeDisabled {
         // .NET's TryGetTimeZone(key, dstDisabled: true) drops every rule, history included, and keeps the key's own
         // standard offset. What the taskbar shows then is not checked; until it is, both directions use .NET's offset.
-        return fixed(key, -default.bias * 60);
+        return fixed(key, seconds(default.base_offset())?);
     }
     let tz = from_windows(&key, &rules, |t| windows_offset(info, t))?;
     Ok(LocalZone {
@@ -181,7 +181,8 @@ fn build(info: &DYNAMIC_TIME_ZONE_INFORMATION, use_key: bool) -> io::Result<Loca
 
 /// .NET's `GetLocalTimeZoneFromWin32Data` (TimeZoneInfo.Win32.cs): the rule in Windows' answer alone, with its
 /// daylight saving whatever the switch says (.NET passes `dstDisabled` false on this path), and without daylight
-/// saving only when that rule can't be read. The ID is the zone's standard name, or "Local".
+/// saving only when Windows or jiff refuses that rule (.NET: when its own checks of it throw; the two sets of refused
+/// rules may differ, not checked). The ID is the zone's standard name, or "Local".
 fn from_answer(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> io::Result<LocalZone> {
     let rules = Rules {
         default: Tzi::from(info),
@@ -201,8 +202,16 @@ fn from_answer(info: &DYNAMIC_TIME_ZONE_INFORMATION) -> io::Result<LocalZone> {
             id,
             clock: Clock::Rules(dotnet::Zone::new(&rules)),
         }),
-        Err(_) => fixed(id, -rules.default.bias * 60),
+        Err(_) => fixed(id, seconds(rules.default.base_offset())?),
     }
+}
+
+/// An offset in minutes as seconds; Windows' data holds none past `i32`'s range, but a broken key could.
+fn seconds(minutes: i64) -> io::Result<i32> {
+    minutes
+        .checked_mul(60)
+        .and_then(|s| i32::try_from(s).ok())
+        .ok_or_else(|| io::Error::other(format!("an offset of {minutes} minutes")))
 }
 
 /// A zone of one offset, in seconds.
@@ -312,14 +321,8 @@ fn from_windows(
         .collect();
     let clocks: BTreeSet<i64> = entries
         .iter()
-        .flat_map(|t| {
-            [
-                -(t.bias + t.standard_bias),
-                -(t.bias + t.daylight_bias),
-                -t.bias,
-            ]
-        })
-        .map(|m| m as i64 * 60)
+        .flat_map(|t| [t.standard_offset(), t.daylight_offset(), t.base_offset()])
+        .map(|m| m * 60)
         .chain([0])
         .collect();
     // SYSTEMTIME starts in 1601, so the first answer is taken a day in.
@@ -367,8 +370,8 @@ fn from_windows(
     let state = |(t, offset): (i64, i32)| {
         let r = rules.for_year(civil_from_days((t + offset as i64).div_euclid(86400)).0 as i32);
         let dst = r.has_dst()
-            && offset == -(r.bias + r.daylight_bias) * 60
-            && offset != -(r.bias + r.standard_bias) * 60;
+            && i64::from(offset) == r.daylight_offset() * 60
+            && i64::from(offset) != r.standard_offset() * 60;
         State { offset, dst }
     };
     let initial = state(changes[0]);
@@ -473,6 +476,19 @@ impl Tzi {
         })
     }
 
+    /// The offsets east of UTC in minutes, in `i64` so a broken key's sum can't overflow.
+    fn base_offset(&self) -> i64 {
+        -i64::from(self.bias)
+    }
+
+    fn standard_offset(&self) -> i64 {
+        -(i64::from(self.bias) + i64::from(self.standard_bias))
+    }
+
+    fn daylight_offset(&self) -> i64 {
+        -(i64::from(self.bias) + i64::from(self.daylight_bias))
+    }
+
     fn has_dst(&self) -> bool {
         self.standard_date.wMonth != 0 && self.daylight_date.wMonth != 0
     }
@@ -563,11 +579,11 @@ fn time_of_day(st: &SYSTEMTIME) -> i64 {
 /// POSIX TZ string for one entry, used after the last explicit year. No zone's last entry on the
 /// measuring PC has a January year marker, which this form couldn't express the .NET way.
 fn posix(r: &Tzi) -> String {
-    let std = -(r.bias + r.standard_bias) * 60;
+    let std = r.standard_offset() * 60;
     if !r.has_dst() {
         return format!("<{}>{}", abbr(std), posix_offset(std));
     }
-    let dst = -(r.bias + r.daylight_bias) * 60;
+    let dst = r.daylight_offset() * 60;
     let rule = |st: &SYSTEMTIME| {
         let date = if st.wYear == 0 {
             format!("M{}.{}.{}", st.wMonth, st.wDay, st.wDayOfWeek)
@@ -594,7 +610,7 @@ fn posix(r: &Tzi) -> String {
     )
 }
 
-fn abbr(offset: i32) -> String {
+fn abbr(offset: i64) -> String {
     let (sign, o) = if offset < 0 {
         ('-', -offset)
     } else {
@@ -608,7 +624,7 @@ fn abbr(offset: i32) -> String {
 }
 
 /// POSIX writes the offset west of UTC: +01:00 is "-1".
-fn posix_offset(offset: i32) -> String {
+fn posix_offset(offset: i64) -> String {
     let (sign, o) = if offset > 0 {
         ("-", offset)
     } else {
@@ -635,7 +651,7 @@ fn tzif(initial: State, transitions: &[(i64, State)], footer: &str) -> io::Resul
     let mut desig = vec![];
     for t in &types {
         // Every abbreviation starts with its sign, so a match can only start at an abbreviation.
-        let a = format!("{}\0", abbr(t.offset));
+        let a = format!("{}\0", abbr(t.offset.into()));
         let i = chars.find(&a).unwrap_or_else(|| {
             chars.push_str(&a);
             chars.len() - a.len()
@@ -746,8 +762,8 @@ pub fn local_zone_id(id: &str) -> String {
 
 /// .NET's reading of the Windows rules and of a clock time, following .NET 10's TimeZoneInfo.cs and
 /// TimeZoneInfo.Win32.cs (`TryCreateAdjustmentRules`, `CreateAdjustmentRuleFromTimeZoneInformation`,
-/// `GetUtcOffset` of a clock time through `GetIsDaylightSavings`, `GetIsInvalidTime`, `GetIsAmbiguousTime`,
-/// `CheckIsDst`, `TransitionTimeToDateTime`). Times are .NET ticks (100 ns since 0001-01-01).
+/// `GetUtcOffset` of a clock time through `GetIsDaylightSavings`, `GetIsInvalidTime`, `CheckIsDst`,
+/// `TransitionTimeToDateTime`). Times are .NET ticks (100 ns since 0001-01-01).
 mod dotnet {
     use super::{Rules, Tzi, civil_from_days, days_from_civil, days_in_month, weekday};
     use windows::Win32::Foundation::SYSTEMTIME;
@@ -843,7 +859,7 @@ mod dotnet {
         pub(super) fn new(r: &Rules) -> Zone {
             let default_bias = r.default.bias;
             let rule = |t: &Tzi, from: i32, to: i32| -> Option<Rule> {
-                let base_delta = (default_bias - t.bias) as i64 * 60 * TPS;
+                let base_delta = (i64::from(default_bias) - i64::from(t.bias)) * 60 * TPS;
                 if t.standard_date.wMonth == 0 {
                     // No DST that year: a rule only if its bias differs, with 1 Jan 00:00 / 00:00:00.001 as
                     // its transitions (so both count as year markers). StandardBias is never read.
@@ -1122,6 +1138,23 @@ mod tests {
         assert!(tzif(state(0), &changes(50), "<+00>0").is_err());
     }
 
+    /// A bias no real zone has (a broken key, or a made-up answer) is an error, not an overflow, so the fallbacks run.
+    #[test]
+    fn an_absurd_bias_is_an_error() {
+        for bias in [i32::MAX, i32::MIN, 40_000_000] {
+            assert!(
+                zone_from(&without_key(
+                    tzi(bias, -60, st(10, 0, 5, 3), st(3, 0, 5, 2)),
+                    false
+                ))
+                .is_err(),
+                "{bias}"
+            );
+        }
+        assert!(seconds(i64::from(i32::MAX)).is_err());
+        assert_eq!(seconds(-60).unwrap(), -3600);
+    }
+
     #[test]
     fn civil_round_trip() {
         for d in [-200_000, -1, 0, 1, 59, 20_000, 33_000] {
@@ -1322,6 +1355,10 @@ mod tests {
     #[test]
     fn local_zone_agrees_with_windows_now_and_in_july() {
         let info = current().unwrap();
+        // With the switch off the zone is .NET's fixed offset (decided), where Windows' conversion still moves.
+        if info.DynamicDaylightTimeDisabled {
+            return;
+        }
         let local = local_zone().unwrap().tz;
         let now = Timestamp::now().as_second();
         assert_eq!(
@@ -1330,13 +1367,11 @@ mod tests {
                 .seconds(),
             windows_offset(&info, now).unwrap()
         );
-        if !info.DynamicDaylightTimeDisabled {
-            let july = ts("2027-07-01T12:00:00Z");
-            assert_eq!(
-                local.to_offset(july).seconds(),
-                windows_offset(&info, july.as_second()).unwrap()
-            );
-        }
+        let july = ts("2027-07-01T12:00:00Z");
+        assert_eq!(
+            local.to_offset(july).seconds(),
+            windows_offset(&info, july.as_second()).unwrap()
+        );
     }
 
     // A clock time to a moment, as TimeZones.At (.NET's reading of local times).

@@ -7104,6 +7104,828 @@
       ]
     },
     {
+      "name": "negative daylight saving from October to a January week rule at midnight (the year's end)",
+      "default": {
+        "bias": -60,
+        "standard_bias": 0,
+        "daylight_bias": -60,
+        "standard_date": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "daylight_date": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "first_year": 2020,
+      "years": [
+        {
+          "bias": -60,
+          "standard_bias": 0,
+          "daylight_bias": -60,
+          "standard_date": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "daylight_date": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bias": -60,
+          "standard_bias": 0,
+          "daylight_bias": 60,
+          "standard_date": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "daylight_date": [
+            0,
+            10,
+            0,
+            5,
+            3,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bias": -60,
+          "standard_bias": 0,
+          "daylight_bias": -60,
+          "standard_date": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "daylight_date": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "clock": "2018-12-31T21:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T20:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T21:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T20:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T22:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T21:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T22:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T21:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T23:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T22:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T23:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T22:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T23:59:59.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T22:59:59.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T23:59:59.9999998",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T22:59:59.9999998Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2018-12-31T23:59:59.9999999",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T22:59:59.9999999Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T00:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T23:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T00:00:01.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T23:00:01.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T00:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2018-12-31T23:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T01:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-01-01T00:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T01:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-01-01T00:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T02:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-01-01T01:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T02:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-01-01T01:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-01-01T03:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-01-01T02:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T21:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T20:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T21:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T20:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T22:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T21:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T22:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T21:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T23:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T22:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T23:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T22:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T23:59:59.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T22:59:59.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T23:59:59.9999998",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T22:59:59.9999998Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2019-12-31T23:59:59.9999999",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T22:59:59.9999999Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T00:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T23:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T00:00:01.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T23:00:01.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T00:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2019-12-31T23:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T01:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-01-01T00:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T01:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-01-01T00:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T02:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-01-01T01:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T02:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-01-01T01:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-01-01T03:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-01-01T02:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T21:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T20:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T21:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T20:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T22:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T21:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T22:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T21:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T23:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T22:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T23:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T22:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T23:59:59.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T22:59:59.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T23:59:59.9999998",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T22:59:59.9999998Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2020-12-31T23:59:59.9999999",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T22:59:59.9999999Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T00:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T23:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T00:00:01.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T23:00:01.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T00:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2020-12-31T23:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T01:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-01T00:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T01:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-01T00:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T02:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-01T01:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T02:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-01T01:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-01T03:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-01T02:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T21:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T20:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T21:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T20:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T22:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T21:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T22:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T21:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T23:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T22:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T23:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T22:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T23:59:59.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T22:59:59.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T23:59:59.9999998",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T22:59:59.9999998Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-02T23:59:59.9999999",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T22:59:59.9999999Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T00:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T23:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T00:00:01.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T23:00:01.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T00:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-02T23:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T01:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-03T00:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T01:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-03T00:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T02:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-03T01:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T02:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-03T01:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-01-03T03:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-01-03T02:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T00:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-30T23:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T00:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-30T23:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T01:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-31T00:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T01:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-31T00:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T02:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-31T01:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T02:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-31T01:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T02:59:59.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-31T01:59:59.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T02:59:59.9999998",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-31T01:59:59.9999998Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T02:59:59.9999999",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-10-31T01:59:59.9999999Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2021-10-31T03:00:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T03:00:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-10-31T03:00:01.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T03:00:01.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-10-31T03:30:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T03:30:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-10-31T04:00:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T04:00:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-10-31T04:30:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T04:30:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-10-31T05:00:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T05:00:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-10-31T05:30:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T05:30:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-10-31T06:00:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-10-31T06:00:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T21:00:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T21:00:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T21:30:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T21:30:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T22:00:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T22:00:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T22:30:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T22:30:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T23:00:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T23:00:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T23:30:00.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T23:30:00.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T23:59:59.0000000",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T23:59:59.0000000Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T23:59:59.9999998",
+          "offset": 0,
+          "skipped": false,
+          "at_utc": "2021-12-31T23:59:59.9999998Z",
+          "at_offset": 0
+        },
+        {
+          "clock": "2021-12-31T23:59:59.9999999",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-12-31T22:59:59.9999999Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T00:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-12-31T23:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T00:00:01.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-12-31T23:00:01.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T00:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2021-12-31T23:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T01:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2022-01-01T00:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T01:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2022-01-01T00:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T02:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2022-01-01T01:00:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T02:30:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2022-01-01T01:30:00.0000000Z",
+          "at_offset": 60
+        },
+        {
+          "clock": "2022-01-01T03:00:00.0000000",
+          "offset": 60,
+          "skipped": false,
+          "at_utc": "2022-01-01T02:00:00.0000000Z",
+          "at_offset": 60
+        }
+      ]
+    },
+    {
       "name": "negative daylight saving at the turn of the year",
       "default": {
         "bias": 0,

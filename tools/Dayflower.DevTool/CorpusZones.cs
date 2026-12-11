@@ -73,6 +73,11 @@ internal static partial class Corpus
                 [NoDst(-420), Rule(-360, -60, Floating(10, 0, 5, 2), Floating(1, 3, 1, 0)), NoDst(-360)],
                 2012, 2016),
             Case(
+                "negative daylight saving from October to a January week rule at midnight (the year's end)",
+                NoDst(-60), 2020,
+                [NoDst(-60), Rule(-60, 60, Floating(1, 0, 1, 0), Floating(10, 0, 5, 3)), NoDst(-60)],
+                2019, 2022),
+            Case(
                 "negative daylight saving at the turn of the year",
                 NoDst(0), 2017,
                 [
