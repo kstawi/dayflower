@@ -29,7 +29,7 @@ follows dotnet/runtime says so at the top of its file; the licence is in `THIRD-
 
 ## Tests
 
-The C# app has no tests for these parts. The Rust tests (43) are unit tests that run on any Windows; none replays
+The C# app has no tests for these parts. The Rust tests (45) are unit tests that run on any Windows; none replays
 data recorded on one PC (those runs are under Verification):
 
 - `regional`: .NET's pattern letters and re-escaping; the time separator; 24-hour; the week start; the calendar
@@ -38,23 +38,34 @@ data recorded on one PC (those runs are under Verification):
   Arabic taking Umm al-Qura through .NET's insert branch; the decided Valencian and alternate-sort rule; the display
   language's names.
 - `zone`:
-  - .NET's reading of clock times, against the golden file `tests/corpus/zone-local-reading.json`: 10 zones made from
+  - .NET's reading of clock times, against the golden file `tests/corpus/zone-local-reading.json`: 11 zones made from
     made-up yearly rules in Windows' form (whole years of daylight saving, January rules that start or end a year,
-    new base offsets between years, negative and southern daylight saving, a skipped hour across the new year, a year
-    whose start equals its end), 1,707 clock times with their offset, whether they're skipped, and `At`'s moment;
+    new base offsets between years, negative daylight saving at the turn of the year and ending on a January rule,
+    southern daylight saving, a skipped hour across the new year, a year whose start equals its end), 1,809 clock
+    times with their offset, whether they're skipped, and `At`'s moment;
   - zones built from made-up rules against Windows' one-rule conversion (changes, footer, 1601, a southern rule),
     and the second before and of each change at 23:59:59.999;
   - zones built on the machine running the test (every 12th zone it has and its own) against its own Windows;
   - the daylight-saving switch off with a key; a zone without a key, whose daylight saving holds whatever the switch,
     and whose unreadable rule falls back to its standard offset; `At` past jiff's last moment; .NET's last resort;
-    too many offsets for TZif; `iana_id` and `local_zone_id`.
+    too many offsets for TZif, and a bias no zone has; `iana_id` and `local_zone_id`.
 - `platform`, `network`, `file_log`: the zone kept, built again on a new answer and by a sync for the readers, a
   failure of Windows' answer and a build that keeps going wrong each logged once, and a log that asks for the zone
   while a build is logged; network state and its watch, a panic in its callback kept there; addresses as Windows reads
   them (no browser is opened), and an error Windows has no text for; log levels, layout, a change of zone, a new day's
-  file and Serilog's 7 kept.
+  file and only forward, and Serilog's 7 kept.
 
-Each was seen failing on a deliberate break of the code it covers.
+Each test was seen failing on a deliberate break of the code it covers. What each part's correctness rests on:
+
+- **In the repo, on any Windows:**
+  - .NET's reading of a clock time (`zone`'s `dotnet` module, behind `at()` and `local_moment`), its year-marker and
+    year-crossing branches included, rests on the golden file recorded from .NET;
+  - the Windows-built zone's machinery (finding each change, the TZif data and its footer, the 23:59:59.999 round-up)
+    rests on made-up rules checked against Windows' own one-rule conversion;
+  - reading a real zone's yearly data and building it rests on the same-machine test, against that machine's Windows;
+  - the names and formats rest on the golden file `date-names.json` and the unit tests above.
+- **Only on the owner's PC, out of the repo (Verification):** every real zone's history against Windows (all 144
+  zones, 1601-2061), .NET's `At` on every real zone, and the sweeps of every culture and calendar against .NET.
 
 Some tests read the running machine's Windows data, so a Windows with other data can fail them without a bug in the
 code: the golden file and neutral Arabic (ICU and NLS data), Japanese eras (ICU's era list), the Valencian and
@@ -74,15 +85,16 @@ alternate-sort rule (NLS), and the IANA names of two zones.
   - So a `ca-ES-valencia` display language with the same regional format takes the user's settings too. This is
     within the decision (confirmed 2026-12-11), and nothing visible changes today: the display language's settings
     reach only its calendar, and Windows offers Catalan only the Gregorian one (measured).
-  - `x-IV_mathan` is reached too. It's covered by the same decision as an alternate sort (Windows' own flags say so).
-    Whether Windows' settings offer it as a regional format isn't checked; the review judged they don't.
+  - `x-IV_mathan` is reached too, as an alternate sort that can only be named, not picked in Windows' settings: the
+    same decision covers it (docs/RUST-PORT.md, section 8, applied under it on 2026-12-11; the owner was told).
   - Measured, the rule changes 38 values in 16 names (below).
 - **2026-12-07 (dates end where jiff's do):** `LocalZone::at` and `Platform::local_moment` give no moment for a
   clock time past late on 30 December 9999 UTC (`None`), where C# still has one.
 - **Log wording and layout (section 2, "Differences that are fine"):**
   - Lines read `yyyy-MM-dd HH:mm:ss.fff +hh:mm [INF] target: message name=value`, the target being the Rust module.
   - Times, and the day's file, are in the PC's zone as the app's `Platform` gives it at each line, as the C# app's
-    follow `DateTime.Now` once a sync has dropped .NET's zone.
+    follow `DateTime.Now` once a sync has dropped .NET's zone. As Serilog's, the file only moves forward a day: a line
+    dated before the open file's day goes on into it.
   - Lines from Slint's `log` records aren't written; the C# file had only the app's own lines.
 
 ## Quirks kept
