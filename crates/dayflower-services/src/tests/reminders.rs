@@ -623,3 +623,63 @@ fn a_replan_that_panics_doesnt_stop_later_ones() {
     r.scheduler.replan();
     assert!(r.scheduler.find(Some(&id)).is_some());
 }
+
+/// Asks the scheduler for the reminder's item from another thread while showing it, as a click on an earlier
+/// notification would, and records whether the answer came within five seconds.
+struct ClickWhileShowing {
+    scheduler: std::sync::OnceLock<Arc<ReminderScheduler>>,
+    answered: std::sync::Mutex<Vec<bool>>,
+}
+
+impl crate::platform::Notifier for ClickWhileShowing {
+    fn show_reminder(&self, toast: &ReminderToast) -> Result<(), crate::platform::NotifyError> {
+        let scheduler = self.scheduler.get().unwrap().clone();
+        let id = toast.id.clone();
+        let (found, answer) = mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = found.send(scheduler.find(Some(&id)).is_some());
+        });
+        let answered = answer
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .unwrap_or(false);
+        self.answered.lock().unwrap().push(answered);
+        Ok(())
+    }
+
+    fn show_invitation(
+        &self,
+        _: &crate::platform::InvitationToast,
+    ) -> Result<(), crate::platform::NotifyError> {
+        Ok(())
+    }
+
+    fn show_notice(&self, _: &str, _: &str) -> Result<(), crate::platform::NotifyError> {
+        Ok(())
+    }
+}
+
+/// Review 1, finding 8: no scheduler lock is held while a notification shows, so a click handled meanwhile isn't
+/// blocked.
+#[test]
+fn a_click_while_a_reminder_shows_isnt_blocked() {
+    let world = World::new("2026-11-06T09:00:00+01:00");
+    world.account(ME, "me@example.com");
+    world.calendar(ME, "primary", true);
+    world.event(&standup());
+    let notifier = Arc::new(ClickWhileShowing {
+        scheduler: std::sync::OnceLock::new(),
+        answered: std::sync::Mutex::new(Vec::new()),
+    });
+    let scheduler = Arc::new(ReminderScheduler::new(
+        world.services.clone(),
+        Arc::new(Settings::load(&world.folder)),
+        notifier.clone(),
+        Arc::new(TestCulture),
+        world.folder.clone(),
+    ));
+    let _ = notifier.scheduler.set(scheduler.clone());
+    scheduler.start();
+    world.platform.set("2026-11-06T09:50:00+01:00");
+    scheduler.check_due();
+    assert_eq!(*notifier.answered.lock().unwrap(), [true]);
+}
