@@ -462,6 +462,10 @@ Dated changes to this contract and why.
   format's defaults.
 - 2026-12-11, decided by the project owner (C# bugs): the six app-service bugs listed in section 7 ("C# bugs in the
   app services") are fixed in the Rust port, each with a test, and each is a decided difference from the C# app.
+- 2026-12-11, decided by the project owner (how fix 2 behaves): the reminders are planned four weeks and a day
+  ahead, Google's longest reminder, so each fires at its own time; the first start after the update, or after the PC
+  was off for days, shows once each reminder of the next four weeks that came due meanwhile, as the C# app already
+  does for those it planned.
 - 2026-12-11, decided by the project owner (step 6's checks, changing the 2026-12-10 entry): test events for the
   starting-now alert, Join from a reminder and reminders with the window closed may be a few minutes ahead on the day
   of the check, in the owner's personal account only, without guests, and deleted right after each check. The
