@@ -5,7 +5,9 @@
 //! Builders for test events, as `TestEvents` in the C# tests. Each test file uses some of them.
 #![allow(dead_code)]
 
-use dayflower_core::calendar::CalendarViewKind;
+use std::collections::HashMap;
+
+use dayflower_core::calendar::{CalendarSystem, CalendarViewKind, DateNames};
 use dayflower_core::model::{CalendarEvent, EventKey, EventStatus, EventTime};
 use jiff::civil::{Date, Weekday};
 use jiff::fmt::temporal::Pieces;
@@ -136,5 +138,110 @@ pub fn override_of(
             EventTime::at(at(start), zone),
             EventTime::at(at(end), zone),
         )
+    }
+}
+
+/// The display languages' day and month names in tests/corpus/date-names.json, recorded from .NET, by the name of the
+/// culture C# recorded them under.
+pub fn date_names() -> HashMap<String, DateNames> {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/corpus/date-names.json"
+    );
+    let corpus: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(path).expect("the golden file is there"))
+            .expect("the golden file is JSON");
+    corpus["cases"]
+        .as_array()
+        .expect("a list of cases")
+        .iter()
+        .map(|c| {
+            let text = |field: &str| {
+                c[field]
+                    .as_str()
+                    .unwrap_or_else(|| panic!("{field} in {c}"))
+                    .to_owned()
+            };
+            let names = DateNames {
+                calendar: calendar(c),
+                day_names: names(c, "day_names"),
+                abbreviated_day_names: names(c, "abbreviated_day_names"),
+                month_names: names(c, "month_names"),
+                month_genitive_names: names(c, "month_genitive_names"),
+                abbreviated_month_names: names(c, "abbreviated_month_names"),
+                abbreviated_month_genitive_names: names(c, "abbreviated_month_genitive_names"),
+                leap_year_month_names: names(c, "leap_year_month_names"),
+            };
+            (text("culture"), names)
+        })
+        .collect()
+}
+
+/// The calendar of a names entry, as .NET names its class, with its era starts or adjustment.
+fn calendar(case: &serde_json::Value) -> CalendarSystem {
+    match case["calendar"].as_str().unwrap() {
+        "GregorianCalendar" => CalendarSystem::Gregorian,
+        "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
+        "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
+        "PersianCalendar" => CalendarSystem::Persian,
+        "JapaneseCalendar" => CalendarSystem::Japanese {
+            era_starts: case["era_starts"]
+                .as_array()
+                .expect("the era starts")
+                .iter()
+                .map(|d| d.as_str().unwrap().parse().unwrap())
+                .collect(),
+        },
+        "TaiwanCalendar" => CalendarSystem::Taiwan,
+        "KoreanCalendar" => CalendarSystem::Korean,
+        "HijriCalendar" => CalendarSystem::Hijri {
+            adjustment: i8::try_from(case["hijri_adjustment"].as_i64().expect("the adjustment"))
+                .unwrap(),
+        },
+        "HebrewCalendar" => CalendarSystem::Hebrew,
+        name => panic!("{name:?} is a calendar the port knows"),
+    }
+}
+
+fn names<const N: usize>(value: &serde_json::Value, field: &str) -> [String; N] {
+    let names: Vec<String> = value[field]
+        .as_array()
+        .unwrap_or_else(|| panic!("{field} in {value}"))
+        .iter()
+        .map(|n| n.as_str().unwrap().to_owned())
+        .collect();
+    names
+        .try_into()
+        .unwrap_or_else(|n: Vec<_>| panic!("{field} has {} names, not {N}", n.len()))
+}
+
+/// .NET's en-US names, written out as the C# tests' `CultureInfo("en-US")` has them.
+pub fn english_names() -> DateNames {
+    let list = |names: &str| -> [String; 13] {
+        let mut list: Vec<String> = names.split(' ').map(str::to_owned).collect();
+        list.push(String::new());
+        list.try_into().unwrap()
+    };
+    let days = |names: &str| -> [String; 7] {
+        names
+            .split(' ')
+            .map(str::to_owned)
+            .collect::<Vec<_>>()
+            .try_into()
+            .unwrap()
+    };
+    let months = list(
+        "January February March April May June July August September October November December",
+    );
+    let abbreviated = list("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec");
+    DateNames {
+        calendar: CalendarSystem::Gregorian,
+        day_names: days("Sunday Monday Tuesday Wednesday Thursday Friday Saturday"),
+        abbreviated_day_names: days("Sun Mon Tue Wed Thu Fri Sat"),
+        month_names: months.clone(),
+        month_genitive_names: months.clone(),
+        abbreviated_month_names: abbreviated.clone(),
+        abbreviated_month_genitive_names: abbreviated,
+        leap_year_month_names: months,
     }
 }

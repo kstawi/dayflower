@@ -1,0 +1,644 @@
+{
+  "cases": [
+    {
+      "name": "write: empty",
+      "file": "reminders",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "write: moments with their own offsets and fractions",
+      "file": "reminders",
+      "shown": [
+        [
+          "google:1|primary|evt1|2026-11-06T08:00:00Z@10",
+          "2026-11-06T08:50:00.0000000+01:00"
+        ],
+        [
+          "google:1|primary|day|2026-11-07@600",
+          "2026-11-06T14:00:00.0000000+00:00"
+        ],
+        [
+          "google:1|primary|evt2|2026-11-06T08:00:00Z|2026-11-06T09:00:00Z@start",
+          "2026-11-06T10:00:00.0000000-03:30"
+        ],
+        [
+          "google:2|team@group.calendar.example.com|evt3|2026-11-06T08:00:00Z@0",
+          "2026-11-06T13:45:00.0000000+05:45"
+        ],
+        [
+          "k14",
+          "2026-11-06T23:00:00.0000000+14:00"
+        ],
+        [
+          "k-12",
+          "2026-11-06T00:00:00.0000000-12:00"
+        ]
+      ],
+      "snoozed": [
+        [
+          "0123456789ABCDEF",
+          "2026-11-06T09:05:12.3456789+01:00"
+        ],
+        [
+          "1111111111111111",
+          "2026-11-06T09:05:12.0000001+01:00"
+        ],
+        [
+          "2222222222222222",
+          "2026-11-06T09:05:12.5000000+01:00"
+        ],
+        [
+          "3333333333333333",
+          "2026-11-06T09:05:12.1200000+01:00"
+        ],
+        [
+          "4444444444444444",
+          "0001-01-01T00:00:00.0000000+00:00"
+        ],
+        [
+          "5555555555555555",
+          "9999-12-31T23:59:59.9999999+00:00"
+        ]
+      ],
+      "saved": "{\"Shown\":{\"google:1|primary|evt1|2026-11-06T08:00:00Z@10\":\"2026-11-06T08:50:00+01:00\",\"google:1|primary|day|2026-11-07@600\":\"2026-11-06T14:00:00+00:00\",\"google:1|primary|evt2|2026-11-06T08:00:00Z|2026-11-06T09:00:00Z@start\":\"2026-11-06T10:00:00-03:30\",\"google:2|team@group.calendar.example.com|evt3|2026-11-06T08:00:00Z@0\":\"2026-11-06T13:45:00+05:45\",\"k14\":\"2026-11-06T23:00:00+14:00\",\"k-12\":\"2026-11-06T00:00:00-12:00\"},\"Snoozed\":{\"0123456789ABCDEF\":\"2026-11-06T09:05:12.3456789+01:00\",\"1111111111111111\":\"2026-11-06T09:05:12.0000001+01:00\",\"2222222222222222\":\"2026-11-06T09:05:12.5+01:00\",\"3333333333333333\":\"2026-11-06T09:05:12.12+01:00\",\"4444444444444444\":\"0001-01-01T00:00:00+00:00\",\"5555555555555555\":\"9999-12-31T23:59:59.9999999+00:00\"}}"
+    },
+    {
+      "name": "write: escaping in keys",
+      "file": "reminders",
+      "shown": [
+        [
+          "a<b>&'+`\"\\|zażółć|\uD83D\uDE00|\u0001\u001F\u007F",
+          "2026-11-06T08:50:00.0000000+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"a\\u003Cb\\u003E\\u0026\\u0027\\u002B\\u0060\\u0022\\\\|za\\u017C\\u00F3\\u0142\\u0107|\\uD83D\\uDE00|\\u0001\\u001F\\u007F\":\"2026-11-06T08:50:00+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: as written",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"},\"Snoozed\":{\"0123456789ABCDEF\":\"2026-11-06T09:05:12.3456789+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+01:00"
+        ]
+      ],
+      "snoozed": [
+        [
+          "0123456789ABCDEF",
+          "2026-11-06T09:05:12.3456789+01:00"
+        ]
+      ],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"},\"Snoozed\":{\"0123456789ABCDEF\":\"2026-11-06T09:05:12.3456789+01:00\"}}"
+    },
+    {
+      "name": "read: null",
+      "file": "reminders",
+      "text": "null",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: empty",
+      "file": "reminders",
+      "text": "",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: truncated",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: names in another case are ignored",
+      "file": "reminders",
+      "text": "{\"shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"},\"SNOOZED\":{}}",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: unknown names are ignored",
+      "file": "reminders",
+      "text": "{\"Shown\":{},\"Later\":[1,2],\"ShownKeys\":[\"x\"]}",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: a missing dictionary",
+      "file": "reminders",
+      "text": "{\"Snoozed\":{}}",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: a null dictionary",
+      "file": "reminders",
+      "text": "{\"Shown\":null,\"Snoozed\":{}}",
+      "snoozed": [],
+      "saved": "{\"Shown\":null,\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: a key twice, the last wins",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\",\"k\":\"2026-11-07T08:50:00+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-07T08:50:00.0000000+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-07T08:50:00+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00.1234567+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.1234567+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.1234567+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.1234567+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00.12345678+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.12345678+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.1234567+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.1234567+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00.1+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.1+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.1000000+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.1+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00Z\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00Z\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+00:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+00:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00.5Z\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.5Z\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.5000000+00:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.5+00:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00-00:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00-00:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+00:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+00:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00+14:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+14:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+14:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+14:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00+14:01\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+14:01\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00+0100\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+0100\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00+01\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00.99999999+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.99999999+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.9999999+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.9999999+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00.+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00.+01:00\"}}",
+      "shown": [
+        [
+          "k",
+          "2026-11-06T08:50:00.0000000+01:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00+01:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:00z\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:00z\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06 08:50:00+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06 08:50:00+01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06t08:50:00+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06t08:50:00+01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T24:00:00+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T24:00:00+01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-02-30T08:50:00+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-02-30T08:50:00+01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"0001-01-01T00:00:00+00:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"0001-01-01T00:00:00+00:00\"}}",
+      "shown": [
+        [
+          "k",
+          "0001-01-01T00:00:00.0000000+00:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"0001-01-01T00:00:00+00:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"0001-01-01T00:00:00+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"0001-01-01T00:00:00+01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"9999-12-31T23:59:59.9999999+00:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"9999-12-31T23:59:59.9999999+00:00\"}}",
+      "shown": [
+        [
+          "k",
+          "9999-12-31T23:59:59.9999999+00:00"
+        ]
+      ],
+      "snoozed": [],
+      "saved": "{\"Shown\":{\"k\":\"9999-12-31T23:59:59.9999999+00:00\"},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"9999-12-31T23:59:59-01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"9999-12-31T23:59:59-01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \" 2026-11-06T08:50:00+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\" 2026-11-06T08:50:00+01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"2026-11-06T08:50:60+01:00\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"2026-11-06T08:50:60+01:00\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment \"x\"",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":\"x\"}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment null",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":null}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment 1",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":1}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment true",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":true}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment {}",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":{}}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "read: the moment []",
+      "file": "reminders",
+      "text": "{\"Shown\":{\"k\":[]}}",
+      "threw": "JsonException",
+      "shown": [],
+      "snoozed": [],
+      "saved": "{\"Shown\":{},\"Snoozed\":{}}"
+    },
+    {
+      "name": "write: empty",
+      "file": "invitations",
+      "known": [],
+      "seeded": [],
+      "saved": "{\"Known\":[],\"Seeded\":[]}"
+    },
+    {
+      "name": "write: in the order added",
+      "file": "invitations",
+      "known": [
+        "google:2|me@example.com|b",
+        "google:1|me@example.com|a",
+        "google:1|other@example.com|c<&>'+`\"\\\uD83D\uDE00"
+      ],
+      "seeded": [
+        "google:2",
+        "google:1"
+      ],
+      "saved": "{\"Known\":[\"google:2|me@example.com|b\",\"google:1|me@example.com|a\",\"google:1|other@example.com|c\\u003C\\u0026\\u003E\\u0027\\u002B\\u0060\\u0022\\\\\\uD83D\\uDE00\"],\"Seeded\":[\"google:2\",\"google:1\"]}"
+    },
+    {
+      "name": "write: emptied and filled again, as FindNew does",
+      "file": "invitations",
+      "known": [
+        "b",
+        "a",
+        "c"
+      ],
+      "seeded": [
+        "google:2",
+        "google:1"
+      ],
+      "saved": "{\"Known\":[\"b\",\"a\",\"c\"],\"Seeded\":[\"google:2\",\"google:1\"]}"
+    },
+    {
+      "name": "read: as written",
+      "file": "invitations",
+      "text": "{\"Known\":[\"google:1|me@example.com|a\",\"x\"],\"Seeded\":[\"google:1\"]}",
+      "known": [
+        "google:1|me@example.com|a",
+        "x"
+      ],
+      "seeded": [
+        "google:1"
+      ],
+      "saved": "{\"Known\":[\"google:1|me@example.com|a\",\"x\"],\"Seeded\":[\"google:1\"]}"
+    },
+    {
+      "name": "read: null",
+      "file": "invitations",
+      "text": "null",
+      "known": [],
+      "seeded": [],
+      "saved": "{\"Known\":[],\"Seeded\":[]}"
+    },
+    {
+      "name": "read: empty",
+      "file": "invitations",
+      "text": "",
+      "threw": "JsonException",
+      "known": [],
+      "seeded": [],
+      "saved": "{\"Known\":[],\"Seeded\":[]}"
+    },
+    {
+      "name": "read: a missing set",
+      "file": "invitations",
+      "text": "{\"Seeded\":[\"google:1\"]}",
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "saved": "{\"Known\":[],\"Seeded\":[\"google:1\"]}"
+    },
+    {
+      "name": "read: a null set",
+      "file": "invitations",
+      "text": "{\"Known\":null,\"Seeded\":[]}",
+      "seeded": [],
+      "saved": "{\"Known\":null,\"Seeded\":[]}"
+    },
+    {
+      "name": "read: a null entry",
+      "file": "invitations",
+      "text": "{\"Known\":[null,\"a\"],\"Seeded\":[]}",
+      "known": [
+        null,
+        "a"
+      ],
+      "seeded": [],
+      "saved": "{\"Known\":[null,\"a\"],\"Seeded\":[]}"
+    },
+    {
+      "name": "read: an entry twice",
+      "file": "invitations",
+      "text": "{\"Known\":[\"a\",\"b\",\"a\"],\"Seeded\":[]}",
+      "known": [
+        "a",
+        "b"
+      ],
+      "seeded": [],
+      "saved": "{\"Known\":[\"a\",\"b\"],\"Seeded\":[]}"
+    },
+    {
+      "name": "read: names in another case are ignored",
+      "file": "invitations",
+      "text": "{\"known\":[\"a\"],\"Seeded\":[\"google:1\"]}",
+      "known": [],
+      "seeded": [
+        "google:1"
+      ],
+      "saved": "{\"Known\":[],\"Seeded\":[\"google:1\"]}"
+    },
+    {
+      "name": "read: a number entry",
+      "file": "invitations",
+      "text": "{\"Known\":[1],\"Seeded\":[]}",
+      "threw": "JsonException",
+      "known": [],
+      "seeded": [],
+      "saved": "{\"Known\":[],\"Seeded\":[]}"
+    },
+    {
+      "name": "read: an object for a set",
+      "file": "invitations",
+      "text": "{\"Known\":{},\"Seeded\":[]}",
+      "threw": "JsonException",
+      "known": [],
+      "seeded": [],
+      "saved": "{\"Known\":[],\"Seeded\":[]}"
+    }
+  ]
+}

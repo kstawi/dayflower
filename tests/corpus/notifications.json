@@ -1,0 +1,572 @@
+{
+  "cases": [
+    {
+      "name": "reminder: title and time only",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: with a detail",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "detail": "Room 4",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text><text>Room 4</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: an empty detail is left out",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Starting now · 10:00 – 10:30",
+        "detail": "",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>Starting now · 10:00 – 10:30</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: kept on screen",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "keep_on_screen": true,
+        "offer_snooze": false
+      },
+      "payload": "<toast scenario='reminder' launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: Join",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "detail": "Google Meet",
+        "join_label": "Join Google Meet",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text><text>Google Meet</text></binding></visual><actions><action content='Join Google Meet' arguments='action=join;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: an empty Join label still makes a button",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "join_label": "",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text></binding></visual><actions><action content='' arguments='action=join;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: Snooze",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "keep_on_screen": false,
+        "offer_snooze": true
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text></binding></visual><actions><input id='snooze' type='selection' defaultInput='5'><selection id='1' content='1 minute'/><selection id='10' content='10 minutes'/><selection id='15' content='15 minutes'/><selection id='5' content='5 minutes'/><selection id='start' content='Until it starts'/></input><action content='Snooze' arguments='action=snooze;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: everything",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Started 2 minutes ago · 10:00 – 10:30",
+        "detail": "Zoom",
+        "join_label": "Join Zoom",
+        "keep_on_screen": true,
+        "offer_snooze": true
+      },
+      "payload": "<toast scenario='reminder' launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>Started 2 minutes ago · 10:00 – 10:30</text><text>Zoom</text></binding></visual><actions><input id='snooze' type='selection' defaultInput='5'><selection id='1' content='1 minute'/><selection id='10' content='10 minutes'/><selection id='15' content='15 minutes'/><selection id='5' content='5 minutes'/><selection id='start' content='Until it starts'/></input><action content='Join Zoom' arguments='action=join;id=0123456789ABCDEF'/><action content='Snooze' arguments='action=snooze;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: characters escaped in text",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Q&A <draft> \"quoted\" 'single' ; = % &amp;",
+        "when": "Tomorrow · All day",
+        "detail": "Room 1 & 2 > 3",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Q&amp;A &lt;draft&gt; &quot;quoted&quot; &apos;single&apos; ; = % &amp;amp;</text><text>Tomorrow · All day</text><text>Room 1 &amp; 2 &gt; 3</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: & in the Join label",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Now",
+        "join_label": "Join A&B",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "error": "COMException 0xC00CE50D"
+    },
+    {
+      "name": "reminder: < in the Join label",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Now",
+        "join_label": "Join <now>",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "error": "COMException 0xC00CE506"
+    },
+    {
+      "name": "reminder: > in the Join label",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Now",
+        "join_label": "Join >",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>Now</text></binding></visual><actions><action content='Join >' arguments='action=join;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: \" in the Join label",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Now",
+        "join_label": "Join \"A\"",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>Now</text></binding></visual><actions><action content='Join \"A\"' arguments='action=join;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: ' in the Join label",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Now",
+        "join_label": "Join A's",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "error": "COMException 0xC00CE509"
+    },
+    {
+      "name": "reminder: ; = % in the Join label",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team sync",
+        "when": "Now",
+        "join_label": "Join ; = %",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team sync</text><text>Now</text></binding></visual><actions><action content='Join ; = %' arguments='action=join;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: a control character in the title",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team\u0001sync",
+        "when": "Now",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "error": "COMException 0xC00CE508"
+    },
+    {
+      "name": "reminder: a tab and line break in the title",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Team\tsync\r\nnext",
+        "when": "Now",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Team\tsync\r\nnext</text><text>Now</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: characters escaped in arguments",
+      "reminder": {
+        "id": "a;b=c%d&e<f>g\"h'i",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "join_label": "Join",
+        "keep_on_screen": false,
+        "offer_snooze": true
+      },
+      "payload": "<toast launch='action=open;id=a%3Bb%3Dc%25d&amp;e&lt;f&gt;g&quot;h&apos;i'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text></binding></visual><actions><input id='snooze' type='selection' defaultInput='5'><selection id='1' content='1 minute'/><selection id='10' content='10 minutes'/><selection id='15' content='15 minutes'/><selection id='5' content='5 minutes'/><selection id='start' content='Until it starts'/></input><action content='Join' arguments='action=join;id=a%3Bb%3Dc%25d&amp;e&lt;f&gt;g&quot;h&apos;i'/><action content='Snooze' arguments='action=snooze;id=a%3Bb%3Dc%25d&amp;e&lt;f&gt;g&quot;h&apos;i'/><action content='Dismiss' arguments='action=dismiss;id=a%3Bb%3Dc%25d&amp;e&lt;f&gt;g&quot;h&apos;i'/></actions></toast>",
+      "tag": "a;b=c%d&e<f>g\"h'i",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: escapes already in the id",
+      "reminder": {
+        "id": "%3B%25%3D;%",
+        "title": "Team sync",
+        "when": "In 5 minutes · 10:00 – 10:30",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=%253B%2525%253D%3B%25'><visual><binding template='ToastGeneric'><text>Team sync</text><text>In 5 minutes · 10:00 – 10:30</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=%253B%2525%253D%3B%25'/></actions></toast>",
+      "tag": "%3B%25%3D;%",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: non-ASCII text",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "Spotkanie zespołu – Łódź 会議 \uD83C\uDF89",
+        "when": "Za 5 minut · 10:00 – 10:30",
+        "detail": "Salle ü",
+        "join_label": "Dołącz \uD83C\uDFA5",
+        "keep_on_screen": false,
+        "offer_snooze": true
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>Spotkanie zespołu – Łódź 会議 \uD83C\uDF89</text><text>Za 5 minut · 10:00 – 10:30</text><text>Salle ü</text></binding></visual><actions><input id='snooze' type='selection' defaultInput='5'><selection id='1' content='1 minute'/><selection id='10' content='10 minutes'/><selection id='15' content='15 minutes'/><selection id='5' content='5 minutes'/><selection id='start' content='Until it starts'/></input><action content='Dołącz \uD83C\uDFA5' arguments='action=join;id=0123456789ABCDEF'/><action content='Snooze' arguments='action=snooze;id=0123456789ABCDEF'/><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: empty title and id",
+      "reminder": {
+        "id": "",
+        "title": "",
+        "when": "",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id'><visual><binding template='ToastGeneric'><text></text><text></text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id'/></actions></toast>",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: payload at the limit",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "when": "Now",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "payload": "<toast launch='action=open;id=0123456789ABCDEF'><visual><binding template='ToastGeneric'><text>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</text><text>Now</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss;id=0123456789ABCDEF'/></actions></toast>",
+      "tag": "0123456789ABCDEF",
+      "group": "reminders"
+    },
+    {
+      "name": "reminder: payload one over the limit",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "when": "Now",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "error": "COMException 0x80004005"
+    },
+    {
+      "name": "reminder: escaped characters count towards the limit",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
+        "when": "Now",
+        "keep_on_screen": false,
+        "offer_snooze": false
+      },
+      "error": "COMException 0x80004005"
+    },
+    {
+      "name": "reminder: a whole reminder over the limit",
+      "reminder": {
+        "id": "0123456789ABCDEF",
+        "title": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+        "when": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+        "detail": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "join_label": "Join",
+        "keep_on_screen": true,
+        "offer_snooze": true
+      },
+      "error": "COMException 0x80004005"
+    },
+    {
+      "name": "invitation: from someone",
+      "invitation": {
+        "key": "account-1|team@example.com|evt123",
+        "title": "Planning",
+        "when": "Tomorrow · 10:00 – 11:00",
+        "from": "Ada Example"
+      },
+      "payload": "<toast launch='action=invite;id=account-1|team@example.com|evt123'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Tomorrow · 10:00 – 11:00</text><text>From Ada Example</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=tentative'/><action content='Decline' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=declined'/></actions></toast>",
+      "tag": "account-1|team@example.com|evt123",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: no organiser",
+      "invitation": {
+        "key": "account-1|team@example.com|evt123",
+        "title": "Planning",
+        "when": "Tomorrow · 10:00 – 11:00"
+      },
+      "payload": "<toast launch='action=invite;id=account-1|team@example.com|evt123'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Tomorrow · 10:00 – 11:00</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=tentative'/><action content='Decline' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=declined'/></actions></toast>",
+      "tag": "account-1|team@example.com|evt123",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: an empty organiser is left out",
+      "invitation": {
+        "key": "account-1|team@example.com|evt123",
+        "title": "Planning",
+        "when": "Tomorrow · 10:00 – 11:00",
+        "from": ""
+      },
+      "payload": "<toast launch='action=invite;id=account-1|team@example.com|evt123'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Tomorrow · 10:00 – 11:00</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=tentative'/><action content='Decline' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=declined'/></actions></toast>",
+      "tag": "account-1|team@example.com|evt123",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: an empty title",
+      "invitation": {
+        "key": "account-1|team@example.com|evt123",
+        "title": "",
+        "when": ""
+      },
+      "payload": "<toast launch='action=invite;id=account-1|team@example.com|evt123'><visual><binding template='ToastGeneric'><text>Invitation: </text><text></text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=tentative'/><action content='Decline' arguments='action=rsvp;id=account-1|team@example.com|evt123;response=declined'/></actions></toast>",
+      "tag": "account-1|team@example.com|evt123",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: a key of 64 units",
+      "invitation": {
+        "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z",
+        "title": "Planning",
+        "when": "Tomorrow · 10:00 – 11:00"
+      },
+      "payload": "<toast launch='action=invite;id=kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Tomorrow · 10:00 – 11:00</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z;response=tentative'/><action content='Decline' arguments='action=rsvp;id=kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z;response=declined'/></actions></toast>",
+      "tag": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: a key of 65 units keeps the last 64",
+      "invitation": {
+        "key": "Akkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z",
+        "title": "Planning",
+        "when": "Tomorrow · 10:00 – 11:00"
+      },
+      "payload": "<toast launch='action=invite;id=Akkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Tomorrow · 10:00 – 11:00</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=Akkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=Akkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z;response=tentative'/><action content='Decline' arguments='action=rsvp;id=Akkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z;response=declined'/></actions></toast>",
+      "tag": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|z",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: a realistic long key",
+      "invitation": {
+        "key": "109876543210987654321|team.calendar@group.calendar.example.com|abcdefghijklmnopqrstuv0123",
+        "title": "Planning",
+        "when": "Fri, 13 Nov · 09:00 – 09:30",
+        "from": "Ada Example"
+      },
+      "payload": "<toast launch='action=invite;id=109876543210987654321|team.calendar@group.calendar.example.com|abcdefghijklmnopqrstuv0123'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Fri, 13 Nov · 09:00 – 09:30</text><text>From Ada Example</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=109876543210987654321|team.calendar@group.calendar.example.com|abcdefghijklmnopqrstuv0123;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=109876543210987654321|team.calendar@group.calendar.example.com|abcdefghijklmnopqrstuv0123;response=tentative'/><action content='Decline' arguments='action=rsvp;id=109876543210987654321|team.calendar@group.calendar.example.com|abcdefghijklmnopqrstuv0123;response=declined'/></actions></toast>",
+      "tag": "m.calendar@group.calendar.example.com|abcdefghijklmnopqrstuv0123",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: a character outside the BMP split at the cut",
+      "invitation": {
+        "key": "xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "title": "Planning",
+        "when": "Tomorrow · 10:00 – 11:00"
+      },
+      "payload": "<toast launch='action=invite;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Tomorrow · 10:00 – 11:00</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy;response=tentative'/><action content='Decline' arguments='action=rsvp;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy;response=declined'/></actions></toast>",
+      "tag_utf16": [
+        57225,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121,
+        121
+      ],
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: a character outside the BMP just inside the cut",
+      "invitation": {
+        "key": "xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "title": "Planning",
+        "when": "Tomorrow · 10:00 – 11:00"
+      },
+      "payload": "<toast launch='action=invite;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'><visual><binding template='ToastGeneric'><text>Invitation: Planning</text><text>Tomorrow · 10:00 – 11:00</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy;response=tentative'/><action content='Decline' arguments='action=rsvp;id=xxxxxxxxxx\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy;response=declined'/></actions></toast>",
+      "tag": "\uD83C\uDF89yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: characters escaped",
+      "invitation": {
+        "key": "a|b;c=d%e|f&g<h>\"i'j",
+        "title": "R&D \"sync\"",
+        "when": "Today · 15:00 – 16:00",
+        "from": "O'Brien <ob@example.com>"
+      },
+      "payload": "<toast launch='action=invite;id=a|b%3Bc%3Dd%25e|f&amp;g&lt;h&gt;&quot;i&apos;j'><visual><binding template='ToastGeneric'><text>Invitation: R&amp;D &quot;sync&quot;</text><text>Today · 15:00 – 16:00</text><text>From O&apos;Brien &lt;ob@example.com&gt;</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=a|b%3Bc%3Dd%25e|f&amp;g&lt;h&gt;&quot;i&apos;j;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=a|b%3Bc%3Dd%25e|f&amp;g&lt;h&gt;&quot;i&apos;j;response=tentative'/><action content='Decline' arguments='action=rsvp;id=a|b%3Bc%3Dd%25e|f&amp;g&lt;h&gt;&quot;i&apos;j;response=declined'/></actions></toast>",
+      "tag": "a|b;c=d%e|f&g<h>\"i'j",
+      "group": "invitations"
+    },
+    {
+      "name": "invitation: non-ASCII text",
+      "invitation": {
+        "key": "account-1|zespół@example.com|evt456",
+        "title": "Przegląd \uD83C\uDF89",
+        "when": "Jutro · 10:00 – 11:00",
+        "from": "Łucja Przykład"
+      },
+      "payload": "<toast launch='action=invite;id=account-1|zespół@example.com|evt456'><visual><binding template='ToastGeneric'><text>Invitation: Przegląd \uD83C\uDF89</text><text>Jutro · 10:00 – 11:00</text><text>From Łucja Przykład</text></binding></visual><actions><action content='Accept' arguments='action=rsvp;id=account-1|zespół@example.com|evt456;response=accepted'/><action content='Maybe' arguments='action=rsvp;id=account-1|zespół@example.com|evt456;response=tentative'/><action content='Decline' arguments='action=rsvp;id=account-1|zespół@example.com|evt456;response=declined'/></actions></toast>",
+      "tag": "account-1|zespół@example.com|evt456",
+      "group": "invitations"
+    },
+    {
+      "name": "notice: still running",
+      "notice": {
+        "title": "Dayflower is still running",
+        "text": "It keeps reminding you about events in the background. Open it from Start; to quit, use Quit in Settings."
+      },
+      "payload": "<toast launch='action=open'><visual><binding template='ToastGeneric'><text>Dayflower is still running</text><text>It keeps reminding you about events in the background. Open it from Start; to quit, use Quit in Settings.</text></binding></visual></toast>"
+    },
+    {
+      "name": "notice: more invitations",
+      "notice": {
+        "title": "More invitations",
+        "text": "3 more invitations are waiting in Dayflower."
+      },
+      "payload": "<toast launch='action=open'><visual><binding template='ToastGeneric'><text>More invitations</text><text>3 more invitations are waiting in Dayflower.</text></binding></visual></toast>"
+    },
+    {
+      "name": "notice: invitation not found",
+      "notice": {
+        "title": "Invitation not found",
+        "text": "It may have been cancelled or moved. Open Dayflower to see your calendar."
+      },
+      "payload": "<toast launch='action=open'><visual><binding template='ToastGeneric'><text>Invitation not found</text><text>It may have been cancelled or moved. Open Dayflower to see your calendar.</text></binding></visual></toast>"
+    },
+    {
+      "name": "notice: couldn't answer",
+      "notice": {
+        "title": "Couldn't answer “Planning & review”",
+        "text": "Not allowed. You can't change this event's attendees."
+      },
+      "payload": "<toast launch='action=open'><visual><binding template='ToastGeneric'><text>Couldn&apos;t answer “Planning &amp; review”</text><text>Not allowed. You can&apos;t change this event&apos;s attendees.</text></binding></visual></toast>"
+    },
+    {
+      "name": "notice: escaped characters",
+      "notice": {
+        "title": "A & B <c>",
+        "text": "\"d\" 'e' ; = %"
+      },
+      "payload": "<toast launch='action=open'><visual><binding template='ToastGeneric'><text>A &amp; B &lt;c&gt;</text><text>&quot;d&quot; &apos;e&apos; ; = %</text></binding></visual></toast>"
+    },
+    {
+      "name": "notice: empty",
+      "notice": {
+        "title": "",
+        "text": ""
+      },
+      "payload": "<toast launch='action=open'><visual><binding template='ToastGeneric'><text></text><text></text></binding></visual></toast>"
+    }
+  ]
+}

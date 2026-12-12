@@ -14,6 +14,9 @@
     <Project Path="tests/Dayflower.Storage.Tests/Dayflower.Storage.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
-    <Project Path="tools/Dayflower.DevTool/Dayflower.DevTool.csproj" />
+    <!-- It carries the Windows App SDK (record-corpus), so like the app it's built for x64. -->
+    <Project Path="tools/Dayflower.DevTool/Dayflower.DevTool.csproj">
+      <Platform Project="x64" />
+    </Project>
   </Folder>
 </Solution>

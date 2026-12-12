@@ -5,7 +5,8 @@ same, how that's measured, and the order the work goes in. It changes only on pu
 [Contract changes](#8-contract-changes).
 
 Status: planned on 2026-12-03. 0.7.0 shipped from the C# app the same day. Steps 0 (toolchain, workspace and CI), 1
-(the Slint trial, Slint chosen), 2 (Core), 3 (the cache) and 4 (Google) are done; step 5 (the dev tool) is under way. Each crate's
+(the Slint trial, Slint chosen), 2 (Core), 3 (the cache), 4 (Google) and 5 (the dev tool) are done; step 6 (Windows
+pieces and app services) is under way. Each crate's
 `PORTING.md` maps its C# items and tests to the Rust ones.
 
 ## 1. Decisions
@@ -23,7 +24,7 @@ Decided by the project owner on 2026-12-03.
 | Timing and place | After 0.7.0. The `rust-port` branch of this repo, merged from `main` as it moves. The C# app gets bug fixes only until the Rust app replaces it; a fix made in C# meanwhile also gets a corpus case (section 3). |
 | Repeating events | Decided by the project owner on 2026-12-07, after trying three set-ups against the golden files: the [rrule](https://crates.io/crates/rrule) crate steps through the rule patterns, and [jiff](https://crates.io/crates/jiff) does every date, time and time zone, with its zone data compiled in. rrule brings chrono and chrono-tz, which RUSTSEC lists as unmaintained (RUSTSEC-2026-0543, RUSTSEC-2026-0555, no fixed version); the port only gives rrule wall-clock times written as UTC, so chrono-tz's frozen zone data (2025b) is never used. Look again when rrule moves off chrono, or when a jiff-based rule crate (such as `occur`, 0.1.1 when tried) is mature; the default `cargo deny` set-up stopped reporting the two notices once neither crate was a direct dependency. |
 | Network | Decided by the project owner on 2026-12-09: the Rust app reaches Google through Windows' own web connection (WinHTTP), so a company proxy (manual, detected or set by a script) and certificates from Windows' store keep working after the update. The C# app's HttpClient has its own HTTP code over sockets, with the same Windows proxy settings and Windows' TLS and certificates; it also takes a proxy from the `HTTPS_PROXY`, `HTTP_PROXY` and `ALL_PROXY` environment variables first, and the Rust app does the same (decided 2026-12-09, section 8). It's Windows-only code behind the provider's small HTTP interface; Mac and Linux get their own later. |
-| Toolchain | Stable Rust with the MSVC target, which needs Microsoft's C++ Build Tools (command line only, no Visual Studio). Installed when step 0 starts. Packing the installer still uses Velopack's `vpk`, which needs the .NET SDK on the build machine; the app itself ships without .NET. |
+| Toolchain | Stable Rust with the MSVC target, which needs Microsoft's C++ Build Tools (command line only, no Visual Studio). Installed when step 0 starts. Building the ARM64 version also needs the Build Tools' C++ Clang compiler, which the velopack crate's dependencies use (added on 2026-12-11). Packing the installer still uses Velopack's `vpk`, which needs the .NET SDK on the build machine; the app itself ships without .NET. |
 
 ## 2. Parity contract
 
@@ -112,6 +113,16 @@ Each gets its own golden-file cases before its module is ported.
    activator, so Windows' notification settings keep one "Dayflower" and a notification raised by the C# version
    still works after the update: its arguments are `action` (`open`, `join`, `snooze`, `dismiss`, `invite`, `rsvp`),
    `id` and, for `rsvp`, `response`. Uninstall removes what either version registered.
+   Checked on 2026-12-10, at the start of step 6, with a throwaway Rust program under a test app ID: the installed
+   app's ID is the installer's `AppUserModelId` (`velopack.<app ID>`), registered with its name, icon and a
+   `CustomActivator` class ID whose `LocalServer32` starts the installed program with `----AppNotificationActivated:`.
+   The Windows App SDK keeps a `CustomActivator` it finds already registered for the app ID (and then leaves
+   `LocalServer32` as it is), so the Rust app does the same: it reuses the registered class ID and points it at
+   itself. A Rust process registered for that class got the click on a notice the C# app raised (`action=open`), a
+   Snooze with the chosen time (`action=snooze;id=…` and the input `snooze`), and, while it wasn't running, a
+   Dismiss: Windows started it with `----AppNotificationActivated: -Embedding` and handed it the click once it
+   registered. Still to record from C#: how several arguments are written and escaped, and the tag and group of a
+   reminder.
 8. **One running copy.** The C# app uses the Windows App SDK's instance key `Dayflower`; Rust needs its own. Only one
    version runs at a time, but the moment the update applies is checked.
 9. **Saved sign-ins.** DPAPI, current-user scope, with the extra entropy `Dayflower sign-in`; Rust calls the same
@@ -158,20 +169,26 @@ client in `docs/google-cloud-setup.md`, PLAN.md, `.gitignore`, and any site copy
 
 For the project owner, before the step that needs the answer.
 
-1. The MSIX build kept "for a possible Microsoft Store listing": port it, or drop it? (Before step 6.)
+1. The MSIX build kept "for a possible Microsoft Store listing": port it, or drop it? Decided on 2026-12-10: dropped
+   (section 8).
 2. Clean-ups that only fix early betas, such as the Temp folder of dated icons and shortcuts pointed at them (the code
-   already says to drop them once no copy that old is left): port them, or drop them? (Before step 6.)
+   already says to drop them once no copy that old is left): port them, or drop them? Decided on 2026-12-10: dropped
+   (section 8).
 3. Where the Rust app reads the display language's day and month names, its calendar, and the regional short date
    format. The C# app gets them from .NET, which takes them from ICU; Windows' own lists and data bundled with the app
    can differ from those in visible text, such as abbreviated month names. Core takes them as plain values
-   (`dayflower_core::calendar::DateNames`). (Before step 6.)
+   (`dayflower_core::calendar::DateNames`). Decided on 2026-12-10: from Windows' own ICU, as .NET reads them
+   (section 8).
 4. What the app shows where the old app throws and the Rust port returns an error instead: the heading outside a
-   calendar's range (Saudi Arabic outside 30 April 1900 to 16 November 2077, Persian before 22 March 622), a repeat
+   calendar's range (Saudi Arabic outside 30 April 1900 to 16 November 2077, Persian before 22 March 622, and since
+   step 6 the calendars a user can pick: Japanese before 8 September 1868, Taiwan before 1912, Hebrew outside 1
+   January 1583 to 29 September 2239, and the Hijri calendar's first days with an adjustment backwards), a repeat
    rule whose UNTIL day has no 23:59:59 in its zone (Nuuk, Pyongyang), and edits, splits and spans at the ends of
    .NET's dates (`crates/dayflower-core/PORTING.md`, "Follow-ups"). (Before step 7.)
 5. Which rules apply to the PC's own time zone. Section 8 (2026-12-07) has the app follow IANA's zone data; where
    Windows' data is behind (British Columbia and Alberta from November 2026, on the PC where it was checked), the
-   app's times would then be an hour off the taskbar clock for people there. (Before step 6.)
+   app's times would then be an hour off the taskbar clock for people there. Decided on 2026-12-10: Windows' rules
+   for the PC's own zone, so the app agrees with the taskbar clock (section 8).
 6. City search order: decided on 2026-12-07 (section 8). Still open: whether the Rust app later plugs in a
    per-language order, and where it gets the language from (question 3). (Before step 7.)
 
@@ -226,11 +243,37 @@ Bugs and improvements found during the port, fixed after parity.
   `yyyy-MM-dd` format gives "Friday, November 6, 2026", and a custom format starting with the weekday (`ddd`) counts
   as day first. It judges whether a week spans two months on the Gregorian dates, so in Saudi Arabic a week can read
   "جمادى الأولى – جمادى الأولى 1448". The Rust port does the same (`crates/dayflower-core/PORTING.md`, "Quirks
-  kept").
+  kept"). Since step 6: in the Hebrew calendar a common year's Adar is written as Adar I wherever an abbreviated month
+  is (a week heading, a repeat rule's until), and a leap year's abbreviated months are the full names; with an
+  adjustment backwards, the Hijri calendar's first days read year 0000 or can't be written.
+- **C# bug in the agenda, for step 7 (found in step 6 by reading, 2026-12-11).** `AgendaView.xaml.cs:118` appends the
+  year to `TimeText.LongDate`, which already writes it for another year, so a past event in another year reads
+  "..., 2025 2025". Step 7 decides whether the Rust agenda copies it.
 - **Shortcut in the Rust recurrence (step 2, 2026-12-07).** A rule repeating hourly or more often that also has a BY
   part (such as BYHOUR) steps through clock readings, so with an INTERVAL above 1 its steps after a clock change are a
   clock interval apart, not a real one. Ical.Net's own output for that case wasn't recorded. Fix it if a real
   calendar has such a rule.
+- **C# bugs in the app services, fixed in Rust by decision (found in step 6 by reading, 2026-12-11; none run).**
+  See section 8. In `src/Dayflower.App`:
+  1. A reminder of an occurrence still in the plan whose reminder fired more than 3 days ago is due again every 10
+     seconds until the event ends: saving drops shown entries older than 3 days, the one just marked included
+     (`ReminderScheduler.cs:130-133`, `:250-254`). It hits timed events over about 3 days long and multi-day all-day
+     events with their own reminders.
+  2. The plan only covers yesterday to three days ahead (`ReminderScheduler.cs:67-68`), so a reminder set earlier than
+     that before its event fires when the event enters the plan, two days before it.
+  3. A reminder is marked shown before its notification is tried, and a failed or unregistered notification is
+     never retried (`ReminderScheduler.cs:130-133`, `:179-182`; `NotificationService.cs:115-118`).
+  4. A sync pass that throws only logs it (`SyncCoordinator.cs:116-119`): `Completed` never fires, so the status stays
+     "Syncing…" and reminders, invitations and the view aren't refreshed until a later pass succeeds.
+  5. Hiding the main calendar forgets its invitations but not the account (`InvitationWatcher.cs:121-124`,
+     `InvitationWatch.cs:53-54`), so showing it again announces every pending invitation again (up to 5 and a notice).
+  6. Two sign-ins at once share one cancellation source, and the second's clean-up throws
+     (`AccountsViewModel.cs:127`, `:159-160`); answering or opening an invitation whose event can't be read throws
+     from `async void` code (`InvitationWatcher.cs:81`, `:103`, `:145-151`; `App.xaml.cs:45`, `:85`).
+- **C# oddities in the app services, kept for parity (found in step 6 by reading, 2026-12-11).** A replan asked for
+  while one runs is dropped, not queued (`ReminderScheduler.cs:60-63`), so the plan can be a sync interval stale; the
+  sign-in bars stay up through the first sync (`AccountsViewModel.cs:140`, `:158`, `:213`); the last-used calendar is
+  saved before Google confirms the new event (`EventActions.cs:92-94`).
 
 ## 8. Contract changes
 
@@ -374,3 +417,115 @@ Dated changes to this contract and why.
 - 2026-12-10, decided by the project owner, for the dev tool: it always writes UTF-8, where the C# tool writes the
   console's code page and loses letters it lacks (such as "Ś", printed as "S"); and it prints how long a sync
   took with a point ("3.0 s") where the C# tool uses the PC's decimal separator ("3,0 s").
+- 2026-12-10, decided by the project owner, for step 6 (questions 1 and 2): the MSIX build isn't ported; the Rust app
+  ships only as the installer's (Velopack) program, and the C# MSIX build goes with the rest of the C# code at
+  cut-over. The clean-ups for betas before 0.7.0 aren't ported either: pointing shortcuts back from a dated icon
+  (`TaskbarIdentity`) and deleting the Temp folder of icons on uninstall (`InstallerSteps`). Every copy that ran 0.7.0
+  already did the first.
+- 2026-12-10, decided by the project owner (question 3): the display language's day and month names, its calendar
+  and the regional date formats come from Windows' own ICU, the data .NET reads on Windows, with the regional
+  settings the user changed read where .NET reads them. The Rust text is compared with the C# app's before it's
+  relied on. Mac and Linux get their own source later.
+- 2026-12-10, decided by the project owner (question 5): the PC's own time zone, used to show times and to turn a
+  clock time on screen into a moment, follows Windows' rules for that zone, so times, the "now" line and reminders
+  agree with the taskbar clock where Windows' data is behind IANA's. Events' own zones (repeats, editing) keep IANA's
+  rules. This changes the 2026-12-07 decision above for the PC's own zone only.
+- 2026-12-10, decided by the project owner, for step 6's checks: test copies of both apps, under their own app ID
+  (`DayflowerTest`), run on the owner's PC next to the real install, whose data they never touch. They're built with
+  Dayflower's real OAuth client from the owner's `google-oauth.local.props`, never in the repo, and uninstalled at
+  the end of step 6. The owner signs them in to the owner's personal Google account; they're never seeded from the
+  real data folder, and their test events go on a far-off day and are deleted afterwards. Notification clicks and
+  the other hand checks are done during step 6; the invitation alert, which needs an invitation from another account,
+  stays in the owner's full check after the port.
+- 2026-12-10, decided by the project owner, for step 6's end: the step 1 window shows the real calendar, meaning the
+  week view with real events, dragging to move and resize saved to Google, and the details with Join, so reminders,
+  sync and saving edits are checked in the running app. The other screens come in step 7.
+- 2026-12-11, decided by the project owner, adding to the entry above: step 6 also brings these pieces of the C#
+  window into the step 1 window, ahead of step 7, so the checks run on real data: Add account (signing in through
+  the browser), Today, Previous and Next, the questions saving a drag asks (which occurrences of a repeating event,
+  whether to email guests), the error messages, and closing the window keeping Dayflower running in the background.
+  A notification click that opens a day shows that day's week until the Day view comes in step 7.
+- 2026-12-11, measured: a zone built in Rust from Windows' own data, read as .NET reads it, gave .NET's offsets in
+  all 144 Windows zones on the owner's PC, at all 10,864 changes from 1970 to 2061, also with Windows' daylight-saving
+  switch off as .NET builds such a zone (what the taskbar clock does with the switch off isn't checked yet). That
+  data now also keeps summer time in British Columbia and Alberta from November 2026, so the list of zones where
+  Windows is behind IANA in the 2026-12-07 entry may be out of date (not compared line by line). .NET's offsets and Windows' own conversion (the taskbar clock's) differ in 18 past moments, all before
+  2026, nearly all an hour around a new year (parts of Russia between 2009 and 2020, Libya 2011, Samoa 2011, a day
+  there, North Korea 2014, Venezuela 2007, Morocco 2025, Turks and Caicos 2018, Sao Tome 2018), and agree everywhere
+  from 2026 on. Windows' day and month names, calendars and formats, read through ICU as .NET reads them, gave .NET's
+  values for all 890 cultures .NET lists and all 928 Windows names, with and without the user's own settings: 0 of
+  249,190 values differ.
+- 2026-12-11, decided by the project owner (time zones, after the measurement above): the PC's own zone follows
+  Windows' own conversion, the taskbar clock's, also in those 18 past moments, where the C# app follows .NET's
+  reading. Turning a clock time on screen into a moment gives the moment the C# app gives (`TimeZones.At`, .NET's
+  reading of local times), also there.
+- 2026-12-11, decided by the project owner (calendars): the calendars a user can choose in Windows' regional
+  settings that the C# app then writes dates in (Japanese, Taiwan, Korean, Hebrew and Hijri other than Umm al-Qura)
+  are added to Core, so the Rust app writes them as the C# app does, checked with golden files recorded from C#. No
+  language uses them unless the user picks them, with the display language the same as the regional format. Checked
+  against tables recorded out of .NET (each calendar's every day in its range, Hijri with each adjustment) and every
+  pattern the app writes, 0 different; Hijri dates follow .NET's arithmetic step by step, Hebrew dates are worked out
+  from the calendar's own rules. The Japanese era list (from ICU, cut as .NET cuts it) and the Hijri adjustment (the
+  user's `AddHijriDate`) are inputs the Windows crate reads as .NET does.
+- 2026-12-11, decided by the project owner (regional settings): for a regional format whose name ICU writes
+  differently from Windows (Valencian Catalan, `ca-ES-valencia`) or with an alternate sort order (14, such as
+  `es-ES_tradnl`), the Rust app reads the user's own regional settings, where .NET ignores them and uses the
+  format's defaults.
+  The same rule also reaches `x-IV_mathan`, an alternate sort of the invariant format that can only be named, not
+  picked in Windows' settings (confirmed by the owner on 2026-12-11).
+- 2026-12-11, decided by the project owner (C# bugs): the six app-service bugs listed in section 7 ("C# bugs in the
+  app services") are fixed in the Rust port, each with a test, and each is a decided difference from the C# app.
+- 2026-12-11, decided by the project owner (how fix 2 behaves): the reminders are planned four weeks and a day
+  ahead, Google's longest reminder, so each fires at its own time; the first start after the update, or after the PC
+  was off for days, shows once each reminder of the next four weeks that came due meanwhile, as the C# app already
+  does for those it planned.
+- 2026-12-11, decided by the project owner (step 6's checks, changing the 2026-12-10 entry): test events for the
+  starting-now alert, Join from a reminder and reminders with the window closed may be a few minutes ahead on the day
+  of the check, in the owner's personal account only, without guests, and deleted right after each check. The
+  update applied after quitting is checked in step 7, with the Settings page's Quit; step 6 checks the other two
+  (restart to update, and an update at the next start).
+- 2026-12-11, correcting the entry above: "Restart to update" is a button on the Settings page too, so it is also
+  checked in step 7. Step 6 checks the update applied at the next start. (The question put to the owner said step 6
+  would check restart to update; that was wrong.)
+- 2026-12-11, decided by the project owner (how the fixes in section 7 behave): after a sync pass that fails, the
+  status line reads "Couldn't sync at {time}. See the log."; invitations that arrived while the main calendar was
+  hidden are announced when it's shown again; an invitation whose event can't be read shows the existing
+  "Invitation not found" notice and opens the window without moving to a day; while a sign-in waits in the browser,
+  Add account and Sign in are disabled.
+- 2026-12-11, decided by the project owner (differences accepted, each written out in the services crate's
+  `PORTING.md`): error dialogs give the Rust app's own wording of a technical error where the C# app shows .NET's;
+  the calendars in the new-event list sort in the fixed order decided on 2026-12-07 for city search; a settings value
+  the C# app never writes, put in by hand, reads as that setting's default; where the C# app would end on an error
+  in background work (a timer, a call nobody waits for), the Rust app logs it and carries on; a change of the PC's
+  time zone shows at once, where the C# app shows it at its next sync.
+- 2026-12-11, decided by the project owner (hand-edited files, extending the settings rule above): a world-clock list
+  in settings.json with a broken entry (an empty entry, zone or label) reads as an empty list; reminders.json or
+  invitations.json holding values the C# app never writes (empty entries, a time without its offset, another text
+  encoding) reads as empty, as if nothing had been shown or known yet. Under the same rule, a settings value written
+  in a form the C# app never writes (such as a whole number written "-0.0") reads as that setting's default, and a
+  settings.json in a text encoding the C# app never writes (UTF-32) reads as all the defaults.
+- 2026-12-11, decided by the project owner (Windows identity): a second start gives up after 5 seconds when the
+  running copy holds the lock but doesn't answer, where the C# app waits with no limit; uninstalling carries on past
+  a step that fails and retries deleting the data folder on any error, where the C# app stops at the first failure
+  and retries only some; and uninstalling removes the notification ID's key and its activator's key each on its own,
+  where the C# app's Windows App SDK removes neither when the activator's key is already broken.
+- 2026-12-11, decided by the project owner (updates): the Rust app downloads updates through Windows' own connection
+  (WinHTTP), as it reaches Google (2026-12-09), so a company proxy and Windows' certificates work as they do for the
+  C# app's updates. Velopack's Rust library keeps the install, uninstall and update steps, given an update source of
+  our own over WinHTTP that follows Velopack's GitHub source; `DAYFLOWER_UPDATE_SOURCE`, for testing, keeps
+  Velopack's own folder and web sources. The library's own connection would ignore both.
+- 2026-12-11, decided by the project owner (toolchain): the Build Tools' C++ Clang compiler is installed on the
+  owner's PC so the ARM64 version builds with the velopack crate (its encryption code needs clang).
+- 2026-12-12, decided by the project owner (before the step 1 window shows real data): a Rust build that wasn't
+  installed (a development build) keeps its data in its own folder, `%AppData%\DayflowerDev`, where the C# app's
+  development builds share the installed app's; the controls of the step 1 window that the step 6 list didn't name
+  (Delete in an event's details, showing and hiding calendars, Remove account, Sign in again, answering invitations
+  from a notification) work as in the C# app, with the same questions; and for the side-by-side checks the Rust test
+  copy is installed under its own app ID, `DayflowerTestRust`, next to the C# one's `DayflowerTest`, changing the
+  2026-12-10 entry.
+- 2026-12-11, decided by the project owner (notifications, after recording the C# app's payloads from the Windows
+  App SDK 2.6.5 it ships): the Snooze choices are listed 1, 5, 10 and 15 minutes, then "Until it starts", where the
+  C# app's list comes out sorted as text (1, 10, 15, 5 minutes); and a reminder whose Join label holds `&`, `<` or
+  `'`, or whose text holds a control character other than tab, line feed and carriage return, is shown (the label
+  escaped, the control characters dropped), where the C# app's notification builder throws and the reminder is never
+  shown.

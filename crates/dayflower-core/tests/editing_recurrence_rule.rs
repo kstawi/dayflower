@@ -8,26 +8,13 @@
 mod common;
 
 use common::{WARSAW, at, date};
-use dayflower_core::calendar::{CalendarSystem, DateNames};
+use dayflower_core::calendar::DateNames;
 use dayflower_core::editing::{RecurrenceRule, RepeatFrequency, WeekOfMonth};
 use dayflower_core::model::EventTime;
 use jiff::civil::Weekday;
 
 fn english() -> DateNames {
-    let list = |names: &str| names.split(' ').map(str::to_owned).collect::<Vec<_>>();
-    let months =
-        "January February March April May June July August September October November December";
-    let abbreviated = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec";
-    DateNames {
-        calendar: CalendarSystem::Gregorian,
-        day_names: list("Sunday Monday Tuesday Wednesday Thursday Friday Saturday")
-            .try_into()
-            .unwrap(),
-        month_names: list(months).try_into().unwrap(),
-        month_genitive_names: list(months).try_into().unwrap(),
-        abbreviated_month_names: list(abbreviated).try_into().unwrap(),
-        abbreviated_month_genitive_names: list(abbreviated).try_into().unwrap(),
-    }
+    common::english_names()
 }
 
 /// Friday 6 November 2026, 10:00 in Warsaw.

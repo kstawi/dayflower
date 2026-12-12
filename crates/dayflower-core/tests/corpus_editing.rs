@@ -12,11 +12,9 @@
 
 mod common;
 
-use std::collections::HashMap;
 use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 
 use common::{time, weekday};
-use dayflower_core::calendar::{CalendarSystem, DateNames};
 use dayflower_core::editing::series_shift::move_series;
 use dayflower_core::editing::series_split::{continue_after, end_before, occurrences_before};
 use dayflower_core::editing::{
@@ -459,46 +457,12 @@ fn every_built_rule_is_written_as_in_csharp() {
     );
 }
 
-/// A calendar as .NET names its class.
-fn calendar(name: &str) -> CalendarSystem {
-    match name {
-        "GregorianCalendar" => CalendarSystem::Gregorian,
-        "ThaiBuddhistCalendar" => CalendarSystem::ThaiBuddhist,
-        "UmAlQuraCalendar" => CalendarSystem::UmAlQura,
-        "PersianCalendar" => CalendarSystem::Persian,
-        _ => panic!("{name:?} is a calendar the port knows"),
-    }
-}
-
-fn names_list<const N: usize>(value: &Value, field: &str) -> [String; N] {
-    let names: Vec<String> = value[field]
-        .as_array()
-        .unwrap_or_else(|| panic!("{field} in {value}"))
-        .iter()
-        .map(|n| n.as_str().unwrap().to_owned())
-        .collect();
-    names.try_into().unwrap()
-}
-
 #[test]
 fn every_description_reads_as_in_csharp() {
-    let names: HashMap<String, DateNames> = corpus("date-names")
-        .iter()
-        .map(|c| {
-            let names = DateNames {
-                calendar: calendar(&text(c, "calendar")),
-                day_names: names_list(c, "day_names"),
-                month_names: names_list(c, "month_names"),
-                month_genitive_names: names_list(c, "month_genitive_names"),
-                abbreviated_month_names: names_list(c, "abbreviated_month_names"),
-                abbreviated_month_genitive_names: names_list(c, "abbreviated_month_genitive_names"),
-            };
-            (text(c, "culture"), names)
-        })
-        .collect();
+    let names = common::date_names();
     compare(
         "editing-describe",
-        209,
+        279,
         &[],
         0,
         |case| match case.get("description") {

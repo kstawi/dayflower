@@ -55,3 +55,6 @@ jobs:
 
       - name: Test the Google crate
         run: cargo test -p dayflower-google --locked
+
+      - name: Test the services crate
+        run: cargo test -p dayflower-services --locked

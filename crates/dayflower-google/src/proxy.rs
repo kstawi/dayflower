@@ -34,22 +34,23 @@ pub(crate) const VARIABLES: [&str; 5] = [
 
 /// A proxy given in a variable, as .NET's `Uri` for it.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct ProxyAddress {
+pub struct ProxyAddress {
     /// `http`, `https`, `socks4`, `socks4a` or `socks5`.
     pub(crate) scheme: &'static str,
     /// As written (ASCII), an IPv6 address in brackets.
-    pub(crate) host: String,
-    pub(crate) port: u16,
+    pub host: String,
+    pub port: u16,
     /// For an address whose host ends in a slash, the port written after it, or the scheme's: .NET's `Uri` then has
     /// the path `/:<port>/` and the scheme's port, so it's another proxy than the same address without the slash when
     /// deciding whose credentials apply.
     pub(crate) slash: Option<u16>,
-    pub(crate) credentials: Option<Credentials>,
+    /// How to sign in to the proxy, when the address gave a user.
+    pub credentials: Option<Credentials>,
 }
 
 /// How to sign in to the proxy.
 #[derive(Clone, PartialEq, Eq)]
-pub(crate) enum Credentials {
+pub enum Credentials {
     /// `:` alone: the user's own Windows sign-in.
     Default,
     /// A user, the domain written before it (`domain\user`) or empty, and a password.
@@ -120,9 +121,9 @@ impl ProxyAddress {
     }
 }
 
-/// Where requests go.
+/// Where requests go: the setting the Rust app's WinHTTP connections follow, for Google and for updates.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) enum ProxySetting {
+pub enum ProxySetting {
     /// Windows' own settings.
     System,
     Environment(Box<EnvironmentProxy>),
@@ -130,8 +131,9 @@ pub(crate) enum ProxySetting {
     Unreadable(String),
 }
 
+/// The proxies the environment variables give, and the hosts reached directly.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct EnvironmentProxy {
+pub struct EnvironmentProxy {
     http: Option<ProxyAddress>,
     https: Option<ProxyAddress>,
     bypass: Vec<String>,
@@ -139,7 +141,7 @@ pub(crate) struct EnvironmentProxy {
 
 impl ProxySetting {
     /// The setting this process's environment gives.
-    pub(crate) fn from_environment() -> Self {
+    pub fn from_environment() -> Self {
         // .NET would read a value that isn't Unicode text in its own way.
         if let Some(name) = VARIABLES
             .iter()
@@ -153,7 +155,7 @@ impl ProxySetting {
     }
 
     /// The setting the variables give; `var` reads one (on Windows, names match ignoring case).
-    pub(crate) fn from_variables(var: impl Fn(&str) -> Option<String>) -> Self {
+    pub fn from_variables(var: impl Fn(&str) -> Option<String>) -> Self {
         let read = |name: &str| -> Result<Option<ProxyAddress>, String> {
             match var(name) {
                 Some(value) => parse(&value).map_err(|why| {
@@ -210,11 +212,7 @@ impl ProxySetting {
 impl EnvironmentProxy {
     /// The proxy for a request to `host`: `None` to connect directly, an error where .NET would use a proxy WinHTTP
     /// can't.
-    pub(crate) fn proxy_for(
-        &self,
-        secure: bool,
-        host: &str,
-    ) -> Option<Result<&ProxyAddress, String>> {
+    pub fn proxy_for(&self, secure: bool, host: &str) -> Option<Result<&ProxyAddress, String>> {
         let proxy = if secure {
             self.https.as_ref()
         } else {
