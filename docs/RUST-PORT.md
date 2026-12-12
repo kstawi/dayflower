@@ -516,6 +516,13 @@ Dated changes to this contract and why.
   Velopack's own folder and web sources. The library's own connection would ignore both.
 - 2026-12-11, decided by the project owner (toolchain): the Build Tools' C++ Clang compiler is installed on the
   owner's PC so the ARM64 version builds with the velopack crate (its encryption code needs clang).
+- 2026-12-12, decided by the project owner (before the step 1 window shows real data): a Rust build that wasn't
+  installed (a development build) keeps its data in its own folder, `%AppData%\DayflowerDev`, where the C# app's
+  development builds share the installed app's; the controls of the step 1 window that the step 6 list didn't name
+  (Delete in an event's details, showing and hiding calendars, Remove account, Sign in again, answering invitations
+  from a notification) work as in the C# app, with the same questions; and for the side-by-side checks the Rust test
+  copy is installed under its own app ID, `DayflowerTestRust`, next to the C# one's `DayflowerTest`, changing the
+  2026-12-10 entry.
 - 2026-12-11, decided by the project owner (notifications, after recording the C# app's payloads from the Windows
   App SDK 2.6.5 it ships): the Snooze choices are listed 1, 5, 10 and 15 minutes, then "Until it starts", where the
   C# app's list comes out sorted as text (1, 10, 15, 5 minutes); and a reminder whose Join label holds `&`, `<` or
