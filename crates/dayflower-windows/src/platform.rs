@@ -29,7 +29,13 @@ pub struct WindowsPlatform {
     /// Whether the last build went wrong, so a failure that lasts is logged once, not at every sync.
     build_failing: AtomicBool,
     builder: fn(&DYNAMIC_TIME_ZONE_INFORMATION) -> Built,
+    /// Where the platform's own problems go: the app's log. Tests count them here instead of through a `tracing`
+    /// subscriber, whose process-wide caches other tests running at the same time can change.
+    log: Log,
 }
+
+/// See [`WindowsPlatform::log`]: given the platform, as the app's log asks it for the zone.
+type Log = Box<dyn Fn(&WindowsPlatform, &str) + Send + Sync>;
 
 /// What a build gave: the zone, and what went wrong on the way. It's logged once the cache is unlocked: the log asks
 /// this platform for the zone, so logging under the lock would wait on itself.
@@ -42,6 +48,7 @@ impl Default for WindowsPlatform {
             failing: AtomicBool::default(),
             build_failing: AtomicBool::default(),
             builder: build,
+            log: Box::new(|_, problem| tracing::error!("{problem}")),
         }
     }
 }
@@ -104,7 +111,10 @@ impl WindowsPlatform {
             }
             Err(error) => {
                 if !self.failing.swap(true, Ordering::Relaxed) {
-                    tracing::error!(%error, "Windows didn't say the PC's time zone");
+                    (self.log)(
+                        self,
+                        &format!("Windows didn't say the PC's time zone: {error}"),
+                    );
                 }
                 None
             }
@@ -129,7 +139,7 @@ impl WindowsPlatform {
             self.build_failing.store(false, Ordering::Relaxed);
         } else if !self.build_failing.swap(true, Ordering::Relaxed) {
             for problem in problems {
-                tracing::error!("{problem}");
+                (self.log)(self, problem);
             }
         }
     }
@@ -242,65 +252,44 @@ mod tests {
         assert!(Arc::ptr_eq(&second, &platform.zone_for(Ok(info))));
     }
 
-    /// Counts the events logged while it's the default.
-    struct Count(Arc<AtomicUsize>);
-
-    impl tracing::Subscriber for Count {
-        fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
-            true
-        }
-        fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id {
-            tracing::span::Id::from_u64(1)
-        }
-        fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
-        fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
-        fn event(&self, _: &tracing::Event<'_>) {
-            self.0.fetch_add(1, Ordering::Relaxed);
-        }
-        fn enter(&self, _: &tracing::span::Id) {}
-        fn exit(&self, _: &tracing::span::Id) {}
+    /// A platform whose log counts what it's given and, when `asks_for_the_zone`, also asks the platform for the
+    /// zone, as the app's file log does.
+    fn counting(
+        builder: fn(&DYNAMIC_TIME_ZONE_INFORMATION) -> Built,
+        asks_for_the_zone: bool,
+    ) -> (WindowsPlatform, Arc<AtomicUsize>) {
+        let logged = Arc::new(AtomicUsize::new(0));
+        let counter = Arc::clone(&logged);
+        let platform = WindowsPlatform {
+            builder,
+            log: Box::new(move |platform, _| {
+                counter.fetch_add(1, Ordering::Relaxed);
+                if asks_for_the_zone {
+                    let _ = platform.local_zone();
+                }
+            }),
+            ..WindowsPlatform::new()
+        };
+        (platform, logged)
     }
 
     #[test]
     fn windows_failing_is_logged_once_and_a_syncs_zone_goes_to_the_readers_as_built() {
-        let platform = WindowsPlatform::new();
+        let (platform, logged) = counting(build, false);
         // SAFETY: an all-zero DYNAMIC_TIME_ZONE_INFORMATION is valid: a made-up zone without a key at UTC+0.
         let mut info: DYNAMIC_TIME_ZONE_INFORMATION = unsafe { std::mem::zeroed() };
-        let events = Arc::new(AtomicUsize::new(0));
-        tracing::subscriber::with_default(Count(Arc::clone(&events)), || {
-            for _ in 0..3 {
-                platform.zone_for(Err(io::Error::other("made up")));
-            }
-            assert_eq!(events.load(Ordering::Relaxed), 1);
-            platform.zone_for(Ok(info));
+        for _ in 0..3 {
             platform.zone_for(Err(io::Error::other("made up")));
-            assert_eq!(events.load(Ordering::Relaxed), 2);
-        });
+        }
+        assert_eq!(logged.load(Ordering::Relaxed), 1);
+        platform.zone_for(Ok(info));
+        platform.zone_for(Err(io::Error::other("made up")));
+        assert_eq!(logged.load(Ordering::Relaxed), 2);
         info.Bias = -60;
         platform.rebuild(Ok(info));
         let built = Arc::clone(&platform.cache().as_ref().unwrap().1);
         assert!(Arc::ptr_eq(&built, &platform.zone_for(Ok(info))));
         assert_eq!(built.tz.to_offset(Timestamp::UNIX_EPOCH).seconds(), 3600);
-    }
-
-    /// A log that asks the platform for the zone, as the file log does, and counts its events.
-    struct AsksForTheZone(Arc<WindowsPlatform>, Arc<AtomicUsize>);
-
-    impl tracing::Subscriber for AsksForTheZone {
-        fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
-            true
-        }
-        fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id {
-            tracing::span::Id::from_u64(1)
-        }
-        fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
-        fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
-        fn event(&self, _: &tracing::Event<'_>) {
-            self.1.fetch_add(1, Ordering::Relaxed);
-            let _ = self.0.local_zone();
-        }
-        fn enter(&self, _: &tracing::span::Id) {}
-        fn exit(&self, _: &tracing::span::Id) {}
     }
 
     /// A made-up answer whose key name no Windows zone has.
@@ -329,20 +318,15 @@ mod tests {
     /// instead of hanging.
     #[test]
     fn logging_a_build_that_went_wrong_doesnt_wait_on_the_zone() {
-        let platform = Arc::new(WindowsPlatform {
-            builder: going_wrong_when_made_up,
-            ..WindowsPlatform::new()
-        });
-        let events = Arc::new(AtomicUsize::new(0));
+        let (platform, logged) = counting(going_wrong_when_made_up, true);
+        let platform = Arc::new(platform);
         let (done, finished) = std::sync::mpsc::channel();
-        let (shared, counted) = (Arc::clone(&platform), Arc::clone(&events));
+        let shared = Arc::clone(&platform);
         std::thread::spawn(move || {
-            tracing::subscriber::with_default(AsksForTheZone(Arc::clone(&shared), counted), || {
-                let info = made_up("made up");
-                shared.zone_for(Ok(info));
-                // The log's question built the PC's own zone without trouble, so the sync's failure is logged again.
-                shared.rebuild(Ok(info));
-            });
+            let info = made_up("made up");
+            shared.zone_for(Ok(info));
+            // The log's question built the PC's own zone without trouble, so the sync's failure is logged again.
+            shared.rebuild(Ok(info));
             let _ = done.send(());
         });
         assert!(
@@ -351,24 +335,18 @@ mod tests {
                 .is_ok(),
             "the log waited on the zone"
         );
-        assert_eq!(events.load(Ordering::Relaxed), 2, "both builds were logged");
+        assert_eq!(logged.load(Ordering::Relaxed), 2, "both builds were logged");
     }
 
     #[test]
     fn a_build_that_keeps_going_wrong_is_logged_once() {
-        let platform = WindowsPlatform {
-            builder: going_wrong_when_made_up,
-            ..WindowsPlatform::new()
-        };
-        let events = Arc::new(AtomicUsize::new(0));
-        tracing::subscriber::with_default(Count(Arc::clone(&events)), || {
-            platform.rebuild(Ok(made_up("made up")));
-            platform.rebuild(Ok(made_up("made up")));
-            assert_eq!(events.load(Ordering::Relaxed), 1);
-            platform.rebuild(Ok(made_up("fine")));
-            platform.rebuild(Ok(made_up("made up")));
-            assert_eq!(events.load(Ordering::Relaxed), 2);
-        });
+        let (platform, logged) = counting(going_wrong_when_made_up, false);
+        platform.rebuild(Ok(made_up("made up")));
+        platform.rebuild(Ok(made_up("made up")));
+        assert_eq!(logged.load(Ordering::Relaxed), 1);
+        platform.rebuild(Ok(made_up("fine")));
+        platform.rebuild(Ok(made_up("made up")));
+        assert_eq!(logged.load(Ordering::Relaxed), 2);
     }
 
     /// Characters Windows leaves after a name's closing null aren't a change of answer: the zone is kept.
